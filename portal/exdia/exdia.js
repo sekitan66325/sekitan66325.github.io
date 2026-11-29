@@ -109,6 +109,236 @@
     }
   }
 
+  const BADGE_CLASS_MAP = {
+    common: 'update-badge--all',
+    fix: 'update-badge--fix',
+    pro: 'update-badge--pro',
+    ultra: 'update-badge--ultra'
+  };
+
+  /**
+   * `code` 記法を安全に <code> 要素へ変換して挿入（生バッククォート残存防止）
+   */
+  function appendRichTextWithCode(parentEl, rawText) {
+    if (!parentEl) return;
+    const text = String(rawText || '');
+    const segments = text.split(/(`[^`]+`)/g);
+    segments.forEach((seg) => {
+      if (!seg) return;
+      if (seg.startsWith('`') && seg.endsWith('`') && seg.length >= 2) {
+        const codeEl = document.createElement('code');
+        codeEl.textContent = seg.slice(1, -1);
+        parentEl.appendChild(codeEl);
+      } else {
+        parentEl.appendChild(document.createTextNode(seg));
+      }
+    });
+  }
+
+  function renderUpdatesFromData() {
+    const updates = Array.isArray(window.EXDIA_UPDATES) ? window.EXDIA_UPDATES : [];
+    if (!updates.length) return;
+
+    const latest = updates[0];
+
+    // 1. ヒーロー上部の現在バージョン＆最終更新日時バーを最新データで更新
+    const versionBar = document.getElementById('hero-version-bar');
+    if (versionBar) {
+      versionBar.innerHTML = '';
+
+      const dot = document.createElement('span');
+      dot.className = 'hero-version-dot';
+      dot.setAttribute('aria-hidden', 'true');
+
+      const itemsSpan = document.createElement('span');
+      itemsSpan.className = 'hero-version-items tabular';
+
+      const desktopItem = document.createElement('span');
+      desktopItem.className = 'hero-version-item';
+      desktopItem.appendChild(document.createTextNode('Desktop: '));
+      const desktopStrong = document.createElement('strong');
+      desktopStrong.textContent = latest.desktopVersion || '';
+      desktopItem.appendChild(desktopStrong);
+
+      const sep = document.createElement('span');
+      sep.className = 'hero-version-sep';
+      sep.setAttribute('aria-hidden', 'true');
+      sep.textContent = '/';
+
+      const webItem = document.createElement('span');
+      webItem.className = 'hero-version-item';
+      webItem.appendChild(document.createTextNode('Web: '));
+      const webStrong = document.createElement('strong');
+      webStrong.textContent = latest.webVersion || '';
+      webItem.appendChild(webStrong);
+
+      itemsSpan.append(desktopItem, sep, webItem);
+
+      const divider = document.createElement('span');
+      divider.className = 'hero-version-divider';
+      divider.setAttribute('aria-hidden', 'true');
+      divider.textContent = '|';
+
+      const timeEl = document.createElement('time');
+      timeEl.className = 'hero-version-date tabular';
+      timeEl.setAttribute('datetime', latest.datetimeAttr || latest.date || '');
+      timeEl.textContent = `最終更新 ${latest.date || ''}`;
+
+      const link = document.createElement('a');
+      link.href = '#updates';
+      link.className = 'hero-version-link';
+      const linkText = document.createElement('span');
+      linkText.textContent = '更新履歴を見る';
+      const arrow = document.createElement('span');
+      arrow.className = 'arrow-glyph';
+      arrow.setAttribute('aria-hidden', 'true');
+      arrow.textContent = '→';
+      link.append(linkText, arrow);
+
+      versionBar.append(dot, itemsSpan, divider, timeEl, link);
+    }
+
+    // 2. 動作環境セクションのバージョン表記を同期
+    const specVersionDesc = document.getElementById('spec-version-desc');
+    if (specVersionDesc) {
+      specVersionDesc.innerHTML = '';
+      specVersionDesc.appendChild(document.createTextNode('無料 Web 版：'));
+      const webStrong = document.createElement('strong');
+      webStrong.textContent = latest.webVersion || '';
+      specVersionDesc.appendChild(webStrong);
+      specVersionDesc.appendChild(document.createTextNode('（公開中）／ Windows デスクトップ版（Plus / Pro / Ultra）：'));
+      const deskStrong = document.createElement('strong');
+      deskStrong.textContent = latest.desktopVersion || '';
+      specVersionDesc.appendChild(deskStrong);
+      specVersionDesc.appendChild(
+        document.createTextNode(`（最終更新 ${latest.date || ''}・BOOTH 1ページ内バリエーション出品）`)
+      );
+    }
+
+    // 3. #updates リストを EXDIA_UPDATES 全件で再描画（先頭のみ初期展開）
+    const updatesList = document.getElementById('updates-list');
+    if (updatesList) {
+      updatesList.innerHTML = '';
+      const baseHref = window.location.href.split('#')[0];
+
+      updates.forEach((entry, index) => {
+        const details = document.createElement('details');
+        details.className = 'update-item';
+        if (entry.id) {
+          details.id = entry.id;
+        }
+        if (index === 0) {
+          details.open = true;
+        }
+
+        const summary = document.createElement('summary');
+        summary.className = 'update-summary';
+
+        const mainWrap = document.createElement('span');
+        mainWrap.className = 'update-summary-main';
+        if (index === 0) {
+          const latestPill = document.createElement('span');
+          latestPill.className = 'update-latest-pill';
+          latestPill.textContent = '最新';
+          mainWrap.appendChild(latestPill);
+        }
+
+        const versionSpan = document.createElement('span');
+        versionSpan.className = 'update-version tabular';
+        versionSpan.textContent = entry.title || '';
+        mainWrap.appendChild(versionSpan);
+
+        const metaWrap = document.createElement('span');
+        metaWrap.className = 'update-summary-meta';
+
+        const dateEl = document.createElement('time');
+        dateEl.className = 'update-date tabular';
+        dateEl.setAttribute('datetime', entry.datetimeAttr || entry.date || '');
+        dateEl.textContent = entry.date || '';
+        metaWrap.appendChild(dateEl);
+
+        if (entry.id) {
+          const copyBtn = document.createElement('button');
+          copyBtn.type = 'button';
+          copyBtn.className = 'update-copy-link';
+          copyBtn.textContent = '#';
+          copyBtn.setAttribute('aria-label', `${entry.title || entry.id} の直リンクURLをコピー`);
+          copyBtn.title = 'このバージョンのリンクURLをコピー';
+          copyBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            const shareUrl = `${baseHref}#${entry.id}`;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(shareUrl).then(() => {
+                copyBtn.textContent = 'コピー済';
+                copyBtn.classList.add('is-copied');
+                window.setTimeout(() => {
+                  copyBtn.textContent = '#';
+                  copyBtn.classList.remove('is-copied');
+                }, 1600);
+              }).catch(() => {
+                window.location.hash = entry.id;
+              });
+            } else {
+              window.location.hash = entry.id;
+            }
+          });
+          metaWrap.appendChild(copyBtn);
+        }
+
+        const chevron = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        chevron.setAttribute('class', 'faq-chevron');
+        chevron.setAttribute('viewBox', '0 0 24 24');
+        chevron.setAttribute('fill', 'none');
+        chevron.setAttribute('stroke', 'currentColor');
+        chevron.setAttribute('stroke-width', '2');
+        chevron.setAttribute('aria-hidden', 'true');
+        const poly = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
+        poly.setAttribute('points', '6 9 12 15 18 9');
+        chevron.appendChild(poly);
+        metaWrap.appendChild(chevron);
+
+        summary.append(mainWrap, metaWrap);
+
+        const body = document.createElement('div');
+        body.className = 'update-body';
+
+        if (entry.lead) {
+          const leadP = document.createElement('p');
+          leadP.className = 'update-lead';
+          appendRichTextWithCode(leadP, entry.lead);
+          body.appendChild(leadP);
+        }
+
+        const ul = document.createElement('ul');
+        ul.className = 'update-changes';
+
+        (entry.items || []).forEach((item) => {
+          const li = document.createElement('li');
+          li.className = 'update-change-row';
+
+          const badge = document.createElement('span');
+          const badgeCls = BADGE_CLASS_MAP[item.badge] || 'update-badge--all';
+          badge.className = `update-badge ${badgeCls}`;
+          badge.textContent = item.label || '';
+
+          const textSpan = document.createElement('span');
+          textSpan.className = 'update-change-text';
+          appendRichTextWithCode(textSpan, item.text || '');
+
+          li.append(badge, textSpan);
+          ul.appendChild(li);
+        });
+
+        body.appendChild(ul);
+        details.append(summary, body);
+        updatesList.appendChild(details);
+      });
+    }
+  }
+
+  renderUpdatesFromData();
+
   const revealNodes = Array.from(document.querySelectorAll('[data-reveal]'));
   let revealObserver = null;
   let revealRafId = 0;
@@ -149,6 +379,36 @@
       revealNode(sectionEl);
     }
     sectionEl.querySelectorAll('[data-reveal]').forEach(revealNode);
+    let ancestor = sectionEl.parentElement;
+    while (ancestor) {
+      if (ancestor.hasAttribute('data-reveal')) {
+        revealNode(ancestor);
+      }
+      ancestor = ancestor.parentElement;
+    }
+  }
+
+  function focusHashUpdateTarget(hashStr, shouldScroll) {
+    const id = (hashStr || '').replace(/^#/, '');
+    if (!id) return;
+    const target = document.getElementById(id);
+    if (!target) return;
+
+    revealSectionImmediately(target);
+
+    if (target.classList.contains('update-item')) {
+      document.querySelectorAll('.update-item.is-anchor-target').forEach((el) => {
+        el.classList.remove('is-anchor-target');
+      });
+      target.open = true;
+      target.classList.add('is-anchor-target');
+    }
+
+    if (shouldScroll) {
+      window.requestAnimationFrame(() => {
+        target.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
+      });
+    }
   }
 
   function startScrollReveals() {
@@ -179,21 +439,20 @@
       window.addEventListener('scroll', scheduleRevealCheck, { passive: true });
       window.addEventListener('resize', scheduleRevealCheck, { passive: true });
       window.addEventListener('hashchange', () => {
+        focusHashUpdateTarget(window.location.hash, false);
         revealVisibleElements();
         window.setTimeout(revealVisibleElements, 400);
       });
 
       if (window.location.hash) {
-        const hashTarget = document.getElementById(window.location.hash.slice(1));
-        revealSectionImmediately(hashTarget);
+        focusHashUpdateTarget(window.location.hash, true);
       }
 
       document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
         anchor.addEventListener('click', () => {
           const href = anchor.getAttribute('href') || '';
-          const id = href.slice(1);
-          if (id) {
-            revealSectionImmediately(document.getElementById(id));
+          if (href.length > 1) {
+            focusHashUpdateTarget(href, false);
           }
           window.setTimeout(revealVisibleElements, 350);
           window.setTimeout(revealVisibleElements, 750);
@@ -202,6 +461,12 @@
     } else {
       revealNodes.forEach((node) => {
         node.classList.add('is-revealed', 'reveal-settled');
+      });
+      if (window.location.hash) {
+        focusHashUpdateTarget(window.location.hash, true);
+      }
+      window.addEventListener('hashchange', () => {
+        focusHashUpdateTarget(window.location.hash, false);
       });
     }
   }
@@ -1034,29 +1299,23 @@
   applyComparisonFilter();
 
   // -------------------------------------------------------------------------
-  // 11. FAQ アコーディオンの滑らかな開閉（Web Animations API）＆ 計測
+  // 11. FAQ ＆ 更新履歴アコーディオンの滑らかな開閉（Web Animations API）＆ 計測
   // -------------------------------------------------------------------------
-  document.querySelectorAll('.faq-item').forEach((details) => {
-    details.addEventListener('toggle', () => {
-      if (details.open) {
-        trackEvent('exdia_faq_open', {
-          faq_id: details.getAttribute('data-faq-id') || 'unknown'
-        });
-      }
-    });
-  });
-
-  if (!prefersReducedMotion) {
-    document.querySelectorAll('.faq-item').forEach((details) => {
-      const summary = details.querySelector('.faq-summary');
-      const answer = details.querySelector('.faq-answer');
-      if (!summary || !answer) return;
+  function bindSmoothDetailsAccordion(itemSelector, summarySelector, bodySelector, ignoreTargetSelector) {
+    if (prefersReducedMotion) return;
+    document.querySelectorAll(itemSelector).forEach((details) => {
+      const summary = details.querySelector(summarySelector);
+      const body = details.querySelector(bodySelector);
+      if (!summary || !body) return;
 
       let anim = null;
       let isClosing = false;
       let isExpanding = false;
 
       summary.addEventListener('click', (e) => {
+        if (ignoreTargetSelector && e.target.closest(ignoreTargetSelector)) {
+          return;
+        }
         e.preventDefault();
         details.style.overflow = 'hidden';
 
@@ -1066,7 +1325,7 @@
           const startHeight = `${details.offsetHeight}px`;
           details.open = true;
           window.requestAnimationFrame(() => {
-            const endHeight = `${summary.offsetHeight + answer.offsetHeight}px`;
+            const endHeight = `${summary.offsetHeight + body.offsetHeight}px`;
             if (anim) anim.cancel();
             anim = details.animate(
               { height: [startHeight, endHeight] },
@@ -1106,6 +1365,19 @@
       });
     });
   }
+
+  document.querySelectorAll('.faq-item').forEach((details) => {
+    details.addEventListener('toggle', () => {
+      if (details.open) {
+        trackEvent('exdia_faq_open', {
+          faq_id: details.getAttribute('data-faq-id') || 'unknown'
+        });
+      }
+    });
+  });
+
+  bindSmoothDetailsAccordion('.faq-item', '.faq-summary', '.faq-answer', null);
+  bindSmoothDetailsAccordion('.update-item', '.update-summary', '.update-body', '.update-copy-link');
 
   // -------------------------------------------------------------------------
   // 12. 固定ヘッダーナビ スライディング・アンダーライン同期
@@ -1152,7 +1424,7 @@
   // -------------------------------------------------------------------------
   // 13. 主要セクション読了計測 (exdia_section_view / 1ページ1回)
   // -------------------------------------------------------------------------
-  const SECTION_VIEW_IDS = ['features', 'editions', 'custom', 'compare', 'requirements', 'closing'];
+  const SECTION_VIEW_IDS = ['features', 'editions', 'custom', 'compare', 'requirements', 'updates', 'closing'];
   const viewedSections = new Set();
 
   if ('IntersectionObserver' in window) {
