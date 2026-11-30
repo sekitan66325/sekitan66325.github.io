@@ -1450,5 +1450,157 @@
     });
   }
 
+  // -------------------------------------------------------------------------
+  // 14. モバイル PC引き継ぎ導線 (URLコピー / 共有 / スティッキーバー)
+  // -------------------------------------------------------------------------
+  const HANDOFF_HERO_COPY_URL = 'https://sekitan.net/exdia/?utm_source=mobile_handoff&utm_medium=copy';
+  const HANDOFF_HERO_SHARE_URL = 'https://sekitan.net/exdia/?utm_source=mobile_handoff&utm_medium=share';
+  const HANDOFF_STICKY_COPY_URL = 'https://sekitan.net/exdia/?utm_source=mobile_handoff&utm_medium=sticky_copy';
+
+  function copyTextToClipboard(text) {
+    if (navigator.clipboard && window.isSecureContext && typeof navigator.clipboard.writeText === 'function') {
+      return navigator.clipboard.writeText(text).then(() => true).catch(() => fallbackCopyText(text));
+    }
+    return Promise.resolve(fallbackCopyText(text));
+  }
+
+  function fallbackCopyText(text) {
+    try {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.top = '-9999px';
+      textarea.style.left = '-9999px';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      textarea.setSelectionRange(0, text.length);
+      const copied = document.execCommand('copy');
+      document.body.removeChild(textarea);
+      return Boolean(copied);
+    } catch (_) {
+      return false;
+    }
+  }
+
+  const handoffFeedbackTimers = new WeakMap();
+
+  function flashCopiedFeedback(buttonEl, labelSelector, defaultLabel) {
+    if (!buttonEl) return;
+    const labelEl = buttonEl.querySelector(labelSelector);
+    if (!labelEl) return;
+    const prevTimer = handoffFeedbackTimers.get(buttonEl);
+    if (prevTimer) {
+      window.clearTimeout(prevTimer);
+    }
+    labelEl.textContent = '✓ コピーしました';
+    buttonEl.classList.add('is-copied');
+    const timerId = window.setTimeout(() => {
+      labelEl.textContent = defaultLabel;
+      buttonEl.classList.remove('is-copied');
+      handoffFeedbackTimers.delete(buttonEl);
+    }, 2000);
+    handoffFeedbackTimers.set(buttonEl, timerId);
+  }
+
+  const heroHandoffCopyBtn = document.getElementById('hero-handoff-copy');
+  if (heroHandoffCopyBtn) {
+    heroHandoffCopyBtn.addEventListener('click', () => {
+      copyTextToClipboard(HANDOFF_HERO_COPY_URL).then((ok) => {
+        if (ok) {
+          flashCopiedFeedback(heroHandoffCopyBtn, '.mobile-handoff-btn-text', 'PC用にURLをコピー');
+        }
+      });
+      trackEvent('exdia_mobile_handoff', {
+        action: 'hero_copy_url',
+        placement: 'hero_handoff'
+      });
+    });
+  }
+
+  const heroHandoffShareBtn = document.getElementById('hero-handoff-share');
+  if (heroHandoffShareBtn) {
+    heroHandoffShareBtn.addEventListener('click', () => {
+      const shareTitle = 'ExDia｜鉄道ダイヤ・車両運用統合システム';
+      const shareText = 'あとでPCで開く用：ExDia 公式サイト（無料Web版・Desktop版）';
+      const triggerMailtoFallback = () => {
+        trackEvent('exdia_mobile_handoff', {
+          action: 'hero_share_mailto',
+          placement: 'hero_handoff'
+        });
+        const mailtoUrl = `mailto:?subject=${encodeURIComponent(shareTitle)}&body=${encodeURIComponent(`${shareText}\n${HANDOFF_HERO_SHARE_URL}`)}`;
+        window.location.href = mailtoUrl;
+      };
+
+      if (typeof navigator.share === 'function') {
+        navigator.share({
+          title: shareTitle,
+          text: shareText,
+          url: HANDOFF_HERO_SHARE_URL
+        }).then(() => {
+          trackEvent('exdia_mobile_handoff', {
+            action: 'hero_share_native',
+            placement: 'hero_handoff'
+          });
+        }).catch((err) => {
+          if (err && err.name === 'AbortError') return;
+          triggerMailtoFallback();
+        });
+      } else {
+        triggerMailtoFallback();
+      }
+    });
+  }
+
+  const stickyHandoffCopyBtn = document.getElementById('sticky-handoff-copy');
+  if (stickyHandoffCopyBtn) {
+    stickyHandoffCopyBtn.addEventListener('click', () => {
+      copyTextToClipboard(HANDOFF_STICKY_COPY_URL).then((ok) => {
+        if (ok) {
+          flashCopiedFeedback(stickyHandoffCopyBtn, '.mobile-sticky-btn-text', 'PCで開く（URLコピー）');
+        }
+      });
+      trackEvent('exdia_mobile_handoff', {
+        action: 'sticky_copy_url',
+        placement: 'mobile_sticky_bar'
+      });
+    });
+  }
+
+  const stickyEditionsLink = document.getElementById('sticky-editions-link');
+  if (stickyEditionsLink) {
+    stickyEditionsLink.addEventListener('click', () => {
+      trackEvent('exdia_mobile_handoff', {
+        action: 'sticky_editions_jump',
+        placement: 'mobile_sticky_bar'
+      });
+    });
+  }
+
+  const mobileStickyBar = document.getElementById('mobile-sticky-bar');
+  const heroCtaGroup = document.querySelector('.hero-cta-group');
+  if (mobileStickyBar && heroCtaGroup) {
+    let stickyRafId = 0;
+    const updateMobileStickyBar = () => {
+      stickyRafId = 0;
+      const isMobile = window.innerWidth <= 767;
+      const modalOpen = Boolean((customModal && !customModal.hidden) || (lightbox && !lightbox.hidden));
+      const heroRect = heroCtaGroup.getBoundingClientRect();
+      const shouldShow = isMobile && !modalOpen && heroRect.bottom < 64;
+      mobileStickyBar.classList.toggle('is-visible', shouldShow);
+      mobileStickyBar.setAttribute('aria-hidden', shouldShow ? 'false' : 'true');
+    };
+    const scheduleMobileStickyBar = () => {
+      if (!stickyRafId) {
+        stickyRafId = window.requestAnimationFrame(updateMobileStickyBar);
+      }
+    };
+    window.addEventListener('scroll', scheduleMobileStickyBar, { passive: true });
+    window.addEventListener('resize', scheduleMobileStickyBar, { passive: true });
+    updateMobileStickyBar();
+  }
+
   syncAllIndicators();
 })();

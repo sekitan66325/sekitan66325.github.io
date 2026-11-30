@@ -100,7 +100,7 @@
     }
   </script>
 
-  <link rel="stylesheet" href="exdia.css?v=20261129a">
+  <link rel="stylesheet" href="exdia.css?v=20261130a">
 </head>
 
 <body>
@@ -221,6 +221,28 @@
             <a href="https://exdia.sekitan.net/" class="btn btn--pill btn--ghost-border" data-ga-placement="hero" target="_blank" rel="noopener noreferrer">無料Web版を開く</a>
           </div>
           <p class="hero-microcopy tabular">登録不要 / .oud・.oud2 読込対応 / デスクトップ版は買い切り (Windows 10 / 11 64bit)</p>
+          <div class="mobile-handoff-bar" id="hero-mobile-handoff" role="region" aria-label="あとでPCから開くための操作">
+            <p class="mobile-handoff-label">あとでPCからじっくり確認・購入する</p>
+            <div class="mobile-handoff-actions">
+              <button type="button" class="mobile-handoff-btn" id="hero-handoff-copy">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span class="mobile-handoff-btn-text">PC用にURLをコピー</span>
+              </button>
+              <button type="button" class="mobile-handoff-btn" id="hero-handoff-share">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="18" cy="5" r="3"></circle>
+                  <circle cx="6" cy="12" r="3"></circle>
+                  <circle cx="18" cy="19" r="3"></circle>
+                  <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                  <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                </svg>
+                <span class="mobile-handoff-btn-text">自分に送る / 共有</span>
+              </button>
+            </div>
+          </div>
         </div>
 
         <!-- ミニマル 16:9 製品ビジュアル枠 -->
@@ -1251,6 +1273,22 @@
     </div>
   </footer>
 
+  <!-- モバイル限定: スクロール後スティッキーバー -->
+  <div class="mobile-sticky-bar" id="mobile-sticky-bar" role="region" aria-label="クイック操作" aria-hidden="true">
+    <div class="mobile-sticky-bar-inner">
+      <button type="button" class="mobile-sticky-btn mobile-sticky-btn--ghost" id="sticky-handoff-copy">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+        </svg>
+        <span class="mobile-sticky-btn-text">PCで開く（URLコピー）</span>
+      </button>
+      <a href="#editions" class="mobile-sticky-btn mobile-sticky-btn--primary" id="sticky-editions-link" data-ga-cta="editions_section" data-ga-placement="mobile_sticky_bar">
+        価格・エディションを見る
+      </a>
+    </div>
+  </div>
+
   <!-- カスタマイズ相談モーダル（EXDIA_CONFIG.customFormUrl 未設定時用） -->
   <div class="custom-modal" id="custom-modal" role="dialog" aria-modal="true" aria-labelledby="custom-modal-title" hidden>
     <div class="custom-modal-dialog">
@@ -1303,7 +1341,7 @@
   </div>
 
   <script src="updates-data.js?v=20261129a" defer></script>
-  <script src="exdia.js?v=20261129a" defer></script>
+  <script src="exdia.js?v=20261130a" defer></script>
 </body>
 
 </html>
