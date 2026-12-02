@@ -36,7 +36,14 @@ ROOT_DIR = PORTAL_DIR.parent
 UPDATES_DATA_PATH = BASE_DIR / "updates-data.js"
 EXDIA_HTML_PATH = BASE_DIR / "index.html"
 PORTAL_HTML_PATH = PORTAL_DIR / "index.html"
-STAGING_PORTAL_DIR = ROOT_DIR / "_deploy_staging" / "moka-railway-main" / "portal"
+STAGING_REPO_DIR = ROOT_DIR / "_deploy_staging" / "moka-railway-main"
+STAGING_PORTAL_DIR = STAGING_REPO_DIR / "portal"
+GUIDE_SLUGS = (
+    "box-diagram",
+    "oudia-migration",
+    "driver-staff",
+    "station-timetable-runcurve",
+)
 
 BADGE_CLASS_MAP = {
     "common": "update-badge--all",
@@ -194,6 +201,12 @@ def sync_exdia_html(latest: dict, cache_version: str | None) -> bool:
         updated,
         count=1,
     )
+    updated = re.sub(
+        r'("softwareVersion"\s*:\s*")[\d.]+(")',
+        rf'\g<1>{desktop_v.lstrip("v")}\g<2>',
+        updated,
+        count=1,
+    )
 
     updated = replace_marker_block(
         updated,
@@ -224,8 +237,28 @@ def sync_exdia_html(latest: dict, cache_version: str | None) -> bool:
 
     if updated != raw:
         EXDIA_HTML_PATH.write_text(updated, encoding="utf-8", newline="\n")
-        return True
-    return False
+        changed = True
+    else:
+        changed = False
+
+    if cache_version:
+        for slug in GUIDE_SLUGS:
+            guide_path = BASE_DIR / slug / "index.html"
+            if not guide_path.exists():
+                continue
+            guide_raw = guide_path.read_text(encoding="utf-8")
+            guide_updated = guide_raw
+            for asset in ("exdia.css", "guide.css", "guide.js"):
+                guide_updated = re.sub(
+                    rf"({re.escape(asset)}\?v=)[^\"']+",
+                    rf"\g<1>{cache_version}",
+                    guide_updated,
+                )
+            if guide_updated != guide_raw:
+                guide_path.write_text(guide_updated, encoding="utf-8", newline="\n")
+                changed = True
+
+    return changed
 
 
 def sync_portal_html(latest: dict) -> bool:
@@ -251,18 +284,34 @@ def sync_staging_files() -> list[Path]:
 
     rel_targets = [
         Path("index.html"),
+        Path("sitemap.xml"),
+        Path("robots.txt"),
         Path("exdia") / "index.html",
         Path("exdia") / "exdia.css",
         Path("exdia") / "exdia.js",
+        Path("exdia") / "guide.css",
+        Path("exdia") / "guide.js",
         Path("exdia") / "updates-data.js",
         Path("exdia") / "sync_updates.py",
+        *(Path("exdia") / slug / "index.html" for slug in GUIDE_SLUGS),
     ]
     for rel in rel_targets:
         src = PORTAL_DIR / rel
+        if not src.exists():
+            continue
         dst = STAGING_PORTAL_DIR / rel
         dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(src, dst)
         copied.append(dst)
+
+    # GitHub Actions deploy.yml copies root sitemap.xml / robots.txt after portal/*
+    for root_file in ("sitemap.xml", "robots.txt"):
+        src = PORTAL_DIR / root_file
+        if src.exists():
+            dst = STAGING_REPO_DIR / root_file
+            shutil.copy2(src, dst)
+            copied.append(dst)
+
     return copied
 
 

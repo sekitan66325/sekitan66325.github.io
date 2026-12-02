@@ -1245,6 +1245,10 @@ html:not(.js-enhanced) .viewer-tab[aria-selected="true"] {
   background-color: var(--bg-subtle);
 }
 
+.section-block--bordered {
+  border-top: 1px solid var(--border-hairline);
+}
+
 .section-head {
   margin-bottom: 36px;
 }
@@ -3033,6 +3037,172 @@ html:not(.js-enhanced) .compare-toggle-btn[aria-pressed="true"] {
 }
 
 /* ==========================================================================
+   Guides Section (#guides) & Handoff Toast
+   ========================================================================== */
+.guides-lead {
+  max-width: 740px;
+  font-size: 0.96rem;
+  line-height: 1.75;
+  color: var(--ink-secondary);
+  margin-bottom: 28px;
+}
+
+.guides-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.guide-card {
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  transition: transform 220ms var(--ease-out-expo), box-shadow 220ms var(--ease-out-expo), border-color 180ms ease;
+}
+
+.guide-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card-hover);
+  border-color: var(--border-control);
+}
+
+.guide-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.guide-card-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+  color: var(--ink-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.guide-card-icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+.guide-card-badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 5px;
+}
+
+.edition-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.4;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.edition-pill--web {
+  background-color: rgba(44, 98, 102, 0.09);
+  color: var(--brand-web-hover);
+  border-color: rgba(44, 98, 102, 0.22);
+}
+
+.edition-pill--plus {
+  background-color: rgba(130, 20, 50, 0.08);
+  color: var(--brand-plus);
+  border-color: rgba(130, 20, 50, 0.2);
+}
+
+.edition-pill--pro {
+  background-color: rgba(29, 57, 132, 0.08);
+  color: var(--brand-pro);
+  border-color: rgba(29, 57, 132, 0.2);
+}
+
+.edition-pill--ultra {
+  background-color: var(--ultra-surface);
+  color: var(--ultra-gold-hi);
+  border-color: rgba(212, 170, 59, 0.45);
+}
+
+.guide-card-title {
+  font-size: 1.06rem;
+  font-weight: 800;
+  line-height: 1.4;
+  color: var(--ink-primary);
+  margin-bottom: 8px;
+}
+
+.guide-card-desc {
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: var(--ink-secondary);
+  margin-bottom: 16px;
+  flex: 1;
+}
+
+.guide-card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.guide-card:hover .guide-card-link .arrow-glyph {
+  transform: translateX(4px);
+}
+
+.faq-answer a {
+  color: var(--brand-pro);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.handoff-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 64px;
+  transform: translate(-50%, 8px);
+  z-index: 120;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 15px;
+  border-radius: var(--radius-pill);
+  background-color: var(--ultra-surface);
+  color: #FFFFFF;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 10px 28px rgba(17, 19, 24, 0.24);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease, transform 220ms var(--ease-out-expo);
+  max-width: calc(100vw - 24px);
+}
+
+.handoff-toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ==========================================================================
    Reduced Motion Guard
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
@@ -3142,7 +3312,7 @@ html:not(.js-enhanced) .compare-toggle-btn[aria-pressed="true"] {
   }
 }
 
-@media (max-width: 767px) {
+@media (max-width: 768px) {
   html {
     scroll-padding-top: 104px;
   }
@@ -3334,6 +3504,10 @@ html:not(.js-enhanced) .compare-toggle-btn[aria-pressed="true"] {
   }
 
   .editions-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .guides-grid {
     grid-template-columns: 1fr;
   }
 

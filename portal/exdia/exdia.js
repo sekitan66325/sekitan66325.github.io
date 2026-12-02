@@ -1424,7 +1424,7 @@
   // -------------------------------------------------------------------------
   // 13. 主要セクション読了計測 (exdia_section_view / 1ページ1回)
   // -------------------------------------------------------------------------
-  const SECTION_VIEW_IDS = ['features', 'editions', 'custom', 'compare', 'requirements', 'updates', 'closing'];
+  const SECTION_VIEW_IDS = ['features', 'editions', 'custom', 'compare', 'guides', 'requirements', 'updates', 'closing'];
   const viewedSections = new Set();
 
   if ('IntersectionObserver' in window) {
@@ -1453,9 +1453,32 @@
   // -------------------------------------------------------------------------
   // 14. モバイル PC引き継ぎ導線 (URLコピー / 共有 / スティッキーバー)
   // -------------------------------------------------------------------------
-  const HANDOFF_HERO_COPY_URL = 'https://sekitan.net/exdia/?utm_source=mobile_handoff&utm_medium=copy';
-  const HANDOFF_HERO_SHARE_URL = 'https://sekitan.net/exdia/?utm_source=mobile_handoff&utm_medium=share';
-  const HANDOFF_STICKY_COPY_URL = 'https://sekitan.net/exdia/?utm_source=mobile_handoff&utm_medium=sticky_copy';
+  const HANDOFF_HERO_COPY_URL = 'https://sekitan.net/exdia/?from=mobile_handoff_copy';
+  const HANDOFF_HERO_SHARE_URL = 'https://sekitan.net/exdia/?from=mobile_handoff_share';
+  const HANDOFF_STICKY_COPY_URL = 'https://sekitan.net/exdia/?from=mobile_handoff_sticky';
+  const handoffToastEl = document.getElementById('handoff-toast');
+  const handoffToastTextEl = document.getElementById('handoff-toast-text');
+  let handoffToastTimer = 0;
+
+  function showHandoffToast(message) {
+    if (!handoffToastEl) return;
+    if (handoffToastTextEl && message) {
+      handoffToastTextEl.textContent = message;
+    }
+    window.clearTimeout(handoffToastTimer);
+    handoffToastEl.hidden = false;
+    window.requestAnimationFrame(() => {
+      handoffToastEl.classList.add('is-visible');
+    });
+    handoffToastTimer = window.setTimeout(() => {
+      handoffToastEl.classList.remove('is-visible');
+      window.setTimeout(() => {
+        if (!handoffToastEl.classList.contains('is-visible')) {
+          handoffToastEl.hidden = true;
+        }
+      }, 220);
+    }, 2400);
+  }
 
   function copyTextToClipboard(text) {
     if (navigator.clipboard && window.isSecureContext && typeof navigator.clipboard.writeText === 'function') {
@@ -1511,7 +1534,13 @@
       copyTextToClipboard(HANDOFF_HERO_COPY_URL).then((ok) => {
         if (ok) {
           flashCopiedFeedback(heroHandoffCopyBtn, '.mobile-handoff-btn-text', 'PC用にURLをコピー');
+          showHandoffToast('PCで開く用のURLをコピーしました');
         }
+      });
+      trackEvent('exdia_pc_handoff_copy', {
+        action: 'hero_copy_url',
+        placement: 'hero_handoff',
+        page_path: window.location.pathname
       });
       trackEvent('exdia_mobile_handoff', {
         action: 'hero_copy_url',
@@ -1523,9 +1552,14 @@
   const heroHandoffShareBtn = document.getElementById('hero-handoff-share');
   if (heroHandoffShareBtn) {
     heroHandoffShareBtn.addEventListener('click', () => {
-      const shareTitle = 'ExDia｜鉄道ダイヤ・車両運用統合システム';
+      const shareTitle = 'ExDia｜鉄道ダイヤ作成・車両運用統合システム';
       const shareText = 'あとでPCで開く用：ExDia 公式サイト（無料Web版・Desktop版）';
       const triggerMailtoFallback = () => {
+        trackEvent('exdia_pc_handoff_copy', {
+          action: 'hero_share_mailto',
+          placement: 'hero_handoff',
+          page_path: window.location.pathname
+        });
         trackEvent('exdia_mobile_handoff', {
           action: 'hero_share_mailto',
           placement: 'hero_handoff'
@@ -1540,6 +1574,11 @@
           text: shareText,
           url: HANDOFF_HERO_SHARE_URL
         }).then(() => {
+          trackEvent('exdia_pc_handoff_copy', {
+            action: 'hero_share_native',
+            placement: 'hero_handoff',
+            page_path: window.location.pathname
+          });
           trackEvent('exdia_mobile_handoff', {
             action: 'hero_share_native',
             placement: 'hero_handoff'
@@ -1560,7 +1599,13 @@
       copyTextToClipboard(HANDOFF_STICKY_COPY_URL).then((ok) => {
         if (ok) {
           flashCopiedFeedback(stickyHandoffCopyBtn, '.mobile-sticky-btn-text', 'PCで開く（URLコピー）');
+          showHandoffToast('PCで開く用のURLをコピーしました');
         }
+      });
+      trackEvent('exdia_pc_handoff_copy', {
+        action: 'sticky_copy_url',
+        placement: 'mobile_sticky_bar',
+        page_path: window.location.pathname
       });
       trackEvent('exdia_mobile_handoff', {
         action: 'sticky_copy_url',
@@ -1585,7 +1630,7 @@
     let stickyRafId = 0;
     const updateMobileStickyBar = () => {
       stickyRafId = 0;
-      const isMobile = window.innerWidth <= 767;
+      const isMobile = window.innerWidth <= 768;
       const modalOpen = Boolean((customModal && !customModal.hidden) || (lightbox && !lightbox.hidden));
       const heroRect = heroCtaGroup.getBoundingClientRect();
       const shouldShow = isMobile && !modalOpen && heroRect.bottom < 64;
