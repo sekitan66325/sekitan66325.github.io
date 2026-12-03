@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>構内配線・TID運行表示・物理運転曲線（ランカーブ） | ExDia 公式操作マニュアル</title>
+  <meta name="description" content="ExDia Ultra 搭載の構内配線＆渡り線カスタムエディタ、独立車両基地3形態、マルチトラックTID遅延波及シミュレーション、物理運転曲線（ランカーブ）＆基準運転時分反映を解説。">
+  <meta name="keywords" content="ExDia Ultra, TID 運行表示盤, 構内配線 エディタ, 物理運転曲線, ランカーブ, 遅延波及">
+  <link rel="canonical" href="https://sekitan.net/exdia/docs/yard-tid-runcurve/">
+
+  <meta property="og:title" content="構内配線・TID運行表示・物理運転曲線（ランカーブ） | ExDia 公式操作マニュアル">
+  <meta property="og:description" content="ExDia Ultra 搭載の構内配線＆渡り線カスタムエディタ、独立車両基地3形態、マルチトラックTID遅延波及シミュレーション、物理運転曲線（ランカーブ）＆基準運転時分反映を解説。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://sekitan.net/exdia/docs/yard-tid-runcurve/">
+  <meta property="og:image" content="https://sekitan.net/exdia/assets/screenshots/diagram-preview.png">
+  <meta property="og:site_name" content="sekitan.net">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@sekitan66325">
+  <meta name="theme-color" content="#FFFFFF">
+
+  <link rel="icon" href="../../assets/brand/icon-web.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../../moka-railway/assets/apple-touch-icon.png">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "sekitan.net",
+      "item": "https://sekitan.net/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "ExDia",
+      "item": "https://sekitan.net/exdia/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "公式マニュアル",
+      "item": "https://sekitan.net/exdia/docs/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "構内配線・TID運行表示・物理運転曲線（ランカーブ）",
+      "item": "https://sekitan.net/exdia/docs/yard-tid-runcurve/"
+    }
+  ]
+}
+  </script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "構内配線・TID運行表示・物理運転曲線（ランカーブ） | ExDia 公式マニュアル",
+  "description": "ExDia Ultra 搭載の構内配線＆渡り線カスタムエディタ、独立車両基地3形態、マルチトラックTID遅延波及シミュレーション、物理運転曲線（ランカーブ）＆基準運転時分反映を解説。",
+  "dateModified": "2026-12-03",
+  "author": {
+    "@type": "Person",
+    "name": "せきたん",
+    "url": "https://sekitan.net/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "sekitan.net"
+  },
+  "mainEntityOfPage": "https://sekitan.net/exdia/docs/yard-tid-runcurve/"
+}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Google tag (gtag.js) -->
+  <script>
+    (function () {
+      var gaId = 'G-0GM4B0FTW9';
+      var isProd = location.hostname === 'sekitan.net';
+      var isGaDebug = false;
+      try {
+        isGaDebug = new URLSearchParams(location.search).get('ga_debug') === '1';
+      } catch (_) {}
+      window.__exdiaGaDebug = isGaDebug;
+      if (!isProd && !isGaDebug) {
+        window['ga-disable-' + gaId] = true;
+        window.__exdiaGaDryRun = true;
+      } else {
+        window.__exdiaGaDryRun = false;
+      }
+    })();
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0GM4B0FTW9"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    if (!window.__exdiaGaDryRun) {
+      gtag('js', new Date());
+      if (location.hostname === 'sekitan.net') {
+        gtag('config', 'G-0GM4B0FTW9', { send_page_view: true });
+      } else {
+        gtag('config', 'G-0GM4B0FTW9', { debug_mode: true });
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="../../exdia.css?v=20261203b">
+  <link rel="stylesheet" href="../../docs.css?v=20261203b">
+</head>
+
+<body class="docs-page">
+  <div class="scroll-rail" aria-hidden="true">
+    <div class="scroll-rail-fill" id="scroll-rail-fill"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <div class="header-identity">
+        <a href="../../../" class="header-back">sekitan.net</a>
+        <span class="header-sep" aria-hidden="true">/</span>
+        <a href="../../" class="header-brand" aria-label="ExDia トップへ">
+          <img src="../../assets/brand/logo-web.svg" alt="ExDia" class="header-brand-logo" height="24">
+        </a>
+        <span class="docs-header-badge">公式マニュアル</span>
+      </div>
+
+      <nav class="header-nav" aria-label="マニュアルナビゲーション">
+        <a href="../../" class="header-nav-link">製品トップ</a>
+        <a href="../" class="header-nav-link is-active">公式マニュアル</a>
+        <a href="../../guides/" class="header-nav-link">活用ガイド</a>
+        <a href="../../#editions" class="header-nav-link">価格比較</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="https://exdia.sekitan.net/?from=docs_header" class="btn btn--sm btn--ghost-border" data-ga-placement="docs_header" target="_blank" rel="noopener noreferrer">Web版を開く</a>
+        <a href="https://sekitan66325.booth.pm/items/9206447" class="btn btn--sm btn--dark" data-booth-url="default" data-ga-placement="docs_header" target="_blank" rel="noopener noreferrer">BOOTHで見る</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="docs-hero">
+      <div class="container">
+        <nav class="docs-breadcrumb" aria-label="パンくずリスト">
+          <a href="../../../">sekitan.net</a>
+          <span class="docs-breadcrumb-sep" aria-hidden="true">/</span>
+          <a href="../../">ExDia</a>
+          <span class='docs-breadcrumb-sep' aria-hidden='true'>/</span><a href='../'>公式マニュアル</a>
+          <span class="docs-breadcrumb-sep" aria-hidden="true">/</span>
+          <span class="docs-breadcrumb-current">構内配線・TID・物理運転曲線</span>
+        </nav>
+
+        <div class="docs-hero-meta">
+          <span class="docs-chapter-tag">Chapter 04</span>
+          <span class="docs-version-tag tabular">Desktop v27.2.1 / Web v1.5.1</span>
+          <span class="edition-pill edition-pill--ultra">Ultra 限定機能（¥4,980）</span>
+        </div>
+
+        <h1 class="docs-title">構内配線・TID運行表示・物理運転曲線（ランカーブ）</h1>
+        <p class="docs-lead">駅構内の渡り線や引き上げ線・車両基地を設計する構内配線カスタムエディタ、外乱注入による TID 遅延波及シミュレーション、および車両性能・勾配・曲線制限から基準運転時分を算出する物理運転曲線（ランカーブ）の操作仕様です。</p>
+      </div>
+    </section>
+
+    <section class="docs-layout-section">
+      <div class="container docs-shell">
+        <aside class="docs-sidebar" aria-label="マニュアル目次">
+          <div class="docs-sidebar-group">
+            <p class="docs-sidebar-heading">操作マニュアル一覧</p>
+            <ul class="docs-nav-list">
+              <li><a href="../" class="docs-nav-link">総合目次・クイックスタート</a></li>
+<li><a href="../getting-started/" class="docs-nav-link">01. 基本構成・導入・路線設定</a></li>
+<li><a href="../diagram-timetable/" class="docs-nav-link">02. ダイヤグラム・時刻表編集</a></li>
+<li><a href="../operations-box/" class="docs-nav-link">03. 車両運用・箱ダイヤ・番線在線</a></li>
+<li><a href="../yard-tid-runcurve/" class="docs-nav-link is-current">04. 構内配線・TID・物理運転曲線</a></li>
+<li><a href="../staff-export/" class="docs-nav-link">05. 駅時刻表・乗務スタフ・印刷出力</a></li>
+<li><a href="../workbook-files/" class="docs-nav-link">06. 複数路線ワークブック・ファイル入出力・FAQ</a></li>
+            </ul>
+          </div>
+          
+        <div class="docs-sidebar-group">
+          <p class="docs-sidebar-heading">このページの目次</p>
+          <ul class="docs-toc-list">
+            <li><a href="#4-2-運行シミュレーション-構内配線・渡り線カスタムエディタ" class="docs-toc-link">4.2 運行シミュレーション ＆ 構内配線・渡り線カスタムエディタ</a></li>
+<li><a href="#1-外乱-遅延・抑止-の注入と-4-制約の自動波及" class="docs-toc-link docs-toc-link--h3">1. 外乱（遅延・抑止）の注入と 4 制約の自動波及</a></li>
+<li><a href="#2-tid-運行表示盤-の表示モード・駅間距離連動・留置線在線表示" class="docs-toc-link docs-toc-link--h3">2. TID（運行表示盤）の表示モード・駅間距離連動・留置線在線表示</a></li>
+<li><a href="#3-構内配線・渡り線カスタムエディタ-駅名クリックで即起動" class="docs-toc-link docs-toc-link--h3">3. 構内配線・渡り線カスタムエディタ（駅名クリックで即起動）</a></li>
+<li><a href="#4-独立車両基地の-3-形態トポロジー-depotfacilitymodal" class="docs-toc-link docs-toc-link--h3">4. 独立車両基地の 3 形態トポロジー（DepotFacilityModal）</a></li>
+<li><a href="#4-3-物理運転曲線-ランカーブ-の試算とダイヤ反映" class="docs-toc-link">4.3 物理運転曲線（ランカーブ）の試算とダイヤ反映</a></li>
+<li><a href="#1-左サイドバー-3-タブ-での条件設定・順算制御・逆算フィッティング" class="docs-toc-link docs-toc-link--h3">1. 左サイドバー（3 タブ）での条件設定・順算制御・逆算フィッティング</a></li>
+<li><a href="#2-技術帳票の印刷プレビュー・カスタマイズとダイヤへの反映" class="docs-toc-link docs-toc-link--h3">2. 技術帳票の印刷プレビュー・カスタマイズとダイヤへの反映</a></li>
+          </ul>
+        </div>
+        </aside>
+
+        <div class="docs-main">
+          <details class="docs-mobile-toc" id="docs-mobile-toc">
+            <summary class="docs-mobile-toc-summary">
+              <span>目次・ページ切替を開く</span>
+              <svg class="docs-mobile-toc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="docs-mobile-toc-body">
+              <p class="docs-mobile-toc-subhead">マニュアル各章</p>
+              <ul class="docs-nav-list">
+                <li><a href="../" class="docs-nav-link">総合目次・クイックスタート</a></li>
+<li><a href="../getting-started/" class="docs-nav-link">01. 基本構成・導入・路線設定</a></li>
+<li><a href="../diagram-timetable/" class="docs-nav-link">02. ダイヤグラム・時刻表編集</a></li>
+<li><a href="../operations-box/" class="docs-nav-link">03. 車両運用・箱ダイヤ・番線在線</a></li>
+<li><a href="../yard-tid-runcurve/" class="docs-nav-link is-current">04. 構内配線・TID・物理運転曲線</a></li>
+<li><a href="../staff-export/" class="docs-nav-link">05. 駅時刻表・乗務スタフ・印刷出力</a></li>
+<li><a href="../workbook-files/" class="docs-nav-link">06. 複数路線ワークブック・ファイル入出力・FAQ</a></li>
+              </ul>
+              
+          <p class="docs-mobile-toc-subhead">このページの目次</p>
+          <ul class="docs-toc-list">
+            <li><a href="#4-2-運行シミュレーション-構内配線・渡り線カスタムエディタ" class="docs-toc-link">4.2 運行シミュレーション ＆ 構内配線・渡り線カスタムエディタ</a></li>
+<li><a href="#1-外乱-遅延・抑止-の注入と-4-制約の自動波及" class="docs-toc-link docs-toc-link--h3">1. 外乱（遅延・抑止）の注入と 4 制約の自動波及</a></li>
+<li><a href="#2-tid-運行表示盤-の表示モード・駅間距離連動・留置線在線表示" class="docs-toc-link docs-toc-link--h3">2. TID（運行表示盤）の表示モード・駅間距離連動・留置線在線表示</a></li>
+<li><a href="#3-構内配線・渡り線カスタムエディタ-駅名クリックで即起動" class="docs-toc-link docs-toc-link--h3">3. 構内配線・渡り線カスタムエディタ（駅名クリックで即起動）</a></li>
+<li><a href="#4-独立車両基地の-3-形態トポロジー-depotfacilitymodal" class="docs-toc-link docs-toc-link--h3">4. 独立車両基地の 3 形態トポロジー（DepotFacilityModal）</a></li>
+<li><a href="#4-3-物理運転曲線-ランカーブ-の試算とダイヤ反映" class="docs-toc-link">4.3 物理運転曲線（ランカーブ）の試算とダイヤ反映</a></li>
+<li><a href="#1-左サイドバー-3-タブ-での条件設定・順算制御・逆算フィッティング" class="docs-toc-link docs-toc-link--h3">1. 左サイドバー（3 タブ）での条件設定・順算制御・逆算フィッティング</a></li>
+<li><a href="#2-技術帳票の印刷プレビュー・カスタマイズとダイヤへの反映" class="docs-toc-link docs-toc-link--h3">2. 技術帳票の印刷プレビュー・カスタマイズとダイヤへの反映</a></li>
+          </ul>
+            </div>
+          </details>
+
+          <article class="docs-article">
+            <h2 id="4-2-運行シミュレーション-構内配線・渡り線カスタムエディタ">4.2 運行シミュレーション ＆ 構内配線・渡り線カスタムエディタ</h2>
+<p><code>運行シミュ</code> タブでは、特定の列車に遅延や抑止を与えたときのダイヤ全体への波及をリアルタイムで計算し、上段の <strong>マルチトラック TID（運行表示盤）</strong> と下段の <strong>予測ダイヤグラム</strong> で視覚的に検証できます。</p>
+<h3 id="1-外乱-遅延・抑止-の注入と-4-制約の自動波及">1. 外乱（遅延・抑止）の注入と 4 制約の自動波及</h3>
+<ul><li><strong>外乱の追加</strong>：ツールバーの <code>+ 外乱追加</code>（または TID 上の列車プレートをクリック）から、対象列車・発生駅・時間（<code>1〜180 分</code>）・種別（<strong><code>遅延</code></strong>：着発両方に遅延を加算 ／ <strong><code>抑止</code></strong>：着時刻はそのまま発時刻のみ遅らせる）を指定します。<aside class="docs-callout docs-callout--note"><span class="docs-callout-label">補足</span><p>※ 外乱リストは運転整理シミュレーション用の一時検証データです（ダイヤを切り替えるとリセットされ、ファイルには保存されません）。</p></aside></li><li><strong>自動波及する 4 つの運行制約</strong>：<ol><li><strong>列車内回復運転</strong>：駅間運転時分は短縮せず維持しつつ、計画停車時分が長い駅では最小 <strong>20 秒</strong> まで停車時間を詰めて遅延を回復させます。</li><li><strong>車両折返し伝播</strong>：折返し接続する後続列車に対し、最小必要折返し時分（計画折返しまたは <strong>120 秒</strong> の短い方）を下回る場合、後続列車の出発を繰り下げます。</li><li><strong>単線区間の対向列車交換待ち</strong>：単線区間で対向列車と閉塞が重なる場合、計画先着列車を優先し、対向列車の出発を安全余裕（最大 <strong>30 秒</strong>）を空けて抑止します。</li><li><strong>続行時隔と計画追い越し・退避の維持</strong>：同方向の最小続行時隔を確保するとともに、複数番線のある駅で計画上追い抜きが行われる場合は、優等列車が遅れても退避列車が先に発車しないよう追い抜き順序を維持します。</li></ol></li></ul>
+<h3 id="2-tid-運行表示盤-の表示モード・駅間距離連動・留置線在線表示">2. TID（運行表示盤）の表示モード・駅間距離連動・留置線在線表示</h3>
+<ul><li><strong>再生コントロール</strong>：<code>再生 / 停止</code>、<code>1x</code> / <code>5x</code> / <code>15x</code> / <code>60x</code> 再生速度切替、15 秒刻みのタイムスクラバー、TID 表示切替（<code>全駅俯瞰</code> / <code>拡大</code>）。分岐基幹駅が設定された支線（相互参照分岐含む）は主線から下段サブレーンへ平行エルボー 2 本線で自動分岐・結線し、<code>全駅俯瞰</code> モードでは推定文字幅に基づく 3 段千鳥配置で駅名ラベルの重なりを防ぎます。</li><li><strong>拡大表示時の駅間距離連動</strong>：TID を <strong><code>拡大</code></strong> モードに切り替えると、各駅間の横幅が均一ではなく、路線設定で登録された <strong>営業キロ（設定時）または推定標準運転時分（営業キロ未設定時）</strong> に連動した駅間距離（<code>130〜560px</code> の範囲で自動伸縮・咽頭幅上限保護付き）で描画され、駅間の長さの違いを直感的に把握できます。</li><li><strong>立体化・多番線・複々線・ポケット線・基地レイアウト精度向上（v27.1.1 強化）</strong>：<ul><li><strong>多番線 ＆ 階層駅</strong>：5 番線以上の駅では線間を自動拡張して視認性を保ち、別階層（<code>B1F</code> / <code>2F</code> 等）は独立バンド＋ホーム右端上部の階層ピルバッジで非干渉表示します。</li><li><strong>立体交差 ＆ 複々線接続</strong>：立体交差の受け側番線は外側スロットまで連続延長し、<code>⊘</code>（線路なし）指定線を除外したうえで非交差単調に複々線へ接続します。また <code>1番線 = 上り主本線</code> の駅も反転順（<code>4, 3, 2, 1</code>）を自動認識します。</li><li><strong>駅奥ポケット引上線 ＆ 単駅車両基地</strong>：ポケット線の両渡り・複数スロット結線・複数本（<code>引1</code> / <code>引2</code> 等）の縦分離・<code>⊘</code> 独立制御、および単駅車両基地の駅向き自動ポータル配置・親支線レーン直上配置に対応しました。</li></ul></li><li><strong>在線・走行・駅奥引上線・独立車両基地表示</strong>：<ul><li>駅構内の各番線・<strong>駅奥引き上げ線（外側ポケット線）</strong>・<strong>独立車両基地（片側駅分岐／同一駅両端スルー／隣接2駅間両側スルー）</strong>・電留線・検修庫および駅間を、列車プレートが滑らかに移動します。</li><li>終着列車が駅奥引き上げ線へ収容されてホームを空け、折返し始発に合わせてホームへ据え付ける入換動線や、独立車両基地へのスルー／分岐入出庫動線も「全駅俯瞰」「拡大」両ビューでリアルタイムに再現されます。</li><li><strong>留置線在線表示</strong>：入換・入出区作業による留置中の車両や、「基地・留置線」で設定した手動の留置・点検バー（電留線・引上線・検修庫・独立車両基地に紐づく在線）も、TID 構内の該当留置線上に列車番号や運用番号・ラベル付きの在線プレートとしてリアルタイム表示されます。</li><li><strong>状態色分け</strong>：定時は <strong>青枠</strong>、小遅延（<code>+1〜4 分</code>）は <strong>橙枠</strong>、大遅延（<code>+5 分〜</code>）は <strong>赤枠</strong>、構内配線上で進路が繋がっていない場合は <strong>オレンジ警告枠</strong> で示されます。単線区間走行中は進行方向矢印（<code>▶</code> / <code>◀</code>）を表示します。</li></ul></li><li><strong>インタラクティブ操作とメインダイヤ重畳</strong>：<ul><li><strong>予測ダイヤ上のクリック</strong>：クリックした時刻へシミュレーション時刻を即座にジャンプします。</li><li><strong><code>予測スジ重畳</code>（既定 ON）</strong>：メインの「ダイヤグラム」画面に戻った際、遅延の影響を受けた列車の予測スジを <strong>赤い破線</strong> と終端遅延バッジ（例：<code>101M +8分</code>）で計画スジの上に重ねて比較できます。</li></ul></li></ul>
+<h3 id="3-構内配線・渡り線カスタムエディタ-駅名クリックで即起動">3. 構内配線・渡り線カスタムエディタ（駅名クリックで即起動）</h3>
+<p>TID 上の <strong>駅名をクリック</strong>（またはシミュレーションツールバーの <code>配線編集</code> ボタン、あるいは「路線設定 → 駅・番線」の <code>構内配線・渡り線エディタ</code> ボタン）を押すと、その駅の構内配線・渡り線・車止め・留置線を視覚的に設計できる専用エディタが開きます。</p>
+<h4 id="編集できる要素">編集できる要素</h4>
+<ol><li><strong>配線プリセット（上部の <code>配線プリセット ▾</code> メニュー：11 種類）</strong>：<ul><li><code>単線交換（一線スルー・両端分岐）</code> / <code>2面3線（中線・両側渡り線）</code> / <code>2面4線（外側待避線）</code> / <code>2面4線（内側2線待避・外側本線）</code> / <code>複々線駅 2面4線（方向別・急緩渡り線付）</code> / <code>立体2層駅（高架2F＋地上1F・立体交差乗越付）</code> / <code>頭端式終着駅（シーサース渡り線付）</code> / <strong><code>2面2線＋駅奥中線引上線（上下本線間Y字折返し）</code></strong> / <strong><code>駅奥ポケット引上線1本追加（ノド外側配置）</code></strong> / <code>終点方 引上線1本追加（両渡り接続）</code> / <code>電留線2線＋検修庫1線（基地分岐付）</code></li></ul></li><li><strong>駅奥引き上げ線（終端折返し・外側ポケット線）</strong>：<ul><li>駅の起点方（<code>left_throat</code>）／終点方（<code>right_throat</code>）のホーム外側ノドに引き上げ線を配置できます。縦位置も「中線（上下本線間 Y 字）」「上側」「下側」「自動」から選択でき、有効長・入換時分を踏まえた「終着→引上線収容（ホーム空け）→始発据付」の折返し入換を配線図・在線検知・運行シミュレーション上で忠実に再現します。</li></ul></li><li><strong>左右ノド（起点方／終点方）の渡り線スロット</strong>：<ul><li>左右それぞれ最大 <strong>6 スロット</strong> まで <code>+ スロット</code> ボタンで追加・<code>×</code> で削除できます。</li><li>隣接する線路間の <strong><code>+</code></strong> ボタンをクリックするごとに、<strong><code>なし (+) → 片渡り(＼) → 片渡り(／) → 両渡り(×)</code></strong> の順に切り替わります（立体交差の上越し／下越し指定にも対応）。中間番線を <code>⊘</code> にしない跨ぎ渡り線もスロット列上に SVG オーバーレイ（平面跨ぎは破線／立体交差は二重線）で直感表示され、下部バーで横並びバッジから交差方式切替・解除を行えます（初期配線生成時もホーム側から複数スロットへ階段状に分散配置されます）。</li></ul></li><li><strong>両端ノードの終端種別（本線接続 ⇔ 車止め ⇔ 支線直結）</strong>：<ul><li>各線路の左端・右端にあるノードボタンをクリックして、<strong><code>●</code>（本線へ接続）</strong>・<strong><code>┫</code>/<code>┣</code>（車止め・行き止まり）</strong>・<strong><code>合流</code> / <code>支線接続</code></strong> を切り替えられます。</li></ul></li><li><strong>線路の役割・主本線・順序</strong>：<ul><li>役割バッジをクリックして <strong><code>本線</code> / <code>待避</code> / <code>引上</code> / <code>電留</code> / <code>検修庫</code></strong> を切り替え、<code>下主</code> / <code>上主</code> で下り・上り主本線を設定、名称・略称変更や <code>↑</code> / <code>↓</code> / <code>削除</code> が可能です（最低 1 線必要）。</li></ul></li><li><strong>名前付き独立線路の追加（下段フォーム）</strong>：<ul><li>種別（ホーム番線［本線/待避］・電留線・留置線・引上線・検修庫）、配置ゾーン（ホーム並列／起点方駅奥／終点方駅奥）、線路名、略称、および基地グループ名（任意）を指定して <strong><code>＋ 線路を追加</code></strong> できます。</li></ul></li></ol>
+<h3 id="4-独立車両基地の-3-形態トポロジー-depotfacilitymodal">4. 独立車両基地の 3 形態トポロジー（<code>DepotFacilityModal</code>）</h3>
+<p><code>路線設定 → 基地・留置線</code> タブ等から <strong>独立車両基地（車庫・検車区）</strong> を作成・編集できます。</p>
+<ul><li><strong>3 つの接続トポロジー</strong>：<ol><li><strong><code>片側駅分岐</code></strong>：1 駅の起点方または終点方ノドから出入庫連絡線を引き出す行き止まり基地。</li><li><strong><code>同一駅両端スルー</code></strong>：1 駅の起点方ノドと終点方ノドの両側へ出入庫線を繋ぐスルー基地。</li><li><strong><code>駅間・2駅両側スルー</code></strong>：隣接する 2 駅間に基地を設け、両側の駅へ通り抜け入出庫できる基地。</li></ol></li><li>基地内の留置線・検修庫線・収容両数目安を定義すると、ダイヤグラム下部「基地在線」ペイン・TID 運行表示盤（全駅俯瞰＆拡大）・運用表の <strong>基地別初期在線・入出庫・終日在線の両数収支集計</strong> に自動連動します。サンプル 3「北方光急行」でも駅奥引上線＋2 駅間スルー基地構成を体験できます。</li></ul>
+<aside class="docs-callout docs-callout--important"><span class="docs-callout-label">重要</span><p><strong>基地在線との自動連動と TID 反映</strong> 構内配線エディタで <strong><code>保存して反映</code></strong> を押すと、役割が <strong><code>引上</code>・<code>電留</code>・<code>検修庫</code></strong>（または該当する名称）の線路が <strong>全ダイヤの「基地在線」ペインへ自動同期</strong> されます。また、TID 運行表示盤には設定した渡り線・車止め・留置線が即座に反映され、列車や入換車が設定した渡り線ルートに沿って滑らかに走行します。元の自動配線に戻したい場合は左下の <strong><code>自動配線に戻す</code></strong> を押してください。</p></aside>
+<hr>
+<h2 id="4-3-物理運転曲線-ランカーブ-の試算とダイヤ反映">4.3 物理運転曲線（ランカーブ）の試算とダイヤ反映</h2>
+<p><code>運転曲線</code> タブでは、車両の加減速性能・走行抵抗と、路線の勾配・曲線半径・速度制限をもとに物理シミュレーションを行い、駅間の運転曲線（ランカーブ）と正確な基準運転時分を算出します。</p>
+<h3 id="1-左サイドバー-3-タブ-での条件設定・順算制御・逆算フィッティング">1. 左サイドバー（3 タブ）での条件設定・順算制御・逆算フィッティング</h3>
+<ul><li><strong><code>運転条件・停通</code> タブ</strong>：<ul><li>試算対象（「ダイヤ上の特定列車」または「全駅試算・下り／上り」）、車両プリセットを選択します。分岐路線や支線を経由する列車でも、分岐ジャンプを 0 km として正確な実走行累積距離を自動計算します。</li><li><strong>運転モード</strong>：<ul><li><code>最速運転</code>：制限速度と車両性能の限界まで力行・ブレーキを使って最速タイムを算出します。</li><li><code>目標時分・惰行</code>：指定した目標純運転時分に一致するよう、自動探索で適切な力行カットオフ位置（惰行率）を見つけます（<strong><code>最速 +10% 余裕をセット</code></strong> ボタンで余裕時分をワンクリック設定可能）。</li></ul></li><li><strong>順算詳細制御（惰行・再加速指定）</strong>：<ul><li>路線／列車共通ルールとして <strong>惰行開始速度</strong>・<strong>再加速開始速度</strong>・<strong>最大再加速回数</strong>（0 回［再加速禁止］／回数上限／無制限）を指定でき、走行抵抗による速度低下時の複数回ノコギリ再加速を正確に模擬します。</li><li><strong>駅間別 惰行・再加速指定（個別オーバーライド）</strong>：駅間ごとに「速度で個別指定（惰行開始／再加速開始／回数上限）」「位置指定（惰行開始距離／再加速開始距離）」「ハイブリッド」「全力行」「継承」を上書きできます。</li></ul></li><li><strong>区間別目標時分の逆算フィッティング（<code>区間目標時分（逆算フィッティング）</code>）</strong>：<ul><li>駅間ごとのポリシーに <strong><code>区間目標時分（逆算フィッティング）</code></strong> を選び目標所要秒数を入力すると、安全制動包絡線と制限速度を守りつつ 1 次元二分探索でカットオフ速度と複数回ノコギリ再加速を自動逆算します（車両性能上達成できないほど短い秒数の場合は全力行にクランプし、不足秒数バッジを表示します）。</li><li><strong><code>列車ダイヤ時分を各区間に読込</code></strong>：選択中の列車のダイヤ時刻から各駅間の目標時分を一括取得します（時刻未入力の通過駅が連続するスパンは最速運転時分比率で自然に按分されます）。</li><li><strong><code>基準運転時分を読込</code></strong>：路線に設定済みの基準運転時分を各区間の目標時分へ一括セットします。</li></ul></li><li>中間駅ごとに <code>停</code> / <code>通</code> の切り替えと停車秒数の編集ができます。</li></ul></li><li><strong><code>車両性能</code> タブ</strong>（上部の <strong><code>← 運転曲線へ戻る</code></strong>・<strong><code>閉じる</code></strong> ボタンまたは <strong><code>Esc</code></strong> キーで元の <code>運転条件・停通</code> タブへ変更を保持したまま復帰可能。未保存の変更中は <code>試算編集中</code> バッジを表示）：<ul><li>内蔵の <strong>7 つの車両性能プリセット</strong>（<code>一般通勤電車</code> / <code>高加減速通勤電車</code> / <code>近郊形電車</code> / <code>特急形電車</code> / <code>地方私鉄・ローカル電車</code> / <code>一般気動車</code> / <code>特急形気動車</code>）に加え、<strong><code>+ 新規追加</code></strong>・<strong><code>複製して追加</code></strong> で複数のカスタム車両を作成・個別編集できます。2 路線以上のワークブック時は上部の <strong><code>他路線から車両を取込...</code></strong> から他路線タブに保存済みのカスタム車両を選択して取り込めます（<code>全選択</code> / <code>全解除</code> 対応・<code>Ctrl + Z</code> で取り消し可）。</li><li>最高速度・起動加速度・定出力移行速度・常用減速度・ブレーキ空走時間・編成質量・回転質量係数・走行抵抗係数（Davis 式 3 定数）は入力中の自由編集に対応し、<code>Enter</code> またはフォーカスアウトで確定保存され、路線保存（<code>.exdia</code> 内蔵）および <strong><code>.exdia-vehicle.json</code></strong> ファイル入出力で再利用できます。</li></ul></li><li><strong><code>勾配・制限</code> タブ</strong>（<code>運転条件・停通</code> タブの <strong><code>勾配・制限を編集</code></strong> からも直接移動、<code>← 運転曲線へ戻る</code>・<code>閉じる</code>・<code>Esc</code> で復帰可能）：<ul><li>キロ程区間（開始 km〜終了 km）ごとに、勾配（<code>-60〜+60‰</code>、下り基準で入力し上り列車試算時は自動反転）、曲線半径 <em>R</em>（m：在来線標準式から制限速度を自動計算）、および速度制限（km/h）・メモを設定できます。</li><li>対象経路の駅キロ程が一目でわかる <strong>駅間キロ程ガイドチップ</strong> と、プルダウンで選んだ駅間からキロ程を自動入力して追加する <strong><code>駅間追加</code></strong> を備え、開始キロ程が <code>0.0km</code> 以外の支線・区間列車でも安全に区間設定できます（狭い勾配区間と広い速度制限区間が重なった場合も双方が正しく計算へ反映されます）。</li></ul></li></ul>
+<h3 id="2-技術帳票の印刷プレビュー・カスタマイズとダイヤへの反映">2. 技術帳票の印刷プレビュー・カスタマイズとダイヤへの反映</h3>
+<ul><li><strong>上部アクションバー</strong>：<ul><li><strong>丸め単位</strong>：<code>実秒</code> / <code>5秒丸め</code> / <code>15秒丸め</code>（安全側の切り上げ）を切り替えます。</li><li><strong><code>対象列車時刻へ反映</code></strong>：試算した運転時分と停車時間を、現在選択しているダイヤ上の列車の着発時刻へ直接反映します。</li><li><strong><code>基準運転時分へ反映</code></strong>：試算した駅間運転時分を路線全体の「基準運転時分」として一括登録します。ダイヤグラムの駅間隔計算や新規列車追加・区間延長時の標準所要時間として即座に活用されます。</li><li><strong><code>印刷プレビュー・設定...</code></strong>（および即時 <code>SVG保存</code> / <code>PNG保存</code> / <code>PDF/印刷</code>）：カスタマイズ済みの帳票設定をそのまま反映して出力します。</li></ul></li><li><strong>左右 2 ペインの印刷プレビュー・帳票設定モーダル</strong>：<ul><li><strong>用紙サイズ・向き・余白</strong>：<code>A4</code> / <code>A3</code> / <code>B4</code> / <code>B5</code> / 任意サイズ指定（<code>120〜1500mm</code>）、<code>横向き（標準）</code> / <code>縦向き</code>、上下左右余白（<code>0〜40mm</code>）を自由に変更し、右側の余白ガイド付きリアルタイム用紙プレビュー（20〜200%・全体フィット、<code>Ctrl + ホイール</code> ズーム対応）で確認できます。</li><li><strong>表示項目の切り替え</strong>：<code>時間-距離曲線 (T-S)</code>、制限速度線、消費電力量・惰行率、下部駅間検証表の表示を個別に ON/OFF できます。</li><li><strong>配色テーマ・書体・標題・クレジット・パッチ</strong>：<code>鉄道標準カラー</code> / <code>技術帳票モノクロ</code> / <code>カスタム</code>（主線色・強調色指定）、書体選択、ヘッダー標題カスタム、フッタークレジット設定、および適用済みカスタマイズパッチ（<code>.exdia-patch.json</code>）の内容が帳票へ即座に反映されます。</li></ul></li><li><strong>多駅路線対応のスマート組版</strong>：<ul><li>上部の停車場名・キロ程帯は駅数や駅間距離に応じて 2 段千鳥や縦向き回転配置へ自動で切り替わり、駅名同士の重なりや右端切れを防ぎます。</li><li>帳票下部の「駅間基準運転時分 検証表」は、駅数や用紙幅に合わせて <strong>複数段へ自動折り返し</strong> して全駅を省略なしで収録します（メイン画面下部の詳細明細表でも全駅一覧を確認できます）。</li></ul></li></ul>
+            <nav class="docs-pager" aria-label="前後の章"><a href="../operations-box/" class="docs-pager-link"><span class="docs-pager-dir">← 前の章</span><span class="docs-pager-title">03. 車両運用・箱ダイヤ・番線在線・競合チェック</span></a><a href="../staff-export/" class="docs-pager-link docs-pager-link--next"><span class="docs-pager-dir">次の章へ →</span><span class="docs-pager-title">05. 駅掲示時刻表・乗務員スタフ・印刷＆一括SVG出力</span></a></nav>
+          </article>
+
+          <div class="docs-support-box">
+            <div class="docs-support-text">
+              <h2 class="docs-support-title">操作手順を画面例・用途別ガイドで確認する</h2>
+              <p class="docs-support-desc">
+                「箱ダイヤの作成」「OuDia 移行」「駅掲示時刻表（Plus〜）」「運転士スタフ」「物理運転曲線」は用途別ガイドでも手順を解説しています。質問がある場合は <a href="https://discord.gg/2MWfFE3Z2" target="_blank" rel="noopener noreferrer">公式 Discord</a> または <a href="../../#ai-manual">公式 AI マニュアル</a> もご活用ください。
+              </p>
+            </div>
+            <div class="docs-support-actions">
+              <a href="../../guides/" class="btn btn--sm btn--ghost-border">活用ガイド一覧へ</a>
+              <a href="https://exdia.sekitan.net/?from=docs_bottom" class="btn btn--sm btn--web" data-ga-placement="docs_bottom" target="_blank" rel="noopener noreferrer">無料Web版を開く</a>
+              <a href="https://sekitan66325.booth.pm/items/9206447" class="btn btn--sm btn--dark" data-booth-url="default" data-ga-placement="docs_bottom" target="_blank" rel="noopener noreferrer">Windows版を見る</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <nav class="footer-nav" aria-label="フッターリンク">
+        <a href="../../../">sekitan.net トップ</a>
+        <a href="../../">ExDia 製品トップ</a>
+        <a href="../">公式マニュアル</a>
+        <a href="../../guides/">活用ガイド</a>
+        <a href="https://exdia.sekitan.net/?from=docs_footer" data-ga-placement="docs_footer" target="_blank" rel="noopener noreferrer">無料Web版</a>
+        <a href="https://sekitan66325.booth.pm/items/9206447" data-booth-url="default" data-ga-placement="docs_footer" target="_blank" rel="noopener noreferrer">BOOTH</a>
+        <a href="https://discord.gg/2MWfFE3Z2" target="_blank" rel="noopener noreferrer">Discord</a>
+      </nav>
+      <p class="footer-copy">© 2026 せきたん / sekitan.net</p>
+    </div>
+  </footer>
+
+  <script src="../../docs.js?v=20261203b" defer></script>
+</body>
+
+</html>

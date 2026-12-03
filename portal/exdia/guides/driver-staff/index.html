@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>運転士スタフ（携帯時刻表）・乗務員行路表の作成ガイド | ExDia Ultra</title>
+  <meta name="description" content="行路表作成ソフト・運転士スタフ作成に対応したExDia Ultraの機能を解説。車両運用からの仕業自動生成、連続運転・拘束時間・乗務員区境界駅チェック、3種のスタフ様式プリセットと9列カスタマイズ、PDF/SVG一括出力に対応。">
+  <meta name="keywords" content="行路表作成ソフト, 運転士スタフ 作成, 鉄道 スタフ 自作, 乗務員運用 作成, 仕業表, ExDia Ultra">
+  <link rel="canonical" href="https://sekitan.net/exdia/guides/driver-staff/">
+
+  <meta property="og:title" content="運転士スタフ（携帯時刻表）・乗務員行路表の作成ガイド | ExDia Ultra">
+  <meta property="og:description" content="車両運用からの仕業自動生成、連続運転・拘束時間・境界駅チェック、3種のスタフ様式プリセットと9列カスタマイズ、PDF/SVG一括出力を解説します。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://sekitan.net/exdia/guides/driver-staff/">
+  <meta property="og:image" content="https://sekitan.net/exdia/assets/screenshots/driver-staff-preview.png">
+  <meta property="og:site_name" content="sekitan.net">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@sekitan66325">
+  <meta name="theme-color" content="#FFFFFF">
+
+  <link rel="icon" href="../../assets/brand/icon-ultra.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../../moka-railway/assets/apple-touch-icon.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "sekitan.net",
+        "item": "https://sekitan.net/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "ExDia",
+        "item": "https://sekitan.net/exdia/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "用途別ガイド",
+        "item": "https://sekitan.net/exdia/guides/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "運転士スタフ・乗務員行路表の作成ガイド",
+        "item": "https://sekitan.net/exdia/guides/driver-staff/"
+      }
+    ]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "運転士スタフ（携帯時刻表）・乗務員行路表の作成ガイド",
+    "description": "ExDia Ultra による車両運用からの仕業自動生成、連続運転・拘束時間・境界駅チェック、3種スタフ様式プリセットと9列カスタマイズ、PDF/SVG一括出力の手順を解説します。",
+    "image": "https://sekitan.net/exdia/assets/screenshots/driver-staff-preview.png",
+    "dateModified": "2026-12-03",
+    "author": {
+      "@type": "Person",
+      "name": "せきたん",
+      "url": "https://sekitan.net/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "sekitan.net"
+    },
+    "mainEntityOfPage": "https://sekitan.net/exdia/guides/driver-staff/"
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "1本の長い列車を途中駅で別の乗務員へ交代させる行路は組めますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "はい。仕業明細の乗務列車行では「乗車駅」と「交代駅（降車駅）」を個別に指定できます。ある仕業の交代駅と別の仕業の乗車駅が同じ駅で引き継ぐ場合は、重複乗務エラーにならず正常な途中駅交代として処理されます。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "会社境界駅や乗務員区の境界で自動的に仕業を分割できますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "はい。境界駅設定モーダル（または路線設定の駅・番線タブ）で境界駅と起点方・終点方の所属乗務員区ラベルおよび通過列車の交代ポリシーを指定すると、「運用から仕業を自動生成」時に境界駅を跨がず自動分割し、運転士スタフの該当駅記事欄へ「当駅にて交代」を自動印字します。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "作成したスタフ様式や全仕業のスタフをまとめて書き出せますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "はい。カスタマイズしたスタフ様式は .exdia-staff-style.json として保存・再利用でき、出力は A5 / B5 / A4 / カスタムサイズの印刷・PDF、現在ページ SVG、2倍解像度 PNG に加え、「全スタフ SVG 一括保存」で全仕業を連番 SVG として一括書き出しできます。"
+        }
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Google tag (gtag.js) -->
+  <script>
+    (function () {
+      var gaId = 'G-0GM4B0FTW9';
+      var isProd = location.hostname === 'sekitan.net';
+      var isGaDebug = false;
+      try {
+        isGaDebug = new URLSearchParams(location.search).get('ga_debug') === '1';
+      } catch (_) {}
+      window.__exdiaGaDebug = isGaDebug;
+      if (!isProd && !isGaDebug) {
+        window['ga-disable-' + gaId] = true;
+        window.__exdiaGaDryRun = true;
+      } else {
+        window.__exdiaGaDryRun = false;
+      }
+    })();
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0GM4B0FTW9"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    if (!window.__exdiaGaDryRun) {
+      gtag('js', new Date());
+      if (location.hostname === 'sekitan.net') {
+        gtag('config', 'G-0GM4B0FTW9', { send_page_view: true });
+      } else {
+        gtag('config', 'G-0GM4B0FTW9', { debug_mode: true });
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="../../exdia.css?v=20261203b">
+  <link rel="stylesheet" href="../../guide.css?v=20261203b">
+</head>
+
+<body>
+  <div class="scroll-rail" aria-hidden="true">
+    <div class="scroll-rail-fill" id="scroll-rail-fill"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <div class="header-identity">
+        <a href="../../../" class="header-back">sekitan.net</a>
+        <span class="header-sep" aria-hidden="true">/</span>
+        <a href="../../" class="header-brand" aria-label="ExDia トップへ">
+          <img src="../../assets/brand/logo-ultra.svg" alt="ExDia Ultra" class="header-brand-logo" height="24">
+        </a>
+      </div>
+
+      <nav class="header-nav" aria-label="ガイドナビゲーション">
+        <a href="../../" class="header-nav-link">製品トップ</a>
+        <a href="../../docs/" class="header-nav-link">公式マニュアル</a>
+        <a href="../" class="header-nav-link">活用ガイド一覧</a>
+        <a href="../../#editions" class="header-nav-link">価格比較</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="https://exdia.sekitan.net/?from=guide_staff_header" class="btn btn--sm btn--ghost-border" data-ga-placement="guide_header" target="_blank" rel="noopener noreferrer">Web版を開く</a>
+        <a href="https://sekitan66325.booth.pm/items/9206447" class="btn btn--sm btn--dark" data-booth-url="ultra" data-ga-placement="guide_header" target="_blank" rel="noopener noreferrer">UltraをBOOTHで見る</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="guide-hero">
+      <div class="container">
+        <nav class="guide-breadcrumb" aria-label="パンくずリスト">
+          <a href="../../../">sekitan.net</a>
+          <span class="guide-breadcrumb-sep" aria-hidden="true">/</span>
+          <a href="../../">ExDia</a>
+          <span class="guide-breadcrumb-sep" aria-hidden="true">/</span>
+          <a href="../">用途別ガイド</a>
+          <span class="guide-breadcrumb-sep" aria-hidden="true">/</span>
+          <span class="guide-breadcrumb-current">運転士スタフ・乗務員行路表の作成ガイド</span>
+        </nav>
+
+        <div class="guide-edition-row">
+          <span class="edition-pill edition-pill--ultra">ExDia Ultra 限定機能（Windows 買い切り ¥4,980）</span>
+          <span class="edition-pill edition-pill--web">ダイヤ・車両運用までは無料 Web 版で下準備可</span>
+        </div>
+
+        <h1 class="guide-title">運転士スタフ（携帯時刻表）・乗務員行路表の作成ガイド</h1>
+        <p class="guide-lead">
+          ダイヤグラムや車両運用と直結した乗務員仕業（行路）の自動生成から、連続運転・拘束時間・境界駅チェック、3種のスタフ様式プリセットと全9列カスタマイズ、全仕業の一括 SVG / PDF 出力まで、ExDia Ultra の乗務・スタフ機能を解説します。
+        </p>
+
+        <div class="guide-hero-actions">
+          <div class="guide-cta-bar">
+            <a href="https://exdia.sekitan.net/?from=guide_staff_top" class="btn btn--pill btn--web" data-ga-placement="guide_staff_top" target="_blank" rel="noopener noreferrer">ブラウザで今すぐ試す（無料Web版）</a>
+            <a href="https://sekitan66325.booth.pm/items/9206447" class="btn btn--pill btn--dark" data-booth-url="ultra" data-ga-placement="guide_staff_top" target="_blank" rel="noopener noreferrer">全機能を使う（Windows版をBOOTHで見る）</a>
+          </div>
+          <p class="guide-cta-note">無料 Web 版で作った路線・運用データは .exdia でそのまま Ultra 版へ引き継げます</p>
+
+          <div class="mobile-handoff-bar" id="hero-mobile-handoff" role="region" aria-label="PCで開くための引き継ぎ操作">
+            <p class="mobile-handoff-label">Windows PCでのご利用・ご購入推奨 — PCで開くためのURLをコピー / 共有</p>
+            <div class="mobile-handoff-actions">
+              <button type="button" class="mobile-handoff-btn" id="hero-handoff-copy">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span class="mobile-handoff-btn-text">PC用にURLをコピー</span>
+              </button>
+              <button type="button" class="mobile-handoff-btn" id="hero-handoff-share">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="18" cy="5" r="3"></circle>
+                  <circle cx="6" cy="12" r="3"></circle>
+                  <circle cx="18" cy="19" r="3"></circle>
+                  <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                  <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                </svg>
+                <span class="mobile-handoff-btn-text">自分に送る / 共有</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="guide-toc-band" aria-label="記事目次">
+      <div class="container guide-toc-inner">
+        <span class="guide-toc-label">目次</span>
+        <div class="guide-toc-links">
+          <a href="#auto-crew" class="guide-toc-link">仕業自動生成＆境界駅</a>
+          <a href="#validation" class="guide-toc-link">全8種の制約検証</a>
+          <a href="#staff-custom" class="guide-toc-link">3様式＆9列カスタマイズ</a>
+          <a href="#batch-export" class="guide-toc-link">PDF / 全スタフ一括SVG</a>
+          <a href="#guide-faq" class="guide-toc-link">FAQ</a>
+        </div>
+      </div>
+    </nav>
+
+    <section class="guide-section" id="auto-crew">
+      <div class="container guide-two-col">
+        <div>
+          <h2 class="guide-h2">車両運用からの仕業自動生成と会社・乗務区境界</h2>
+          <p class="guide-prose">
+            <code>乗務・スタフ</code> タブでは、すでに組んである車両運用（または上下全列車）をもとに、運転士の 1 日の行路（仕業）を自動で組み立てられます。
+          </p>
+          <ul class="guide-list">
+            <li><strong>自動仕業生成と休憩自動挿入</strong>：<code>運用から仕業を自動生成</code> を押すと、駅の不連続・時刻重複・連続運転超過・拘束時間超過・乗務員区境界跨ぎを検出しながら仕業（<code>行路A1-1</code> 等）を自動分割し、<code>15分</code> 以上の間隔には休憩行路を自動挿入します。</li>
+            <li><strong>会社・乗務員区境界駅設定</strong>：他社との直通境界駅や乗務員区の管轄境界を指定すると、境界駅での自動乗務分割・区内折返し結線を行い、運転士スタフの記事欄に <strong>「当駅にて交代」</strong>（次列車情報付き時は <code>当駅にて交代・継 ○○○</code>）を自動印字します。</li>
+            <li><strong>途中駅交代 ＆ 休憩・便乗編集</strong>：中央ペインで行路へ「乗務列車」「<code>+ 休憩</code>」「<code>+ 便乗</code>」を追加でき、乗務列車ごとに <strong>乗車駅と交代駅（降車駅）を個別に指定</strong> できます。</li>
+          </ul>
+        </div>
+        <figure class="guide-figure">
+          <img src="../../assets/screenshots/driver-staff-preview.png" alt="ExDia Ultra 運転士スタフ（携帯時刻表）・乗務員仕業編集画面" loading="lazy">
+          <figcaption>左で仕業一覧、中央で行路明細・制約検証、右ペインで運転士スタフのリアルタイムプレビューを行います（クリックで拡大）。</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="guide-section guide-section--subtle" id="validation">
+      <div class="container">
+        <h2 class="guide-h2">連続運転・拘束時間・駅連続性のリアルタイム検証</h2>
+        <p class="guide-prose">
+          仕業を編集するたびに 8 種類の制約（＋境界跨ぎ警告）がリアルタイムでチェックされ、左の仕業一覧に <code>適合</code> / <code>注意</code> / <code>異常</code> バッジが表示されます。検証のしきい値（最小折返し時分 既定 <code>3分</code>、最大連続運転時分 既定 <code>4時間 / 240分</code>、最大拘束時間 既定 <code>9時間 / 540分</code>）はツールバーで自由に調整可能です。
+        </p>
+
+        <div class="guide-table-wrap">
+          <table class="guide-table">
+            <thead>
+              <tr>
+                <th scope="col">検証項目</th>
+                <th scope="col">区分</th>
+                <th scope="col">検出条件</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>単一行路の時刻逆転 / 時間重複</td>
+                <td>異常</td>
+                <td>1 行路内での着発逆転、または前後の行路間で時刻が重複している場合</td>
+              </tr>
+              <tr>
+                <td>駅不連続</td>
+                <td>異常</td>
+                <td>前行路の到着駅と次行路の出発駅が（分岐・環状統合を含めても）一致しない場合</td>
+              </tr>
+              <tr>
+                <td>折返し・引継時分不足</td>
+                <td>注意</td>
+                <td>連続する乗務・便乗行路の間隔が設定した最小折返し時分未満の場合</td>
+              </tr>
+              <tr>
+                <td>連続運転時間超過 / 総拘束時間超過</td>
+                <td>注意</td>
+                <td>15分以上の休憩を挟まず最大連続運転を超過、または出退勤時間が最大拘束を超過</td>
+              </tr>
+              <tr>
+                <td>重複乗務 / 空仕業</td>
+                <td>注意</td>
+                <td>同一列車の同一区間が複数仕業に重複割当（途中駅交代は正常扱い）、または行路 0 件</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide-section" id="staff-custom">
+      <div class="container guide-two-col">
+        <div>
+          <h2 class="guide-h2">3種のスタフ様式プリセットと全9列カスタマイズ</h2>
+          <p class="guide-prose">
+            実務鉄道の携帯時刻表から鉄道模型の運転会・同人誌掲載用まで、細部まで作り込めるスタフ様式エディタを搭載しています。作成したカスタム様式は <strong><code>.exdia-staff-style.json</code></strong> として書き出し、他路線プロジェクトでも再利用できます。
+          </p>
+          <ul class="guide-list">
+            <li><strong>内蔵 3 様式プリセット</strong>：① <code>標準実務様式</code>（A5 縦 1 列・行間運転時分・<code>レ</code> 通過・同一「時」省略）、② <code>高密度ワイド様式</code>（A4 縦 2 列・コンパクト）、③ <code>シンプル種別カラー様式</code>（帯見出し・通過時刻 <code>(時分)</code> 表示）。</li>
+            <li><strong>全 9 列の自由編集</strong>：<code>停車場名</code>・<code>運転時分</code>・<code>着</code>・<code>発</code>・<code>着発</code>・<code>番線</code>・<code>停車</code>・<code>キロ程</code>・<code>記事</code> の表示 ON/OFF・見出し文字・幅比率・文字揃え・並び順を自由にカスタマイズ。</li>
+            <li><strong>時刻・記事の自動整形</strong>：運転時分の境界線上半行ずらし、空白＋上付き秒やドット＋上付き秒の選択、00秒非表示、通過駅範囲指定、開始/終了駅の <code>前 ○○</code> / <code>継 ○○</code> / <code>折返し ○○</code> / <code>運転停車</code> 自動記載に対応。</li>
+            <li><strong>分岐重複統合と自動改ページ</strong>：分岐基幹駅を跨ぐ列車は重複行を自動で 1 行に統合し、1 ページに収まらない長距離列車は途中駅で自動分割して次段・次ページへ <code>(続)</code> 描画します。</li>
+          </ul>
+        </div>
+
+        <figure class="guide-figure">
+          <img src="../../assets/screenshots/showcase-ultra.png" alt="ExDia Ultra 構内配線・ランカーブ・運転士スタフの統合環境" loading="lazy">
+          <figcaption>ダイヤ・時刻表から単体列車のスタフを直接呼び出すことも、乗務・スタフタブから仕業全体を管理することも可能です（クリックで拡大）。</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="guide-section guide-section--subtle" id="batch-export">
+      <div class="container">
+        <h2 class="guide-h2">A5 / B5 / A4 / カスタムサイズでの PDF・一括 SVG 出力</h2>
+        <p class="guide-prose">
+          用紙は <code>A5</code> / <code>B5</code> / <code>A4</code> および <code>80〜600mm × 100〜900mm</code> のカスタムサイズ、<code>1列</code> / <code>2列</code> / <code>1列車1ページ</code> の段組に対応しています。出力形式は印刷 / PDF・現在ページ SVG・PNG（2倍解像度）に加え、上部ツールバーの <strong><code>全スタフ SVG 一括保存</code></strong> でダイヤ内の全仕業を <code>01_スタフ_{仕業番号}.svg</code> 連番でフォルダ一括書き出しできます。
+        </p>
+
+        <div class="guide-callout guide-callout--ultra">
+          <h3 class="guide-callout-title">ExDia Ultra（¥4,980 買い切り）なら Pro 以下の全機能もセットで利用可能</h3>
+          <p class="guide-callout-body">
+            運転士スタフ出力時は Pro 以上の「クレジット非表示 / カスタム文字印字」や「<code>.exdia-patch.json</code> カスタマイズパッチ」もそのまま使えます。さらに Ultra にはマルチトラック TID 指令盤、構内配線カスタムエディタ、遅延波及シミュレーション、物理運転曲線（ランカーブ）もすべて収録されています。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide-section" id="guide-faq">
+      <div class="container">
+        <h2 class="guide-h2">運転士スタフ・行路表に関するよくある質問</h2>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary class="faq-summary">
+              <span>1本の長い列車を途中駅で別の乗務員へ交代させる行路は組めますか？</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>
+                はい。仕業明細の乗務列車行では「乗車駅」と「交代駅（降車駅）」を個別に指定できます。ある仕業の交代駅と別の仕業の乗車駅が同じ駅で引き継ぐ場合は、重複乗務エラーにならず正常な途中駅交代として処理されます。
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">
+              <span>会社境界駅や乗務員区の境界で自動的に仕業を分割できますか？</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>
+                はい。境界駅設定モーダル（または路線設定の駅・番線タブ）で境界駅と起点方・終点方の所属乗務員区ラベルおよび通過列車の交代ポリシーを指定すると、「運用から仕業を自動生成」時に境界駅を跨がず自動分割し、運転士スタフの該当駅記事欄へ「当駅にて交代」を自動印字します。
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">
+              <span>作成したスタフ様式や全仕業のスタフをまとめて書き出せますか？</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>
+                はい。カスタマイズしたスタフ様式は <code>.exdia-staff-style.json</code> として保存・再利用でき、出力は A5 / B5 / A4 / カスタムサイズの印刷・PDF、現在ページ SVG、2倍解像度 PNG に加え、「全スタフ SVG 一括保存」で全仕業を連番 SVG として一括書き出しできます。
+              </p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide-section guide-section--subtle">
+      <div class="container">
+        <div class="guide-bottom-cta">
+          <div class="guide-bottom-cta-text">
+            <h2 class="guide-bottom-cta-title">運転士スタフ・乗務行路は ExDia Ultra で完結</h2>
+            <p class="guide-bottom-cta-desc">
+              まずは無料 Web 版でお手元の <code>.oud</code> / <code>.oud2</code> 読み込みやダイヤ・車両運用の組み立てをお試しいただき、乗務行路・スタフ・TID・物理運転曲線が必要になったら Windows 版「ExDia Ultra」をご購入ください。
+            </p>
+          </div>
+          <div class="guide-cta-bar">
+            <a href="https://exdia.sekitan.net/?from=guide_staff_bottom" class="btn btn--pill btn--web" data-ga-placement="guide_staff_bottom" target="_blank" rel="noopener noreferrer">ブラウザで今すぐ試す（無料Web版）</a>
+            <a href="https://sekitan66325.booth.pm/items/9206447" class="btn btn--pill btn--dark" data-booth-url="ultra" data-ga-placement="guide_staff_bottom" target="_blank" rel="noopener noreferrer">全機能を使う（Windows版をBOOTHで見る）</a>
+          </div>
+        </div>
+
+        <h3 class="guide-h3">あわせて読みたいガイド・マニュアル</h3>
+        <div class="guide-related-grid">
+          <a href="../run-curve/" class="guide-card">
+            <div class="guide-card-top">
+              <span class="edition-pill edition-pill--ultra">Ultra 限定</span>
+            </div>
+            <h4 class="guide-card-title">物理運転曲線（ランカーブ）の描画・検証ガイド</h4>
+            <p class="guide-card-desc">物理ランカーブで算出した基準運転時分をダイヤ・スタフへ反映。</p>
+            <span class="guide-card-link"><span>ガイドを読む</span><span class="arrow-glyph" aria-hidden="true">→</span></span>
+          </a>
+
+          <a href="../box-diagram/" class="guide-card">
+            <div class="guide-card-top">
+              <span class="edition-pill edition-pill--web">Web〜全版</span>
+            </div>
+            <h4 class="guide-card-title">箱ダイヤ（車両運用図・棒ダイヤ）の作り方ガイド</h4>
+            <p class="guide-card-desc">仕業生成の土台となる車両運用表と箱ダイヤの自動結線手順。</p>
+            <span class="guide-card-link"><span>ガイドを読む</span><span class="arrow-glyph" aria-hidden="true">→</span></span>
+          </a>
+
+          <a href="../../docs/staff-export/" class="guide-card">
+            <div class="guide-card-top">
+              <span class="edition-pill edition-pill--ultra">公式マニュアル</span>
+            </div>
+            <h4 class="guide-card-title">駅時刻表・乗務員スタフ・印刷出力 リファレンス</h4>
+            <p class="guide-card-desc">境界駅設定、制約8種、スタフ9列詳細仕様、一括SVG出力全5種。</p>
+            <span class="guide-card-link"><span>マニュアルを読む</span><span class="arrow-glyph" aria-hidden="true">→</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <nav class="footer-nav" aria-label="フッターリンク">
+        <a href="../../../">sekitan.net トップ</a>
+        <a href="../../">ExDia 製品サイト</a>
+        <a href="../../docs/">公式マニュアル</a>
+        <a href="../">活用ガイド一覧</a>
+        <a href="https://exdia.sekitan.net/?from=guide_staff_footer" data-ga-placement="guide_footer" target="_blank" rel="noopener noreferrer">ExDia 無料Web版</a>
+        <a href="https://sekitan66325.booth.pm/items/9206447" data-booth-url="ultra" data-ga-placement="guide_footer" target="_blank" rel="noopener noreferrer">BOOTH</a>
+      </nav>
+      <p class="footer-copy">© 2026 せきたん / sekitan.net</p>
+    </div>
+  </footer>
+
+  <div class="mobile-sticky-bar" id="mobile-sticky-bar" role="region" aria-label="クイック操作" aria-hidden="true">
+    <div class="mobile-sticky-bar-inner">
+      <button type="button" class="mobile-sticky-btn mobile-sticky-btn--ghost" id="sticky-handoff-copy">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+        </svg>
+        <span class="mobile-sticky-btn-text">PCで開く（URLコピー）</span>
+      </button>
+      <a href="../../#editions" class="mobile-sticky-btn mobile-sticky-btn--primary">価格・エディションを見る</a>
+    </div>
+  </div>
+
+  <div class="handoff-toast" id="handoff-toast" role="status" aria-live="polite" hidden>
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+    <span id="handoff-toast-text">PCで開く用のURLをコピーしました</span>
+  </div>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" hidden>
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="拡大表示を閉じる">×</button>
+    <div class="lightbox-content">
+      <img class="lightbox-img" id="lightbox-img" src="" alt="">
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <script src="../../guide.js?v=20261203b" defer></script>
+</body>
+
+</html>

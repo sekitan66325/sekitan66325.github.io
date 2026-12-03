@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>箱ダイヤ（車両運用図・棒ダイヤ）の作り方ガイド | ExDia 公式ガイド</title>
+  <meta name="description" content="箱ダイヤとは何かから、鉄道車両運用表・箱ダイヤの作成手順を解説。ExDiaなら時刻表・運用番号から自動結線し、駅軸／時刻軸（棒ダイヤ）切替、A3〜B6印刷・一括SVG出力まで完結します。">
+  <meta name="keywords" content="箱ダイヤ 作成, 箱ダイヤとは, 鉄道 運用表 作成, 車両運用 ソフト, 棒ダイヤ, BoxDia, ExDia">
+  <link rel="canonical" href="https://sekitan.net/exdia/guides/box-diagram/">
+
+  <meta property="og:title" content="箱ダイヤ（車両運用図・棒ダイヤ）の作り方ガイド | ExDia">
+  <meta property="og:description" content="時刻表・運用番号からの自動結線、駅軸／時刻軸（棒ダイヤ）切替、A3〜B6印刷・一括SVG出力の手順と、旧BoxDia単体版からの進化点を解説します。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://sekitan.net/exdia/guides/box-diagram/">
+  <meta property="og:image" content="https://sekitan.net/exdia/assets/screenshots/box-diagram-preview.png">
+  <meta property="og:site_name" content="sekitan.net">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@sekitan66325">
+  <meta name="theme-color" content="#FFFFFF">
+
+  <link rel="icon" href="../../assets/brand/icon-web.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../../moka-railway/assets/apple-touch-icon.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "sekitan.net",
+        "item": "https://sekitan.net/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "ExDia",
+        "item": "https://sekitan.net/exdia/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "用途別ガイド",
+        "item": "https://sekitan.net/exdia/guides/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "箱ダイヤの作り方ガイド",
+        "item": "https://sekitan.net/exdia/guides/box-diagram/"
+      }
+    ]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "箱ダイヤ（車両運用図・棒ダイヤ）の作り方ガイド",
+    "description": "箱ダイヤの基礎解説から、ExDiaを使った時刻表・運用番号からの自動結線、駅軸／時刻軸（棒ダイヤ）切替、A3〜B6印刷・一括SVG出力までの手順を解説します。",
+    "image": "https://sekitan.net/exdia/assets/screenshots/box-diagram-preview.png",
+    "dateModified": "2026-12-03",
+    "author": {
+      "@type": "Person",
+      "name": "せきたん",
+      "url": "https://sekitan.net/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "sekitan.net"
+    },
+    "mainEntityOfPage": "https://sekitan.net/exdia/guides/box-diagram/"
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "運用番号を1本ずつ入力しなくても箱ダイヤは作れますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "はい。路線設定タブの運用機能モードを「簡易」に切り替えると、運用番号を入力していなくても終着駅と折返し時刻の一致から「簡易_1」「簡易_2」…として自動的に運用を繋いで箱ダイヤを描画できます。通常の運用番号入力と併用する場合は既定の「通常」モードを使用します。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "無料 Web 版の箱ダイヤと Windows 版（Pro / Ultra）の違いは何ですか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "箱ダイヤの作成・編集・駅軸/時刻軸切替・A3〜B6印刷/PDF/SVG/PNG出力は無料 Web 版からすべて利用できます。Windows 版の Pro（¥2,980）および Ultra（¥4,980）では、印刷・SVG下部のクレジット非表示または任意文字印字、現ダイヤの全運用を1ファイルずつ連番書き出しする「全運用の箱ダイヤ SVG 一括保存」、および車両編成マスタ＆基地別入出庫両数収支に対応します。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "旧単体ツール「BoxDia」のデータや操作感は引き継がれていますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "はい。ExDia には単体ツール BoxDia のベクター描画エンジンが統合されており、箱ダイヤ JSON の読み込み・書き出しにも対応しています。さらに ExDia では時刻表・ダイヤグラムと常時リアルタイムに双方向連動し、列車時刻を修正しても箱ダイヤの注記やレイアウト設定が失われません。"
+        }
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Google tag (gtag.js) -->
+  <script>
+    (function () {
+      var gaId = 'G-0GM4B0FTW9';
+      var isProd = location.hostname === 'sekitan.net';
+      var isGaDebug = false;
+      try {
+        isGaDebug = new URLSearchParams(location.search).get('ga_debug') === '1';
+      } catch (_) {}
+      window.__exdiaGaDebug = isGaDebug;
+      if (!isProd && !isGaDebug) {
+        window['ga-disable-' + gaId] = true;
+        window.__exdiaGaDryRun = true;
+      } else {
+        window.__exdiaGaDryRun = false;
+      }
+    })();
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0GM4B0FTW9"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    if (!window.__exdiaGaDryRun) {
+      gtag('js', new Date());
+      if (location.hostname === 'sekitan.net') {
+        gtag('config', 'G-0GM4B0FTW9', { send_page_view: true });
+      } else {
+        gtag('config', 'G-0GM4B0FTW9', { debug_mode: true });
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="../../exdia.css?v=20261203b">
+  <link rel="stylesheet" href="../../guide.css?v=20261203b">
+</head>
+
+<body>
+  <div class="scroll-rail" aria-hidden="true">
+    <div class="scroll-rail-fill" id="scroll-rail-fill"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <div class="header-identity">
+        <a href="../../../" class="header-back">sekitan.net</a>
+        <span class="header-sep" aria-hidden="true">/</span>
+        <a href="../../" class="header-brand" aria-label="ExDia トップへ">
+          <img src="../../assets/brand/logo-web.svg" alt="ExDia" class="header-brand-logo" height="24">
+        </a>
+      </div>
+
+      <nav class="header-nav" aria-label="ガイドナビゲーション">
+        <a href="../../" class="header-nav-link">製品トップ</a>
+        <a href="../../docs/" class="header-nav-link">公式マニュアル</a>
+        <a href="../" class="header-nav-link">活用ガイド一覧</a>
+        <a href="../../#editions" class="header-nav-link">価格比較</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="https://exdia.sekitan.net/?from=guide_box_header" class="btn btn--sm btn--ghost-border" data-ga-placement="guide_header" target="_blank" rel="noopener noreferrer">Web版を開く</a>
+        <a href="https://sekitan66325.booth.pm/items/9206447" class="btn btn--sm btn--dark" data-booth-url="default" data-ga-placement="guide_header" target="_blank" rel="noopener noreferrer">BOOTHで見る</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="guide-hero">
+      <div class="container">
+        <nav class="guide-breadcrumb" aria-label="パンくずリスト">
+          <a href="../../../">sekitan.net</a>
+          <span class="guide-breadcrumb-sep" aria-hidden="true">/</span>
+          <a href="../../">ExDia</a>
+          <span class="guide-breadcrumb-sep" aria-hidden="true">/</span>
+          <a href="../">用途別ガイド</a>
+          <span class="guide-breadcrumb-sep" aria-hidden="true">/</span>
+          <span class="guide-breadcrumb-current">箱ダイヤの作り方ガイド</span>
+        </nav>
+
+        <div class="guide-edition-row">
+          <span class="edition-pill edition-pill--web">Web版（無料）〜 全版標準</span>
+          <span class="edition-pill edition-pill--pro">Pro / Ultra：全運用一括SVG・クレジット非表示</span>
+          <span class="guide-edition-note">※ サンプル路線ですぐ試せます</span>
+        </div>
+
+        <h1 class="guide-title">箱ダイヤ（車両運用図・棒ダイヤ）の作り方ガイド</h1>
+        <p class="guide-lead">
+          「箱ダイヤ（車両運用図表）」とは何かという基礎から、ExDia で時刻表・運用番号から自動結線し、駅軸／時刻軸（棒ダイヤ）を切り替え、A3〜B6 印刷や一括 SVG 出力まで行う実践手順を解説します。
+        </p>
+
+        <div class="guide-hero-actions">
+          <div class="guide-cta-bar">
+            <a href="https://exdia.sekitan.net/?from=guide_box_top" class="btn btn--pill btn--web" data-ga-placement="guide_box_top" target="_blank" rel="noopener noreferrer">ブラウザで今すぐ試す（無料Web版）</a>
+            <a href="https://sekitan66325.booth.pm/items/9206447" class="btn btn--pill btn--dark" data-booth-url="default" data-ga-placement="guide_box_top" target="_blank" rel="noopener noreferrer">全機能を使う（Windows版をBOOTHで見る）</a>
+          </div>
+          <p class="guide-cta-note">登録・インストール不要 / .oud・.oud2 読込対応 / Windows版は買い切り</p>
+
+          <div class="mobile-handoff-bar" id="hero-mobile-handoff" role="region" aria-label="PCで開くための引き継ぎ操作">
+            <p class="mobile-handoff-label">Windows PCでのご利用・ご購入推奨 — PCで開くためのURLをコピー / 共有</p>
+            <div class="mobile-handoff-actions">
+              <button type="button" class="mobile-handoff-btn" id="hero-handoff-copy">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span class="mobile-handoff-btn-text">PC用にURLをコピー</span>
+              </button>
+              <button type="button" class="mobile-handoff-btn" id="hero-handoff-share">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="18" cy="5" r="3"></circle>
+                  <circle cx="6" cy="12" r="3"></circle>
+                  <circle cx="18" cy="19" r="3"></circle>
+                  <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                  <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                </svg>
+                <span class="mobile-handoff-btn-text">自分に送る / 共有</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="guide-toc-band" aria-label="記事目次">
+      <div class="container guide-toc-inner">
+        <span class="guide-toc-label">目次</span>
+        <div class="guide-toc-links">
+          <a href="#what-is" class="guide-toc-link">箱ダイヤとは</a>
+          <a href="#auto-connect" class="guide-toc-link">自動結線の仕組み</a>
+          <a href="#axis-mode" class="guide-toc-link">駅軸と時刻軸（棒ダイヤ）</a>
+          <a href="#print-export" class="guide-toc-link">用紙設定・一括SVG出力</a>
+          <a href="#vs-boxdia" class="guide-toc-link">旧BoxDiaからの進化点</a>
+          <a href="#guide-faq" class="guide-toc-link">FAQ</a>
+        </div>
+      </div>
+    </nav>
+
+    <section class="guide-section" id="what-is">
+      <div class="container guide-two-col">
+        <div>
+          <h2 class="guide-h2">箱ダイヤとは？通常のダイヤグラムとの違い</h2>
+          <p class="guide-prose">
+            <strong>箱ダイヤ（車両運用図表）</strong>は、1編成（または1運用）の車両が1日にどの駅から出庫し、どの列車として折り返しながら走り、どの基地へ入庫するかを、車両単位のブロックとして整理した図表です。
+          </p>
+          <p class="guide-prose">
+            列車スジが交差する通常の運行図表（スジ屋ダイヤ）と異なり、運用番号（例：<code>A1</code>・<code>101運</code>）ごとに横長の行路ブロック（箱）で並ぶため、折返し接続・留置・増解結・両数変化を一目で把握できます。
+          </p>
+          <ul class="guide-list">
+            <li><strong>鉄道運用表の作成を手作業から自動化</strong>：時刻表やスジを1分直しても図面を引き直す必要はありません。</li>
+            <li><strong>逆引き編集ジャンプ</strong>：箱ダイヤ上の列車線や出区/入区記号をクリックすると、該当列車のダイヤグラム・時刻表・駅作業へ直接ジャンプできます。</li>
+            <li><strong>専用 50 段階 Undo / Redo</strong>：箱ダイヤのレイアウトや注記編集は専用ツールバーの <code>戻す / やり直す</code> で安全に試行錯誤できます（本体ダイヤの <code>Ctrl + Z</code> とは分離）。</li>
+          </ul>
+        </div>
+        <figure class="guide-figure">
+          <img src="../../assets/screenshots/box-diagram-preview.png" alt="ExDia 箱ダイヤ・車両運用図表の作成画面" loading="lazy">
+          <figcaption>左パネルで段差・駅位置・用紙レイアウトを調整し、右ペインで実寸ベクターSVGを即時プレビューします（クリックで拡大）。</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="guide-section guide-section--subtle" id="auto-connect">
+      <div class="container">
+        <h2 class="guide-h2">時刻表・運用番号から箱ダイヤを自動作成する手順</h2>
+        <p class="guide-prose">
+          ExDia では「箱ダイヤを描くための専用データ」を別途打ち直す必要がありません。時刻表・ダイヤグラムの列車データからリアルタイムに車両運用を解決し、非破壊で箱ダイヤへ反映します。
+        </p>
+
+        <div class="guide-steps-grid">
+          <article class="guide-step-card">
+            <span class="guide-step-num">01</span>
+            <h3 class="guide-step-title">運用番号または簡易モードを設定</h3>
+            <p class="guide-step-desc">
+              時刻表の右インスペクタで各列車に運用番号（例：<code>A1</code>）を設定するか、<code>路線設定</code> タブで運用機能モードを <strong>簡易</strong> に設定します（未入力列車も駅と時刻の一致から <code>簡易_1</code> として自動接続）。
+            </p>
+          </article>
+
+          <article class="guide-step-card">
+            <span class="guide-step-num">02</span>
+            <h3 class="guide-step-title">折返し・増解結・再出区を自動結線</h3>
+            <p class="guide-step-desc">
+              終着駅と始発駅の一致・時刻順序（<strong>0秒折返しも有効</strong>）・明示的な次列車指定をもとに自動接続します。途中駅での <code>増結</code> / <code>解結</code> や入出区の <strong>連携コード</strong>（日中再出区）も1つの運用に追従します。
+            </p>
+          </article>
+
+          <article class="guide-step-card">
+            <span class="guide-step-num">03</span>
+            <h3 class="guide-step-title">箱ダイヤタブで体裁と改ページを調整</h3>
+            <p class="guide-step-desc">
+              上部 <code>箱ダイヤ</code> タブへ切り替えると即座に描画されます。左パネルの「運用・段差・記号」「駅・位置」「用紙・レイアウト」「スタイル・書体」「ヘッダー・注記」の5タブで印刷仕上がりを整えます。
+            </p>
+          </article>
+        </div>
+
+        <div class="guide-callout">
+          <h3 class="guide-callout-title">つながっている運用の発着番線 自動揃え機能（v27.1.1 / Web v1.4.1 新機能）</h3>
+          <p class="guide-callout-body">
+            折返し接続する前列車と次列車で「着番線」と「発番線」が食い違っている場合、<code>運用表</code> や <code>番線在線表</code>、<code>時刻表</code> インスペクタからワンクリックで発着番線を自動統一できます（終着基準／始発基準／未指定補完の3モード対応、<code>Ctrl + Z</code> で一括復元）。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide-section" id="axis-mode">
+      <div class="container guide-two-col">
+        <div>
+          <h2 class="guide-h2">駅軸モードと時刻軸（棒ダイヤ）モードの切り替え</h2>
+          <p class="guide-prose">
+            箱ダイヤ上部ツールバーの <strong>「駅軸 / 時刻軸」</strong> ボタンから、用途に合わせて2種類の表現をワンクリックで切り替えられます。
+          </p>
+          <ul class="guide-list">
+            <li><strong>駅軸モード（標準の箱ダイヤ）</strong>：横軸に駅を配置し、折返しや途中駅作業を階段状の箱として見やすく整理します。単一運用が長大な場合は下限 <code>0.22倍</code> まで縦倍率を自動縮小して 1 ページに収束させます。</li>
+            <li><strong>時刻軸モード（棒ダイヤ・運用線図）</strong>：横軸を線形時間軸とし、各運用の走行・停車時間帯を自動範囲フィットで水平バー表示します。列車が重複する場合は自動で多段レーン分けを行います。</li>
+            <li><strong>駅名略称の 4 段階優先順位</strong>：① 箱ダイヤ「駅・位置」タブの個別カスタム略称 → ② ダイヤグラム略称 → ③ 時刻表駅名略称 → ④ 正式駅名 の順で自動適用されます。</li>
+          </ul>
+        </div>
+        <figure class="guide-figure">
+          <img src="../../assets/screenshots/showcase-boxdia.png" alt="ExDia 箱ダイヤと運用表・番線在線表の連動" loading="lazy">
+          <figcaption>ダイヤグラムや時刻表の編集内容が、箱ダイヤ・車両運用表・番線在線表へリアルタイムに連動します（クリックで拡大）。</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="guide-section guide-section--subtle" id="print-export">
+      <div class="container">
+        <h2 class="guide-h2">A3〜B6 印刷・PDF・一括 SVG 出力（エディション別対応）</h2>
+        <p class="guide-prose">
+          同人誌の入稿データから現場風の印刷資料まで、ベクター品質の SVG・PDF・高解像度 PNG（2倍解像度）で出力できます。「ダイヤとスタイルを同期」を ON にしておけば本体ダイヤの種別色・線幅・線種を引き継ぎ、OFF にすると箱ダイヤ独自のモノクロ／カラー配色を設定できます。
+        </p>
+
+        <div class="guide-table-wrap">
+          <table class="guide-table">
+            <thead>
+              <tr>
+                <th scope="col">機能・出力仕様</th>
+                <th scope="col">対応内容</th>
+                <th scope="col">対応エディション</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>用紙サイズ・自動改ページ</td>
+                <td>定型（<code>A3</code>〜<code>B6</code> 縦横・<code>JIS B4/B5</code>）・<code>AUTO</code>・<code>CUSTOM</code>。運用ブロック単位でページ跨ぎしないよう自動改ページ</td>
+                <td><span class="edition-pill edition-pill--web">Web〜全版</span></td>
+              </tr>
+              <tr>
+                <td>ベクター SVG / PDF / PNG 出力</td>
+                <td>現在ページまたは全ページの SVG 書き出し、印刷 / PDF 保存、2倍解像度 PNG 出力、注記ドラッグ配置（<code>Alt</code> 押下で 0.1px 微調整）</td>
+                <td><span class="edition-pill edition-pill--web">Web〜全版</span></td>
+              </tr>
+              <tr>
+                <td>クレジット非表示 / 任意文字印字</td>
+                <td>「用紙・レイアウト」タブ下部で標準クレジット／非表示／サークル名・作成者等のカスタム文字列を切り替え</td>
+                <td><span class="edition-pill edition-pill--pro">Pro / Ultra</span></td>
+              </tr>
+              <tr>
+                <td>全運用の箱ダイヤ SVG 一括保存</td>
+                <td><code>ファイル ▾ → 一括書き出し（Pro）</code> から、現ダイヤの全運用を <code>01_運用_{運用名}.svg</code> 連番で指定フォルダへ一括出力</td>
+                <td><span class="edition-pill edition-pill--pro">Pro / Ultra</span></td>
+              </tr>
+              <tr>
+                <td>出力カスタマイズパッチ読込</td>
+                <td><code>.exdia-patch.json</code> により独自罫線や会社風レイアウトなどのカスタマイズを適用可能</td>
+                <td><span class="edition-pill edition-pill--pro">Pro / Ultra</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide-section" id="vs-boxdia">
+      <div class="container">
+        <h2 class="guide-h2">旧単体ツール「BoxDia」からの進化点</h2>
+        <p class="guide-prose">
+          sekitan.net で公開していた単体Webアプリ「BoxDia（箱ダイヤ描画ソフト）」のベクター描画基盤は、ExDia に完全統合されました。単体ツールで課題だった「スジの時刻を直すたびに箱ダイヤを手作業で作り直す手間」が解消されています。
+        </p>
+
+        <div class="guide-table-wrap">
+          <table class="guide-table">
+            <thead>
+              <tr>
+                <th scope="col">比較項目</th>
+                <th scope="col">旧単体ツール（BoxDia）</th>
+                <th scope="col">ExDia 統合版（Web / Desktop）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>ダイヤ・時刻表との連動</td>
+                <td>単発インポート後の手動編集</td>
+                <td>時刻表・ダイヤグラムと<strong>常時双方向リアルタイム連動</strong>（非破壊反映）</td>
+              </tr>
+              <tr>
+                <td>併結・増解結・再出区</td>
+                <td>手動での行路分割が中心</td>
+                <td><code>増結</code> / <code>解結</code> / <code>連携コード</code>（日中再出区）を自動追跡</td>
+              </tr>
+              <tr>
+                <td>編集へのジャンプ</td>
+                <td>箱ダイヤ単体内で完結</td>
+                <td>列車線や折返し記号クリックでダイヤ・時刻表・駅作業へ逆引きジャンプ</td>
+              </tr>
+              <tr>
+                <td>関連帳票の同時生成</td>
+                <td>箱ダイヤのみ</td>
+                <td>番線在線表・駅掲示ポスター・業務用時刻表・運転士スタフ（Ultra）まで一括連動</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide-section guide-section--subtle" id="guide-faq">
+      <div class="container">
+        <h2 class="guide-h2">箱ダイヤ作成に関するよくある質問</h2>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary class="faq-summary">
+              <span>運用番号を1本ずつ入力しなくても箱ダイヤは作れますか？</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>
+                はい。<code>路線設定</code> タブの運用機能モードを「<strong>簡易</strong>」に切り替えると、運用番号を入力していなくても終着駅と折返し時刻の一致から「簡易_1」「簡易_2」…として自動的に運用を繋いで箱ダイヤを描画できます。通常の運用番号入力と併用する場合は既定の「通常」モードを使用します。
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">
+              <span>無料 Web 版の箱ダイヤと Windows 版（Pro / Ultra）の違いは何ですか？</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>
+                箱ダイヤの作成・編集・駅軸/時刻軸切替・A3〜B6印刷/PDF/SVG/PNG出力は無料 Web 版からすべて利用できます。Windows 版の Pro（¥2,980）および Ultra（¥4,980）では、印刷・SVG下部のクレジット非表示または任意文字印字、現ダイヤの全運用を1ファイルずつ連番書き出しする「全運用の箱ダイヤ SVG 一括保存」、および車両編成マスタ＆基地別入出庫両数収支に対応します。
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">
+              <span>旧単体ツール「BoxDia」のデータや操作感は引き継がれていますか？</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>
+                はい。ExDia には単体ツール BoxDia のベクター描画エンジンが統合されており、箱ダイヤ JSON の読み込み・書き出しにも対応しています。さらに ExDia では時刻表・ダイヤグラムと常時リアルタイムに双方向連動し、列車時刻を修正しても箱ダイヤの注記やレイアウト設定が失われません。
+              </p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide-section">
+      <div class="container">
+        <div class="guide-bottom-cta">
+          <div class="guide-bottom-cta-text">
+            <h2 class="guide-bottom-cta-title">まずは無料 Web 版のサンプル路線で箱ダイヤを体験</h2>
+            <p class="guide-bottom-cta-desc">
+              「桜川電鉄 本線」の併結・待避・再出区データを使って、スジ編集と箱ダイヤのリアルタイム連動をブラウザ上でそのまま試せます。印刷入稿や全運用一括 SVG 出力が必要な場合は Windows 版をご検討ください。
+            </p>
+          </div>
+          <div class="guide-cta-bar">
+            <a href="https://exdia.sekitan.net/?from=guide_box_bottom" class="btn btn--pill btn--web" data-ga-placement="guide_box_bottom" target="_blank" rel="noopener noreferrer">ブラウザで今すぐ試す（無料Web版）</a>
+            <a href="https://sekitan66325.booth.pm/items/9206447" class="btn btn--pill btn--dark" data-booth-url="default" data-ga-placement="guide_box_bottom" target="_blank" rel="noopener noreferrer">全機能を使う（Windows版をBOOTHで見る）</a>
+          </div>
+        </div>
+
+        <h3 class="guide-h3">あわせて読みたいガイド・マニュアル</h3>
+        <div class="guide-related-grid">
+          <a href="../oudia-migration/" class="guide-card">
+            <div class="guide-card-top">
+              <span class="edition-pill edition-pill--web">Web〜全版</span>
+            </div>
+            <h4 class="guide-card-title">OuDia / OuDiaSecond（.oud・.oud2）移行＆活用ガイド</h4>
+            <p class="guide-card-desc">既存ダイヤから1クリックで箱ダイヤや番線在線表を展開する手順。</p>
+            <span class="guide-card-link"><span>ガイドを読む</span><span class="arrow-glyph" aria-hidden="true">→</span></span>
+          </a>
+
+          <a href="../station-timetable/" class="guide-card">
+            <div class="guide-card-top">
+              <span class="edition-pill edition-pill--plus">Plus</span>
+              <span class="edition-pill edition-pill--pro">Pro</span>
+            </div>
+            <h4 class="guide-card-title">駅掲示時刻表（縦型ポスター）＆ 業務用駅時刻表の作成</h4>
+            <p class="guide-card-desc">縦型駅ポスターの一括SVG出力（Plus〜）と業務用駅運転時刻表（Pro〜）。</p>
+            <span class="guide-card-link"><span>ガイドを読む</span><span class="arrow-glyph" aria-hidden="true">→</span></span>
+          </a>
+
+          <a href="../../docs/operations-box/" class="guide-card">
+            <div class="guide-card-top">
+              <span class="edition-pill edition-pill--web">公式マニュアル</span>
+            </div>
+            <h4 class="guide-card-title">車両運用・箱ダイヤ・番線在線 リファレンス</h4>
+            <p class="guide-card-desc">発着番線自動揃え、基地別両数収支（Pro〜）、競合チェック8種の詳細仕様。</p>
+            <span class="guide-card-link"><span>マニュアルを読む</span><span class="arrow-glyph" aria-hidden="true">→</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <nav class="footer-nav" aria-label="フッターリンク">
+        <a href="../../../">sekitan.net トップ</a>
+        <a href="../../">ExDia 製品サイト</a>
+        <a href="../../docs/">公式マニュアル</a>
+        <a href="../">活用ガイド一覧</a>
+        <a href="https://exdia.sekitan.net/?from=guide_box_footer" data-ga-placement="guide_footer" target="_blank" rel="noopener noreferrer">ExDia 無料Web版</a>
+        <a href="https://sekitan66325.booth.pm/items/9206447" data-booth-url="default" data-ga-placement="guide_footer" target="_blank" rel="noopener noreferrer">BOOTH</a>
+      </nav>
+      <p class="footer-copy">© 2026 せきたん / sekitan.net</p>
+    </div>
+  </footer>
+
+  <div class="mobile-sticky-bar" id="mobile-sticky-bar" role="region" aria-label="クイック操作" aria-hidden="true">
+    <div class="mobile-sticky-bar-inner">
+      <button type="button" class="mobile-sticky-btn mobile-sticky-btn--ghost" id="sticky-handoff-copy">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+        </svg>
+        <span class="mobile-sticky-btn-text">PCで開く（URLコピー）</span>
+      </button>
+      <a href="../../#editions" class="mobile-sticky-btn mobile-sticky-btn--primary">価格・エディションを見る</a>
+    </div>
+  </div>
+
+  <div class="handoff-toast" id="handoff-toast" role="status" aria-live="polite" hidden>
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+    <span id="handoff-toast-text">PCで開く用のURLをコピーしました</span>
+  </div>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" hidden>
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="拡大表示を閉じる">×</button>
+    <div class="lightbox-content">
+      <img class="lightbox-img" id="lightbox-img" src="" alt="">
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <script src="../../guide.js?v=20261203b" defer></script>
+</body>
+
+</html>

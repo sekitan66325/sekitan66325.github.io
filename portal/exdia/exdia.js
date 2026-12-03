@@ -933,17 +933,17 @@
     plus: {
       editions: ['plus', 'pro', 'ultra'],
       minEdition: 'plus',
-      guide: 'この用途には「ExDia Plus（¥1,280）」以上が対応しています。'
+      guide: '完全オフライン軽快動作・Atomic Write安全保存・駅掲示時刻表（縦型ポスター＆全駅一括SVG）は「ExDia Plus（¥1,280）」から利用できます（Ultra不要）。'
     },
     'pro-print': {
       editions: ['pro', 'ultra'],
       minEdition: 'pro',
-      guide: 'この用途には「ExDia Pro（¥2,980）」以上が対応しています。'
+      guide: '業務用駅時刻表・クレジット非表示/任意文字印字・全ダイヤ/全運用一括SVG・20世代自動バックアップは「ExDia Pro（¥2,980）」から利用できます。'
     },
     'pro-fleet': {
       editions: ['pro', 'ultra'],
       minEdition: 'pro',
-      guide: 'この用途には「ExDia Pro（¥2,980）」以上が対応しています。'
+      guide: '車両編成マスタ＆基地別両数収支・業務用駅時刻表・20世代自動バックアップは「ExDia Pro（¥2,980）」から利用できます。'
     },
     'ultra-tid': {
       editions: ['ultra'],

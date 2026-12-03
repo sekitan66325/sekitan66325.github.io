@@ -42,6 +42,21 @@ GUIDE_SLUGS = (
     "box-diagram",
     "oudia-migration",
     "driver-staff",
+    "station-timetable",
+    "run-curve",
+)
+DOC_SLUGS = (
+    "getting-started",
+    "diagram-timetable",
+    "operations-box",
+    "yard-tid-runcurve",
+    "staff-export",
+    "workbook-files",
+)
+LEGACY_REDIRECT_SLUGS = (
+    "box-diagram",
+    "oudia-migration",
+    "driver-staff",
     "station-timetable-runcurve",
 )
 
@@ -242,20 +257,25 @@ def sync_exdia_html(latest: dict, cache_version: str | None) -> bool:
         changed = False
 
     if cache_version:
-        for slug in GUIDE_SLUGS:
-            guide_path = BASE_DIR / slug / "index.html"
-            if not guide_path.exists():
+        subpage_targets = [
+            BASE_DIR / "guides" / "index.html",
+            *(BASE_DIR / "guides" / slug / "index.html" for slug in GUIDE_SLUGS),
+            BASE_DIR / "docs" / "index.html",
+            *(BASE_DIR / "docs" / slug / "index.html" for slug in DOC_SLUGS),
+        ]
+        for sub_path in subpage_targets:
+            if not sub_path.exists():
                 continue
-            guide_raw = guide_path.read_text(encoding="utf-8")
-            guide_updated = guide_raw
-            for asset in ("exdia.css", "guide.css", "guide.js"):
-                guide_updated = re.sub(
+            sub_raw = sub_path.read_text(encoding="utf-8")
+            sub_updated = sub_raw
+            for asset in ("exdia.css", "guide.css", "guide.js", "docs.css", "docs.js"):
+                sub_updated = re.sub(
                     rf"({re.escape(asset)}\?v=)[^\"']+",
                     rf"\g<1>{cache_version}",
-                    guide_updated,
+                    sub_updated,
                 )
-            if guide_updated != guide_raw:
-                guide_path.write_text(guide_updated, encoding="utf-8", newline="\n")
+            if sub_updated != sub_raw:
+                sub_path.write_text(sub_updated, encoding="utf-8", newline="\n")
                 changed = True
 
     return changed
@@ -291,9 +311,15 @@ def sync_staging_files() -> list[Path]:
         Path("exdia") / "exdia.js",
         Path("exdia") / "guide.css",
         Path("exdia") / "guide.js",
+        Path("exdia") / "docs.css",
+        Path("exdia") / "docs.js",
         Path("exdia") / "updates-data.js",
         Path("exdia") / "sync_updates.py",
-        *(Path("exdia") / slug / "index.html" for slug in GUIDE_SLUGS),
+        Path("exdia") / "guides" / "index.html",
+        *(Path("exdia") / "guides" / slug / "index.html" for slug in GUIDE_SLUGS),
+        Path("exdia") / "docs" / "index.html",
+        *(Path("exdia") / "docs" / slug / "index.html" for slug in DOC_SLUGS),
+        *(Path("exdia") / slug / "index.html" for slug in LEGACY_REDIRECT_SLUGS),
     ]
     for rel in rel_targets:
         src = PORTAL_DIR / rel

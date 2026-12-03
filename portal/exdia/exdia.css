@@ -1480,6 +1480,43 @@ html:not(.js-enhanced) .viewer-tab[aria-selected="true"] {
   animation: stageFadeIn 220ms var(--ease-out-expo) both;
 }
 
+.edition-clarify-bar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.edition-clarify-item {
+  padding: 13px 16px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.edition-clarify-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--ink-primary);
+}
+
+.edition-clarify-desc {
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+
+.edition-clarify-desc strong {
+  color: var(--ink-primary);
+}
+
 .editions-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -2584,7 +2621,7 @@ html:not(.js-enhanced) .compare-toggle-btn[aria-pressed="true"] {
 }
 
 .notebook-guide-edition {
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
   font-weight: 800;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -2592,6 +2629,67 @@ html:not(.js-enhanced) .compare-toggle-btn[aria-pressed="true"] {
   border: 1px solid var(--border-hairline);
   background-color: var(--bg-canvas);
   color: var(--ink-secondary);
+}
+
+.manual-links-box {
+  margin-top: 28px;
+  padding: 20px 22px;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+}
+
+.manual-links-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin-bottom: 10px;
+}
+
+.manual-links-title {
+  font-size: 1.04rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink-primary);
+}
+
+.manual-links-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.manual-link-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 13px;
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm, 6px);
+  font-size: 0.83rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  transition: border-color 160ms ease, color 160ms ease;
+}
+
+.manual-link-card:hover {
+  border-color: #2563EB;
+  color: #2563EB;
+}
+
+.manual-link-num {
+  font-family: var(--font-price);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: #2563EB;
+  background-color: transparent;
+  padding: 0;
+  margin-right: 8px;
 }
 
 /* ==========================================================================
@@ -2876,7 +2974,7 @@ html:not(.js-enhanced) .compare-toggle-btn[aria-pressed="true"] {
 }
 
 .footer-copy {
-  font-size: 0.8rem;
+  font-size: 0.8125rem;
   color: var(--ink-secondary);
 }
 
@@ -3039,12 +3137,28 @@ html:not(.js-enhanced) .compare-toggle-btn[aria-pressed="true"] {
 /* ==========================================================================
    Guides Section (#guides) & Handoff Toast
    ========================================================================== */
+.guides-lead-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 24px;
+  margin-bottom: 28px;
+}
+
 .guides-lead {
-  max-width: 740px;
+  max-width: 700px;
   font-size: 0.96rem;
   line-height: 1.75;
   color: var(--ink-secondary);
-  margin-bottom: 28px;
+  margin-bottom: 0;
+}
+
+.guides-lead-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  flex-shrink: 0;
 }
 
 .guides-grid {
@@ -3060,14 +3174,12 @@ html:not(.js-enhanced) .compare-toggle-btn[aria-pressed="true"] {
   background-color: var(--bg-canvas);
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-card);
-  box-shadow: var(--shadow-card);
-  transition: transform 220ms var(--ease-out-expo), box-shadow 220ms var(--ease-out-expo), border-color 180ms ease;
+  transition: border-color 180ms ease, background-color 180ms ease;
 }
 
 .guide-card:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-card-hover);
   border-color: var(--border-control);
+  background-color: var(--bg-subtle);
 }
 
 .guide-card-top {
@@ -3108,7 +3220,7 @@ html:not(.js-enhanced) .compare-toggle-btn[aria-pressed="true"] {
   align-items: center;
   padding: 2px 8px;
   border-radius: var(--radius-pill);
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   line-height: 1.4;
   border: 1px solid transparent;
@@ -3116,21 +3228,21 @@ html:not(.js-enhanced) .compare-toggle-btn[aria-pressed="true"] {
 }
 
 .edition-pill--web {
-  background-color: rgba(44, 98, 102, 0.09);
+  background-color: var(--bg-canvas);
   color: var(--brand-web-hover);
-  border-color: rgba(44, 98, 102, 0.22);
+  border-color: rgba(44, 98, 102, 0.28);
 }
 
 .edition-pill--plus {
-  background-color: rgba(130, 20, 50, 0.08);
+  background-color: var(--bg-canvas);
   color: var(--brand-plus);
-  border-color: rgba(130, 20, 50, 0.2);
+  border-color: rgba(130, 20, 50, 0.24);
 }
 
 .edition-pill--pro {
-  background-color: rgba(29, 57, 132, 0.08);
+  background-color: var(--bg-canvas);
   color: var(--brand-pro);
-  border-color: rgba(29, 57, 132, 0.2);
+  border-color: rgba(29, 57, 132, 0.24);
 }
 
 .edition-pill--ultra {
@@ -3265,7 +3377,7 @@ html:not(.js-enhanced) .compare-toggle-btn[aria-pressed="true"] {
   }
 }
 
-@media (max-width: 920px) {
+@media (max-width: 1060px) {
   html {
     scroll-padding-top: 100px;
   }
@@ -3289,6 +3401,12 @@ html:not(.js-enhanced) .compare-toggle-btn[aria-pressed="true"] {
 
   .header-nav::-webkit-scrollbar {
     display: none;
+  }
+}
+
+@media (max-width: 920px) {
+  .edition-clarify-bar {
+    grid-template-columns: 1fr;
   }
 
   .showcase-block,
@@ -3330,7 +3448,7 @@ html:not(.js-enhanced) .compare-toggle-btn[aria-pressed="true"] {
   }
 
   .header-back {
-    font-size: 0.74rem;
+    font-size: 0.8125rem;
     padding: 3px 4px;
   }
 
@@ -3343,8 +3461,8 @@ html:not(.js-enhanced) .compare-toggle-btn[aria-pressed="true"] {
   }
 
   .header-actions .btn--sm {
-    padding: 5px 8px;
-    font-size: 0.74rem;
+    padding: 5px 9px;
+    font-size: 0.8125rem;
   }
 
   .hero-section {
@@ -3509,6 +3627,11 @@ html:not(.js-enhanced) .compare-toggle-btn[aria-pressed="true"] {
 
   .guides-grid {
     grid-template-columns: 1fr;
+  }
+
+  .edition-pill {
+    white-space: normal;
+    max-width: 100%;
   }
 
   .hero-actions {

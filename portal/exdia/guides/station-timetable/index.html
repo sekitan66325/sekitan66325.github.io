@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>駅掲示時刻表（縦型ポスター）＆ 業務用駅時刻表の作成ガイド | ExDia Plus / Pro</title>
+  <meta name="description" content="駅時刻表作成・時刻表作成ソフトをお探しの方へ。ExDia なら Ultra 不要で、Plus（¥1,280）から駅掲示用の縦型時刻表ポスター自動組版＆全駅一括 SVG 出力、Pro（¥2,980）から通過列車・番線付きの業務用駅運転時刻表やクレジット非表示・20世代バックアップを利用できます。">
+  <meta name="keywords" content="駅 時刻表 作成 サイト, 時刻表作成ソフト, 駅ポスター 時刻表, 業務用時刻表, 駅運転時刻表, 全駅一括 SVG, ExDia Plus, ExDia Pro">
+  <link rel="canonical" href="https://sekitan.net/exdia/guides/station-timetable/">
+
+  <meta property="og:title" content="駅掲示時刻表（縦型ポスター）＆ 業務用駅時刻表の作成ガイド | ExDia">
+  <meta property="og:description" content="駅掲示ポスター＆全駅一括 SVG は Plus（¥1,280）から、業務用駅運転時刻表・全ダイヤ/全運用一括 SVG・クレジット非表示は Pro（¥2,980）から利用できます。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://sekitan.net/exdia/guides/station-timetable/">
+  <meta property="og:image" content="https://sekitan.net/exdia/assets/screenshots/station-poster-preview.png">
+  <meta property="og:site_name" content="sekitan.net">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@sekitan66325">
+  <meta name="theme-color" content="#FFFFFF">
+
+  <link rel="icon" href="../../assets/brand/icon-pro.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../../moka-railway/assets/apple-touch-icon.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "sekitan.net",
+        "item": "https://sekitan.net/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "ExDia",
+        "item": "https://sekitan.net/exdia/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "用途別ガイド",
+        "item": "https://sekitan.net/exdia/guides/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "駅掲示時刻表・業務用駅時刻表の作成ガイド",
+        "item": "https://sekitan.net/exdia/guides/station-timetable/"
+      }
+    ]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "駅掲示時刻表（縦型ポスター）＆ 業務用駅時刻表の作成ガイド",
+    "description": "ExDia Plus（¥1,280）から利用できる駅掲示用縦型発車時刻表ポスター自動組版・全駅一括SVG出力と、ExDia Pro（¥2,980）から利用できる業務用駅運転時刻表・クレジット非表示機能を解説します。",
+    "image": "https://sekitan.net/exdia/assets/screenshots/station-poster-preview.png",
+    "dateModified": "2026-12-03",
+    "author": {
+      "@type": "Person",
+      "name": "せきたん",
+      "url": "https://sekitan.net/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "sekitan.net"
+    },
+    "mainEntityOfPage": "https://sekitan.net/exdia/guides/station-timetable/"
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "駅掲示時刻表ポスターを作るのに Ultra（¥4,980）は必要ですか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "いいえ、Ultra は不要です。駅掲示用の縦型発車時刻表（ポスター）の自動組版および「全駅一括 SVG フォルダ出力」は、Windows 版の最安エディションである ExDia Plus（¥1,280 買い切り）からご利用いただけます。通過列車・運転停車・番線を含む「業務用（駅運転時刻表）」やクレジット非表示・20世代自動バックアップを使いたい場合は ExDia Pro（¥2,980 買い切り）をお選びください。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "全駅の時刻表をまとめてファイル出力できますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "はい。ExDia Plus 以上では発車列車が 1 本以上ある全駅・全方向の駅掲示時刻表ポスターを「01_{駅名}_下り.svg」「01_{駅名}_上り.svg」として一括出力できます。ExDia Pro 以上ではさらに業務用駅運転時刻表の全駅一括 SVG 出力や、全ダイヤ・全運用の一括 SVG 出力にも対応します。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "OuDia（.oud / .oud2）の既存データから駅時刻表を作れますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "はい。無料 Web 版やデスクトップ版へお手元の .oud / .oud2 ファイルをドラッグ＆ドロップして .exdia で保存すれば、そのまま駅掲示ポスターや業務用駅時刻表へ自動変換・出力できます。"
+        }
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Google tag (gtag.js) -->
+  <script>
+    (function () {
+      var gaId = 'G-0GM4B0FTW9';
+      var isProd = location.hostname === 'sekitan.net';
+      var isGaDebug = false;
+      try {
+        isGaDebug = new URLSearchParams(location.search).get('ga_debug') === '1';
+      } catch (_) {}
+      window.__exdiaGaDebug = isGaDebug;
+      if (!isProd && !isGaDebug) {
+        window['ga-disable-' + gaId] = true;
+        window.__exdiaGaDryRun = true;
+      } else {
+        window.__exdiaGaDryRun = false;
+      }
+    })();
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0GM4B0FTW9"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    if (!window.__exdiaGaDryRun) {
+      gtag('js', new Date());
+      if (location.hostname === 'sekitan.net') {
+        gtag('config', 'G-0GM4B0FTW9', { send_page_view: true });
+      } else {
+        gtag('config', 'G-0GM4B0FTW9', { debug_mode: true });
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="../../exdia.css?v=20261203b">
+  <link rel="stylesheet" href="../../guide.css?v=20261203b">
+</head>
+
+<body>
+  <div class="scroll-rail" aria-hidden="true">
+    <div class="scroll-rail-fill" id="scroll-rail-fill"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <div class="header-identity">
+        <a href="../../../" class="header-back">sekitan.net</a>
+        <span class="header-sep" aria-hidden="true">/</span>
+        <a href="../../" class="header-brand" aria-label="ExDia トップへ">
+          <img src="../../assets/brand/logo-pro.svg" alt="ExDia" class="header-brand-logo" height="24">
+        </a>
+      </div>
+
+      <nav class="header-nav" aria-label="ガイドナビゲーション">
+        <a href="../../" class="header-nav-link">製品トップ</a>
+        <a href="../../docs/" class="header-nav-link">公式マニュアル</a>
+        <a href="../" class="header-nav-link">活用ガイド一覧</a>
+        <a href="../../#editions" class="header-nav-link">価格比較</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="https://exdia.sekitan.net/?from=guide_station_header" class="btn btn--sm btn--ghost-border" data-ga-placement="guide_header" target="_blank" rel="noopener noreferrer">Web版を開く</a>
+        <a href="https://sekitan66325.booth.pm/items/9206447" class="btn btn--sm btn--dark" data-booth-url="pro" data-ga-placement="guide_header" target="_blank" rel="noopener noreferrer">BOOTHで見る</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="guide-hero">
+      <div class="container">
+        <nav class="guide-breadcrumb" aria-label="パンくずリスト">
+          <a href="../../../">sekitan.net</a>
+          <span class="guide-breadcrumb-sep" aria-hidden="true">/</span>
+          <a href="../../">ExDia</a>
+          <span class="guide-breadcrumb-sep" aria-hidden="true">/</span>
+          <a href="../">用途別ガイド</a>
+          <span class="guide-breadcrumb-sep" aria-hidden="true">/</span>
+          <span class="guide-breadcrumb-current">駅掲示時刻表・業務用駅時刻表</span>
+        </nav>
+
+        <div class="guide-edition-row">
+          <span class="edition-pill edition-pill--plus">駅掲示ポスター＆全駅一括SVG：Plus（¥1,280）〜</span>
+          <span class="edition-pill edition-pill--pro">業務用駅時刻表・一括出力・クレジット消去：Pro（¥2,980）〜</span>
+          <span class="guide-edition-note">※ Ultra（¥4,980）は不要です</span>
+        </div>
+
+        <h1 class="guide-title">駅掲示時刻表（縦型ポスター）＆ 業務用駅時刻表の作成ガイド</h1>
+        <p class="guide-lead">
+          路線全体の時刻表データから「駅掲示用の縦型発車時刻表（ポスター）」や「業務用の駅運転時刻表」を自動組版し、全駅分をまとめて SVG フォルダ書き出しする手順を解説します。
+        </p>
+
+        <div class="guide-callout" style="margin-top: 0; margin-bottom: 22px;">
+          <h2 class="guide-callout-title">対応エディションのポイント：駅時刻表・全駅一括出力は Plus / Pro から利用可能</h2>
+          <p class="guide-callout-body">
+            <strong>駅掲示時刻表（縦型ポスター）＆ 全駅一括 SVG フォルダ出力は Plus（¥1,280 買い切り）から</strong>、<strong>業務用駅運転時刻表・全ダイヤ/全運用一括 SVG・クレジット非表示・保存時 20 世代自動バックアップは Pro（¥2,980 買い切り）から</strong> お使いいただけます（完全オフライン軽快動作・Atomic Write 安全保存は Plus から搭載）。
+          </p>
+        </div>
+
+        <div class="guide-hero-actions">
+          <div class="guide-cta-bar">
+            <a href="https://sekitan66325.booth.pm/items/9206447" class="btn btn--pill btn--pro" data-booth-url="pro" data-ga-placement="guide_station_top" target="_blank" rel="noopener noreferrer">Pro / Plus を BOOTH で見る</a>
+            <a href="https://exdia.sekitan.net/?from=guide_station_top" class="btn btn--pill btn--ghost-border" data-ga-placement="guide_station_top" target="_blank" rel="noopener noreferrer">まずは無料Web版で試す</a>
+          </div>
+          <p class="guide-cta-note">列車時刻表（上下一覧）の作成や .oud / .oud2 変換は無料 Web 版からすぐお試しいただけます</p>
+
+          <div class="mobile-handoff-bar" id="hero-mobile-handoff" role="region" aria-label="PCで開くための引き継ぎ操作">
+            <p class="mobile-handoff-label">Windows PCでのご利用・ご購入推奨 — PCで開くためのURLをコピー / 共有</p>
+            <div class="mobile-handoff-actions">
+              <button type="button" class="mobile-handoff-btn" id="hero-handoff-copy">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span class="mobile-handoff-btn-text">PC用にURLをコピー</span>
+              </button>
+              <button type="button" class="mobile-handoff-btn" id="hero-handoff-share">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="18" cy="5" r="3"></circle>
+                  <circle cx="6" cy="12" r="3"></circle>
+                  <circle cx="18" cy="19" r="3"></circle>
+                  <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                  <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                </svg>
+                <span class="mobile-handoff-btn-text">自分に送る / 共有</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="guide-toc-band" aria-label="記事目次">
+      <div class="container guide-toc-inner">
+        <span class="guide-toc-label">目次</span>
+        <div class="guide-toc-links">
+          <a href="#station-poster" class="guide-toc-link">駅掲示ポスター（Plus〜）</a>
+          <a href="#business-timetable" class="guide-toc-link">業務用駅時刻表（Pro〜）</a>
+          <a href="#credit-batch" class="guide-toc-link">入稿品質・一括出力（Pro〜）</a>
+          <a href="#edition-matrix" class="guide-toc-link">対応エディション比較</a>
+          <a href="#guide-faq" class="guide-toc-link">FAQ</a>
+        </div>
+      </div>
+    </nav>
+
+    <section class="guide-section" id="station-poster">
+      <div class="container guide-two-col">
+        <div>
+          <h2 class="guide-h2">駅掲示時刻表（縦型ポスター）の自動組版 ＆ 全駅一括 SVG（Plus〜）</h2>
+          <p class="guide-prose">
+            駅のホームやコンコースに掲示されている日本鉄道標準スタイルの「縦型発車時刻表」を、ダイヤデータから自動組版します（<strong>Plus ¥1,280 以上</strong>対応）。
+          </p>
+          <ul class="guide-list">
+            <li><strong>営業停車列車の自動抽出</strong>：指定した駅・方向で営業停車（発車）する有効列車のみをダイヤ起点順に自動抽出し、<code>行先略称</code>（重複時は 2〜3 文字へ自動衝突回避）・<code>発車番線</code>・<code>当駅始発マーク（●）</code>・凡例フッターを整然と配置します（通過・運転停車・当駅止まり・運休列車は自動除外）。</li>
+            <li><strong>3 種のヘッダー様式と用紙設定</strong>：<code>路線カラー帯</code> / <code>白地枠線</code> / <code>モノクロ掲示</code>、ラインカラー、罫線スタイル、書体、文字倍率、自由注記、縦長自動伸長／A4・A3・JIS B4/B5 縦横および余白を設定し、余白ガイド付きプレビューで確認できます。</li>
+            <li><strong>淡い種別色の自動濃色補正</strong>：白地ポスター上で視認性が落ちる淡色の列車種別カラーは、元データを変えず自動濃色補正します。</li>
+            <li><strong>全駅一括 SVG フォルダ出力</strong>：発車列車が 1 本以上ある全駅・全方面を <code>01_{駅名}_下り.svg</code> / <code>01_{駅名}_上り.svg</code> として一括保存します。</li>
+          </ul>
+        </div>
+        <figure class="guide-figure">
+          <img src="../../assets/screenshots/station-poster-preview.png" alt="ExDia Plus/Pro/Ultra 駅掲示時刻表（縦型ポスター）自動組版画面" loading="lazy">
+          <figcaption>日本の鉄道駅風デザインで全駅・全方面の縦型時刻表を自動生成し、印刷/PDF・SVG・PNG・全駅一括出力に対応します（クリックで拡大）。</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="guide-section guide-section--subtle" id="business-timetable">
+      <div class="container">
+        <h2 class="guide-h2">業務用「駅運転時刻表」（Pro ¥2,980〜）</h2>
+        <p class="guide-prose">
+          <strong>ExDia Pro / Ultra</strong> では、<code>駅時刻表</code> タブ上部のモード切替から、信号扱所や駅務室向けの <strong>「業務用（駅運転時刻表）」</strong> を生成できます。旅客向けの縦型ポスターと異なり、通過列車や運転停車、担当運用・両数まで1表で把握できます。
+        </p>
+
+        <div class="guide-steps-grid">
+          <article class="guide-step-card">
+            <span class="guide-step-num">01</span>
+            <h3 class="guide-step-title">下り・上り・上下統合を切替</h3>
+            <p class="guide-step-desc">
+              <code>下り</code> / <code>上り</code> / <code>上下統合</code> の切り替えに対応。停車・始発（<code>始</code>）・終着（<code>止</code>）・運転停車（<code>[hh:mm]</code>）に加えて <strong>通過列車</strong>（時刻あり通過／補間通過時刻で整列）や回送列車も一覧化します。
+            </p>
+          </article>
+
+          <article class="guide-step-card">
+            <span class="guide-step-num">02</span>
+            <h3 class="guide-step-title">番線・行先・運用・両数・備考を収録</h3>
+            <p class="guide-step-desc">
+              着発時刻と合わせて発着番線・始発・行先・担当運用・所定両数・駅作業備考を表形式と印刷プレビューの双方で確認できます。UTF-8 BOM 付 CSV 書き出しにも対応しています。
+            </p>
+          </article>
+
+          <article class="guide-step-card">
+            <span class="guide-step-num">03</span>
+            <h3 class="guide-step-title">A4 / B4 / AUTO ＆ 全駅一括 SVG</h3>
+            <p class="guide-step-desc">
+              <code>A4</code> / <code>B4</code> / <code>AUTO</code>（縦長連続）、縦横切替、余白 <code>0〜35mm</code>、文字倍率 <code>85〜130%</code>、フッタークレジット設定や <code>.exdia-patch.json</code> に対応し、全駅一括 SVG 出力も可能です。
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide-section" id="credit-batch">
+      <div class="container guide-two-col">
+        <div>
+          <h2 class="guide-h2">同人誌入稿・冊子印刷向けのクレジット制御と一括出力（Pro〜）</h2>
+          <p class="guide-prose">
+            「駅時刻表ポスターや業務用時刻表を同人誌・イベント資料としてそのまま印刷入稿したい」「複数ダイヤ・全駅分を毎回手作業で書き出す手間をなくしたい」場合は、<strong>ExDia Pro（¥2,980）</strong> が最適です。
+          </p>
+          <ul class="guide-list">
+            <li><strong>クレジット非表示 ＆ カスタム文字印字</strong>：駅時刻表・ダイヤグラム・時刻表・箱ダイヤすべての出力下部で、標準クレジットを「非表示」にするか、サークル名・発行年・路線名などの任意文字列へ差し替えられます。</li>
+            <li><strong>全ダイヤ・全運用・全駅の一括 SVG 出力</strong>：全駅掲示時刻表（Plus〜）に加え、業務用駅時刻表・全ダイヤのダイヤグラム・全運用の箱ダイヤをボタン 1 つで連番 SVG 書き出しできます。</li>
+            <li><strong>20 世代自動バックアップ ＆ 車両編成両数収支</strong>：上書き保存のたびに <code>_exdia_backup/</code> へ最大 20 世代の圧縮バックアップを自動保存。車両編成マスタや基地別両数収支・ダークモードも標準搭載しています。</li>
+          </ul>
+        </div>
+        <figure class="guide-figure">
+          <img src="../../assets/screenshots/showcase-poster-pro.png" alt="ExDia Plus/Pro 駅掲示時刻表と編成両数管理画面" loading="lazy">
+          <figcaption>Pro では駅時刻表の出力制御に加え、車両編成マスタと基地別両数収支・20世代自動バックアップまで利用できます（クリックで拡大）。</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="guide-section guide-section--subtle" id="edition-matrix">
+      <div class="container">
+        <h2 class="guide-h2">駅時刻表・一括出力機能の対応エディション比較</h2>
+        <div class="guide-table-wrap">
+          <table class="guide-table">
+            <thead>
+              <tr>
+                <th scope="col">機能</th>
+                <th scope="col">Web（無料）</th>
+                <th scope="col">Plus（¥1,280）</th>
+                <th scope="col">Pro（¥2,980）</th>
+                <th scope="col">Ultra（¥4,980）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>列車時刻表（上下一覧）編集・印刷 / SVG / CSV</td>
+                <td>対応</td>
+                <td>対応</td>
+                <td>対応</td>
+                <td>対応</td>
+              </tr>
+              <tr>
+                <td>完全オフライン軽快動作・Atomic Write 安全保存・自動下書き復元</td>
+                <td>—（ブラウザ）</td>
+                <td><strong>対応</strong></td>
+                <td>対応</td>
+                <td>対応</td>
+              </tr>
+              <tr>
+                <td>駅掲示時刻表（縦型ポスター）＆ 全駅一括 SVG 出力</td>
+                <td>—</td>
+                <td><strong>対応</strong></td>
+                <td>対応</td>
+                <td>対応</td>
+              </tr>
+              <tr>
+                <td>業務用時刻表（駅運転時刻表）＆ 全駅一括 SVG / CSV</td>
+                <td>—</td>
+                <td>—</td>
+                <td><strong>対応</strong></td>
+                <td>対応</td>
+              </tr>
+              <tr>
+                <td>クレジット非表示・任意文字印字・全ダイヤ/全運用一括 SVG</td>
+                <td>—</td>
+                <td>—</td>
+                <td><strong>対応</strong></td>
+                <td>対応</td>
+              </tr>
+              <tr>
+                <td>保存時の 20 世代自動バックアップ・編成管理・ダークモード</td>
+                <td>—</td>
+                <td>—</td>
+                <td><strong>対応</strong></td>
+                <td>対応</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide-section" id="guide-faq">
+      <div class="container">
+        <h2 class="guide-h2">駅時刻表作成に関するよくある質問</h2>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary class="faq-summary">
+              <span>駅掲示時刻表ポスターを作るのに Ultra（¥4,980）は必要ですか？</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>
+                いいえ、Ultra は不要です。駅掲示用の縦型発車時刻表（ポスター）の自動組版および「全駅一括 SVG フォルダ出力」は、Windows 版の <strong>ExDia Plus（¥1,280 買い切り）</strong> からご利用いただけます。通過列車や運転停車・番線を含む「業務用（駅運転時刻表）」やクレジット非表示・20 世代自動バックアップを使いたい場合は <strong>ExDia Pro（¥2,980 買い切り）</strong> をお選びください。
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">
+              <span>全駅の時刻表をまとめてファイル出力できますか？</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>
+                はい。ExDia Plus 以上では発車列車が 1 本以上ある全駅・全方向の駅掲示時刻表ポスターを <code>01_{駅名}_下り.svg</code> / <code>01_{駅名}_上り.svg</code> として一括出力できます。ExDia Pro 以上ではさらに業務用駅運転時刻表の全駅一括 SVG 出力や、全ダイヤ・全運用の一括 SVG 出力にも対応します。
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">
+              <span>OuDia（.oud / .oud2）の既存データから駅時刻表を作れますか？</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>
+                はい。無料 Web 版やデスクトップ版へお手元の <code>.oud</code> / <code>.oud2</code> ファイルをドラッグ＆ドロップして開けば、そのまま駅掲示ポスターや業務用駅時刻表へ自動変換・出力できます。
+              </p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide-section guide-section--subtle">
+      <div class="container">
+        <div class="guide-bottom-cta">
+          <div class="guide-bottom-cta-text">
+            <h2 class="guide-bottom-cta-title">駅ポスターは Plus（¥1,280）、業務用・入稿用途は Pro（¥2,980）から</h2>
+            <p class="guide-bottom-cta-desc">
+              まずは無料 Web 版でお手元の <code>.oud</code> / <code>.oud2</code> 読み込みや列車時刻表の編集をお試しいただき、用途に合わせて Plus または Pro をお選びください。詳細な仕様は <a href="../../docs/staff-export/" style="color: var(--brand-pro); font-weight: 700; text-decoration: underline;">公式マニュアル第 5 章</a> も参照できます。
+            </p>
+          </div>
+          <div class="guide-cta-bar">
+            <a href="https://sekitan66325.booth.pm/items/9206447" class="btn btn--pill btn--pro" data-booth-url="pro" data-ga-placement="guide_station_bottom" target="_blank" rel="noopener noreferrer">Pro / Plus を BOOTH で見る</a>
+            <a href="https://exdia.sekitan.net/?from=guide_station_bottom" class="btn btn--pill btn--ghost-border" data-ga-placement="guide_station_bottom" target="_blank" rel="noopener noreferrer">無料Web版で試す</a>
+          </div>
+        </div>
+
+        <h3 class="guide-h3">あわせて読みたいガイド・マニュアル</h3>
+        <div class="guide-related-grid">
+          <a href="../oudia-migration/" class="guide-card">
+            <div class="guide-card-top">
+              <span class="edition-pill edition-pill--web">Web〜全版</span>
+            </div>
+            <h4 class="guide-card-title">OuDia / OuDiaSecond（.oud・.oud2）移行＆活用ガイド</h4>
+            <p class="guide-card-desc">既存ダイヤを取り込んで全駅の掲示時刻表を一括書き出しする流れ。</p>
+            <span class="guide-card-link"><span>ガイドを読む</span><span class="arrow-glyph" aria-hidden="true">→</span></span>
+          </a>
+
+          <a href="../box-diagram/" class="guide-card">
+            <div class="guide-card-top">
+              <span class="edition-pill edition-pill--web">Web〜全版</span>
+              <span class="edition-pill edition-pill--pro">Pro 一括SVG</span>
+            </div>
+            <h4 class="guide-card-title">箱ダイヤ（車両運用図・棒ダイヤ）の作り方ガイド</h4>
+            <p class="guide-card-desc">時刻表・運用番号からの自動結線と駅軸／時刻軸切替を解説。</p>
+            <span class="guide-card-link"><span>ガイドを読む</span><span class="arrow-glyph" aria-hidden="true">→</span></span>
+          </a>
+
+          <a href="../run-curve/" class="guide-card">
+            <div class="guide-card-top">
+              <span class="edition-pill edition-pill--ultra">Ultra 限定</span>
+            </div>
+            <h4 class="guide-card-title">物理運転曲線（ランカーブ）の描画・検証ガイド</h4>
+            <p class="guide-card-desc">車両性能・勾配・曲線制限から基準運転時分を試算・反映する方法。</p>
+            <span class="guide-card-link"><span>ガイドを読む</span><span class="arrow-glyph" aria-hidden="true">→</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <nav class="footer-nav" aria-label="フッターリンク">
+        <a href="../../../">sekitan.net トップ</a>
+        <a href="../../">ExDia 製品サイト</a>
+        <a href="../../docs/">公式マニュアル</a>
+        <a href="../">活用ガイド一覧</a>
+        <a href="https://exdia.sekitan.net/?from=guide_station_footer" data-ga-placement="guide_footer" target="_blank" rel="noopener noreferrer">ExDia 無料Web版</a>
+        <a href="https://sekitan66325.booth.pm/items/9206447" data-booth-url="pro" data-ga-placement="guide_footer" target="_blank" rel="noopener noreferrer">BOOTH</a>
+      </nav>
+      <p class="footer-copy">© 2026 せきたん / sekitan.net</p>
+    </div>
+  </footer>
+
+  <div class="mobile-sticky-bar" id="mobile-sticky-bar" role="region" aria-label="クイック操作" aria-hidden="true">
+    <div class="mobile-sticky-bar-inner">
+      <button type="button" class="mobile-sticky-btn mobile-sticky-btn--ghost" id="sticky-handoff-copy">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+        </svg>
+        <span class="mobile-sticky-btn-text">PCで開く（URLコピー）</span>
+      </button>
+      <a href="../../#editions" class="mobile-sticky-btn mobile-sticky-btn--primary">価格・エディションを見る</a>
+    </div>
+  </div>
+
+  <div class="handoff-toast" id="handoff-toast" role="status" aria-live="polite" hidden>
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+    <span id="handoff-toast-text">PCで開く用のURLをコピーしました</span>
+  </div>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" hidden>
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="拡大表示を閉じる">×</button>
+    <div class="lightbox-content">
+      <img class="lightbox-img" id="lightbox-img" src="" alt="">
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <script src="../../guide.js?v=20261203b" defer></script>
+</body>
+
+</html>

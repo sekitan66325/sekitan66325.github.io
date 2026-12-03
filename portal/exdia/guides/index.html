@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>用途別・実践ガイド一覧 | ExDia</title>
+  <meta name="description" content="鉄道ダイヤ作成ソフト ExDia の用途別・実践ガイド一覧。箱ダイヤ（車両運用図）の作成、OuDia / OuDiaSecond（.oud・.oud2）からの移行、駅掲示時刻表（Plus〜）・業務用時刻表（Pro〜）、運転士スタフ（Ultra）、物理運転曲線（Ultra）の手順をまとめています。">
+  <meta name="keywords" content="ExDia ガイド, 箱ダイヤ 作り方, OuDia 移行, 駅 時刻表 作成, 運転士スタフ, 物理運転曲線, ランカーブ">
+  <link rel="canonical" href="https://sekitan.net/exdia/guides/">
+
+  <meta property="og:title" content="用途別・実践ガイド一覧 | ExDia">
+  <meta property="og:description" content="目的別に ExDia の実践手順を解説するガイド一覧。駅掲示時刻表は Plus（¥1,280）から、業務用時刻表・一括SVG・20世代バックアップは Pro（¥2,980）から利用可能です。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sekitan.net/exdia/guides/">
+  <meta property="og:image" content="https://sekitan.net/exdia/assets/screenshots/diagram-preview.png">
+  <meta property="og:site_name" content="sekitan.net">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@sekitan66325">
+  <meta name="theme-color" content="#FFFFFF">
+
+  <link rel="icon" href="../assets/brand/icon-web.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../moka-railway/assets/apple-touch-icon.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "sekitan.net",
+        "item": "https://sekitan.net/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "ExDia",
+        "item": "https://sekitan.net/exdia/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "用途別・実践ガイド",
+        "item": "https://sekitan.net/exdia/guides/"
+      }
+    ]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "ExDia 用途別・実践ガイド一覧",
+    "description": "箱ダイヤ、OuDia移行、駅掲示時刻表・業務用時刻表、運転士スタフ、物理運転曲線（ランカーブ）の実践ガイド集。",
+    "url": "https://sekitan.net/exdia/guides/",
+    "dateModified": "2026-12-03"
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Google tag (gtag.js) -->
+  <script>
+    (function () {
+      var gaId = 'G-0GM4B0FTW9';
+      var isProd = location.hostname === 'sekitan.net';
+      var isGaDebug = false;
+      try {
+        isGaDebug = new URLSearchParams(location.search).get('ga_debug') === '1';
+      } catch (_) {}
+      window.__exdiaGaDebug = isGaDebug;
+      if (!isProd && !isGaDebug) {
+        window['ga-disable-' + gaId] = true;
+        window.__exdiaGaDryRun = true;
+      } else {
+        window.__exdiaGaDryRun = false;
+      }
+    })();
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0GM4B0FTW9"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    if (!window.__exdiaGaDryRun) {
+      gtag('js', new Date());
+      if (location.hostname === 'sekitan.net') {
+        gtag('config', 'G-0GM4B0FTW9', { send_page_view: true });
+      } else {
+        gtag('config', 'G-0GM4B0FTW9', { debug_mode: true });
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="../exdia.css?v=20261203b">
+  <link rel="stylesheet" href="../guide.css?v=20261203b">
+</head>
+
+<body>
+  <div class="scroll-rail" aria-hidden="true">
+    <div class="scroll-rail-fill" id="scroll-rail-fill"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <div class="header-identity">
+        <a href="../../" class="header-back">sekitan.net</a>
+        <span class="header-sep" aria-hidden="true">/</span>
+        <a href="../" class="header-brand" aria-label="ExDia トップへ">
+          <img src="../assets/brand/logo-web.svg" alt="ExDia" class="header-brand-logo" height="24">
+        </a>
+      </div>
+
+      <nav class="header-nav" aria-label="ガイドナビゲーション">
+        <a href="../" class="header-nav-link">製品トップ</a>
+        <a href="../docs/" class="header-nav-link">公式マニュアル</a>
+        <a href="./" class="header-nav-link is-active">活用ガイド一覧</a>
+        <a href="../#editions" class="header-nav-link">価格比較</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="https://exdia.sekitan.net/?from=guides_hub_header" class="btn btn--sm btn--ghost-border" data-ga-placement="guides_hub_header" target="_blank" rel="noopener noreferrer">Web版を開く</a>
+        <a href="https://sekitan66325.booth.pm/items/9206447" class="btn btn--sm btn--dark" data-booth-url="default" data-ga-placement="guides_hub_header" target="_blank" rel="noopener noreferrer">BOOTHで見る</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="guide-hero">
+      <div class="container">
+        <nav class="guide-breadcrumb" aria-label="パンくずリスト">
+          <a href="../../">sekitan.net</a>
+          <span class="guide-breadcrumb-sep" aria-hidden="true">/</span>
+          <a href="../">ExDia</a>
+          <span class="guide-breadcrumb-sep" aria-hidden="true">/</span>
+          <span class="guide-breadcrumb-current">用途別・実践ガイド</span>
+        </nav>
+
+        <h1 class="guide-title">用途別・実践ガイド一覧</h1>
+        <p class="guide-lead">
+          作りたい帳票やデータ移行など、目的に合わせた実践ワークフローを 5 つのガイドに整理しました。各画面・コマンドの網羅的なリファレンスは <a href="../docs/" style="color: var(--brand-pro); font-weight: 700; text-decoration: underline;">公式操作マニュアル</a> をご覧ください。
+        </p>
+
+        <div class="guide-hero-actions">
+          <div class="guide-cta-bar">
+            <a href="https://exdia.sekitan.net/?from=guides_hub_top" class="btn btn--pill btn--web" data-ga-placement="guides_hub_top" target="_blank" rel="noopener noreferrer">無料Web版で今すぐ試す</a>
+            <a href="../docs/" class="btn btn--pill btn--ghost-border">公式操作マニュアルを読む</a>
+          </div>
+
+          <div class="guides-hub-clarify" aria-label="エディション別の対応範囲早見">
+            <p class="guides-hub-clarify-title">用途別の対応エディション早見（駅時刻表・一括出力は Ultra 不要で利用できます）</p>
+            <div class="guides-hub-clarify-grid">
+              <div class="guides-hub-tier">
+                <div class="guides-hub-tier-head">
+                  <span>ExDia Web</span>
+                  <span class="edition-pill edition-pill--web">無料</span>
+                </div>
+                <p class="guides-hub-tier-desc">ダイヤグラム・時刻表・箱ダイヤ・番線在線表・<code>.oud</code> / <code>.oud2</code> 相互変換・複数路線タブ。</p>
+              </div>
+              <div class="guides-hub-tier guides-hub-tier--plus">
+                <div class="guides-hub-tier-head">
+                  <span>ExDia Plus</span>
+                  <span class="edition-pill edition-pill--plus">¥1,280</span>
+                </div>
+                <p class="guides-hub-tier-desc">完全オフライン軽快動作・Atomic Write 安全保存・自動下書き復元・<strong>駅掲示時刻表（縦型ポスター）＆全駅一括 SVG</strong>。</p>
+              </div>
+              <div class="guides-hub-tier guides-hub-tier--pro">
+                <div class="guides-hub-tier-head">
+                  <span>ExDia Pro</span>
+                  <span class="edition-pill edition-pill--pro">¥2,980</span>
+                </div>
+                <p class="guides-hub-tier-desc"><strong>業務用「駅運転時刻表」＆全駅一括 SVG</strong>・全ダイヤ/全運用一括 SVG・<strong>20 世代自動バックアップ</strong>・クレジット非表示・編成両数収支。</p>
+              </div>
+              <div class="guides-hub-tier guides-hub-tier--ultra">
+                <div class="guides-hub-tier-head">
+                  <span>ExDia Ultra</span>
+                  <span class="edition-pill edition-pill--ultra">¥4,980</span>
+                </div>
+                <p class="guides-hub-tier-desc">乗務員仕業＆運転士スタフ・マルチトラック TID 指令盤・構内配線エディタ・遅延波及・物理運転曲線（ランカーブ）。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide-section guide-section--subtle" id="guide-list">
+      <div class="container">
+        <div class="guide-hub-grid">
+          <a href="./box-diagram/" class="guide-card" data-ga-cta="guides_hub_box_diagram" data-ga-placement="guides_hub_grid">
+            <div class="guide-hub-thumb">
+              <img src="../assets/screenshots/box-diagram-preview.png" alt="ExDia 箱ダイヤ・車両運用図プレビュー" loading="lazy">
+            </div>
+            <div class="guide-card-top">
+              <span class="edition-pill edition-pill--web">Web〜全版標準</span>
+              <span class="edition-pill edition-pill--pro">Pro：全運用一括SVG</span>
+            </div>
+            <h2 class="guide-card-title">箱ダイヤ（車両運用図・棒ダイヤ）の作り方</h2>
+            <p class="guide-card-desc">時刻表・運用番号からの自動結線、発着番線自動揃え、駅軸／時刻軸（棒ダイヤ）切替、A3〜B6 印刷や全運用一括 SVG 書き出しを解説します。</p>
+            <span class="guide-card-link"><span>ガイドを読む</span><span class="arrow-glyph" aria-hidden="true">→</span></span>
+          </a>
+
+          <a href="./oudia-migration/" class="guide-card" data-ga-cta="guides_hub_oudia_migration" data-ga-placement="guides_hub_grid">
+            <div class="guide-hub-thumb">
+              <img src="../assets/screenshots/diagram-preview.png" alt="ExDia ダイヤグラムとOuDia互換読込プレビュー" loading="lazy">
+            </div>
+            <div class="guide-card-top">
+              <span class="edition-pill edition-pill--web">Web〜全版対応</span>
+            </div>
+            <h2 class="guide-card-title">OuDia / OuDiaSecond（.oud・.oud2）移行＆活用</h2>
+            <p class="guide-card-desc">文字コード自動判定、路線外発着駅マスタ＆延長破線、単複線自動推定から、箱ダイヤ・番線在線表・駅時刻表・スタフへの 1 クリック展開まで。</p>
+            <span class="guide-card-link"><span>ガイドを読む</span><span class="arrow-glyph" aria-hidden="true">→</span></span>
+          </a>
+
+          <a href="./station-timetable/" class="guide-card" data-ga-cta="guides_hub_station_timetable" data-ga-placement="guides_hub_grid">
+            <div class="guide-hub-thumb">
+              <img src="../assets/screenshots/station-poster-preview.png" alt="ExDia 駅掲示時刻表（縦型ポスター）自動組版プレビュー" loading="lazy">
+            </div>
+            <div class="guide-card-top">
+              <span class="edition-pill edition-pill--plus">ポスター：Plus ¥1,280〜</span>
+              <span class="edition-pill edition-pill--pro">業務用・一括：Pro ¥2,980〜</span>
+            </div>
+            <h2 class="guide-card-title">駅掲示時刻表（縦型ポスター）＆ 業務用駅時刻表の作成</h2>
+            <p class="guide-card-desc">駅掲示ポスター自動組版＆全駅一括 SVG（Plus〜）と、通過列車・運転停車・番線を含む業務用駅運転時刻表＆クレジット制御（Pro〜）を詳しく解説。</p>
+            <span class="guide-card-link"><span>ガイドを読む</span><span class="arrow-glyph" aria-hidden="true">→</span></span>
+          </a>
+
+          <a href="./driver-staff/" class="guide-card" data-ga-cta="guides_hub_driver_staff" data-ga-placement="guides_hub_grid">
+            <div class="guide-hub-thumb">
+              <img src="../assets/screenshots/driver-staff-preview.png" alt="ExDia Ultra 運転士スタフ・乗務員行路表プレビュー" loading="lazy">
+            </div>
+            <div class="guide-card-top">
+              <span class="edition-pill edition-pill--ultra">Ultra 限定（¥4,980）</span>
+            </div>
+            <h2 class="guide-card-title">運転士スタフ（携帯時刻表）・乗務員行路表の作成</h2>
+            <p class="guide-card-desc">車両運用からの仕業自動生成、連続運転・拘束時間・境界駅チェック、3 様式プリセット＆全 9 列カスタマイズ、全スタフ一括 SVG / PDF 出力。</p>
+            <span class="guide-card-link"><span>ガイドを読む</span><span class="arrow-glyph" aria-hidden="true">→</span></span>
+          </a>
+
+          <a href="./run-curve/" class="guide-card" data-ga-cta="guides_hub_run_curve" data-ga-placement="guides_hub_grid">
+            <div class="guide-hub-thumb">
+              <img src="../assets/screenshots/run-curve-preview.png" alt="ExDia Ultra 物理運転曲線（ランカーブ）プレビュー" loading="lazy">
+            </div>
+            <div class="guide-card-top">
+              <span class="edition-pill edition-pill--ultra">Ultra 限定（¥4,980）</span>
+            </div>
+            <h2 class="guide-card-title">物理運転曲線（ランカーブ）の描画・検証＆時分反映</h2>
+            <p class="guide-card-desc">7 種の車両性能プリセット・勾配・曲線半径・走行抵抗から速度曲線（V-S / T-S）と消費電力量を算出し、逆算フィッティングや基準運転時分へ直接反映。</p>
+            <span class="guide-card-link"><span>ガイドを読む</span><span class="arrow-glyph" aria-hidden="true">→</span></span>
+          </a>
+        </div>
+
+        <div class="guide-docs-bridge">
+          <div>
+            <h2 class="guide-docs-bridge-title">全機能・ショートカットキーを文字で体系的に調べる</h2>
+            <p class="guide-docs-bridge-desc">
+              公式操作マニュアルでは、基本画面構成、スジドラッグ・時刻表入力構文、複数路線ワークブック、20 世代バックアップ、TID 構内配線まで 6 つの章に分けて網羅的に解説しています。
+            </p>
+          </div>
+          <a href="../docs/" class="btn btn--pill btn--dark">公式操作マニュアルへ →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <nav class="footer-nav" aria-label="フッターリンク">
+        <a href="../../">sekitan.net トップ</a>
+        <a href="../">ExDia 製品サイト</a>
+        <a href="../docs/">公式マニュアル</a>
+        <a href="https://exdia.sekitan.net/?from=guides_hub_footer" data-ga-placement="guide_footer" target="_blank" rel="noopener noreferrer">ExDia 無料Web版</a>
+        <a href="https://sekitan66325.booth.pm/items/9206447" data-booth-url="default" data-ga-placement="guide_footer" target="_blank" rel="noopener noreferrer">BOOTH</a>
+      </nav>
+      <p class="footer-copy">© 2026 せきたん / sekitan.net</p>
+    </div>
+  </footer>
+
+  <script src="../guide.js?v=20261203b" defer></script>
+</body>
+
+</html>

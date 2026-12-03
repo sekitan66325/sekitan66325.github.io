@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>駅掲示時刻表・乗務員スタフ・印刷＆一括SVG出力 | ExDia 公式操作マニュアル</title>
+  <meta name="description" content="駅掲示用縦型時刻表ポスター＆全駅一括SVG（Plus ¥1,280〜）、業務用駅運転時刻表＆クレジット非表示・全一括SVG（Pro ¥2,980〜）、乗務員仕業＆運転士スタフ（Ultra ¥4,980）の出力仕様を網羅。">
+  <meta name="keywords" content="駅掲示時刻表, 業務用時刻表, 運転士スタフ, 一括SVG出力, クレジット非表示, ExDia Plus Pro Ultra">
+  <link rel="canonical" href="https://sekitan.net/exdia/docs/staff-export/">
+
+  <meta property="og:title" content="駅掲示時刻表・乗務員スタフ・印刷＆一括SVG出力 | ExDia 公式操作マニュアル">
+  <meta property="og:description" content="駅掲示用縦型時刻表ポスター＆全駅一括SVG（Plus ¥1,280〜）、業務用駅運転時刻表＆クレジット非表示・全一括SVG（Pro ¥2,980〜）、乗務員仕業＆運転士スタフ（Ultra ¥4,980）の出力仕様を網羅。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://sekitan.net/exdia/docs/staff-export/">
+  <meta property="og:image" content="https://sekitan.net/exdia/assets/screenshots/diagram-preview.png">
+  <meta property="og:site_name" content="sekitan.net">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@sekitan66325">
+  <meta name="theme-color" content="#FFFFFF">
+
+  <link rel="icon" href="../../assets/brand/icon-web.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../../moka-railway/assets/apple-touch-icon.png">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "sekitan.net",
+      "item": "https://sekitan.net/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "ExDia",
+      "item": "https://sekitan.net/exdia/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "公式マニュアル",
+      "item": "https://sekitan.net/exdia/docs/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "駅掲示時刻表・乗務員スタフ・印刷＆一括SVG出力",
+      "item": "https://sekitan.net/exdia/docs/staff-export/"
+    }
+  ]
+}
+  </script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "駅掲示時刻表・乗務員スタフ・印刷＆一括SVG出力 | ExDia 公式マニュアル",
+  "description": "駅掲示用縦型時刻表ポスター＆全駅一括SVG（Plus ¥1,280〜）、業務用駅運転時刻表＆クレジット非表示・全一括SVG（Pro ¥2,980〜）、乗務員仕業＆運転士スタフ（Ultra ¥4,980）の出力仕様を網羅。",
+  "dateModified": "2026-12-03",
+  "author": {
+    "@type": "Person",
+    "name": "せきたん",
+    "url": "https://sekitan.net/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "sekitan.net"
+  },
+  "mainEntityOfPage": "https://sekitan.net/exdia/docs/staff-export/"
+}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Google tag (gtag.js) -->
+  <script>
+    (function () {
+      var gaId = 'G-0GM4B0FTW9';
+      var isProd = location.hostname === 'sekitan.net';
+      var isGaDebug = false;
+      try {
+        isGaDebug = new URLSearchParams(location.search).get('ga_debug') === '1';
+      } catch (_) {}
+      window.__exdiaGaDebug = isGaDebug;
+      if (!isProd && !isGaDebug) {
+        window['ga-disable-' + gaId] = true;
+        window.__exdiaGaDryRun = true;
+      } else {
+        window.__exdiaGaDryRun = false;
+      }
+    })();
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0GM4B0FTW9"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    if (!window.__exdiaGaDryRun) {
+      gtag('js', new Date());
+      if (location.hostname === 'sekitan.net') {
+        gtag('config', 'G-0GM4B0FTW9', { send_page_view: true });
+      } else {
+        gtag('config', 'G-0GM4B0FTW9', { debug_mode: true });
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="../../exdia.css?v=20261203b">
+  <link rel="stylesheet" href="../../docs.css?v=20261203b">
+</head>
+
+<body class="docs-page">
+  <div class="scroll-rail" aria-hidden="true">
+    <div class="scroll-rail-fill" id="scroll-rail-fill"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <div class="header-identity">
+        <a href="../../../" class="header-back">sekitan.net</a>
+        <span class="header-sep" aria-hidden="true">/</span>
+        <a href="../../" class="header-brand" aria-label="ExDia トップへ">
+          <img src="../../assets/brand/logo-web.svg" alt="ExDia" class="header-brand-logo" height="24">
+        </a>
+        <span class="docs-header-badge">公式マニュアル</span>
+      </div>
+
+      <nav class="header-nav" aria-label="マニュアルナビゲーション">
+        <a href="../../" class="header-nav-link">製品トップ</a>
+        <a href="../" class="header-nav-link is-active">公式マニュアル</a>
+        <a href="../../guides/" class="header-nav-link">活用ガイド</a>
+        <a href="../../#editions" class="header-nav-link">価格比較</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="https://exdia.sekitan.net/?from=docs_header" class="btn btn--sm btn--ghost-border" data-ga-placement="docs_header" target="_blank" rel="noopener noreferrer">Web版を開く</a>
+        <a href="https://sekitan66325.booth.pm/items/9206447" class="btn btn--sm btn--dark" data-booth-url="default" data-ga-placement="docs_header" target="_blank" rel="noopener noreferrer">BOOTHで見る</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="docs-hero">
+      <div class="container">
+        <nav class="docs-breadcrumb" aria-label="パンくずリスト">
+          <a href="../../../">sekitan.net</a>
+          <span class="docs-breadcrumb-sep" aria-hidden="true">/</span>
+          <a href="../../">ExDia</a>
+          <span class='docs-breadcrumb-sep' aria-hidden='true'>/</span><a href='../'>公式マニュアル</a>
+          <span class="docs-breadcrumb-sep" aria-hidden="true">/</span>
+          <span class="docs-breadcrumb-current">駅時刻表・乗務スタフ・印刷出力</span>
+        </nav>
+
+        <div class="docs-hero-meta">
+          <span class="docs-chapter-tag">Chapter 05</span>
+          <span class="docs-version-tag tabular">Desktop v27.2.1 / Web v1.5.1</span>
+          <span class="edition-pill edition-pill--pro">Plus（ポスター） / Pro（業務・一括） / Ultra（スタフ）</span>
+        </div>
+
+        <h1 class="docs-title">駅掲示時刻表・乗務員スタフ・印刷＆一括SVG出力</h1>
+        <p class="docs-lead">駅掲示用の縦型発車時刻表（Plus〜）、通過・番線を含む業務用駅運転時刻表およびクレジット設定・一括 SVG 出力（Pro〜）、乗務員仕業管理・運転士スタフ（Ultra）と各画面の印刷仕様をまとめています。</p>
+      </div>
+    </section>
+
+    <section class="docs-layout-section">
+      <div class="container docs-shell">
+        <aside class="docs-sidebar" aria-label="マニュアル目次">
+          <div class="docs-sidebar-group">
+            <p class="docs-sidebar-heading">操作マニュアル一覧</p>
+            <ul class="docs-nav-list">
+              <li><a href="../" class="docs-nav-link">総合目次・クイックスタート</a></li>
+<li><a href="../getting-started/" class="docs-nav-link">01. 基本構成・導入・路線設定</a></li>
+<li><a href="../diagram-timetable/" class="docs-nav-link">02. ダイヤグラム・時刻表編集</a></li>
+<li><a href="../operations-box/" class="docs-nav-link">03. 車両運用・箱ダイヤ・番線在線</a></li>
+<li><a href="../yard-tid-runcurve/" class="docs-nav-link">04. 構内配線・TID・物理運転曲線</a></li>
+<li><a href="../staff-export/" class="docs-nav-link is-current">05. 駅時刻表・乗務スタフ・印刷出力</a></li>
+<li><a href="../workbook-files/" class="docs-nav-link">06. 複数路線ワークブック・ファイル入出力・FAQ</a></li>
+            </ul>
+          </div>
+          
+        <div class="docs-sidebar-group">
+          <p class="docs-sidebar-heading">このページの目次</p>
+          <ul class="docs-toc-list">
+            <li><a href="#1-4-印刷・pdf・一括フォルダ出力・フッタークレジット設定" class="docs-toc-link">1.4 印刷・PDF・一括フォルダ出力・フッタークレジット設定</a></li>
+<li><a href="#各画面の印刷・画像書き出し仕様" class="docs-toc-link docs-toc-link--h3">各画面の印刷・画像書き出し仕様</a></li>
+<li><a href="#フッタークレジット設定-プレビュー操作" class="docs-toc-link docs-toc-link--h3">フッタークレジット設定 ＆ プレビュー操作</a></li>
+<li><a href="#一括フォルダ書き出し機能-全-5-種" class="docs-toc-link docs-toc-link--h3">一括フォルダ書き出し機能（全 5 種）</a></li>
+<li><a href="#駅時刻表-掲示用ポスター-業務用・駅運転時刻表-の作成と出力" class="docs-toc-link docs-toc-link--h3">駅時刻表（掲示用ポスター ＆ 業務用・駅運転時刻表）の作成と出力</a></li>
+<li><a href="#4-1-乗務員仕業管理-運転士スタフ" class="docs-toc-link">4.1 乗務員仕業管理 ＆ 運転士スタフ</a></li>
+<li><a href="#乗務員仕業管理-左・中央ペイン" class="docs-toc-link docs-toc-link--h3">乗務員仕業管理（左・中央ペイン）</a></li>
+<li><a href="#運転士スタフ-携帯時刻表-様式カスタマイズ-出力" class="docs-toc-link docs-toc-link--h3">運転士スタフ（携帯時刻表）様式カスタマイズ ＆ 出力</a></li>
+          </ul>
+        </div>
+        </aside>
+
+        <div class="docs-main">
+          <details class="docs-mobile-toc" id="docs-mobile-toc">
+            <summary class="docs-mobile-toc-summary">
+              <span>目次・ページ切替を開く</span>
+              <svg class="docs-mobile-toc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="docs-mobile-toc-body">
+              <p class="docs-mobile-toc-subhead">マニュアル各章</p>
+              <ul class="docs-nav-list">
+                <li><a href="../" class="docs-nav-link">総合目次・クイックスタート</a></li>
+<li><a href="../getting-started/" class="docs-nav-link">01. 基本構成・導入・路線設定</a></li>
+<li><a href="../diagram-timetable/" class="docs-nav-link">02. ダイヤグラム・時刻表編集</a></li>
+<li><a href="../operations-box/" class="docs-nav-link">03. 車両運用・箱ダイヤ・番線在線</a></li>
+<li><a href="../yard-tid-runcurve/" class="docs-nav-link">04. 構内配線・TID・物理運転曲線</a></li>
+<li><a href="../staff-export/" class="docs-nav-link is-current">05. 駅時刻表・乗務スタフ・印刷出力</a></li>
+<li><a href="../workbook-files/" class="docs-nav-link">06. 複数路線ワークブック・ファイル入出力・FAQ</a></li>
+              </ul>
+              
+          <p class="docs-mobile-toc-subhead">このページの目次</p>
+          <ul class="docs-toc-list">
+            <li><a href="#1-4-印刷・pdf・一括フォルダ出力・フッタークレジット設定" class="docs-toc-link">1.4 印刷・PDF・一括フォルダ出力・フッタークレジット設定</a></li>
+<li><a href="#各画面の印刷・画像書き出し仕様" class="docs-toc-link docs-toc-link--h3">各画面の印刷・画像書き出し仕様</a></li>
+<li><a href="#フッタークレジット設定-プレビュー操作" class="docs-toc-link docs-toc-link--h3">フッタークレジット設定 ＆ プレビュー操作</a></li>
+<li><a href="#一括フォルダ書き出し機能-全-5-種" class="docs-toc-link docs-toc-link--h3">一括フォルダ書き出し機能（全 5 種）</a></li>
+<li><a href="#駅時刻表-掲示用ポスター-業務用・駅運転時刻表-の作成と出力" class="docs-toc-link docs-toc-link--h3">駅時刻表（掲示用ポスター ＆ 業務用・駅運転時刻表）の作成と出力</a></li>
+<li><a href="#4-1-乗務員仕業管理-運転士スタフ" class="docs-toc-link">4.1 乗務員仕業管理 ＆ 運転士スタフ</a></li>
+<li><a href="#乗務員仕業管理-左・中央ペイン" class="docs-toc-link docs-toc-link--h3">乗務員仕業管理（左・中央ペイン）</a></li>
+<li><a href="#運転士スタフ-携帯時刻表-様式カスタマイズ-出力" class="docs-toc-link docs-toc-link--h3">運転士スタフ（携帯時刻表）様式カスタマイズ ＆ 出力</a></li>
+          </ul>
+            </div>
+          </details>
+
+          <article class="docs-article">
+            <aside class="docs-callout docs-callout--important"><span class="docs-callout-label">駅時刻表・出力機能の対応エディション整理（重要）</span><p><strong>駅掲示時刻表（縦型ポスター）＆ 全駅一括 SVG 出力は Plus（¥1,280）から利用可能です（Ultra 不要）。</strong></p><p>通過列車・運転停車・番線を含む <strong>業務用「駅運転時刻表」</strong>、<strong>全ダイヤ / 全運用の一括 SVG 出力</strong>、および <strong>フッタークレジット非表示・カスタム印字</strong> は <strong>Pro（¥2,980）以上</strong> で利用できます。<strong>乗務員仕業管理・運転士スタフ（携帯時刻表）</strong> は <strong>Ultra（¥4,980）限定</strong> です。</p></aside><h2 id="1-4-印刷・pdf・一括フォルダ出力・フッタークレジット設定">1.4 印刷・PDF・一括フォルダ出力・フッタークレジット設定</h2>
+<h3 id="各画面の印刷・画像書き出し仕様">各画面の印刷・画像書き出し仕様</h3>
+<div class="docs-table-wrap"><table class="docs-table"><thead><tr><th scope="col">画面</th><th scope="col">用紙サイズ</th><th scope="col">ページ分割の仕組み</th><th scope="col">主な出力形式</th></tr></thead><tbody><tr><td><strong>ダイヤグラム</strong></td><td>横長 1 枚自動 / 定型（A3〜A5 縦横・JIS B4/B5 対応） / カスタム（80〜2000mm）</td><td><strong>時間軸で横分割</strong>（<code>60分</code> / <code>90分</code> / <code>2時間</code> / <code>3〜12時間</code>・任意分数、または 1 枚全体）＋ <strong>縦方向分割</strong>（<code>100%〜400%</code> 駅境界自動スナップ）。出力方向（<code>上下</code> / <code>下りのみ</code> / <code>上りのみ</code>）選択可（片方向時は <code>（下りのみ）</code> 等を自動付与）</td><td>印刷 / PDF、SVG、PNG（2 倍解像度）</td></tr><tr><td><strong>時刻表</strong></td><td>定型（A3〜A5 縦横、既定 A4 横）</td><td><strong>常に 1 ページ</strong>に縮小収容（用紙大きめ推奨）</td><td>印刷 / PDF、SVG、PNG（2 倍解像度）、CSV / TSV</td></tr><tr><td><strong>箱ダイヤ</strong></td><td>定型（A3〜B6 縦横・JIS B4/B5 対応） / <code>AUTO</code> / <code>CUSTOM</code></td><td><strong>運用ブロック単位で縦分割</strong>（1 運用をページ跨ぎさせず自動改ページ）</td><td>印刷 / PDF、現在ページ／全ページ SVG・PNG（2 倍解像度）</td></tr><tr><td><strong>駅掲示時刻表（ポスター）</strong></td><td>縦長自動伸長（A4 幅基準） / 定型（A4・A3・JIS B4/B5 縦横）</td><td>1 駅・1 方向 ＝ 1 ページ（白地ベース・日本鉄道駅組版）</td><td>印刷 / PDF、単駅 SVG / PNG（2 倍解像度）、<strong>全駅一括 SVG フォルダ出力</strong></td></tr><tr><td><strong>駅業務用時刻表（運転時刻表）</strong></td><td><code>A4</code> / <code>B4</code> / <code>AUTO</code>（縦長連続・A4 幅基準）、縦横切替（余白 <code>0〜35mm</code>）</td><td>固定用紙時は自動複数ページ分割、<code>AUTO</code> 時は連続 1 ページ</td><td>印刷 / PDF、単駅 SVG、CSV（BOM 付）、<strong>全駅一括 SVG フォルダ出力</strong></td></tr><tr><td><strong>運転士スタフ</strong></td><td>A5 / B5 / A4 / カスタム（80〜600mm × 100〜900mm）</td><td>1 列 / 2 列 / 1 列車 1 ページ（長大列車は <code>(続)</code> で自動改ページ）</td><td>印刷 / PDF、現在ページ SVG / PNG（2 倍解像度）</td></tr><tr><td><strong>運転曲線</strong></td><td>定型（A4・A3・JIS B4/B5 縦横、既定 A4 横） / カスタム（120〜1500mm）</td><td>1 列車または全駅試算 ＝ 1 枚技術帳票（多駅検証表は自動段折り返し全駅収容）</td><td>印刷 / PDF、SVG、PNG（2 倍解像度）</td></tr></tbody></table></div>
+<h3 id="フッタークレジット設定-プレビュー操作">フッタークレジット設定 ＆ プレビュー操作</h3>
+<p>各印刷プレビュー画面（すべてのプレビューで <strong><code>Ctrl + ホイール</code> による <code>20〜200%</code> ズーム対応</strong>）や箱ダイヤ設定パネル、<code>駅時刻表</code> タブ（掲示用／業務用）、運転士スタフ設定内のフッタークレジット設定から、出力物の下部に表示するクレジット表記を自由に切り替えられます：</p>
+<ul><li><strong><code>標準クレジット</code></strong>：ExDia の標準クレジットを出力します。</li><li><strong><code>非表示</code></strong>：クレジット文字およびフッター余白帯を完全に省略します。</li><li><strong><code>カスタム文字</code></strong>：鉄道会社名、サークル名、作成者、版数など任意のテキストを印字します（空欄時は非表示扱い）。</li></ul>
+<h3 id="一括フォルダ書き出し機能-全-5-種">一括フォルダ書き出し機能（全 5 種）</h3>
+<div class="docs-table-wrap"><table class="docs-table"><thead><tr><th scope="col">機能名</th><th scope="col">起動場所</th><th scope="col">出力内容</th></tr></thead><tbody><tr><td><strong>全ダイヤのダイヤグラム SVG 一括保存</strong></td><td><code>ファイル ▾ → 一括書き出し（Pro）</code></td><td><code>01_{ダイヤ名}.svg</code> 連番（横長 1 枚自動、クレジット設定反映）</td></tr><tr><td><strong>全運用の箱ダイヤ SVG 一括保存</strong></td><td><code>ファイル ▾ → 一括書き出し（Pro）</code></td><td><code>01_運用_{運用名}.svg</code> 連番（現ダイヤ全運用を 1 運用ずつ書き出し）</td></tr><tr><td><strong>全駅掲示時刻表 SVG 一括保存</strong></td><td><code>駅時刻表</code> タブ（掲示用）または <code>ファイル ▾ → 駅掲示時刻表（縦型）...</code> 内の <strong><code>全駅一括 SVG フォルダ出力</code></strong></td><td><code>01_{駅名}_下り.svg</code> / <code>01_{駅名}_上り.svg</code>（発車列車 1 本以上の駅・方向）</td></tr><tr><td><strong>全駅業務用時刻表 SVG 一括保存</strong></td><td><code>駅時刻表</code> タブ（<code>業務用（駅運転時刻表）</code>）内の <strong><code>出力 ▾ → 全駅一括 SVG フォルダ出力</code></strong></td><td>各駅の業務用時刻表 SVG を 1 駅ずつ一括書き出し</td></tr><tr><td><strong>全仕業スタフ SVG 一括保存</strong></td><td><code>乗務・スタフ</code> タブ上部ツールバー <strong><code>全スタフ SVG 一括保存</code></strong></td><td><code>01_スタフ_{仕業番号}.svg</code> 連番</td></tr></tbody></table></div>
+<h3 id="駅時刻表-掲示用ポスター-業務用・駅運転時刻表-の作成と出力">駅時刻表（掲示用ポスター ＆ 業務用・駅運転時刻表）の作成と出力</h3>
+<p>ヘッダーの <strong><code>駅時刻表</code></strong> タブから、上部のモード切替で 2 種類の駅時刻表を作成・出力できます：</p>
+<ol><li><strong>掲示用（駅ポスター）</strong>：<code>ファイル ▾ → 駅掲示時刻表（縦型）...</code> や時刻表 <code>出力 ▾</code> からもモーダル起動でき、<strong>用紙サイズ・縦横向き・上下左右余白</strong>、<strong>ヘッダー様式</strong>（<code>路線カラー帯</code> / <code>白地枠線</code> / <code>モノクロ掲示</code>）、<strong>ラインカラー・罫線スタイル・書体・文字倍率</strong>、<strong>自由注記</strong>、表示項目（<code>行先略称</code>・<code>発車番線</code>・<code>凡例フッター</code>・<code>当駅始発マーク（●）</code>）、フッタークレジット、およびカスタマイズパッチを余白ガイド付きのリアルタイム用紙プレビューで確認しながら、印刷/PDF・SVG・PNG・全駅一括 SVG 出力を実行できます。指定駅で営業停車（発車）する有効列車のみをダイヤ日順に自動抽出し、行先略称の自動衝突回避（重複時は 2〜3 文字へ拡張）や淡い種別色の濃色補正を行います。</li><li><strong>業務用（駅運転時刻表）</strong>：<code>下り</code> / <code>上り</code> / <strong><code>上下統合</code></strong> の切り替えに対応し、停車・始発（<code>始</code>）・終着（<code>止</code>）・運転停車（<code>[hh:mm]</code>）に加えて <strong>通過列車</strong>（時刻あり通過／補間通過時刻での整列）・回送列車・番線・始発・行先・運用・両数・備考を一覧表示します。右ペインは <strong>「印刷プレビュー」</strong>（<code>A4</code> / <code>B4</code> / <code>AUTO</code>、縦横、余白 <code>0〜35mm</code>、文字倍率 <code>85〜130%</code>、フッタークレジット＆出力パッチ対応）と <strong>「表形式」</strong> を切り替えられ、CSV（BOM 付）・単駅 SVG・印刷/PDF・全駅一括 SVG フォルダ出力に対応しています。</li></ol>
+<hr>
+<h2 id="4-1-乗務員仕業管理-運転士スタフ">4.1 乗務員仕業管理 ＆ 運転士スタフ</h2>
+<p><code>乗務・スタフ</code> タブでは、車両運用から乗務員（運転士）の行路（仕業）を組み立て、制約チェックを行ったうえで、印刷品質の運転士用携帯時刻表（スタフ）を出力できます。</p>
+<h3 id="乗務員仕業管理-左・中央ペイン">乗務員仕業管理（左・中央ペイン）</h3>
+<h4 id="1-車両運用からの自動仕業生成とルール設定">1. 車両運用からの自動仕業生成とルール設定</h4>
+<ul><li>ツールバーの <strong><code>運用から仕業を自動生成</code></strong> を押すと、解決済みの車両運用（未割当を除く。運用未設定時は上下全列車）をもとに乗務員仕業を自動生成します。</li><li><strong>検証ルール（ツールバーで数値を調整可能）</strong>：<ul><li><strong>最小折返し時分</strong>：既定 <code>3 分</code>（設定範囲 <code>1〜60 分</code>）</li><li><strong>最大連続運転時分</strong>：既定 <code>4 時間（240 分）</code>（設定範囲 <code>30〜480 分</code>）</li><li><strong>最大拘束時間</strong>：既定 <code>9 時間（540 分）</code>（設定範囲 <code>60〜960 分</code>）</li><li><strong>休憩リセット基準</strong>：<code>15 分</code> 以上の間隔が空くと、自動的に休憩行路を挟んで連続運転時間のカウントをリセットします。</li></ul></li><li>自動生成時、駅の不連続・時刻重複・連続運転超過・拘束時間超過・<strong>乗務員区境界跨ぎ</strong>のいずれかが起きた箇所で自動的に仕業を分割して連番（<code>行路A1-1</code>, <code>行路A1-2</code> 等）を振り、初乗車駅名（または境界ゾーンの所属区名）をもとに乗務区（<code>〇〇区</code>）を設定します。</li></ul>
+<h4 id="2-会社・乗務員区の境界駅設定-crewboundarymodal">2. 会社・乗務員区の境界駅設定（<code>CrewBoundaryModal</code>）</h4>
+<ul><li>ツールバー（または <code>路線設定 → 駅・番線</code>）から <strong><code>境界駅設定</code></strong> モーダルを開き、他社との直通境界駅や自社の乗務員区管轄境界となる駅を指定できます。</li><li><strong>設定項目</strong>：境界駅 ON/OFF、起点方（上流側）・終点方（下流側）の所属乗務員区／会社名ラベル、<strong>通過列車の交代ポリシー</strong>（<code>手前の停車駅で交代分割</code>／<code>分割せず境界跨ぎ警告を表示</code>、駅個別の上書きも可）。</li><li><strong>自動仕業生成・運用表・スタフへの連携</strong>：<ul><li>「運用から仕業を自動生成」実行時、境界駅での乗務区またぎを自動検出し、境界駅で乗務を自動分割して同じ乗務員区側の列車同士で折返し結線を行います。</li><li>境界駅が設定された列車行には境界駅バッジが表示され、運転士スタフの該当駅記事欄には <strong>「当駅にて交代」</strong>（次列車情報付き時は <code>当駅にて交代・継 ○○○</code>）が自動印字されます。</li></ul></li></ul>
+<h4 id="3-行路明細の編集と途中駅交代">3. 行路明細の編集と途中駅交代</h4>
+<ul><li>中央ペインでは <code>+ 新規仕業</code> の作成、仕業番号・乗務区・出退勤時刻の編集、行路への「乗務列車」「<code>+ 休憩</code>」「<code>+ 便乗</code>」の追加、順序入れ替え・削除が可能です。</li><li>乗務列車行では <strong>乗車駅と交代駅（降車駅）を個別に選択できる</strong> ため、1 本の長い列車を途中駅で別仕業の乗務員へ引き継ぐ「途中駅交代」を正確に表現できます。</li></ul>
+<h4 id="4-リアルタイム制約検証-全-8-種類-境界跨ぎ警告">4. リアルタイム制約検証（全 8 種類＋境界跨ぎ警告）</h4>
+<p>編集内容は即座に検証され、左一覧に <code>異常</code> / <code>注意</code> / <code>適合</code> バッジ、中央下部に詳細メッセージが表示されます：</p>
+<div class="docs-table-wrap"><table class="docs-table"><thead><tr><th scope="col">検証項目</th><th scope="col">区分</th><th scope="col">検出条件</th></tr></thead><tbody><tr><td><strong>空仕業</strong></td><td>注意</td><td>行路（乗務・休憩・便乗）が 1 件も登録されていない</td></tr><tr><td><strong>単一行路の時刻逆転</strong></td><td>異常</td><td>1 つの行路内で終了時刻が開始時刻より前になっている</td></tr><tr><td><strong>行路間の時間重複</strong></td><td>異常</td><td>前の行路の終了時刻より次の行路の開始時刻が前になっている</td></tr><tr><td><strong>折返し・引継時分不足</strong></td><td>注意</td><td>連続する乗務・便乗行路の間隔が「最小折返し時分」未満</td></tr><tr><td><strong>駅不連続</strong></td><td>異常</td><td>前の行路の到着駅と次の行路の出発駅が（分岐・環状統合を含めても）一致しない</td></tr><tr><td><strong>連続運転時間超過</strong></td><td>注意</td><td>15 分以上の休憩・間隔を挟まずに連続運転時間が「最大連続運転時分」を超過</td></tr><tr><td><strong>総拘束時間超過</strong></td><td>注意</td><td>出勤〜退勤（未指定時は最初発〜最後着）の時間が「最大拘束時間」を超過</td></tr><tr><td><strong>同一列車・同一区間の重複乗務</strong></td><td>注意</td><td>複数の仕業が同じ列車の同じ運転区間を重複して担当している（※途中駅での引き継ぎ交代は重複になりません）</td></tr></tbody></table></div>
+<h3 id="運転士スタフ-携帯時刻表-様式カスタマイズ-出力">運転士スタフ（携帯時刻表）様式カスタマイズ ＆ 出力</h3>
+<p><code>乗務・スタフ</code> タブの右ペイン（選択仕業または単体列車）、またはダイヤグラムのプロパティ・時刻表 <code>出力 ▾ → 運転士スタフ（携帯時刻表）...</code> から、単体列車や選択仕業のスタフを編集・出力できます。</p>
+<ul><li><strong>内蔵様式プリセット（3 種類）</strong>：<ol><li><code>標準実務様式</code>（A5 縦 1 列・行間運転時分・<code>レ</code> 通過・同一「時」省略）</li><li><code>高密度ワイド様式</code>（A4 縦 2 列・コンパクト表示）</li><li><code>シンプル種別カラー様式</code>（帯見出し・通過時刻 <code>(時分)</code> 表示）</li></ol></li><li><strong>様式データの共有</strong>：作成したカスタム様式は <strong>様式 JSON ファイル（<code>.exdia-staff-style.json</code>）</strong> として書き出し・読み込みでき、プロジェクト自体にも保存されます。</li><li><strong>6 つの詳細カスタマイズ項目</strong>：<ol><li><strong>用紙・配置</strong>：<code>A5</code> / <code>B5</code> / <code>A4</code> / カスタムサイズ（80〜600mm × 100〜900mm）、段組（<code>1 列</code> / <code>2 列</code> / <code>1 列車 1 ページ</code>）、上下左右余白（2〜40mm）、行高。</li><li><strong>ヘッダー・列車見出し</strong>：枠スタイル（<code>時計 / メモ</code> 枠付の標準枠・ミニマル・カラー帯）、路線名・ダイヤ名・仕業名・乗務時間集計の表示有無、区切り線、フッタークレジット設定（標準／非表示／カスタム文字）。</li><li><strong>列（カラム）構成（全 9 列）</strong>：<code>停車場名</code>、<code>運転時分</code>、<code>着</code>、<code>発</code>、<code>着発</code>、<code>番線</code>、<code>停車</code>、<code>キロ程</code>、<code>記事</code> の表示 ON/OFF・見出し文字・幅比率・文字揃え・並び順を自由に変更可能。</li><li><strong>時刻・運転時分・通過記号</strong>：運転時分の配置（駅間の境界線上に半行ずらし／駅行内）、時刻表記（空白＋上付き秒・ドット＋上付き秒・コロン区切り・時分のみ）、0 埋め時・同一「時」省略・00 秒非表示、通過記号（<code>レ</code> / <code>通過</code> / <code>(通過時刻)</code>）、終着空欄記号、通過駅の表示範囲（全駅／主要駅のみ／停車駅のみ）。</li><li><strong>罫線・書体・配色</strong>：外枠・二重線・罫線太さ、フォント種別・サイズ、モノクロ／種別アクセント／カスタム配色・ゼブラ縞。</li></ol></li><li><strong>記事自動生成と分岐重複解消・自動改ページ</strong>：開始駅に <code>前 {列番}</code> / <code>休憩後</code> / <code>便乗後</code>、終了駅に <code>継 {列番}</code> / <code>折返し {次列番}</code>、運転停車駅に <code>運転停車</code> を自動記載します。分岐基幹駅（<code>brunchCoreEkiIndex</code>）を含む路線では重複行・またがり行（着時刻／発時刻）を自動で 1 行に統合し、見やすいスタフを生成します（環状線起点駅は始発・終着を別行維持）。1 ページに収まりきらない長距離列車は途中駅で自動分割し、次段・次ページへ <code>(続)</code> として継続描画します。</li><li><strong>出力</strong>：ズーム（40%〜200%・フィット、<code>Ctrl + ホイール</code> ズーム対応）、出力カスタマイズパッチ（<code>.exdia-patch.json</code>）対応、印刷 / PDF、現在ページ SVG、PNG（2 倍解像度）、および <code>乗務・スタフ</code> ツールバーからの <strong><code>全スタフ SVG 一括保存</code></strong> に対応しています。</li></ul>
+            <nav class="docs-pager" aria-label="前後の章"><a href="../yard-tid-runcurve/" class="docs-pager-link"><span class="docs-pager-dir">← 前の章</span><span class="docs-pager-title">04. 構内配線・TID運行表示・物理運転曲線（ランカーブ）</span></a><a href="../workbook-files/" class="docs-pager-link docs-pager-link--next"><span class="docs-pager-dir">次の章へ →</span><span class="docs-pager-title">06. 複数路線ワークブック・OuDia入出力・バックアップ・FAQ</span></a></nav>
+          </article>
+
+          <div class="docs-support-box">
+            <div class="docs-support-text">
+              <h2 class="docs-support-title">操作手順を画面例・用途別ガイドで確認する</h2>
+              <p class="docs-support-desc">
+                「箱ダイヤの作成」「OuDia 移行」「駅掲示時刻表（Plus〜）」「運転士スタフ」「物理運転曲線」は用途別ガイドでも手順を解説しています。質問がある場合は <a href="https://discord.gg/2MWfFE3Z2" target="_blank" rel="noopener noreferrer">公式 Discord</a> または <a href="../../#ai-manual">公式 AI マニュアル</a> もご活用ください。
+              </p>
+            </div>
+            <div class="docs-support-actions">
+              <a href="../../guides/" class="btn btn--sm btn--ghost-border">活用ガイド一覧へ</a>
+              <a href="https://exdia.sekitan.net/?from=docs_bottom" class="btn btn--sm btn--web" data-ga-placement="docs_bottom" target="_blank" rel="noopener noreferrer">無料Web版を開く</a>
+              <a href="https://sekitan66325.booth.pm/items/9206447" class="btn btn--sm btn--dark" data-booth-url="default" data-ga-placement="docs_bottom" target="_blank" rel="noopener noreferrer">Windows版を見る</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <nav class="footer-nav" aria-label="フッターリンク">
+        <a href="../../../">sekitan.net トップ</a>
+        <a href="../../">ExDia 製品トップ</a>
+        <a href="../">公式マニュアル</a>
+        <a href="../../guides/">活用ガイド</a>
+        <a href="https://exdia.sekitan.net/?from=docs_footer" data-ga-placement="docs_footer" target="_blank" rel="noopener noreferrer">無料Web版</a>
+        <a href="https://sekitan66325.booth.pm/items/9206447" data-booth-url="default" data-ga-placement="docs_footer" target="_blank" rel="noopener noreferrer">BOOTH</a>
+        <a href="https://discord.gg/2MWfFE3Z2" target="_blank" rel="noopener noreferrer">Discord</a>
+      </nav>
+      <p class="footer-copy">© 2026 せきたん / sekitan.net</p>
+    </div>
+  </footer>
+
+  <script src="../../docs.js?v=20261203b" defer></script>
+</body>
+
+</html>

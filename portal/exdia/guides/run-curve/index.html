@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>物理運転曲線（ランカーブ）の描画・検証ガイド | ExDia Ultra</title>
+  <meta name="description" content="鉄道の運転曲線（ランカーブ）作成・基準運転時分算出に対応した ExDia Ultra の機能を解説。7種の車両性能プリセット・勾配・曲線半径・Davis走行抵抗から速度曲線（V-S）と時間曲線（T-S）・消費電力量を算出し、逆算フィッティングや基準運転時分へ反映できます。">
+  <meta name="keywords" content="運転曲線 作成, ランカーブ 鉄道, 基準運転時分 算出, 速度曲線 鉄道シミュレーション, ExDia Ultra">
+  <link rel="canonical" href="https://sekitan.net/exdia/guides/run-curve/">
+
+  <meta property="og:title" content="物理運転曲線（ランカーブ）の描画・検証ガイド | ExDia Ultra">
+  <meta property="og:description" content="車両性能・勾配・曲線制限から物理運転曲線（V-S / T-S）と消費電力量を算出し、逆算フィッティングや基準運転時分反映まで行う手順を解説します。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://sekitan.net/exdia/guides/run-curve/">
+  <meta property="og:image" content="https://sekitan.net/exdia/assets/screenshots/run-curve-preview.png">
+  <meta property="og:site_name" content="sekitan.net">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@sekitan66325">
+  <meta name="theme-color" content="#FFFFFF">
+
+  <link rel="icon" href="../../assets/brand/icon-ultra.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../../moka-railway/assets/apple-touch-icon.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "sekitan.net",
+        "item": "https://sekitan.net/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "ExDia",
+        "item": "https://sekitan.net/exdia/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "用途別ガイド",
+        "item": "https://sekitan.net/exdia/guides/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "物理運転曲線（ランカーブ）作成・検証ガイド",
+        "item": "https://sekitan.net/exdia/guides/run-curve/"
+      }
+    ]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "物理運転曲線（ランカーブ）の描画・検証ガイド",
+    "description": "ExDia Ultra による車両性能・勾配・曲線制限設定、最速／目標時分・惰行／区間目標時分（逆算フィッティング）の計算、基準運転時分・対象列車時刻への反映と技術帳票出力を解説します。",
+    "image": "https://sekitan.net/exdia/assets/screenshots/run-curve-preview.png",
+    "dateModified": "2026-12-03",
+    "author": {
+      "@type": "Person",
+      "name": "せきたん",
+      "url": "https://sekitan.net/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "sekitan.net"
+    },
+    "mainEntityOfPage": "https://sekitan.net/exdia/guides/run-curve/"
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "運転曲線（ランカーブ）で試算した運転時分をダイヤへそのまま反映できますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "はい。ExDia Ultra の「運転曲線」タブ上部にある「対象列車時刻へ反映」ボタンで選択列車の着発時刻を直接更新できるほか、「基準運転時分へ反映」ボタンで各駅間の試算時分を路線全体の基準運転時分として一括登録できます。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "既存のダイヤの所要時間に合わせた惰行・再加速の運転曲線も計算できますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "はい。駅間ごとの制御方式に「区間目標時分（逆算フィッティング）」を選び、「列車ダイヤ時分を各区間に読込」または「基準運転時分を読込」を実行すると、制限速度と安全制動包絡線を守りつつ目標時分に合う力行カットオフ速度と複数回ノコギリ再加速を自動逆算します。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "独自の車両性能を作成して別路線でも使い回せますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "はい。「車両性能」タブでカスタム車両を作成して .exdia-vehicle.json 形式で入出力できるほか、複数路線ワークブックでは「他路線から車両を取込...」から別路線タブのカスタム車両を直接取り込めます。"
+        }
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Google tag (gtag.js) -->
+  <script>
+    (function () {
+      var gaId = 'G-0GM4B0FTW9';
+      var isProd = location.hostname === 'sekitan.net';
+      var isGaDebug = false;
+      try {
+        isGaDebug = new URLSearchParams(location.search).get('ga_debug') === '1';
+      } catch (_) {}
+      window.__exdiaGaDebug = isGaDebug;
+      if (!isProd && !isGaDebug) {
+        window['ga-disable-' + gaId] = true;
+        window.__exdiaGaDryRun = true;
+      } else {
+        window.__exdiaGaDryRun = false;
+      }
+    })();
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0GM4B0FTW9"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    if (!window.__exdiaGaDryRun) {
+      gtag('js', new Date());
+      if (location.hostname === 'sekitan.net') {
+        gtag('config', 'G-0GM4B0FTW9', { send_page_view: true });
+      } else {
+        gtag('config', 'G-0GM4B0FTW9', { debug_mode: true });
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="../../exdia.css?v=20261203b">
+  <link rel="stylesheet" href="../../guide.css?v=20261203b">
+</head>
+
+<body>
+  <div class="scroll-rail" aria-hidden="true">
+    <div class="scroll-rail-fill" id="scroll-rail-fill"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <div class="header-identity">
+        <a href="../../../" class="header-back">sekitan.net</a>
+        <span class="header-sep" aria-hidden="true">/</span>
+        <a href="../../" class="header-brand" aria-label="ExDia トップへ">
+          <img src="../../assets/brand/logo-ultra.svg" alt="ExDia Ultra" class="header-brand-logo" height="24">
+        </a>
+      </div>
+
+      <nav class="header-nav" aria-label="ガイドナビゲーション">
+        <a href="../../" class="header-nav-link">製品トップ</a>
+        <a href="../../docs/" class="header-nav-link">公式マニュアル</a>
+        <a href="../" class="header-nav-link">活用ガイド一覧</a>
+        <a href="../../#editions" class="header-nav-link">価格比較</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="https://exdia.sekitan.net/?from=guide_runcurve_header" class="btn btn--sm btn--ghost-border" data-ga-placement="guide_header" target="_blank" rel="noopener noreferrer">Web版を開く</a>
+        <a href="https://sekitan66325.booth.pm/items/9206447" class="btn btn--sm btn--dark" data-booth-url="ultra" data-ga-placement="guide_header" target="_blank" rel="noopener noreferrer">UltraをBOOTHで見る</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="guide-hero">
+      <div class="container">
+        <nav class="guide-breadcrumb" aria-label="パンくずリスト">
+          <a href="../../../">sekitan.net</a>
+          <span class="guide-breadcrumb-sep" aria-hidden="true">/</span>
+          <a href="../../">ExDia</a>
+          <span class="guide-breadcrumb-sep" aria-hidden="true">/</span>
+          <a href="../">用途別ガイド</a>
+          <span class="guide-breadcrumb-sep" aria-hidden="true">/</span>
+          <span class="guide-breadcrumb-current">物理運転曲線（ランカーブ）</span>
+        </nav>
+
+        <div class="guide-edition-row">
+          <span class="edition-pill edition-pill--ultra">ExDia Ultra 限定機能（Windows 買い切り ¥4,980）</span>
+          <span class="edition-pill edition-pill--web">路線・駅キロ程の下準備は無料 Web 版で可能</span>
+        </div>
+
+        <h1 class="guide-title">物理運転曲線（ランカーブ）の描画・検証ガイド</h1>
+        <p class="guide-lead">
+          車両の加減速性能・走行抵抗と路線の勾配・曲線半径・速度制限から物理シミュレーションを実行し、速度曲線（V-S）・時間曲線（T-S）・消費電力量を可視化して基準運転時分やダイヤ時刻へ直接反映する手順を解説します。
+        </p>
+
+        <div class="guide-hero-actions">
+          <div class="guide-cta-bar">
+            <a href="https://sekitan66325.booth.pm/items/9206447" class="btn btn--pill btn--dark" data-booth-url="ultra" data-ga-placement="guide_runcurve_top" target="_blank" rel="noopener noreferrer">ExDia Ultra を BOOTH で見る</a>
+            <a href="https://exdia.sekitan.net/?from=guide_runcurve_top" class="btn btn--pill btn--ghost-border" data-ga-placement="guide_runcurve_top" target="_blank" rel="noopener noreferrer">無料Web版で路線データを作る</a>
+          </div>
+          <p class="guide-cta-note">無料 Web 版で作った路線・キロ程・ダイヤデータは .exdia でそのまま Ultra 版へ引き継げます</p>
+
+          <div class="mobile-handoff-bar" id="hero-mobile-handoff" role="region" aria-label="PCで開くための引き継ぎ操作">
+            <p class="mobile-handoff-label">Windows PCでのご利用・ご購入推奨 — PCで開くためのURLをコピー / 共有</p>
+            <div class="mobile-handoff-actions">
+              <button type="button" class="mobile-handoff-btn" id="hero-handoff-copy">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span class="mobile-handoff-btn-text">PC用にURLをコピー</span>
+              </button>
+              <button type="button" class="mobile-handoff-btn" id="hero-handoff-share">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="18" cy="5" r="3"></circle>
+                  <circle cx="6" cy="12" r="3"></circle>
+                  <circle cx="18" cy="19" r="3"></circle>
+                  <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                  <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                </svg>
+                <span class="mobile-handoff-btn-text">自分に送る / 共有</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="guide-toc-band" aria-label="記事目次">
+      <div class="container guide-toc-inner">
+        <span class="guide-toc-label">目次</span>
+        <div class="guide-toc-links">
+          <a href="#overview" class="guide-toc-link">物理ランカーブの概要</a>
+          <a href="#vehicle-track" class="guide-toc-link">車両性能・勾配・曲線制限</a>
+          <a href="#driving-modes" class="guide-toc-link">3つの運転モード＆逆算</a>
+          <a href="#apply-export" class="guide-toc-link">ダイヤ反映・技術帳票出力</a>
+          <a href="#guide-faq" class="guide-toc-link">FAQ</a>
+        </div>
+      </div>
+    </nav>
+
+    <section class="guide-section" id="overview">
+      <div class="container guide-two-col">
+        <div>
+          <h2 class="guide-h2">物理運転曲線（ランカーブ）で「走れる根拠」を算出する</h2>
+          <p class="guide-prose">
+            架空鉄道や実在路線のダイヤ検証で「この車両とこの勾配・カーブ条件なら何分で走れるか」「10% の余裕時分を取るにはどこで惰行に入れるか」を勘に頼らず物理計算したい場合は、<strong>ExDia Ultra</strong> の <code>運転曲線</code> タブを使用します。
+          </p>
+          <ul class="guide-list">
+            <li><strong>V-S / T-S 曲線の同時描画</strong>：距離-速度曲線（V-S）と時間-距離曲線（T-S）、制限速度線、ノッチ操作（力行・惰行・制動）、消費電力量、惰行率をリアルタイム描画します。</li>
+            <li><strong>分岐・支線経由の正確な積算距離</strong>：分岐基幹駅や支線を経由する直通列車でも、分岐ジャンプを 0 km として実走行累積キロ程を自動計算します。</li>
+            <li><strong>ダイヤ本体との双方向連携</strong>：試算結果を <code>基準運転時分</code> や選択列車の時刻へ直接書き戻せるほか、逆に既存ダイヤの時刻を読み込んで省エネ惰行パターンを逆算することも可能です。</li>
+          </ul>
+        </div>
+        <figure class="guide-figure">
+          <img src="../../assets/screenshots/run-curve-preview.png" alt="ExDia Ultra 物理運転曲線（ランカーブ）V-S・T-S曲線と基準運転時分画面" loading="lazy">
+          <figcaption>距離-速度曲線（V-S）・時間-距離曲線（T-S）・ノッチ操作・駅間基準運転時分検証表を算出し、ダイヤへ直接反映できます（クリックで拡大）。</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="guide-section guide-section--subtle" id="vehicle-track">
+      <div class="container">
+        <h2 class="guide-h2">車両性能プリセット ＆ 勾配・曲線半径・速度制限の設定</h2>
+        <p class="guide-prose">
+          左サイドバーの <code>車両性能</code> タブと <code>勾配・制限</code> タブで、実際の車両諸元と線路条件を設定できます。編集中の内容は <code>試算編集中</code> として保持され、<code>← 運転曲線へ戻る</code> や <code>Esc</code> でいつでも結果画面へ戻れます。
+        </p>
+
+        <div class="guide-steps-grid">
+          <article class="guide-step-card">
+            <span class="guide-step-num">01</span>
+            <h3 class="guide-step-title">7 種のプリセット ＋ カスタム車両</h3>
+            <p class="guide-step-desc">
+              <code>一般通勤電車</code> / <code>高加減速通勤電車</code> / <code>近郊形電車</code> / <code>特急形電車</code> / <code>地方私鉄・ローカル電車</code> / <code>一般気動車</code> / <code>特急形気動車</code> を内蔵。最高速度・起動加速度・定出力移行速度・常用減速度・空走時間・編成質量・回転質量係数・Davis 式走行抵抗（3 定数）を編集し、<code>.exdia-vehicle.json</code> で入出力できます。
+            </p>
+          </article>
+
+          <article class="guide-step-card">
+            <span class="guide-step-num">02</span>
+            <h3 class="guide-step-title">勾配（-60〜+60‰）と自動反転</h3>
+            <p class="guide-step-desc">
+              キロ程区間（開始 km〜終了 km）ごとに勾配を下り基準で入力すると、上り列車試算時は符号が自動で反転します。<code>駅間キロ程ガイド</code> とプルダウンからの <code>駅間追加</code> により、途中分岐や <code>0.0km</code> 以外の始発区間でも迷わず設定できます。
+            </p>
+          </article>
+
+          <article class="guide-step-card">
+            <span class="guide-step-num">03</span>
+            <h3 class="guide-step-title">曲線半径 R と他路線からの車両取込</h3>
+            <p class="guide-step-desc">
+              曲線半径 <em>R</em>（m）を入力すると在来線標準式から制限速度を自動計算し、速度制限区間との重複も厳密に反映します。複数路線ワークブック時は <code>他路線から車両を取込...</code> で別路線のカスタム車両も流用可能です。
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide-section" id="driving-modes">
+      <div class="container">
+        <h2 class="guide-h2">3 つの運転モードと区間目標時分の逆算フィッティング</h2>
+        <p class="guide-prose">
+          路線・列車共通の運転モードに加え、駅間ごとの「惰行開始速度」「再加速開始速度」「最大再加速回数（0 回〜無制限）」「位置指定」など細かな運転操縦パターンを検証できます。
+        </p>
+
+        <div class="guide-table-wrap">
+          <table class="guide-table">
+            <thead>
+              <tr>
+                <th scope="col">運転モード</th>
+                <th scope="col">計算内容</th>
+                <th scope="col">主な用途</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>最速運転</code></td>
+                <td>制限速度と車両性能の上限まで力行・ブレーキを使って理論上の最短運転時分を算出</td>
+                <td>新線の最速所要時間把握、余裕時分のない限界ダイヤ確認</td>
+              </tr>
+              <tr>
+                <td><code>目標時分・惰行</code></td>
+                <td>指定した目標純運転時分に一致するよう、力行カットオフ位置（惰行率）を自動探索（<code>最速 +10% 余裕をセット</code> 対応）</td>
+                <td>標準的な余裕時分を見込んだ基準運転時分の作成</td>
+              </tr>
+              <tr>
+                <td><code>区間目標時分（逆算フィッティング）</code></td>
+                <td><code>列車ダイヤ時分を各区間に読込</code> または <code>基準運転時分を読込</code> の秒数に合うよう、安全制動包絡線を守りつつ複数回ノコギリ再加速を含めて自動逆算（性能不足時は全力行クランプ＋不足秒数バッジ表示）</td>
+                <td>既存ダイヤの実現可能性検証、省エネ運転操縦の再現</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide-section guide-section--subtle" id="apply-export">
+      <div class="container">
+        <h2 class="guide-h2">ダイヤへの直接反映と技術帳票の印刷・SVG / PNG 出力</h2>
+        <p class="guide-prose">
+          試算完了後は上部アクションバーで丸め単位（<code>実秒</code> / <code>5秒丸め</code> / <code>15秒丸め</code>）を選び、ダイヤデータへそのまま反映できます。技術資料として残すための 2 ペイン印刷プレビューも搭載しています。
+        </p>
+        <ul class="guide-list">
+          <li><strong><code>対象列車時刻へ反映</code></strong>：選択しているダイヤ上の列車の着発時刻を、試算した運転時分と停車時間で直接更新します。</li>
+          <li><strong><code>基準運転時分へ反映</code></strong>：試算した駅間運転時分を路線全体の「基準運転時分」として一括登録します。ダイヤグラムの「間隔: 運転時分」や、新規列車追加・区間延長時の自動補間に即座に使われます。</li>
+          <li><strong>印刷プレビュー・カスタマイズ</strong>：<code>A4</code> / <code>A3</code> / <code>B4</code> / <code>B5</code> / 任意サイズ（<code>120〜1500mm</code>）に対応し、T-S 曲線・制限速度線・消費電力量・下部駅間検証表（多駅時は複数段自動折り返し）の ON/OFF、配色テーマ、フッタークレジット設定、<code>.exdia-patch.json</code> 適用を行ったうえで PDF・SVG・PNG 出力できます。</li>
+        </ul>
+
+        <div class="guide-callout guide-callout--ultra">
+          <h3 class="guide-callout-title">ExDia Ultra（¥4,980 買い切り）なら TID・構内配線・運転士スタフもセットで連動</h3>
+          <p class="guide-callout-body">
+            運転曲線で設定した基準運転時分は、<code>運行シミュ</code>（TID 指令盤＆遅延波及）や <code>乗務・スタフ</code>（運転士スタフの行間運転時分）とも同じプロジェクトファイル上で直結します。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide-section" id="guide-faq">
+      <div class="container">
+        <h2 class="guide-h2">物理運転曲線（ランカーブ）に関するよくある質問</h2>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary class="faq-summary">
+              <span>運転曲線（ランカーブ）で試算した運転時分をダイヤへそのまま反映できますか？</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>
+                はい。ExDia Ultra の「運転曲線」タブ上部にある「対象列車時刻へ反映」ボタンで選択列車の着発時刻を直接更新できるほか、「基準運転時分へ反映」ボタンで各駅間の試算時分を路線全体の基準運転時分として一括登録できます。
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">
+              <span>既存のダイヤの所要時間に合わせた惰行・再加速の運転曲線も計算できますか？</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>
+                はい。駅間ごとの制御方式に「区間目標時分（逆算フィッティング）」を選び、「列車ダイヤ時分を各区間に読込」または「基準運転時分を読込」を実行すると、制限速度と安全制動包絡線を守りつつ目標時分に合う力行カットオフ速度と複数回ノコギリ再加速を自動逆算します。
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">
+              <span>独自の車両性能を作成して別路線でも使い回せますか？</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>
+                はい。「車両性能」タブでカスタム車両を作成して <code>.exdia-vehicle.json</code> 形式で入出力できるほか、複数路線ワークブックでは「他路線から車両を取込...」から別路線タブのカスタム車両を直接取り込めます。
+              </p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide-section guide-section--subtle">
+      <div class="container">
+        <div class="guide-bottom-cta">
+          <div class="guide-bottom-cta-text">
+            <h2 class="guide-bottom-cta-title">物理運転曲線・TID・運転士スタフは ExDia Ultra に統合</h2>
+            <p class="guide-bottom-cta-desc">
+              まずは無料 Web 版でお手元の路線データや駅キロ程を作成し、物理ランカーブ・TID 遅延波及・運転士スタフが必要になったら Windows 版「ExDia Ultra」をご購入ください。詳細仕様は <a href="../../docs/yard-tid-runcurve/" style="color: var(--brand-pro); font-weight: 700; text-decoration: underline;">公式マニュアル第 4 章</a> でも確認できます。
+            </p>
+          </div>
+          <div class="guide-cta-bar">
+            <a href="https://sekitan66325.booth.pm/items/9206447" class="btn btn--pill btn--dark" data-booth-url="ultra" data-ga-placement="guide_runcurve_bottom" target="_blank" rel="noopener noreferrer">ExDia Ultra を BOOTH で見る</a>
+            <a href="https://exdia.sekitan.net/?from=guide_runcurve_bottom" class="btn btn--pill btn--ghost-border" data-ga-placement="guide_runcurve_bottom" target="_blank" rel="noopener noreferrer">無料Web版で試す</a>
+          </div>
+        </div>
+
+        <h3 class="guide-h3">あわせて読みたいガイド・マニュアル</h3>
+        <div class="guide-related-grid">
+          <a href="../driver-staff/" class="guide-card">
+            <div class="guide-card-top">
+              <span class="edition-pill edition-pill--ultra">Ultra 限定</span>
+            </div>
+            <h4 class="guide-card-title">運転士スタフ（携帯時刻表）・乗務員行路表の作成ガイド</h4>
+            <p class="guide-card-desc">基準運転時分や仕業制約を取り込んだ運転士スタフの自動組版手順。</p>
+            <span class="guide-card-link"><span>ガイドを読む</span><span class="arrow-glyph" aria-hidden="true">→</span></span>
+          </a>
+
+          <a href="../station-timetable/" class="guide-card">
+            <div class="guide-card-top">
+              <span class="edition-pill edition-pill--plus">Plus</span>
+              <span class="edition-pill edition-pill--pro">Pro</span>
+            </div>
+            <h4 class="guide-card-title">駅掲示時刻表（縦型ポスター）＆ 業務用駅時刻表の作成</h4>
+            <p class="guide-card-desc">確定したダイヤから全駅ポスター・業務用運転時刻表を一括出力。</p>
+            <span class="guide-card-link"><span>ガイドを読む</span><span class="arrow-glyph" aria-hidden="true">→</span></span>
+          </a>
+
+          <a href="../../docs/yard-tid-runcurve/" class="guide-card">
+            <div class="guide-card-top">
+              <span class="edition-pill edition-pill--ultra">公式マニュアル</span>
+            </div>
+            <h4 class="guide-card-title">構内配線・TID運行表示・物理運転曲線 リファレンス</h4>
+            <p class="guide-card-desc">構内配線エディタ・独立車両基地・ランカーブの全パラメータ仕様。</p>
+            <span class="guide-card-link"><span>マニュアルを読む</span><span class="arrow-glyph" aria-hidden="true">→</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <nav class="footer-nav" aria-label="フッターリンク">
+        <a href="../../../">sekitan.net トップ</a>
+        <a href="../../">ExDia 製品サイト</a>
+        <a href="../../docs/">公式マニュアル</a>
+        <a href="../">活用ガイド一覧</a>
+        <a href="https://exdia.sekitan.net/?from=guide_runcurve_footer" data-ga-placement="guide_footer" target="_blank" rel="noopener noreferrer">ExDia 無料Web版</a>
+        <a href="https://sekitan66325.booth.pm/items/9206447" data-booth-url="ultra" data-ga-placement="guide_footer" target="_blank" rel="noopener noreferrer">BOOTH</a>
+      </nav>
+      <p class="footer-copy">© 2026 せきたん / sekitan.net</p>
+    </div>
+  </footer>
+
+  <div class="mobile-sticky-bar" id="mobile-sticky-bar" role="region" aria-label="クイック操作" aria-hidden="true">
+    <div class="mobile-sticky-bar-inner">
+      <button type="button" class="mobile-sticky-btn mobile-sticky-btn--ghost" id="sticky-handoff-copy">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+        </svg>
+        <span class="mobile-sticky-btn-text">PCで開く（URLコピー）</span>
+      </button>
+      <a href="../../#editions" class="mobile-sticky-btn mobile-sticky-btn--primary">価格・エディションを見る</a>
+    </div>
+  </div>
+
+  <div class="handoff-toast" id="handoff-toast" role="status" aria-live="polite" hidden>
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+    <span id="handoff-toast-text">PCで開く用のURLをコピーしました</span>
+  </div>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" hidden>
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="拡大表示を閉じる">×</button>
+    <div class="lightbox-content">
+      <img class="lightbox-img" id="lightbox-img" src="" alt="">
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <script src="../../guide.js?v=20261203b" defer></script>
+</body>
+
+</html>
