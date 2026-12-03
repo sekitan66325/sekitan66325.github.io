@@ -110,7 +110,7 @@
         "name": "OuDia の「時刻移動（変更した駅以降の時刻をまとめてずらす）」機能はありますか？",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "はい、Desktop v27.2.1 / Web v1.5.1 より時刻表ツールバーに「以降も連動」トグルを搭載しました。ON にして時刻を編集すると下流の駅時刻も同じ差分だけ自動シフトします。OFF 時でもセル編集中に Ctrl+Enter（Mac は Cmd+Enter）で 1 回だけ連動確定でき、Ctrl+Z 1 回で元に戻せます。"
+          "text": "はい、Desktop v27.2.1 / Web v1.5.1 より時刻表ツールバーに「以降も連動」トグルを搭載しました（初期状態で ON）。そのまま時刻を編集すると下流の駅時刻も同じ差分だけ自動シフトします。特定駅の 1 セルだけ単独で変更したいときはトグルを OFF に切り替えてください（OFF 時でもセル編集中に Ctrl+Enter［Mac は Cmd+Enter］で 1 回だけ連動確定でき、Ctrl+Z 1 回で元に戻せます）。"
         }
       }
     ]
@@ -153,8 +153,8 @@
     }
   </script>
 
-  <link rel="stylesheet" href="../../exdia.css?v=20261203b">
-  <link rel="stylesheet" href="../../guide.css?v=20261203b">
+  <link rel="stylesheet" href="../../exdia.css?v=20261203c">
+  <link rel="stylesheet" href="../../guide.css?v=20261203c">
 </head>
 
 <body>
@@ -289,9 +289,9 @@
         <div class="guide-steps-grid">
           <article class="guide-step-card">
             <span class="guide-step-num">01</span>
-            <h3 class="guide-step-title">「以降も連動」ON または Ctrl+Enter</h3>
+            <h3 class="guide-step-title">「以降も連動」（初期 ON）と Ctrl+Enter</h3>
             <p class="guide-step-desc">
-              時刻表ツールバーの <code>以降も連動</code> を ON にすると通常の <code>Enter</code>・フォーカス移動で後続駅が連動シフトします。OFF のままでも編集中に <code>Ctrl+Enter</code>（Mac: <code>Cmd+Enter</code>）で確定すればその 1 回だけ連動確定できます。
+              時刻表ツールバーの <code>以降も連動</code> は<strong>初期状態で ON</strong> になっており、通常の <code>Enter</code>・フォーカス移動で後続駅が連動シフトします。特定駅の 1 セルだけ単独で変更したいときはトグルを OFF に切り替えてください（OFF のときでも編集中に <code>Ctrl+Enter</code>［Mac: <code>Cmd+Enter</code>］で確定すればその 1 回だけ連動確定できます）。
             </p>
           </article>
 
@@ -471,7 +471,7 @@
             </summary>
             <div class="faq-answer">
               <p>
-                はい、Desktop v27.2.1 / Web v1.5.1 より時刻表ツールバーに <code>以降も連動</code> トグルを搭載しました。ON にして時刻を編集すると下流の駅時刻も同じ差分だけ自動シフトします。OFF 時でもセル編集中に <code>Ctrl+Enter</code>（Mac は <code>Cmd+Enter</code>）で 1 回だけ連動確定でき、<code>Ctrl+Z</code> 1 回で元に戻せます。
+                はい、Desktop v27.2.1 / Web v1.5.1 より時刻表ツールバーに <code>以降も連動</code> トグルを搭載しました（初期状態で ON）。そのまま時刻を編集すると下流の駅時刻も同じ差分だけ自動シフトします。特定駅の 1 セルだけ単独で変更したいときはトグルを OFF に切り替えてください（OFF 時でもセル編集中に <code>Ctrl+Enter</code>［Mac は <code>Cmd+Enter</code>］で 1 回だけ連動確定でき、<code>Ctrl+Z</code> 1 回で元に戻せます）。
               </p>
             </div>
           </details>
@@ -570,7 +570,7 @@
     </div>
   </div>
 
-  <script src="../../guide.js?v=20261203b" defer></script>
+  <script src="../../guide.js?v=20261203c" defer></script>
 </body>
 
 </html>
