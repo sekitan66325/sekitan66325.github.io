@@ -61,7 +61,7 @@
   "@type": "TechArticle",
   "headline": "導入・基本画面構成・駅と路線設定 | ExDia 公式マニュアル",
   "description": "ExDia の Web版・Windows版導入手順、SmartScreen 対処、基本画面構成（全10タブ）、駅・番線・路線外発着駅・列車種別・2階層カレンダーの設定方法を解説します。",
-  "dateModified": "2026-12-03",
+  "dateModified": "2026-12-05",
   "author": {
     "@type": "Person",
     "name": "せきたん",
@@ -111,8 +111,8 @@
     }
   </script>
 
-  <link rel="stylesheet" href="../../exdia.css?v=20261203c">
-  <link rel="stylesheet" href="../../docs.css?v=20261203c">
+  <link rel="stylesheet" href="../../exdia.css?v=20261205a">
+  <link rel="stylesheet" href="../../docs.css?v=20261205a">
 </head>
 
 <body class="docs-page">
@@ -159,7 +159,7 @@
 
         <div class="docs-hero-meta">
           <span class="docs-chapter-tag">Chapter 01</span>
-          <span class="docs-version-tag tabular">Desktop v27.2.1 / Web v1.5.1</span>
+          <span class="docs-version-tag tabular">Desktop v27.3.0 / Web v1.6.0</span>
           <span class="edition-pill edition-pill--web">Web〜全版基本（一部 Plus/Pro/Ultra）</span>
         </div>
 
@@ -181,6 +181,17 @@
 <li><a href="../yard-tid-runcurve/" class="docs-nav-link">04. 構内配線・TID・物理運転曲線</a></li>
 <li><a href="../staff-export/" class="docs-nav-link">05. 駅時刻表・乗務スタフ・印刷出力</a></li>
 <li><a href="../workbook-files/" class="docs-nav-link">06. 複数路線ワークブック・ファイル入出力・FAQ</a></li>
+            </ul>
+          </div>
+          <div class="docs-sidebar-group">
+            <p class="docs-sidebar-heading">トピック別クイック解説</p>
+            <ul class="docs-nav-list">
+              <li><a href="../csv-oudia/" class="docs-nav-link">T1. CSV/TSV入出力・OuDia読込</a></li>
+<li><a href="../track-canvas-tid/" class="docs-nav-link">T2. 手書き配線キャンバス・TID</a></li>
+<li><a href="../through-outer-depot/" class="docs-nav-link">T3. 他路線直通・路線外発着・入出区表</a></li>
+<li><a href="../tracks-conflicts-direct-edit/" class="docs-nav-link">T4. 複々線・三複線・番線変更・競合</a></li>
+<li><a href="../speed-input-box-multiwindow/" class="docs-nav-link">T5. 時短入力・箱ダイヤ並替・別窓</a></li>
+<li><a href="../editions-addons-faq/" class="docs-nav-link">T6. 機能対応表・アドオン・逆引きFAQ</a></li>
             </ul>
           </div>
           
@@ -217,6 +228,15 @@
 <li><a href="../staff-export/" class="docs-nav-link">05. 駅時刻表・乗務スタフ・印刷出力</a></li>
 <li><a href="../workbook-files/" class="docs-nav-link">06. 複数路線ワークブック・ファイル入出力・FAQ</a></li>
               </ul>
+              <p class="docs-mobile-toc-subhead">トピック別クイック解説</p>
+              <ul class="docs-nav-list">
+                <li><a href="../csv-oudia/" class="docs-nav-link">T1. CSV/TSV入出力・OuDia読込</a></li>
+<li><a href="../track-canvas-tid/" class="docs-nav-link">T2. 手書き配線キャンバス・TID</a></li>
+<li><a href="../through-outer-depot/" class="docs-nav-link">T3. 他路線直通・路線外発着・入出区表</a></li>
+<li><a href="../tracks-conflicts-direct-edit/" class="docs-nav-link">T4. 複々線・三複線・番線変更・競合</a></li>
+<li><a href="../speed-input-box-multiwindow/" class="docs-nav-link">T5. 時短入力・箱ダイヤ並替・別窓</a></li>
+<li><a href="../editions-addons-faq/" class="docs-nav-link">T6. 機能対応表・アドオン・逆引きFAQ</a></li>
+              </ul>
               
           <p class="docs-mobile-toc-subhead">このページの目次</p>
           <ul class="docs-toc-list">
@@ -234,10 +254,10 @@
           </details>
 
           <article class="docs-article">
-            <aside class="docs-callout docs-callout--tip"><span class="docs-callout-label">エディション別の画面構成と導入の違い</span><p><strong>無料 Web 版</strong>はブラウザ（PWA 対応）で起動し、7 タブのうち「ダイヤグラム / 時刻表 / 運用表 / 箱ダイヤ / 番線在線表 / 路線設定」を利用できます。<strong>Plus（¥1,280）</strong>では駅掲示時刻表（縦型ポスター）用の <code>駅時刻表</code> タブと完全オフライン安全保存が加わり、<strong>Pro（¥2,980）</strong>では業務用駅運転時刻表・ダークモード・20 世代自動バックアップ・編成両数管理が、<strong>Ultra（¥4,980）</strong>ではさらに <code>乗務・スタフ</code> / <code>運行シミュ</code> / <code>運転曲線</code> を含む全 10 タブが有効になります。</p></aside><h2 id="1-1-exdia-ultra-の概要と-windows-デスクトップ導入手順">1.1 ExDia Ultra の概要と Windows デスクトップ導入手順</h2>
+            <aside class="docs-callout docs-callout--tip"><span class="docs-callout-label">エディション別の画面構成と導入の違い</span><p><strong>無料 Web 版</strong>はブラウザ（PWA 対応）で起動し、「ダイヤグラム / 時刻表 / 運用表 / 箱ダイヤ / 番線在線表 / 路線設定」に加えて <code>駅時刻表</code> タブの先頭 2 駅サンプルプレビューや別窓展開を利用できます。<strong>Plus（¥1,280）</strong>では駅掲示時刻表（縦型ポスター）の全駅出力・三複線（6線区間）・印刷縦分割拡張・専用拡張アドオン（<code>.exdlc</code>）読み込み・完全オフライン安全保存が加わり、<strong>Pro（¥2,980）</strong>では業務用駅運転時刻表・ダークモード・20 世代自動バックアップ・編成両数管理（入出区表への割当編成併記）が、<strong>Ultra（¥4,980）</strong>ではさらに <code>乗務・スタフ</code> / <code>運行シミュ</code>（盤面手書き配線エディタ含む） / <code>運転曲線</code> を含む全 10 タブが有効になります。</p></aside><h2 id="1-1-exdia-ultra-の概要と-windows-デスクトップ導入手順">1.1 ExDia Ultra の概要と Windows デスクトップ導入手順 <a class="docs-heading-anchor" href="#1-1-exdia-ultra-の概要と-windows-デスクトップ導入手順" aria-label="この見出しへのリンク">#</a></h2>
 <p><strong>ExDia Ultra（エクスダイヤ ウルトラ）</strong> は、鉄道の運行図表（ダイヤグラム）・時刻表・車両運用表（箱ダイヤ）・番線在線表・車両編成＆両数収支管理・駅掲示時刻表（縦型ポスター）に加え、乗務員仕業＆運転士スタフ、遅延波及運行シミュレーション＆TID 運行表示盤、物理運転曲線（ランカーブ）までを 1 つの環境で統合運用できる Windows 用ダイヤ作成ソフトウェアです。</p>
 <p>作成したプロジェクトファイル（<code>.exdia</code> / <code>.exdia.json</code>）は、他の ExDia エディションとも完全互換でデータを損なわず開くことができます。</p>
-<h3 id="インストール・初回起動・アップデート手順">インストール・初回起動・アップデート手順</h3>
+<h3 id="インストール・初回起動・アップデート手順">インストール・初回起動・アップデート手順 <a class="docs-heading-anchor" href="#インストール・初回起動・アップデート手順" aria-label="この見出しへのリンク">#</a></h3>
 <h4 id="1-ダウンロードと展開-インストール">1. ダウンロードと展開（インストール）</h4>
 <ol><li>配布されている ZIP アーカイブ（<code>ExDia-Ultra-win-x64.zip</code>）を任意のフォルダへ保存します。</li><li>ZIP ファイルを右クリックして <strong>「すべて展開...」</strong> を選び、書き込み権限のあるフォルダ（例：<code>C:\Apps\ExDia Ultra</code> や <code>ドキュメント\ExDia</code>）へ展開します。<aside class="docs-callout docs-callout--note"><span class="docs-callout-label">補足</span><p>ZIP フォルダを覗いたまま起動せず、必ず <strong>すべてのファイルを展開してから</strong> 起動してください。</p></aside></li></ol>
 <h4 id="2-初回起動時の-windows-smartscreen-の対処">2. 初回起動時の Windows SmartScreen の対処</h4>
@@ -245,34 +265,34 @@
 <ol><li>画面内の <strong>「詳細情報」</strong> リンクをクリックします。</li><li>右下に現れる <strong>「実行」</strong> ボタンをクリックします。</li></ol>
 <h4 id="3-アップデート-差し替え更新-の方法">3. アップデート（差し替え更新）の方法</h4>
 <p>新しいバージョンの ZIP を展開し、既存のフォルダ内へファイルを上書き（または新しいフォルダへ展開して差し替え）するだけで更新できます。プロジェクトファイルや <code>_exdia_backup/</code> フォルダは保存先にそのまま残ります（フォルダを移動した場合は、起動後に「Windows <code>.exdia</code> ファイル関連付け」を再度実行してください）。</p>
-<h3 id="windows-デスクトップ版の特徴">Windows デスクトップ版の特徴</h3>
-<ul><li><strong>完全オフライン動作</strong>：外部へのアクセス解析や通信を一切行わず、ローカル PC 上で完結して動作します。</li><li><strong>安全な上書き保存と終了ガード</strong>：一時ファイルへ安全に書き出してから元ファイルを置き換える仕組みにより、保存途中のトラブルでも既存ファイルが壊れにくくなっています。未保存の変更がある状態でウィンドウを閉じようとしたり、別のファイルを開こうとした場合は保存確認ダイアログが表示されます。</li><li><strong>最近使ったファイル（最大 10 件）</strong>：<code>ファイル ▾ → 最近使ったファイル</code> から直近に開いたプロジェクトをワンクリックで開き直せます。</li><li><strong>Windows <code>.exdia</code> ファイル関連付け</strong>：<code>ファイル ▾ → .exdia をこのアプリに関連付ける（Windows）</code> を実行すると、Windows のユーザー領域に関連付けが登録されます（管理者権限不要）。登録後は <code>.exdia</code> ファイルをダブルクリックするだけで ExDia Ultra が起動します。解除も同じメニューから行えます。</li></ul>
-<h3 id="初回起動と収録サンプル">初回起動と収録サンプル</h3>
+<h3 id="windows-デスクトップ版の特徴">Windows デスクトップ版の特徴 <a class="docs-heading-anchor" href="#windows-デスクトップ版の特徴" aria-label="この見出しへのリンク">#</a></h3>
+<ul><li><strong>完全オフライン動作</strong>：外部へのアクセス解析や通信を一切行わず、ローカル PC 上で完結して動作します。</li><li><strong>安全な上書き保存と終了ガード</strong>：一時ファイルへ安全に書き出してから元ファイルを置き換える仕組みにより、保存途中のトラブルでも既存ファイルが壊れにくくなっています。未保存の変更がある状態でウィンドウを閉じようとしたり、別のファイルを開こうとした場合は保存確認ダイアログが表示されます。</li><li><strong>最近使ったファイル（最大 10 件）</strong>：<code>ファイル ▾ → 最近使ったファイル</code> から直近に開いたプロジェクトをワンクリックで開き直せます。</li><li><strong>Windows <code>.exdia</code> ファイル関連付け</strong>：<code>ファイル ▾ → .exdia をこのアプリに関連付ける（Windows）</code> を実行すると、Windows のユーザー領域に関連付けが登録されます（管理者権限不要）。登録後は <code>.exdia</code> ファイルをダブルクリックするだけで ExDia Ultra が起動します。解除も同じメニューから行えます。</li><li><strong>専用拡張アドオン（<code>.exdlc</code>）の読み込み</strong>：<code>ファイル ▾ → アドオン（拡張機能）管理…</code> から専用拡張アドオン（<code>.exdlc</code>）を読み込んでオプション機能を追加できます（一度読み込むと次回起動時や本体 ZIP 更新後も自動で有効になります）。</li><li><strong>三複線（6 線区間）対応</strong>：路線設定および駅一括編集で方向別・線路別の三複線（6 線区間・第 1〜第 3 走行系統）を設定でき、TID 運行表示盤での 6 本線配線・走行にも対応します。</li></ul>
+<h3 id="初回起動と収録サンプル">初回起動と収録サンプル <a class="docs-heading-anchor" href="#初回起動と収録サンプル" aria-label="この見出しへのリンク">#</a></h3>
 <p>アプリを起動すると、すぐに路線制作を始められる <strong>「空のプロジェクト（新規路線・2 駅構成）」</strong> で開始します。動作確認や機能の試用を行いたい場合は、配布フォルダ内の <strong><code>samples/</code> フォルダに同梱されている <code>.exdia</code> サンプルファイル</strong>、またはヘッダーの <strong><code>ファイル ▾</code></strong> メニューから以下のサンプル路線をいつでも開けます。</p>
 <ul><li><strong>新規作成</strong>：2 駅構成・列車種別（普通・快速・特急・回送）・1 ダイヤ（基本ダイヤ）の空路線を作成します。</li><li><strong>サンプル1：桜川電鉄 本線</strong>（<code>samples/サンプル1_桜川電鉄_本線.exdia</code>）：複線・単線混在、3 ダイヤ（平日・土休日・60 分パターン）、3 両併結・増解結、待避クランク、構内入換、交差支障ルールまで網羅した本格サンプルです。</li><li><strong>サンプル2：緑川鉄道 シャトル</strong>（<code>samples/サンプル2_緑川鉄道_シャトル.exdia</code>）：単線・折返し運用を手軽に試せるコンパクトなサンプルです。</li><li><strong>サンプル3：北方光急行</strong>（<code>ファイル ▾ → サンプル3: 北方光急行</code>）：立体 2 層駅・複々線/3 線・支線番線直結に加え、<strong>駅奥引き上げ線＋隣接 2 駅間両側スルー独立車両基地</strong> 構成を備えた Ultra 向け複雑配線デモデータです。</li></ul>
 <hr>
-<h3 id="ヘッダー構成">ヘッダー構成</h3>
-<ul><li><strong>ヘッダー左</strong>：ロゴ・バージョン表記、路線名ボタン＆ <strong><code>＋ 路線 ▾</code></strong>（複数路線ワークブック操作）、アクティブダイヤ選択、運行日プレビュー（<code>今日</code> ボタン・日付指定時の <code>運休: 破線</code> / <code>運休: 非表示</code> 切替）。※特定日プレビュー中の編集も元のダイヤ（正本）へ反映されます。</li><li><strong>ヘッダー中央（10 つのメイン画面タブ）</strong>：<ol><li><code>ダイヤグラム</code>（上段：運行図表＋遅延予測スジ重畳、下段：基地在線表／車両運用表）</li><li><code>時刻表</code>（上下方向別マトリクス・右インスペクタ・左列車フォルダパネル）</li><li><code>運用表</code>（解決済み運用数バッジ付・運用一覧表／時系列表・所定両数・編成管理）</li><li><code>箱ダイヤ</code>（鉄道車両運用図表の作成・レイアウト調整・出力）</li><li><code>番線在線表</code>（上段ミニダイヤ＋下段構内番線別の在線チャート・入出庫両数収支）</li><li><code>駅時刻表</code>（<strong>掲示用（駅ポスター）</strong> ＆ <strong>業務用（駅運転時刻表）</strong> の 2 モード切替）</li><li><code>路線設定</code>（路線設定／駅・番線／列車種別／ダイヤ管理／基地・留置線）</li><li><code>乗務・スタフ</code>（乗務員仕業の自動生成・制約検証・運転士スタフ様式カスタマイズ）</li><li><code>運行シミュ</code>（遅延/抑止波及・TID 運行表示盤・構内配線カスタム・予測ダイヤ）</li><li><code>運転曲線</code>（物理ランカーブ試算・技術帳票印刷プレビュー・ダイヤ時刻／基準運転時分反映）</li></ol></li><li><strong>ヘッダー右</strong>：元に戻す／やり直す（最大 80 段階）、<strong>ダークモード／ライトモード切替ボタン</strong>、<code>ファイル ▾</code> メニュー、<code>⌘ コマンド</code>（コマンドパレット：片方向表示切替・自動付番・テーマ切替も実行可）、<code>？ ヘルプ</code>、<code>お問い合わせ</code>、公式 Discord 案内。</li></ul>
-<h3 id="ダークモード-外観テーマ-と表示の自動補正">ダークモード（外観テーマ）と表示の自動補正</h3>
+<h3 id="ヘッダー構成">ヘッダー構成 <a class="docs-heading-anchor" href="#ヘッダー構成" aria-label="この見出しへのリンク">#</a></h3>
+<ul><li><strong>ヘッダー左</strong>：ロゴ・バージョン表記、路線名ボタン＆ <strong><code>＋ 路線 ▾</code></strong>（複数路線ワークブック操作）、アクティブダイヤ選択、運行日プレビュー（<code>今日</code> ボタン・日付指定時の <code>運休: 破線</code> / <code>運休: 非表示</code> 切替）。※特定日プレビュー中の編集も元のダイヤ（正本）へ反映されます。</li><li><strong>ヘッダー中央（10 つのメイン画面タブ）</strong>：<ol><li><code>ダイヤグラム</code>（上段：運行図表＋遅延予測スジ重畳、下段：基地在線表／車両運用表）</li><li><code>時刻表</code>（上下方向別マトリクス・右インスペクタ・左列車フォルダパネル）</li><li><code>運用表</code>（解決済み運用数バッジ付・運用一覧表／時系列表・所定両数・編成管理）</li><li><code>箱ダイヤ</code>（鉄道車両運用図表の作成・レイアウト調整・出力）</li><li><code>番線在線表</code>（上段ミニダイヤ＋下段構内番線別の在線チャート・入出庫両数収支）</li><li><code>駅時刻表</code>（<strong>掲示用（駅ポスター）</strong> ＆ <strong>業務用（駅運転時刻表）</strong> の 2 モード切替）</li><li><code>路線設定</code>（路線設定／駅・番線／列車種別／ダイヤ管理／基地・留置線）</li><li><code>乗務・スタフ</code>（乗務員仕業の自動生成・制約検証・運転士スタフ様式カスタマイズ）</li><li><code>運行シミュ</code>（遅延/抑止波及・TID 運行表示盤・構内配線カスタム・予測ダイヤ）</li><li><code>運転曲線</code>（物理ランカーブ試算・技術帳票印刷プレビュー・ダイヤ時刻／基準運転時分反映）</li></ol></li><li><strong>ヘッダー右</strong>：元に戻す／やり直す（最大 80 段階）、<strong>ダークモード／ライトモード切替ボタン</strong>、<code>ファイル ▾</code> メニュー、<code>⌘ コマンド</code>（コマンドパレット：片方向表示切替・自動付番・テーマ切替も実行可）、<code>？ ヘルプ</code>、<code>お問い合わせ</code>（Discord をご利用でない方も Web お問い合わせフォーム <code>https://sekitan.net/contact/</code> から機能要望〈原則返信なし〉や不具合報告を送付可）、利用規約（<code>https://sekitan.net/terms/</code>）、公式 Discord 案内。</li><li><strong>マルチウィンドウ展開（別窓展開・タブ引き剥がし）</strong>：利用可能なタブを別ウィンドウへ展開でき、親ウィンドウとのリアルタイム同期により、どのウィンドウからでも元に戻す／やり直す（<code>Ctrl+Z</code> / <code>Ctrl+Y</code>）や列車選択連動が一貫して動作します（親追従／個別表示・選択連動／単独選択を切替可、親ウィンドウ終了時は読み取り専用へ自動保護）。</li></ul>
+<h3 id="ダークモード-外観テーマ-と表示の自動補正">ダークモード（外観テーマ）と表示の自動補正 <a class="docs-heading-anchor" href="#ダークモード-外観テーマ-と表示の自動補正" aria-label="この見出しへのリンク">#</a></h3>
 <p>ExDia Ultra では、チャコール／スレート系の落ち着いた <strong>ダークモード</strong> を利用できます。</p>
 <ul><li><strong>切替方法</strong>：ヘッダー右上のテーマ切替ボタン、<code>路線設定</code> の「表示・フォント・列幅カスタマイズ」カード内「外観テーマ（<code>ライト</code> / <code>ダーク</code> / <code>OS設定に追従</code>）」、またはコマンドパレット（<code>Ctrl + Shift + P</code>）からいつでも切り替えられます。</li><li><strong>暗色種別カラーの自動視認性補正</strong>：普通列車などに設定された黒・暗色系の種別色（<code>#000000</code> 等）は、元のプロジェクトデータを書き換えずに、ダーク画面上の描画時のみ自動で高コントラストな明色へ補正されます。</li><li><strong>印刷・エクスポート時の白紙保護</strong>：ダークモード使用中でも、印刷プレビュー内の用紙シートおよびすべての出力（PDF / SVG / PNG）は常に <strong>「白紙背景＋元の種別色」</strong> で出力されます。</li></ul>
 <hr>
-<h3 id="ドラッグ-ドロップと起動時オープン・操作の安全性">ドラッグ＆ドロップと起動時オープン・操作の安全性</h3>
+<h3 id="ドラッグ-ドロップと起動時オープン・操作の安全性">ドラッグ＆ドロップと起動時オープン・操作の安全性 <a class="docs-heading-anchor" href="#ドラッグ-ドロップと起動時オープン・操作の安全性" aria-label="この見出しへのリンク">#</a></h3>
 <ul><li><strong>ドラッグ＆ドロップと起動時オープン</strong>：ウィンドウ全体へのファイルドロップに対応しています（拡張子にかかわらず自動判別して読み込み、上書き保存先・最近使ったファイルへ自動登録されます）。また、<code>.exdia</code> ファイルをダブルクリックして直接開いた場合もそのままプロジェクトを読み込みます。</li><li><strong>モーダル誤クローズ防止</strong>：各種編集モーダル内側でテキストをドラッグ選択している最中にカーソルが背景へはみ出して離れても誤って閉じません。</li><li><strong>タブ・ダイヤ・ファイル切替時の未確定入力保護</strong>：セルや入力欄を編集中にタブ・ダイヤ・ファイルを切り替えても未確定の入力が自動的に確定され、仮想スクロール位置も新データ長に合わせて適切に補正されます。</li></ul>
 <hr>
-<h2 id="3-4-路線設定-5-タブ-と-2-階層カレンダー設定">3.4 路線設定（5 タブ）と 2 階層カレンダー設定</h2>
+<h2 id="3-4-路線設定-5-タブ-と-2-階層カレンダー設定">3.4 路線設定（5 タブ）と 2 階層カレンダー設定 <a class="docs-heading-anchor" href="#3-4-路線設定-5-タブ-と-2-階層カレンダー設定" aria-label="この見出しへのリンク">#</a></h2>
 <p>駅・番線・列車種別はドラッグ＆ドロップで並び替えでき、変更時は全ダイヤの全列車データが自動同期されます（最小 2 駅・1 種別・1 ダイヤが必要）。</p>
-<ol><li><strong><code>路線設定</code> タブ</strong>：<ul><li>路線名、上下方面別名、ダイヤグラム起点時刻（<code>0:00〜23:59</code>）、既定駅間幅（15〜3600 秒）、基準運転時分取得元ダイヤ（<code>運転曲線</code> タブの「基準運転時分へ反映」で各駅へ物理計算値を一括登録可能）、運用機能モード・運用番号表示段数（1〜5 段）・続行時隔上下限・折返し反転・起点時刻跨ぎ許可、路線メモ（Markdown 表示・ファイル読込）。</li><li><strong>表示・フォント・列幅カスタマイズ</strong>：<ul><li><strong>外観テーマ（表示配色）</strong>：<code>ライト</code> / <code>ダーク</code> / <code>OS設定に追従</code> を切替可能（ダークモード時は暗色種別カラーの視認性を画面上のみ自動補正し、印刷・PDF・画像書き出しは常に白紙出力を維持します）。</li><li><strong>共通フォントファミリー</strong>：8 プリセット＋任意フォント名指定（<code>.oud2</code> の <code>Facename</code> / <code>PointTextHeight</code> と双方向同期）。</li><li><strong>文字数基準の列幅・各部フォントサイズ</strong>：駅名欄の幅（全角 <code>2〜20</code> 文字）、時刻表の列車列幅（半角 <code>4〜16</code> 文字）、各部フォントサイズ（<code>9〜22px</code>、<code>0.5px</code> 刻み：時刻表セル／時刻表駅名欄／ダイヤ駅名軸／ダイヤ時間軸／ダイヤ列車ラベル／運用表・業務時刻表）を個別に設定でき、仮想スクロール・固定列・印刷 SVG まで 1px 単位で追従します。</li><li><strong>時刻表示オプション</strong>：時刻コロン表示（<code>8:30</code> ⇄ <code>830</code>）、深夜 24 時以降 <code>0:xx</code> 折返し表示、<code>標準設定に戻す</code>。</li></ul></li></ul></li><li><strong><code>駅・番線</code> タブ</strong>：<ul><li>上部一括設定バー（<code>すべて単線</code> / <code>すべて複線</code> / <code>すべて複々線</code>）。</li><li>駅名・各種略称・駅時刻形式 6 種・駅規模（一般/主要）・営業キロ（前駅からの駅間距離 <strong>Δkm</strong> および分岐/別線境界を自動表示）・上下主本線。</li><li><strong>分岐基幹駅 / 環状線起点駅</strong>（分岐が環状より優先、デルタ反転駅設定）：別行の同一駅をトポロジ統合します。</li><li><strong>次駅までの駅間線路 5 種</strong>：<code>単線</code> / <code>複線</code> / <code>複々線</code> / <code>片方向複々線・3線（下り2・上り1）</code> / <code>片方向複々線・3線（下り1・上り2）</code>、列車交換可能駅（複線隣接時は自動可能）、ダイヤグラム番線展開・時刻表番線表示。</li><li><strong>構内番線一覧 ＆ 構内配線・渡り線エディタ</strong>：配線プリセット・渡り線スロット・車止め・<strong>駅奥引き上げ線（外側ポケット線）</strong>・電留線・検修庫を設定でき、留置系線路は全ダイヤの基地在線へ自動同期されます（<code>運行シミュ</code> の駅名クリックからも直接起動可能）。</li><li><strong>路線外発着駅（直通先・他線駅マスタ）</strong>：直通運転先の路線外駅（駅名・時刻表略称・ダイヤ略称）を駅ごとに複数登録・並替・削除でき、下り/上りごとの時刻表枠表示および路線設定側でのダイヤグラム延長破線表示ポリシーを設定できます（<code>.oud</code> / <code>.oud2</code> の <code>OuterTerminal.</code> と双方向互換）。</li><li><strong>会社・乗務員区 境界設定</strong>：この駅を境界駅として有効化し、起点方・終点方の所属乗務員区ラベルや通過列車の交代ポリシーを設定できます（設定済み駅には <code>乗務境界</code> バッジを表示）。</li><li><strong>交差支障チェックルール</strong>：先行・後続動作、番線、禁止時隔範囲を指定して駅別の進路競合を検査します。</li></ul></li><li><strong><code>列車種別</code> タブ</strong>：種別名・略称・色・線種・太線・停車マーク・親種別。2 路線以上のワークブック時は上部の <strong><code>他路線から種別をコピー...</code></strong> から他路線タブの種別を取り込めます（<code>追加・同名更新</code>／<code>コピー元と同一に置換</code>・<code>Ctrl + Z</code> で取り消し可）。</li><li><strong><code>ダイヤ管理</code> タブ</strong>：ダイヤの追加・複製・名前変更・並び替え・削除、パターン周期（1 分〜6 時間）、および <strong>第 1 階層カレンダー（適用日設定）</strong>（日本の祝日自動判定、平日/土休日/毎日/特定日専用プリセット、期間・優先度・最優先特定日・除外日）。</li><li><strong><code>基地・留置線</code> タブ</strong>：<strong>独立車両基地設定（<code>DepotFacilityModal</code>：片側駅分岐／同一駅両端スルー／隣接 2 駅間両側スルーの 3 形態）</strong>、基地在線ペインのトラック管理、全ダイヤ一括適用、留置線候補自動生成、構内配線の留置線同期、手動留置・点検バーおよび孤立バーの整理。</li></ol>
-<h3 id="列車単位の運転日・臨時・区間運休ルール-第-2-階層カレンダー">列車単位の運転日・臨時・区間運休ルール（第 2 階層カレンダー）</h3>
-<p>時刻表の右インスペクタから列車ごとに <code>定期</code> / <code>臨時</code> / <code>曜日・祝日指定</code>、除外日、指定日、および特定日の <strong>区間運休</strong> を設定できます（優先順位：手動運休 → 除外日 → 区間運休 → 追加運転日 → 期間判定 → モード判定）。</p>
+<ol><li><strong><code>路線設定</code> タブ</strong>：<ul><li>路線名、上下方面別名、ダイヤグラム起点時刻（<code>0:00〜23:59</code>）、既定駅間幅（15〜3600 秒）、基準運転時分取得元ダイヤ（<code>運転曲線</code> タブの「基準運転時分へ反映」で各駅へ物理計算値を一括登録可能）、運用機能モード・運用番号表示段数（1〜5 段）・続行時隔上下限・折返し反転・起点時刻跨ぎ許可、路線メモ（Markdown 表示・ファイル読込）。</li><li><strong>表示・フォント・列幅カスタマイズ</strong>：<ul><li><strong>外観テーマ（表示配色）</strong>：<code>ライト</code> / <code>ダーク</code> / <code>OS設定に追従</code> を切替可能（ダークモード時は暗色種別カラーの視認性を画面上のみ自動補正し、印刷・PDF・画像書き出しは常に白紙出力を維持します）。</li><li><strong>共通フォントファミリー</strong>：8 プリセット＋任意フォント名指定（<code>.oud2</code> の <code>Facename</code> / <code>PointTextHeight</code> と双方向同期）。</li><li><strong>文字数基準の列幅・各部フォントサイズ</strong>：駅名欄の幅（全角 <code>2〜20</code> 文字）、時刻表の列車列幅（半角 <code>4〜16</code> 文字）、各部フォントサイズ（<code>9〜22px</code>、<code>0.5px</code> 刻み：時刻表セル／時刻表駅名欄／ダイヤ駅名軸／ダイヤ時間軸／ダイヤ列車ラベル／運用表・業務時刻表）を個別に設定でき、仮想スクロール・固定列・印刷 SVG まで 1px 単位で追従します。</li><li><strong>時刻表示オプション</strong>：時刻コロン表示（<code>8:30</code> ⇄ <code>830</code>）、深夜 24 時以降 <code>0:xx</code> 折返し表示、<code>標準設定に戻す</code>。</li></ul></li></ul></li><li><strong><code>駅・番線</code> タブ</strong>：<ul><li><strong>駅一括編集（表形式 ＆ CSV/TSVコピペ取込）</strong>：上部の <strong><code>駅を一括編集…</code></strong> ボタンから、全駅の駅名・駅ナンバリング・略称・キロ程・線路本数・上下主本線・駅個別秒ヒゲ表示（継承／表示／非表示）を表形式でまとめて編集でき、上下方向・起点終点ガイドを確認しながら Excel / CSV / TSV コピペ取込が可能です。</li><li><strong>基準運転時分（種別別・既存列車抽出）</strong>：<code>列車種別</code> タブや基準運転時分設定から種別ごとの駅間運転時分を管理・既存列車から自動抽出し、新規列車作成や時刻補完に即座に反映できます。</li><li>駅名・<strong>駅ナンバリング</strong>・各種略称・駅時刻形式 7 種・駅規模（一般/主要）・営業キロ（前駅からの駅間距離 <strong>Δkm</strong> および分岐/別線境界を自動表示）・上下主本線。</li><li><strong>分岐基幹駅 / 環状線起点駅</strong>（分岐が環状より優先、デルタ反転駅設定）：別行の同一駅をトポロジ統合します。</li><li><strong>次駅までの駅間線路 7 種</strong>：<code>単線</code> / <code>複線</code> / <code>複々線</code> / <code>方向別三複線</code>（6 線） / <code>線路別三複線</code>（6 線） / <code>片方向複々線・3線（下り2・上り1）</code> / <code>片方向複々線・3線（下り1・上り2）</code>、列車交換可能駅（複線隣接時は自動可能）、ダイヤグラム番線展開・時刻表番線表示。種別・列車・区間ごとの第 1〜第 3 走行系統指定にも対応します。</li><li><strong>構内番線一覧 ＆ 構内配線・渡り線エディタ</strong>：配線プリセット・渡り線スロット・車止め・<strong>駅奥引き上げ線（外側ポケット線）</strong>・電留線・検修庫を設定でき、留置系線路は全ダイヤの基地在線へ自動同期されます（<code>運行シミュ</code> の駅名クリックからも直接起動可能）。</li><li><strong>路線外発着駅（直通先・他線駅マスタ）</strong>：直通運転先の路線外駅（駅名・時刻表略称・ダイヤ略称）を駅ごとに複数登録・並替・削除でき、下り/上りごとの時刻表枠表示および路線設定側でのダイヤグラム延長破線表示ポリシーを設定できます（<code>.oud</code> / <code>.oud2</code> の <code>OuterTerminal.</code> と双方向互換）。</li><li><strong>会社・乗務員区 境界設定</strong>：この駅を境界駅として有効化し、起点方・終点方の所属乗務員区ラベルや通過列車の交代ポリシーを設定できます（設定済み駅には <code>乗務境界</code> バッジを表示）。</li><li><strong>交差支障チェックルール</strong>：先行・後続動作、番線、禁止時隔範囲を指定して駅別の進路競合を検査します。</li></ul></li><li><strong><code>列車種別</code> タブ</strong>：種別名・略称・色・線種・太線・停車マーク・親種別。2 路線以上のワークブック時は上部の <strong><code>他路線から種別をコピー...</code></strong> から他路線タブの種別を取り込めます（<code>追加・同名更新</code>／<code>コピー元と同一に置換</code>・<code>Ctrl + Z</code> で取り消し可）。</li><li><strong><code>ダイヤ管理</code> タブ</strong>：ダイヤの追加・複製・名前変更・並び替え・削除、パターン周期（1 分〜6 時間）、および <strong>第 1 階層カレンダー（適用日設定）</strong>（日本の祝日自動判定、平日/土休日/毎日/特定日専用プリセット、期間・優先度・最優先特定日・除外日）。</li><li><strong><code>基地・留置線</code> タブ</strong>：<strong>独立車両基地設定（<code>DepotFacilityModal</code>：片側駅分岐／同一駅両端スルー／隣接 2 駅間両側スルーの 3 形態）</strong>、基地在線ペインのトラック管理、全ダイヤ一括適用、留置線候補自動生成、構内配線の留置線同期、手動留置・点検バーおよび孤立バーの整理。</li></ol>
+<h3 id="列車単位の運転日・臨時・区間運休ルール-第-2-階層カレンダー">列車単位の運転日・臨時・区間運休ルール（第 2 階層カレンダー） <a class="docs-heading-anchor" href="#列車単位の運転日・臨時・区間運休ルール-第-2-階層カレンダー" aria-label="この見出しへのリンク">#</a></h3>
+<p>時刻表の右インスペクタから列車ごとに <code>定期</code> / <code>臨時</code> / <code>曜日・祝日指定</code>、除外日、指定日、および特定日の <strong>区間運休</strong> を設定できます（カレンダーから <strong>複数の特定日をまとめて選択</strong> でき、時刻表で複数列車を選択した状態から <strong>運行日ルールを一括適用</strong> することも可能です。優先順位：手動運休 → 除外日 → 区間運休 → 追加運転日 → 期間判定 → モード判定）。</p>
             <nav class="docs-pager" aria-label="前後の章"><a href="../" class="docs-pager-link"><span class="docs-pager-dir">← 目次へ戻る</span><span class="docs-pager-title">公式マニュアル総合目次</span></a><a href="../diagram-timetable/" class="docs-pager-link docs-pager-link--next"><span class="docs-pager-dir">次の章へ →</span><span class="docs-pager-title">02. スジ引き・時刻表入力・ショートカット一覧</span></a></nav>
           </article>
 
           <div class="docs-support-box">
             <div class="docs-support-text">
-              <h2 class="docs-support-title">操作手順を画面例・用途別ガイドで確認する</h2>
+              <h2 class="docs-support-title">操作手順を画面例・用途別ガイド・お問い合わせで確認する</h2>
               <p class="docs-support-desc">
-                「箱ダイヤの作成」「OuDia 移行」「駅掲示時刻表（Plus〜）」「運転士スタフ」「物理運転曲線」は用途別ガイドでも手順を解説しています。質問がある場合は <a href="https://discord.gg/2MWfFE3Z2" target="_blank" rel="noopener noreferrer">公式 Discord</a> または <a href="../../#ai-manual">公式 AI マニュアル</a> もご活用ください。
+                「箱ダイヤの作成」「OuDia 移行」「駅掲示時刻表（Plus〜）」「運転士スタフ」「物理運転曲線」は用途別ガイドでも手順を解説しています。質問がある場合は <a href="https://discord.gg/2MWfFE3Z2" target="_blank" rel="noopener noreferrer">公式 Discord</a> または <a href="../../#ai-manual">公式 AI マニュアル</a> もご活用ください。なお、<strong>Discordをご利用でない方も、<a href="../../../contact/">Webのお問い合わせフォーム</a>から機能要望（原則返信なし）や不具合報告をお送りいただけます。</strong>
               </p>
             </div>
             <div class="docs-support-actions">
@@ -296,12 +316,14 @@
         <a href="https://exdia.sekitan.net/?from=docs_footer" data-ga-placement="docs_footer" target="_blank" rel="noopener noreferrer">無料Web版</a>
         <a href="https://sekitan66325.booth.pm/items/9206447" data-booth-url="default" data-ga-placement="docs_footer" target="_blank" rel="noopener noreferrer">BOOTH</a>
         <a href="https://discord.gg/2MWfFE3Z2" target="_blank" rel="noopener noreferrer">Discord</a>
+        <a href="../../../terms/">利用規約・免責事項</a>
+        <a href="../../../contact/">お問い合わせ</a>
       </nav>
       <p class="footer-copy">© 2026 せきたん / sekitan.net</p>
     </div>
   </footer>
 
-  <script src="../../docs.js?v=20261203c" defer></script>
+  <script src="../../docs.js?v=20261205a" defer></script>
 </body>
 
 </html>

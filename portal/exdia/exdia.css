@@ -1750,6 +1750,32 @@ html:not(.js-enhanced) .viewer-tab[aria-selected="true"] {
   color: var(--ultra-ink-muted);
 }
 
+.edition-license-note {
+  margin-top: 22px;
+  padding: 16px 20px;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  font-size: 0.84rem;
+  line-height: 1.72;
+  color: var(--ink-secondary);
+}
+
+.edition-license-note p {
+  margin: 0;
+}
+
+.edition-license-note p + p {
+  margin-top: 6px;
+}
+
+.edition-license-note a {
+  color: var(--brand-pro);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 /* ==========================================================================
    5. Custom Patch & Consultation Area (#custom)
    ========================================================================== */
@@ -2838,15 +2864,18 @@ html:not(.js-enhanced) .compare-toggle-btn[aria-pressed="true"] {
 
 .update-changes {
   list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  row-gap: 10px;
+  column-gap: 16px;
 }
 
 .update-change-row {
+  grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: 128px minmax(0, 1fr);
-  gap: 8px 14px;
+  grid-template-columns: minmax(180px, 220px) minmax(0, 1fr);
+  grid-template-columns: subgrid;
+  gap: 8px 16px;
   align-items: baseline;
   padding-top: 10px;
   border-top: 1px solid var(--border-hairline);
@@ -2861,12 +2890,15 @@ html:not(.js-enhanced) .compare-toggle-btn[aria-pressed="true"] {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
+  max-width: 100%;
   padding: 3px 10px;
-  border-radius: var(--radius-pill);
+  border-radius: 12px;
   font-size: 0.72rem;
   font-weight: 700;
   line-height: 1.35;
   white-space: nowrap;
+  text-align: center;
   border: 1px solid transparent;
   justify-self: start;
 }
@@ -3496,9 +3528,19 @@ html:not(.js-enhanced) .compare-toggle-btn[aria-pressed="true"] {
     padding: 14px 16px 18px;
   }
 
+  .update-changes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .update-change-row {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 5px;
+  }
+
+  .update-badge {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 
   .viewer-tabs {

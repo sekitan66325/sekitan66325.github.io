@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>エディション機能対応表・拡張アドオン（.exdlc）・困ったときは（逆引きFAQ） | ExDia 公式操作マニュアル</title>
+  <meta name="description" content="Web / Plus / Pro / Ultra の正確な機能対応表、専用拡張アドオン（.exdlc）の読み込み手順、多番線スクロール・.oud2着発切替・別窓保存・法人利用等の逆引きFAQをまとめています。">
+  <meta name="keywords" content="ExDia エディション比較, .exdlc 拡張アドオン, ExDia FAQ, 逆引き, 法人利用">
+  <link rel="canonical" href="https://sekitan.net/exdia/docs/editions-addons-faq/">
+
+  <meta property="og:title" content="エディション機能対応表・拡張アドオン（.exdlc）・困ったときは（逆引きFAQ） | ExDia 公式操作マニュアル">
+  <meta property="og:description" content="Web / Plus / Pro / Ultra の正確な機能対応表、専用拡張アドオン（.exdlc）の読み込み手順、多番線スクロール・.oud2着発切替・別窓保存・法人利用等の逆引きFAQをまとめています。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://sekitan.net/exdia/docs/editions-addons-faq/">
+  <meta property="og:image" content="https://sekitan.net/exdia/assets/screenshots/diagram-preview.png">
+  <meta property="og:site_name" content="sekitan.net">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@sekitan66325">
+  <meta name="theme-color" content="#FFFFFF">
+
+  <link rel="icon" href="../../assets/brand/icon-web.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../../moka-railway/assets/apple-touch-icon.png">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "sekitan.net",
+      "item": "https://sekitan.net/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "ExDia",
+      "item": "https://sekitan.net/exdia/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "公式マニュアル",
+      "item": "https://sekitan.net/exdia/docs/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "エディション機能対応表・拡張アドオン（.exdlc）・困ったときは（逆引きFAQ）",
+      "item": "https://sekitan.net/exdia/docs/editions-addons-faq/"
+    }
+  ]
+}
+  </script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "エディション機能対応表・拡張アドオン（.exdlc）・困ったときは（逆引きFAQ） | ExDia トピック別ガイド",
+  "description": "Web / Plus / Pro / Ultra の正確な機能対応表、専用拡張アドオン（.exdlc）の読み込み手順、多番線スクロール・.oud2着発切替・別窓保存・法人利用等の逆引きFAQをまとめています。",
+  "dateModified": "2026-12-05",
+  "author": {
+    "@type": "Person",
+    "name": "せきたん",
+    "url": "https://sekitan.net/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "sekitan.net"
+  },
+  "mainEntityOfPage": "https://sekitan.net/exdia/docs/editions-addons-faq/"
+}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Google tag (gtag.js) -->
+  <script>
+    (function () {
+      var gaId = 'G-0GM4B0FTW9';
+      var isProd = location.hostname === 'sekitan.net';
+      var isGaDebug = false;
+      try {
+        isGaDebug = new URLSearchParams(location.search).get('ga_debug') === '1';
+      } catch (_) {}
+      window.__exdiaGaDebug = isGaDebug;
+      if (!isProd && !isGaDebug) {
+        window['ga-disable-' + gaId] = true;
+        window.__exdiaGaDryRun = true;
+      } else {
+        window.__exdiaGaDryRun = false;
+      }
+    })();
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0GM4B0FTW9"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    if (!window.__exdiaGaDryRun) {
+      gtag('js', new Date());
+      if (location.hostname === 'sekitan.net') {
+        gtag('config', 'G-0GM4B0FTW9', { send_page_view: true });
+      } else {
+        gtag('config', 'G-0GM4B0FTW9', { debug_mode: true });
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="../../exdia.css?v=20261205a">
+  <link rel="stylesheet" href="../../docs.css?v=20261205a">
+</head>
+
+<body class="docs-page">
+  <div class="scroll-rail" aria-hidden="true">
+    <div class="scroll-rail-fill" id="scroll-rail-fill"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <div class="header-identity">
+        <a href="../../../" class="header-back">sekitan.net</a>
+        <span class="header-sep" aria-hidden="true">/</span>
+        <a href="../../" class="header-brand" aria-label="ExDia トップへ">
+          <img src="../../assets/brand/logo-web.svg" alt="ExDia" class="header-brand-logo" height="24">
+        </a>
+        <span class="docs-header-badge">公式マニュアル</span>
+      </div>
+
+      <nav class="header-nav" aria-label="マニュアルナビゲーション">
+        <a href="../../" class="header-nav-link">製品トップ</a>
+        <a href="../" class="header-nav-link is-active">公式マニュアル</a>
+        <a href="../../guides/" class="header-nav-link">活用ガイド</a>
+        <a href="../../#editions" class="header-nav-link">価格比較</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="https://exdia.sekitan.net/?from=docs_header" class="btn btn--sm btn--ghost-border" data-ga-placement="docs_header" target="_blank" rel="noopener noreferrer">Web版を開く</a>
+        <a href="https://sekitan66325.booth.pm/items/9206447" class="btn btn--sm btn--dark" data-booth-url="default" data-ga-placement="docs_header" target="_blank" rel="noopener noreferrer">BOOTHで見る</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="docs-hero">
+      <div class="container">
+        <nav class="docs-breadcrumb" aria-label="パンくずリスト">
+          <a href="../../../">sekitan.net</a>
+          <span class="docs-breadcrumb-sep" aria-hidden="true">/</span>
+          <a href="../../">ExDia</a>
+          <span class='docs-breadcrumb-sep' aria-hidden='true'>/</span><a href='../'>公式マニュアル</a>
+          <span class="docs-breadcrumb-sep" aria-hidden="true">/</span>
+          <span class="docs-breadcrumb-current">機能対応表・アドオン・逆引きFAQ</span>
+        </nav>
+
+        <div class="docs-hero-meta">
+          <span class="docs-chapter-tag">Topic T6</span>
+          <span class="docs-version-tag tabular">Desktop v27.3.0 / Web v1.6.0</span>
+          <span class="edition-pill edition-pill--pro">購入前確認・全エディション逆引き</span>
+        </div>
+
+        <h1 class="docs-title">エディション機能対応表・拡張アドオン（.exdlc）・困ったときは（逆引きFAQ）</h1>
+        <p class="docs-lead">実仕様と完全一致した 4 エディション（Web / Plus / Pro / Ultra）機能対応表、専用拡張アドオン（.exdlc）の読み込み手順、よくある疑問をすぐ解決できる逆引き FAQ を収録しています。</p>
+      </div>
+    </section>
+
+    <section class="docs-layout-section">
+      <div class="container docs-shell">
+        <aside class="docs-sidebar" aria-label="マニュアル目次">
+          <div class="docs-sidebar-group">
+            <p class="docs-sidebar-heading">操作マニュアル一覧</p>
+            <ul class="docs-nav-list">
+              <li><a href="../" class="docs-nav-link">総合目次・クイックスタート</a></li>
+<li><a href="../getting-started/" class="docs-nav-link">01. 基本構成・導入・路線設定</a></li>
+<li><a href="../diagram-timetable/" class="docs-nav-link">02. ダイヤグラム・時刻表編集</a></li>
+<li><a href="../operations-box/" class="docs-nav-link">03. 車両運用・箱ダイヤ・番線在線</a></li>
+<li><a href="../yard-tid-runcurve/" class="docs-nav-link">04. 構内配線・TID・物理運転曲線</a></li>
+<li><a href="../staff-export/" class="docs-nav-link">05. 駅時刻表・乗務スタフ・印刷出力</a></li>
+<li><a href="../workbook-files/" class="docs-nav-link">06. 複数路線ワークブック・ファイル入出力・FAQ</a></li>
+            </ul>
+          </div>
+          <div class="docs-sidebar-group">
+            <p class="docs-sidebar-heading">トピック別クイック解説</p>
+            <ul class="docs-nav-list">
+              <li><a href="../csv-oudia/" class="docs-nav-link">T1. CSV/TSV入出力・OuDia読込</a></li>
+<li><a href="../track-canvas-tid/" class="docs-nav-link">T2. 手書き配線キャンバス・TID</a></li>
+<li><a href="../through-outer-depot/" class="docs-nav-link">T3. 他路線直通・路線外発着・入出区表</a></li>
+<li><a href="../tracks-conflicts-direct-edit/" class="docs-nav-link">T4. 複々線・三複線・番線変更・競合</a></li>
+<li><a href="../speed-input-box-multiwindow/" class="docs-nav-link">T5. 時短入力・箱ダイヤ並替・別窓</a></li>
+<li><a href="../editions-addons-faq/" class="docs-nav-link is-current">T6. 機能対応表・アドオン・逆引きFAQ</a></li>
+            </ul>
+          </div>
+          
+        <div class="docs-sidebar-group">
+          <p class="docs-sidebar-heading">このページの目次</p>
+          <ul class="docs-toc-list">
+            <li><a href="#edition-matrix" class="docs-toc-link">1. 全 4 エディション機能対応表（実仕様準拠）</a></li>
+<li><a href="#addons" class="docs-toc-link">2. 専用拡張アドオン（.exdlc）の読み込み手順</a></li>
+<li><a href="#faq-reverse" class="docs-toc-link">3. 困ったときは（逆引き FAQ）</a></li>
+<li><a href="#faq-scroll-footer" class="docs-toc-link docs-toc-link--h3">Q. 構内配線エディタで 5 番線以上にすると下の保存ボタンが画面外に隠れませんか？</a></li>
+<li><a href="#faq-oud2-hatsuchaku" class="docs-toc-link docs-toc-link--h3">Q. .oud2 を読み込んだのに着発表示や番線が意図どおりになりません。</a></li>
+<li><a href="#faq-station-numbering" class="docs-toc-link docs-toc-link--h3">Q. 駅ナンバリングを設定したのにどこに出ますか？</a></li>
+<li><a href="#faq-connect" class="docs-toc-link docs-toc-link--h3">Q. ダイヤや運用が自動で繋がらない・競合が消えません。</a></li>
+<li><a href="#faq-subwindow-save" class="docs-toc-link docs-toc-link--h3">Q. 別ウィンドウ（サブ窓）で Ctrl + S を押したら保存できますか？</a></li>
+<li><a href="#faq-contact" class="docs-toc-link docs-toc-link--h3">Q. Discord を使っていませんが、機能要望や不具合報告はどこから送れますか？</a></li>
+<li><a href="#faq-license" class="docs-toc-link docs-toc-link--h3">Q. 法人や鉄道・バス事業者での業務利用はできますか？</a></li>
+          </ul>
+        </div>
+        </aside>
+
+        <div class="docs-main">
+          <details class="docs-mobile-toc" id="docs-mobile-toc">
+            <summary class="docs-mobile-toc-summary">
+              <span>目次・ページ切替を開く</span>
+              <svg class="docs-mobile-toc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="docs-mobile-toc-body">
+              <p class="docs-mobile-toc-subhead">マニュアル各章</p>
+              <ul class="docs-nav-list">
+                <li><a href="../" class="docs-nav-link">総合目次・クイックスタート</a></li>
+<li><a href="../getting-started/" class="docs-nav-link">01. 基本構成・導入・路線設定</a></li>
+<li><a href="../diagram-timetable/" class="docs-nav-link">02. ダイヤグラム・時刻表編集</a></li>
+<li><a href="../operations-box/" class="docs-nav-link">03. 車両運用・箱ダイヤ・番線在線</a></li>
+<li><a href="../yard-tid-runcurve/" class="docs-nav-link">04. 構内配線・TID・物理運転曲線</a></li>
+<li><a href="../staff-export/" class="docs-nav-link">05. 駅時刻表・乗務スタフ・印刷出力</a></li>
+<li><a href="../workbook-files/" class="docs-nav-link">06. 複数路線ワークブック・ファイル入出力・FAQ</a></li>
+              </ul>
+              <p class="docs-mobile-toc-subhead">トピック別クイック解説</p>
+              <ul class="docs-nav-list">
+                <li><a href="../csv-oudia/" class="docs-nav-link">T1. CSV/TSV入出力・OuDia読込</a></li>
+<li><a href="../track-canvas-tid/" class="docs-nav-link">T2. 手書き配線キャンバス・TID</a></li>
+<li><a href="../through-outer-depot/" class="docs-nav-link">T3. 他路線直通・路線外発着・入出区表</a></li>
+<li><a href="../tracks-conflicts-direct-edit/" class="docs-nav-link">T4. 複々線・三複線・番線変更・競合</a></li>
+<li><a href="../speed-input-box-multiwindow/" class="docs-nav-link">T5. 時短入力・箱ダイヤ並替・別窓</a></li>
+<li><a href="../editions-addons-faq/" class="docs-nav-link is-current">T6. 機能対応表・アドオン・逆引きFAQ</a></li>
+              </ul>
+              
+          <p class="docs-mobile-toc-subhead">このページの目次</p>
+          <ul class="docs-toc-list">
+            <li><a href="#edition-matrix" class="docs-toc-link">1. 全 4 エディション機能対応表（実仕様準拠）</a></li>
+<li><a href="#addons" class="docs-toc-link">2. 専用拡張アドオン（.exdlc）の読み込み手順</a></li>
+<li><a href="#faq-reverse" class="docs-toc-link">3. 困ったときは（逆引き FAQ）</a></li>
+<li><a href="#faq-scroll-footer" class="docs-toc-link docs-toc-link--h3">Q. 構内配線エディタで 5 番線以上にすると下の保存ボタンが画面外に隠れませんか？</a></li>
+<li><a href="#faq-oud2-hatsuchaku" class="docs-toc-link docs-toc-link--h3">Q. .oud2 を読み込んだのに着発表示や番線が意図どおりになりません。</a></li>
+<li><a href="#faq-station-numbering" class="docs-toc-link docs-toc-link--h3">Q. 駅ナンバリングを設定したのにどこに出ますか？</a></li>
+<li><a href="#faq-connect" class="docs-toc-link docs-toc-link--h3">Q. ダイヤや運用が自動で繋がらない・競合が消えません。</a></li>
+<li><a href="#faq-subwindow-save" class="docs-toc-link docs-toc-link--h3">Q. 別ウィンドウ（サブ窓）で Ctrl + S を押したら保存できますか？</a></li>
+<li><a href="#faq-contact" class="docs-toc-link docs-toc-link--h3">Q. Discord を使っていませんが、機能要望や不具合報告はどこから送れますか？</a></li>
+<li><a href="#faq-license" class="docs-toc-link docs-toc-link--h3">Q. 法人や鉄道・バス事業者での業務利用はできますか？</a></li>
+          </ul>
+            </div>
+          </details>
+
+          <article class="docs-article">
+            <h2 id="edition-matrix">1. 全 4 エディション機能対応表（実仕様準拠） <a class="docs-heading-anchor" href="#edition-matrix" aria-label="この見出しへのリンク">#</a></h2>
+<p>以下の表は、ExDia 各エディション（無料 Web 版 / Desktop Plus / Desktop Pro / Desktop Ultra）の実際の機能境界と完全一致しています。</p>
+<div class="docs-table-wrap"><table class="docs-table"><thead><tr><th scope="col">機能・仕様項目</th><th scope="col">Web（無料）</th><th scope="col">Plus（¥1,280）</th><th scope="col">Pro（¥2,980）</th><th scope="col">Ultra（¥4,980）</th></tr></thead><tbody><tr><td><strong>動作環境</strong></td><td>ブラウザ / PWA</td><td>Windows 10/11 64bit</td><td>Windows 10/11 64bit</td><td>Windows 10/11 64bit</td></tr><tr><td><strong>完全オフライン動作・直接上書き保存・未保存終了ガード</strong></td><td>△（PWA/ブラウザ保存）</td><td>○</td><td>○</td><td>○</td></tr><tr><td><strong>ダイヤグラム・時刻表・運用表・箱ダイヤ・番線在線表</strong></td><td>○</td><td>○</td><td>○</td><td>○</td></tr><tr><td><strong>マルチウィンドウ展開（別窓展開・タブ引き剥がし・親同期）</strong></td><td>○（利用可能タブ）</td><td>○（利用可能タブ）</td><td>○（利用可能タブ）</td><td>○（利用可能タブ）</td></tr><tr><td><strong>複数路線ワークブック ＆ 異方向対応の直通リンク</strong></td><td>○</td><td>○</td><td>○</td><td>○</td></tr><tr><td><strong><code>.exdia</code> / <code>.exdia.json</code> / <code>.oud</code> / <code>.oud2</code>（着発再現）互換</strong></td><td>○</td><td>○</td><td>○</td><td>○</td></tr><tr><td><strong>駅表形式CSV一括編集・駅ナンバリング・時刻表CSV取込</strong></td><td>○</td><td>○</td><td>○</td><td>○</td></tr><tr><td><strong>ダイヤ＆番線在線直接番線変更 / 箱ダイヤ記号グループ・手動並替</strong></td><td>○</td><td>○</td><td>○</td><td>○</td></tr><tr><td><strong>単線・複線・3線・複々線 ＆ 競合検出（待避不可追越含む）</strong></td><td>○</td><td>○</td><td>○</td><td>○</td></tr><tr><td><strong>三複線（6線区間・方向別／線路別・第1〜第3走行系統）</strong></td><td>—</td><td>○</td><td>○</td><td>○（TID 6本線対応）</td></tr><tr><td><strong>ダイヤグラム印刷拡張（縦拡大複数ページ分割・60/90/120分幅）</strong></td><td>—</td><td>○</td><td>○</td><td>○</td></tr><tr><td><strong>多階層列車フォルダ ＆ フォルダ単位一括時刻シフト / 運休</strong></td><td>△（1階層のみ）</td><td>○</td><td>○</td><td>○</td></tr><tr><td><strong>駅掲示時刻表（縦型ポスター）＆ 全駅一括 SVG 出力</strong></td><td>△（先頭2駅プレビュー）</td><td>○</td><td>○</td><td>○</td></tr><tr><td><strong>専用拡張アドオン（<code>.exdlc</code>）読み込みによる機能追加</strong></td><td>—</td><td>○</td><td>○</td><td>○</td></tr><tr><td><strong>業務用「駅運転時刻表」＆ 全駅一括 SVG / CSV</strong></td><td>—</td><td>—</td><td>○</td><td>○</td></tr><tr><td><strong>保存時 20 世代自動バックアップ（<code>_exdia_backup/</code>）</strong></td><td>—</td><td>—</td><td>○</td><td>○</td></tr><tr><td><strong>全ダイヤ / 全運用の SVG 一括フォルダ書き出し</strong></td><td>—</td><td>—</td><td>○</td><td>○</td></tr><tr><td><strong>印刷・SVG フッタークレジット非表示 ＆ カスタム印字</strong></td><td>△（標準固定）</td><td>△（標準固定）</td><td>○</td><td>○</td></tr><tr><td><strong>車両編成マスタ・日別運用充当・所定両数・基地両数収支</strong></td><td>—</td><td>—</td><td>○</td><td>○</td></tr><tr><td><strong>出力カスタマイズパッチ（<code>.exdia-patch.json</code>）読込</strong></td><td>—</td><td>—</td><td>○</td><td>○</td></tr><tr><td><strong>ダークモードテーマ（印刷時は白紙保護）</strong></td><td>—</td><td>—</td><td>○</td><td>○</td></tr><tr><td><strong>乗務員仕業（行路）作成・境界駅・運転士スタフ SVG/PDF</strong></td><td>—</td><td>—</td><td>—</td><td>○</td></tr><tr><td><strong>乗務員仕業（行路）の箱ダイヤ表示・並び替え・SVG/PNG出力</strong></td><td>—</td><td>—</td><td>—</td><td>○</td></tr><tr><td><strong>TID 運行シミュ・25〜400%ズーム・予測ダイヤ折りたたみ・キロ比例</strong></td><td>—</td><td>—</td><td>—</td><td>○</td></tr><tr><td><strong>構内配線・渡り線エディタ ＆ 盤面手書き配線エディタ（立体交差）</strong></td><td>—</td><td>—</td><td>—</td><td>○</td></tr><tr><td><strong>物理運転曲線（ランカーブ）＆ 基準運転時分反映</strong></td><td>—</td><td>—</td><td>—</td><td>○</td></tr></tbody></table></div>
+<hr>
+<h2 id="addons">2. 専用拡張アドオン（<code>.exdlc</code>）の読み込み手順 <a class="docs-heading-anchor" href="#addons" aria-label="この見出しへのリンク">#</a></h2>
+<p>Desktop版（Plus / Pro / Ultra）では専用拡張アドオン（<code>.exdlc</code>）の読み込みによるオプション機能追加に対応しています（無料 Web 版では拡張アドオンを適用できませんが、拡張データを含むプロジェクトを開いて編集・再保存しても拡張データ自体は欠損せず保持されます）。</p>
+<ol><li>ヘッダー右側の <strong><code>ファイル ▾ → アドオン（拡張機能）管理…</code></strong> を開きます。</li><li><strong><code>アドオンを追加 (.exdlc)…</code></strong> ボタンをクリックして手元の <code>.exdlc</code> ファイルを選択するか、ExDia ウィンドウへ直接ファイルをドラッグ＆ドロップします。</li><li>適用が完了すると即座に対象機能が有効になります（<strong>一度読み込むと次回起動時や本体 ZIP アップデート後も自動で有効になります</strong>）。</li><li>導入したアドオンを解除したい場合は、同じ「アドオン（拡張機能）管理」画面の各行にある <strong><code>削除</code></strong> ボタンからいつでも外せます。</li></ol>
+<hr>
+<h2 id="faq-reverse">3. 困ったときは（逆引き FAQ） <a class="docs-heading-anchor" href="#faq-reverse" aria-label="この見出しへのリンク">#</a></h2>
+<h3 id="faq-scroll-footer">Q. 構内配線エディタで 5 番線以上にすると下の保存ボタンが画面外に隠れませんか？ <a class="docs-heading-anchor" href="#faq-scroll-footer" aria-label="この見出しへのリンク">#</a></h3>
+<p><strong>A.</strong> 最新のバージョンでは多番線（5 番線以上）でもモーダル内部の配線エリアだけが縦スクロールし、下部の <strong><code>保存して反映</code></strong> フッターボタンが常に固定表示されるよう改善されています。低解像度画面でもそのまま操作できます。</p>
+<h3 id="faq-oud2-hatsuchaku">Q. <code>.oud2</code> を読み込んだのに着発表示や番線が意図どおりになりません。 <a class="docs-heading-anchor" href="#faq-oud2-hatsuchaku" aria-label="この見出しへのリンク">#</a></h3>
+<p><strong>A.</strong> 駅時刻形式（<code>Ekijikokukeisiki</code> 7 種）と <code>$番線</code> 指定はファイル読込時に自動再現されます。文字化けで駅名が一致しない場合は <code>ファイル ▾ → .oud読込文字コード</code> から <code>UTF-8</code> または <code>Shift_JIS</code> を指定して開き直してください。なお、時刻表上で「着」「発」の表示が省略されている場合は、<code>路線設定 → 駅・番線</code> の「時刻表表示形式」をご確認ください。</p>
+<h3 id="faq-station-numbering">Q. 駅ナンバリングを設定したのにどこに出ますか？ <a class="docs-heading-anchor" href="#faq-station-numbering" aria-label="この見出しへのリンク">#</a></h3>
+<p><strong>A.</strong> <code>路線設定 → 駅・番線</code> または <code>駅を一括編集…</code> で設定した駅ナンバリング（例：<code>SK-01</code>）は、<code>.exdia</code> ファイルへ保存されるほか、Ultra 版の TID 運行表示盤の駅見出しに駅番号バッジとして表示されます。</p>
+<h3 id="faq-connect">Q. ダイヤや運用が自動で繋がらない・競合が消えません。 <a class="docs-heading-anchor" href="#faq-connect" aria-label="この見出しへのリンク">#</a></h3>
+<p><strong>A.</strong> 次の 3 点を確認してください：</p>
+<ol><li><code>路線設定</code> の「運用機能モード」が <code>通常</code>（または <code>簡易</code>）になっているか、運用表の <code>更新停止</code> が押されていないか。</li><li>折返し接続させたい 2 列車の駅名（分岐基幹駅・環状線起点駅の設定含む）が一致し、後列車の発時刻が前列車着時刻以降になっているか。</li><li>待避不可一般駅での追越警告が出た場合は、追い越し先の駅に待避可能な番線・駅時刻形式が設定されているか（意図した構成なら <code>競合</code> パネルの <code>無視</code> で非表示にできます）。</li></ol>
+<h3 id="faq-subwindow-save">Q. 別ウィンドウ（サブ窓）で <code>Ctrl + S</code> を押したら保存できますか？ <a class="docs-heading-anchor" href="#faq-subwindow-save" aria-label="この見出しへのリンク">#</a></h3>
+<p><strong>A.</strong> サブウィンドウは親ウィンドウとリアルタイムで同期しており、編集や <code>Ctrl + Z</code> / <code>Ctrl + Y</code> はどのウィンドウからでも実行できます。ファイルの上書き保存や名前を付けて保存は親ウィンドウ側のメニューから行うか、サブウィンドウ右上の <strong><code>親を前面へ</code></strong> ボタンを押して親ウィンドウで実行してください。</p>
+<h3 id="faq-contact">Q. Discord を使っていませんが、機能要望や不具合報告はどこから送れますか？ <a class="docs-heading-anchor" href="#faq-contact" aria-label="この見出しへのリンク">#</a></h3>
+<p><strong>A.</strong> Discordをご利用でない方も、アプリ内の <strong><code>お問い合わせ</code></strong> ボタンまたは Web のお問い合わせフォーム（<a href="https://sekitan.net/contact/" target="_blank" rel="noopener noreferrer">https://sekitan.net/contact/</a>）から機能要望（原則返信なし）や不具合報告をお送りいただけます（ログイン不要）。</p>
+<h3 id="faq-license">Q. 法人や鉄道・バス事業者での業務利用はできますか？ <a class="docs-heading-anchor" href="#faq-license" aria-label="この見出しへのリンク">#</a></h3>
+<p><strong>A.</strong> 個人の趣味・創作・同人誌・個人動画配信・シミュレータデータ制作・個人研究は通常ライセンスの範囲内で自由にご利用いただけますが、<strong>交通事業者の実務利用および法人・自治体・コンサルタント等の業務利用は通常ライセンスの対象外</strong>（別途契約が必要）です。ご希望の際は事前に<a href="https://sekitan.net/contact/" target="_blank" rel="noopener noreferrer">お問い合わせ窓口</a>へご連絡ください（詳しくは<a href="https://sekitan.net/terms/" target="_blank" rel="noopener noreferrer">利用規約・免責事項</a>をご覧ください）。</p>
+            <nav class="docs-pager" aria-label="前後のトピック"><a href="../speed-input-box-multiwindow/" class="docs-pager-link"><span class="docs-pager-dir">← 前のトピック</span><span class="docs-pager-title">T5. 時短入力・箱ダイヤ並び替え・マルチウィンドウ活用ガイド</span></a><a href="../getting-started/" class="docs-pager-link docs-pager-link--next"><span class="docs-pager-dir">操作マニュアル第 1 章へ →</span><span class="docs-pager-title">01. 導入・基本画面構成・駅と路線設定</span></a></nav>
+          </article>
+
+          <div class="docs-support-box">
+            <div class="docs-support-text">
+              <h2 class="docs-support-title">操作手順を画面例・用途別ガイド・お問い合わせで確認する</h2>
+              <p class="docs-support-desc">
+                「箱ダイヤの作成」「OuDia 移行」「駅掲示時刻表（Plus〜）」「運転士スタフ」「物理運転曲線」は用途別ガイドでも手順を解説しています。質問がある場合は <a href="https://discord.gg/2MWfFE3Z2" target="_blank" rel="noopener noreferrer">公式 Discord</a> または <a href="../../#ai-manual">公式 AI マニュアル</a> もご活用ください。なお、<strong>Discordをご利用でない方も、<a href="../../../contact/">Webのお問い合わせフォーム</a>から機能要望（原則返信なし）や不具合報告をお送りいただけます。</strong>
+              </p>
+            </div>
+            <div class="docs-support-actions">
+              <a href="../../guides/" class="btn btn--sm btn--ghost-border">活用ガイド一覧へ</a>
+              <a href="https://exdia.sekitan.net/?from=docs_bottom" class="btn btn--sm btn--web" data-ga-placement="docs_bottom" target="_blank" rel="noopener noreferrer">無料Web版を開く</a>
+              <a href="https://sekitan66325.booth.pm/items/9206447" class="btn btn--sm btn--dark" data-booth-url="default" data-ga-placement="docs_bottom" target="_blank" rel="noopener noreferrer">Windows版を見る</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <nav class="footer-nav" aria-label="フッターリンク">
+        <a href="../../../">sekitan.net トップ</a>
+        <a href="../../">ExDia 製品トップ</a>
+        <a href="../">公式マニュアル</a>
+        <a href="../../guides/">活用ガイド</a>
+        <a href="https://exdia.sekitan.net/?from=docs_footer" data-ga-placement="docs_footer" target="_blank" rel="noopener noreferrer">無料Web版</a>
+        <a href="https://sekitan66325.booth.pm/items/9206447" data-booth-url="default" data-ga-placement="docs_footer" target="_blank" rel="noopener noreferrer">BOOTH</a>
+        <a href="https://discord.gg/2MWfFE3Z2" target="_blank" rel="noopener noreferrer">Discord</a>
+        <a href="../../../terms/">利用規約・免責事項</a>
+        <a href="../../../contact/">お問い合わせ</a>
+      </nav>
+      <p class="footer-copy">© 2026 せきたん / sekitan.net</p>
+    </div>
+  </footer>
+
+  <script src="../../docs.js?v=20261205a" defer></script>
+</body>
+
+</html>

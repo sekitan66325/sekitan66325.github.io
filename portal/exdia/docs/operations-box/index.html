@@ -61,7 +61,7 @@
   "@type": "TechArticle",
   "headline": "車両運用・箱ダイヤ・番線在線・競合チェック | ExDia 公式マニュアル",
   "description": "時刻表からの自動運用接続、つながっている運用の発着番線自動揃え、箱ダイヤ（駅軸/時刻軸）、番線在線表、車両編成マスタ＆基地両数収支（Pro〜）、ダイヤ競合チェック8種を解説。",
-  "dateModified": "2026-12-03",
+  "dateModified": "2026-12-05",
   "author": {
     "@type": "Person",
     "name": "せきたん",
@@ -111,8 +111,8 @@
     }
   </script>
 
-  <link rel="stylesheet" href="../../exdia.css?v=20261203c">
-  <link rel="stylesheet" href="../../docs.css?v=20261203c">
+  <link rel="stylesheet" href="../../exdia.css?v=20261205a">
+  <link rel="stylesheet" href="../../docs.css?v=20261205a">
 </head>
 
 <body class="docs-page">
@@ -159,7 +159,7 @@
 
         <div class="docs-hero-meta">
           <span class="docs-chapter-tag">Chapter 03</span>
-          <span class="docs-version-tag tabular">Desktop v27.2.1 / Web v1.5.1</span>
+          <span class="docs-version-tag tabular">Desktop v27.3.0 / Web v1.6.0</span>
           <span class="edition-pill edition-pill--pro">Web〜全版（編成・両数収支は Pro〜）</span>
         </div>
 
@@ -181,6 +181,17 @@
 <li><a href="../yard-tid-runcurve/" class="docs-nav-link">04. 構内配線・TID・物理運転曲線</a></li>
 <li><a href="../staff-export/" class="docs-nav-link">05. 駅時刻表・乗務スタフ・印刷出力</a></li>
 <li><a href="../workbook-files/" class="docs-nav-link">06. 複数路線ワークブック・ファイル入出力・FAQ</a></li>
+            </ul>
+          </div>
+          <div class="docs-sidebar-group">
+            <p class="docs-sidebar-heading">トピック別クイック解説</p>
+            <ul class="docs-nav-list">
+              <li><a href="../csv-oudia/" class="docs-nav-link">T1. CSV/TSV入出力・OuDia読込</a></li>
+<li><a href="../track-canvas-tid/" class="docs-nav-link">T2. 手書き配線キャンバス・TID</a></li>
+<li><a href="../through-outer-depot/" class="docs-nav-link">T3. 他路線直通・路線外発着・入出区表</a></li>
+<li><a href="../tracks-conflicts-direct-edit/" class="docs-nav-link">T4. 複々線・三複線・番線変更・競合</a></li>
+<li><a href="../speed-input-box-multiwindow/" class="docs-nav-link">T5. 時短入力・箱ダイヤ並替・別窓</a></li>
+<li><a href="../editions-addons-faq/" class="docs-nav-link">T6. 機能対応表・アドオン・逆引きFAQ</a></li>
             </ul>
           </div>
           
@@ -216,6 +227,15 @@
 <li><a href="../staff-export/" class="docs-nav-link">05. 駅時刻表・乗務スタフ・印刷出力</a></li>
 <li><a href="../workbook-files/" class="docs-nav-link">06. 複数路線ワークブック・ファイル入出力・FAQ</a></li>
               </ul>
+              <p class="docs-mobile-toc-subhead">トピック別クイック解説</p>
+              <ul class="docs-nav-list">
+                <li><a href="../csv-oudia/" class="docs-nav-link">T1. CSV/TSV入出力・OuDia読込</a></li>
+<li><a href="../track-canvas-tid/" class="docs-nav-link">T2. 手書き配線キャンバス・TID</a></li>
+<li><a href="../through-outer-depot/" class="docs-nav-link">T3. 他路線直通・路線外発着・入出区表</a></li>
+<li><a href="../tracks-conflicts-direct-edit/" class="docs-nav-link">T4. 複々線・三複線・番線変更・競合</a></li>
+<li><a href="../speed-input-box-multiwindow/" class="docs-nav-link">T5. 時短入力・箱ダイヤ並替・別窓</a></li>
+<li><a href="../editions-addons-faq/" class="docs-nav-link">T6. 機能対応表・アドオン・逆引きFAQ</a></li>
+              </ul>
               
           <p class="docs-mobile-toc-subhead">このページの目次</p>
           <ul class="docs-toc-list">
@@ -232,44 +252,44 @@
           </details>
 
           <article class="docs-article">
-            <aside class="docs-callout docs-callout--tip"><span class="docs-callout-label">対応エディション</span><p>車両運用表・自動運用接続・発着番線自動揃え・箱ダイヤ（駅軸 / 時刻軸）・番線在線表・全 8 種のダイヤ競合チェックは <strong>無料 Web 版を含む全エディション標準</strong> です。「運用別所定両数・基地別入出庫両数収支・編成マスタ＆日別充当管理」と「全運用の箱ダイヤ SVG 一括保存・クレジット非表示」は <strong>Pro（¥2,980）以上</strong> が対応しています。</p></aside><h2 id="3-1-車両運用表・所定両数・編成管理の使い方">3.1 車両運用表・所定両数・編成管理の使い方</h2>
+            <aside class="docs-callout docs-callout--tip"><span class="docs-callout-label">対応エディション</span><p>車両運用表・自動運用接続・路線外車庫・入出区表（CSV/TSV/A4印刷）・翌朝出区⇄夜間滞泊バランスチェック・発着番線自動揃え・箱ダイヤ（駅軸 / 時刻軸）・番線在線表・全 8 種のダイヤ競合チェックは <strong>無料 Web 版を含む全エディション標準</strong> です。「入出区表への割当編成/両数併記・運用別所定両数・基地別入出庫両数収支・編成マスタ＆日別充当管理」と「全運用の箱ダイヤ SVG 一括保存・クレジット非表示」は <strong>Pro（¥2,980）以上</strong> が対応しています。</p></aside><h2 id="3-1-車両運用表・所定両数・編成管理の使い方">3.1 車両運用表・所定両数・編成管理の使い方 <a class="docs-heading-anchor" href="#3-1-車両運用表・所定両数・編成管理の使い方" aria-label="この見出しへのリンク">#</a></h2>
 <p>「運用表」画面は、列車に設定された運用番号や駅作業・折返し時刻をもとに、1 日の車両の動きを自動で繋ぎ合わせて「運用一覧表」および「運用表（時系列）」として表示します。</p>
-<h3 id="自動運用接続の仕組みと設定モード">自動運用接続の仕組みと設定モード</h3>
+<h3 id="自動運用接続の仕組みと設定モード">自動運用接続の仕組みと設定モード <a class="docs-heading-anchor" href="#自動運用接続の仕組みと設定モード" aria-label="この見出しへのリンク">#</a></h3>
 <p>路線設定タブで <strong>運用機能モード</strong> を以下の 3 つから選べます：</p>
 <ul><li><strong><code>通常</code>（既定）</strong>：各列車の運用番号・駅作業（出区・入区・増解結・接続・運用番号変更）をもとに、車両の折返しや増解結・再出区を自動解決します。</li><li><strong><code>簡易</code></strong>：運用番号を入力しなくても、折返し時刻や駅の一致から「簡易_1」「簡易_2」…として自動的に運用を繋ぎます。</li><li><strong><code>無効</code></strong>：運用探索を行いません。</li></ul>
 <p>運用表ツールバーの <strong><code>下り運用更新停止</code></strong> / <strong><code>上り運用更新停止</code></strong> を使うと、片方向のダイヤ編集中の自動更新を一時停止できます。</p>
 <h4 id="自動接続が成立する条件と優先順位">自動接続が成立する条件と優先順位</h4>
 <ol><li><strong>駅の一致</strong>：前列車（または区間）の終着駅と、次列車の始発駅が路線構造上同じ駅であること（分岐基幹駅や環状線起点駅で統合された同一駅も含みます）。</li><li><strong>時刻の前後関係</strong>：前列車の発着より後列車の出発が同時刻以降（<strong>0 秒折返しも有効</strong>、番線が違っていても接続可能）であること（路線設定の「起点時刻跨ぎを許可」が OFF の場合は起点時刻跨ぎを除外）。</li><li><strong>接続先の絞り込み優先順位</strong>：明示的な次/前列車接続指定 → 運用番号一致 → 入換時刻条件 → 同一番線 → 同一種別 → 折返し待機中の最新到着列車。</li><li><strong>独立した出区・入区と再出区</strong>：連携コードなしの「出区」「入区」はそれぞれ独立した始終端として扱い、入区側と出区側に同じ <strong>連携コード</strong> を付けると日中再出区として同一運用で繋がります。</li><li><strong>未割当バケット</strong>：通常モードで運用番号がなく、先行列車とも繋がらなかった列車は「未割当_下り」「未割当_上り」にまとまります（競合エラーの対象外）。</li></ol>
 <aside class="docs-callout docs-callout--note"><span class="docs-callout-label">補足</span><p>※ <code>.oud2</code> の明示的運用テーブルがある場合は優先読み込みし、列車・運用・駅作業・区間編集を行うと自動でリアルタイム解決へ切り替わります。</p></aside>
-<h3 id="増解結・運用反転・運用番号一括変更">増解結・運用反転・運用番号一括変更</h3>
+<h3 id="増解結・運用反転・運用番号一括変更">増解結・運用反転・運用番号一括変更 <a class="docs-heading-anchor" href="#増解結・運用反転・運用番号一括変更" aria-label="この見出しへのリンク">#</a></h3>
 <ul><li>途中駅で <strong><code>増結</code></strong>・<strong><code>解結</code></strong>・<strong><code>運用番号変更</code></strong> を設定すると区間分割して追跡し、解結された運用は待機プールから後続列車の増結や折返しへ引き継がれます。</li><li>路線設定で <strong>「折返し時に併結運用番号の順序を反転」</strong> を ON にすると、折返し時に <code>A1+A2</code> → <code>A2+A1</code> のように自動反転します。</li><li><code>運用一覧表</code> または <code>ダイヤグラム</code> 下段「車両運用」の <strong><code>✎</code> ボタン</strong> から運用番号を入力して <code>Enter</code> を押すと、対象ダイヤ内の全列車・全作業・基地在線の運用番号を一括改名できます。</li></ul>
-<h3 id="つながっている運用の発着番線-自動揃え機能">つながっている運用の発着番線 自動揃え機能</h3>
+<h3 id="つながっている運用の発着番線-自動揃え機能">つながっている運用の発着番線 自動揃え機能 <a class="docs-heading-anchor" href="#つながっている運用の発着番線-自動揃え機能" aria-label="この見出しへのリンク">#</a></h3>
 <ul><li><code>運用表</code>（不整合件数バッジ付き、選択運用連動）・<code>番線在線表</code>（選択/フォーカス駅連動）・<code>時刻表</code>（ツールバー＆インスペクタ <strong><code>○○ に揃える</code></strong> 単発ボタン）・コマンドパレット（<code>Ctrl + Shift + P</code>）から起動し、連続列車ペアの終着番線・始発番線の不一致を一括で揃えられます。</li><li><strong>3 つの揃え基準</strong>（<code>前列車の終着番線に揃える</code> / <code>次列車の始発番線に揃える</code> / <code>未指定側のみ補完</code>）、片側未指定時の指定側優先・翌日ループ・運休設定に対応。入換・入出庫・駅外発着・通過は自動除外され、分岐駅跨ぎの番線名マッピングや在線競合警告表示のうえ、<strong><code>Ctrl + Z</code> 1 回</strong> で元の <code>null</code> 状態を含めて一括復元できます。</li></ul>
-<h3 id="運用別所定両数・基地入出庫両数収支・編成管理モーダル">運用別所定両数・基地入出庫両数収支・編成管理モーダル</h3>
-<ol><li><strong>運用別の所定両数（編成長）設定</strong>：<ul><li><code>運用一覧表</code> の <strong>「編成長(両数)」</strong> 列に <code>1〜30</code> 両の所定両数を設定できます。</li><li>設定すると、<code>運用表（時系列）</code> の「併結 / 両数」列に、併結列車の合計両数内訳（例：<code>4両+2両=6両</code>）が自動表示されます。</li></ul></li><li><strong>基地・駅別 入出庫両数収支チェック（独立車両基地対応）</strong>：<ul><li><code>運用一覧表</code>（および <code>番線在線表</code>）の上部に、各駅・基地（<code>路線設定 → 基地・留置線</code> で定義した独立車両基地を含む）ごとの初期在線・出庫合計両数・入庫合計両数・終日在線の収支バーが表示されます。</li><li>出庫両数と入庫両数が一致しない拠点がある場合は、<strong><code>[注意]  N拠点で出庫両数と入庫両数が一致しません</code></strong> と警告表示され、車両繰りの過不足を即座に発見できます。</li></ul></li><li><strong>編成管理・運用記録モーダル</strong>（運用表サブツールバー <strong><code>編成管理・運用記録</code></strong> ボタン）：<ul><li><strong><code>編成マスタ管理</code> タブ</strong>：実際の車両編成（<code>編成名</code>・<code>両数 [1〜30]</code>・<code>所属基地</code>・<code>検査・備考メモ</code>）の登録・インライン編集・削除を行います。</li><li><strong><code>日別運用充当記録</code> タブ</strong>：<code>◀ 前日</code> / 日付選択 / <code>今日</code> / <code>翌日 ▶</code> で対象日を切り替え、各運用に編成マスタから <strong>単編成または複数編成（併結充当）</strong> を割り当てます。</li><li><strong>両数不一致警告</strong>：運用の所定両数と充当した編成の合計両数が異なる場合は <strong><code>[注意]  不一致 (充当X両 / 所定Y両)</code></strong> と警告表示します。</li><li><strong>履歴参照と CSV 出力 2 種</strong>：下部で編成別の充当履歴を確認でき、「当日運用充当記録 CSV（8 列）」と「編成充当履歴 CSV（6 列）」を UTF-8 BOM 付で書き出せます。</li></ul></li></ol>
+<h3 id="運用別所定両数・基地入出庫両数収支・編成管理モーダル">運用別所定両数・基地入出庫両数収支・編成管理モーダル <a class="docs-heading-anchor" href="#運用別所定両数・基地入出庫両数収支・編成管理モーダル" aria-label="この見出しへのリンク">#</a></h3>
+<ol><li><strong>運用別の所定両数（編成長）設定</strong>：<ul><li><code>運用一覧表</code> の <strong>「編成長(両数)」</strong> 列に <code>1〜30</code> 両の所定両数を設定できます。</li><li>設定すると、<code>運用表（時系列）</code> の「併結 / 両数」列に、併結列車の合計両数内訳（例：<code>4両+2両=6両</code>）が自動表示されます。</li></ul></li><li><strong>路線外車庫設定・入出区表（出区・入区一覧）・拠点別車両バランスチェック</strong>：<ul><li>路線外終着／始発作業へ <strong>「路線外車庫」</strong> を紐付けでき、運用表ツールバーの <strong><code>入出区表</code></strong> ボタンから全ダイヤの出区・入区・他路線直通継走一覧（拠点・出区/入区フィルタ・<strong>日別割当編成と両数併記</strong>・CSV / TSV / クレジット設定対応 A4 印刷）を自動生成できます。</li><li><code>運用一覧表</code>（および <code>番線在線表</code>）の上部に、路線内基地・路線外車庫ごとの <strong>「翌朝出区 ⇄ 夜間滞泊」車両バランス整合チェック</strong> と出庫/入庫両数収支バーが表示されます。出庫・入庫の不一致や収容上限超過がある拠点は警告表示され、車両繰りの過不足を即座に発見できます。</li></ul></li><li><strong>編成管理・運用記録モーダル</strong>（運用表サブツールバー <strong><code>編成管理・運用記録</code></strong> ボタン）：<ul><li><strong><code>編成マスタ管理</code> タブ</strong>：実際の車両編成（<code>編成名</code>・<code>両数 [1〜30]</code>・<code>所属基地</code>・<code>検査・備考メモ</code>）の登録・インライン編集・削除を行います。</li><li><strong><code>日別運用充当記録</code> タブ</strong>：<code>◀ 前日</code> / 日付選択 / <code>今日</code> / <code>翌日 ▶</code> で対象日を切り替え、各運用に編成マスタから <strong>単編成または複数編成（併結充当）</strong> を割り当てます。</li><li><strong>両数不一致警告</strong>：運用の所定両数と充当した編成の合計両数が異なる場合は <strong><code>不一致 (充当X両 / 所定Y両)</code></strong> と警告表示します。</li><li><strong>履歴参照と CSV 出力 2 種</strong>：下部で編成別の充当履歴を確認でき、「当日運用充当記録 CSV（8 列）」と「編成充当履歴 CSV（6 列）」を UTF-8 BOM 付で書き出せます。</li></ul></li></ol>
 <hr>
-<h2 id="3-2-箱ダイヤの操作と仕様">3.2 箱ダイヤの操作と仕様</h2>
+<h2 id="3-2-箱ダイヤの操作と仕様">3.2 箱ダイヤの操作と仕様 <a class="docs-heading-anchor" href="#3-2-箱ダイヤの操作と仕様" aria-label="この見出しへのリンク">#</a></h2>
 <p>「箱ダイヤ」タブでは、運行ダイヤと常時連動した印刷品質の車両運用図表を作成・出力できます。</p>
-<ul><li><strong>正本との自動連動とスタイル同期</strong>：時刻表・ダイヤグラムの変更が非破壊で反映され、左パネル（5 タブ）の調整内容は自動保存されます（運行日プレビュー中は自動保存を一時停止）。「ダイヤとスタイルを同期」が ON（既定）時は種別色・線幅・線種を本体ダイヤと同期します。</li><li><strong>駅軸／時刻軸（棒ダイヤ）切替</strong>：上部ツールバーから横軸が駅の「駅軸モード」と、横軸が線形時間軸（自動範囲フィット・重複時の自動多段レーン分け）の「時刻軸モード」を切り替えられます。</li><li><strong>駅名略称の 4 段階優先順位</strong>：<ol><li>箱ダイヤ左パネル「駅・位置」タブの <strong>個別カスタム略称</strong></li><li>路線設定の <strong>ダイヤグラム略称</strong></li><li>路線設定の <strong>時刻表駅名略称</strong></li><li><strong>正式駅名</strong></li></ol></li></ul>
+<ul><li><strong>正本との自動連動とスタイル同期</strong>：時刻表・ダイヤグラムの変更が非破壊で反映され、左パネル（5 タブ）の調整内容は自動保存されます（運行日プレビュー中は自動保存を一時停止）。「ダイヤとスタイルを同期」が ON（既定）時は種別色・線幅・線種を本体ダイヤと同期します。</li><li><strong>駅軸／時刻軸（棒ダイヤ）＆ 運用並び順の切り替え</strong>：上部ツールバーから横軸が駅の「駅軸モード」と、横軸が線形時間軸（自動範囲フィット・重複時の自動多段レーン分け）の「時刻軸モード」を切り替えられます。運用並び順は <strong><code>運用番号順（標準）</code></strong> / <strong><code>運用記号グループ順</code></strong>（<code>01A / 01B</code> 等） / <strong><code>始発・出区時刻順</code></strong> / <strong><code>カスタム順（手動ドラッグ入れ替え）</code></strong> の 4 モードに対応します。</li><li><strong>駅名略称の 4 段階優先順位</strong>：<ol><li>箱ダイヤ左パネル「駅・位置」タブの <strong>個別カスタム略称</strong></li><li>路線設定の <strong>ダイヤグラム略称</strong></li><li>路線設定の <strong>時刻表駅名略称</strong></li><li><strong>正式駅名</strong></li></ol></li></ul>
 <p>※「ヘッダー駅名にも略称を使用」はページ最上部ヘッダーのみを切り替えます（ブロック間サブヘッダーと時刻軸駅名は常に略称表示）。</p>
-<ul><li><strong>1 ページ自動収束と用紙サイズ</strong>：<code>A3</code>〜<code>B6</code>、<code>AUTO</code>、<code>CUSTOM</code> に対応。駅軸モードで単一運用が長大で 1 ページに収まらない場合は、下限 <strong>0.22 倍</strong> まで自動で縦倍率を縮小して 1 ページに収束させます。</li><li><strong>フッタークレジット設定</strong>：「用紙・レイアウト」タブ下部で標準／非表示／カスタム文字を切り替えられます。</li><li><strong>専用 Undo / Redo（50 段階）</strong>：箱ダイヤ上部ツールバーの <code>↶ 戻す</code> / <code>↷ やり直す</code> を使用します（グローバル <code>Ctrl + Z</code> は本体ダイヤ側）。</li><li><strong>逆引き編集ジャンプ ＆ 注記移動</strong>：列車線・バーをクリックして「ダイヤで編集」「時刻表で編集」「駅作業」へジャンプでき、出区/入区/折返し記号クリックで該当駅作業へ直接移動します。注記はドラッグで自由に配置できます（<code>Alt</code> 押下で微調整）。</li></ul>
+<ul><li><strong>1 ページ自動収束と用紙サイズ</strong>：<code>A3</code>〜<code>B6</code>、<code>AUTO</code>、<code>CUSTOM</code> に対応。駅軸モードで単一運用が長大で 1 ページに収まらない場合は、下限 <strong>0.22 倍</strong> まで自動で縦倍率を縮小して 1 ページに収束させます。</li><li><strong>フッタークレジット設定</strong>：「用紙・レイアウト」タブ下部で標準／非表示／カスタム文字を切り替えられます。</li><li><strong>専用 Undo / Redo（50 段階）</strong>：箱ダイヤ上部ツールバーの <code>↶ 戻す</code> / <code>↷ やり直す</code> を使用します（グローバル <code>Ctrl + Z</code> は本体ダイヤ側）。</li><li><strong>逆引き編集ジャンプ ＆ 注記移動</strong>：列車線・バーをクリックして「ダイヤで編集」「時刻表で編集」「駅作業」へジャンプでき、出区/入区/折返し記号クリックで該当駅作業へ直接移動します。注記はドラッグで自由に配置できます（<code>Alt</code> 押下で微調整）。</li><li><strong>乗務員仕業（行路）の箱ダイヤ表示・並び替え・出力（Ultra）</strong>：上部ツールバーの「対象：車両運用 / 乗務員仕業」切替（および <code>乗務・スタフ</code> タブ内の <code>仕業箱ダイヤ</code> 切替・別窓展開）から、乗務員行路を箱ダイヤ形式で表示できます。途中駅交代（実乗務区間の発着時刻・駅切り出し）、本乗務（実線）・便乗（破線）・徒歩移動（点線）・休憩帯・出勤/退勤/泊まり/明け記号の描画、職種・乗務区フィルタ、4 モード並び替え（仕業番号順・仕業記号グループ順・出勤時刻順・カスタム順）、SVG / PNG / 印刷出力に対応します。別窓展開と併用すれば親窓に車両運用、子窓に乗務員仕業を並べて確認できます。</li></ul>
 <hr>
-<h2 id="3-3-番線在線表の見方・操作">3.3 番線在線表の見方・操作</h2>
+<h2 id="3-3-番線在線表の見方・操作">3.3 番線在線表の見方・操作 <a class="docs-heading-anchor" href="#3-3-番線在線表の見方・操作" aria-label="この見出しへのリンク">#</a></h2>
 <p>上段に圧縮ミニダイヤグラム、下段に構内番線別の在線チャートを配置し、横スクロールと時間軸ズームを完全同期させた画面です。</p>
-<ul><li><strong>ツールバー</strong>：<code>同期横倍率</code>（1.5〜10 px/分、中央時刻維持）、<code>対象駅</code> フィルタ（<code>主要・複数番線駅のみ</code> / <code>全駅</code>）、<code>同期ジャンプ</code>（<code>+0h</code>〜<code>+20h</code>）、および <strong>基地別入出庫両数収支ピル＆ツールバー直下チップバー</strong>（出庫・入庫両数と不一致警告）。</li><li><strong>操作</strong>：スジ／在線バークリックで上下同時フォーカス、左端番線ラベルクリックで上段該当駅へジャンプ、在線バー <strong>ダブルクリック</strong> で時刻表の該当列車へジャンプ。</li><li><strong>在線バー</strong>：停車バー（最小 30 秒・始発終着 60 秒）、入換/入出区破線バー、同一番線折返し延伸バー、45 分以内の異番線間転線破線コネクタを表示。同一レーン内で折返し接続以外の在線時間が 0 秒を超えて重なると赤枠強調します（競合チェック本体は 30 秒以上）。</li></ul>
+<ul><li><strong>ツールバー</strong>：<code>同期横倍率</code>（1.5〜10 px/分、中央時刻維持）、<code>対象駅</code> フィルタ（<code>主要・複数番線駅のみ</code> / <code>全駅</code>）、<code>同期ジャンプ</code>（<code>+0h</code>〜<code>+20h</code>）、および <strong>基地別入出庫両数収支ピル＆ツールバー直下チップバー</strong>（出庫・入庫両数と不一致警告）。</li><li><strong>操作</strong>：スジ／在線バークリックで上下同時フォーカス、在線バーからのクリックメニューまたは上下レーン間ドラッグによる直接番線変更、左端番線ラベルクリックで上段該当駅へジャンプ、在線バー <strong>ダブルクリック</strong> で時刻表の該当列車へジャンプ。</li><li><strong>在線バー</strong>：停車バー（最小 30 秒・始発終着 60 秒）、入換/入出区破線バー、同一番線折返し延伸バー、45 分以内の異番線間転線破線コネクタを表示。同一レーン内で折返し接続以外の在線時間が 0 秒を超えて重なると赤枠強調します（競合チェック本体は 30 秒以上）。</li></ul>
 <hr>
-<h2 id="3-5-ダイヤ競合チェックと-無視-機能">3.5 ダイヤ競合チェックと「無視」機能</h2>
+<h2 id="3-5-ダイヤ競合チェックと-無視-機能">3.5 ダイヤ競合チェックと「無視」機能 <a class="docs-heading-anchor" href="#3-5-ダイヤ競合チェックと-無視-機能" aria-label="この見出しへのリンク">#</a></h2>
 <p>ダイヤグラム画面 <strong><code>競合 (N)</code></strong> ボタンから、空列・運休列車を除いたダイヤ上の矛盾を確認できます。</p>
-<div class="docs-table-wrap"><table class="docs-table"><thead><tr><th scope="col">#</th><th scope="col">競合種別</th><th scope="col">区分</th><th scope="col">検出条件と除外条件</th></tr></thead><tbody><tr><td><strong>1</strong></td><td><strong>時刻逆転</strong>（発着／駅間）</td><td>エラー</td><td>同一駅で発＜着、または次駅着＜前駅発（起点時刻 12h 超跨ぎの順方向補正や運行なし挟みは除外）。</td></tr><tr><td><strong>2</strong></td><td><strong>交換不可駅での行き違い</strong></td><td>エラー</td><td>交換不可かつ前後単線の駅で上下列車の在線が重複（折返し接続は除外）。</td></tr><tr><td><strong>3</strong></td><td><strong>同一番線在線重複</strong></td><td>エラー</td><td>同駅・同番線で別列車の在線が <strong>30 秒以上</strong> 重複（30 秒未満・折返し接続は除外）。</td></tr><tr><td><strong>4</strong></td><td><strong>駅別交差支障ルール違反</strong></td><td>エラー</td><td>交差支障ルールの動作・番線・時隔範囲内に他列車が入る場合（同一運用・折返し接続は除外）。</td></tr><tr><td><strong>5</strong></td><td><strong>単線区間対向正面衝突</strong></td><td>エラー</td><td>単線駅間で上下列車の走行時間帯が重複（境界ぴったり交換は除外）。</td></tr><tr><td><strong>6</strong></td><td><strong>駅間追い越し</strong></td><td>警告</td><td>先発列車を後続が追い抜き。複々線・3 線の 2 線側では線路本数以内の並走・追い越しは正常扱い。</td></tr><tr><td><strong>7</strong></td><td><strong>最小続行時隔違反</strong></td><td>警告</td><td>競合パネルの <strong>「最小続行間隔違反も検査する」が ON 時のみ</strong>、続行間隔が基準未満の場合に警告。</td></tr><tr><td><strong>8</strong></td><td><strong>運用接続破綻</strong></td><td>エラー</td><td>同一運用内で前着＞後発の逆転、または明示テーブルの駅不一致（未割当・番線違い・0 秒折返しは正常）。</td></tr></tbody></table></div>
+<div class="docs-table-wrap"><table class="docs-table"><thead><tr><th scope="col">#</th><th scope="col">競合種別</th><th scope="col">区分</th><th scope="col">検出条件と除外条件</th></tr></thead><tbody><tr><td><strong>1</strong></td><td><strong>時刻逆転</strong>（発着／駅間）</td><td>エラー</td><td>同一駅で発＜着、または次駅着＜前駅発（起点時刻 12h 超跨ぎの順方向補正や運行なし挟みは除外）。</td></tr><tr><td><strong>2</strong></td><td><strong>交換不可駅での行き違い</strong></td><td>エラー</td><td>交換不可かつ前後単線の駅で上下列車の在線が重複（折返し接続は除外）。</td></tr><tr><td><strong>3</strong></td><td><strong>同一番線在線重複</strong></td><td>エラー</td><td>同駅・同番線で別列車の在線が <strong>30 秒以上</strong> 重複（30 秒未満・折返し接続は除外）。</td></tr><tr><td><strong>4</strong></td><td><strong>駅別交差支障ルール違反</strong></td><td>エラー</td><td>交差支障ルールの動作・番線・時隔範囲内に他列車が入る場合（同一運用・折返し接続は除外）。</td></tr><tr><td><strong>5</strong></td><td><strong>単線区間対向正面衝突</strong></td><td>エラー</td><td>単線駅間で上下列車の走行時間帯が重複（境界ぴったり交換は除外）。</td></tr><tr><td><strong>6</strong></td><td><strong>駅間追い越し</strong></td><td>警告</td><td>先発列車を後続が追い抜き。待避不可一般駅での追越競合も正確に検知します。複々線・3 線・三複線の多線区間では線路本数以内の並走・追い越しは正常扱い。</td></tr><tr><td><strong>7</strong></td><td><strong>最小続行時隔違反</strong></td><td>警告</td><td>競合パネルの <strong>「最小続行間隔違反も検査する」が ON 時のみ</strong>、続行間隔が基準未満の場合に警告。</td></tr><tr><td><strong>8</strong></td><td><strong>運用接続破綻</strong></td><td>エラー</td><td>同一運用内で前着＞後発の逆転、または明示テーブルの駅不一致（未割当・番線違い・0 秒折返しは正常）。</td></tr></tbody></table></div>
 <p>許容したい項目は各行の <strong><code>無視</code></strong> ボタンで非表示にでき、上部の <strong><code>すべて再表示</code></strong> で復元できます。</p>
             <nav class="docs-pager" aria-label="前後の章"><a href="../diagram-timetable/" class="docs-pager-link"><span class="docs-pager-dir">← 前の章</span><span class="docs-pager-title">02. スジ引き・時刻表入力・ショートカット一覧</span></a><a href="../yard-tid-runcurve/" class="docs-pager-link docs-pager-link--next"><span class="docs-pager-dir">次の章へ →</span><span class="docs-pager-title">04. 構内配線・TID運行表示・物理運転曲線（ランカーブ）</span></a></nav>
           </article>
 
           <div class="docs-support-box">
             <div class="docs-support-text">
-              <h2 class="docs-support-title">操作手順を画面例・用途別ガイドで確認する</h2>
+              <h2 class="docs-support-title">操作手順を画面例・用途別ガイド・お問い合わせで確認する</h2>
               <p class="docs-support-desc">
-                「箱ダイヤの作成」「OuDia 移行」「駅掲示時刻表（Plus〜）」「運転士スタフ」「物理運転曲線」は用途別ガイドでも手順を解説しています。質問がある場合は <a href="https://discord.gg/2MWfFE3Z2" target="_blank" rel="noopener noreferrer">公式 Discord</a> または <a href="../../#ai-manual">公式 AI マニュアル</a> もご活用ください。
+                「箱ダイヤの作成」「OuDia 移行」「駅掲示時刻表（Plus〜）」「運転士スタフ」「物理運転曲線」は用途別ガイドでも手順を解説しています。質問がある場合は <a href="https://discord.gg/2MWfFE3Z2" target="_blank" rel="noopener noreferrer">公式 Discord</a> または <a href="../../#ai-manual">公式 AI マニュアル</a> もご活用ください。なお、<strong>Discordをご利用でない方も、<a href="../../../contact/">Webのお問い合わせフォーム</a>から機能要望（原則返信なし）や不具合報告をお送りいただけます。</strong>
               </p>
             </div>
             <div class="docs-support-actions">
@@ -293,12 +313,14 @@
         <a href="https://exdia.sekitan.net/?from=docs_footer" data-ga-placement="docs_footer" target="_blank" rel="noopener noreferrer">無料Web版</a>
         <a href="https://sekitan66325.booth.pm/items/9206447" data-booth-url="default" data-ga-placement="docs_footer" target="_blank" rel="noopener noreferrer">BOOTH</a>
         <a href="https://discord.gg/2MWfFE3Z2" target="_blank" rel="noopener noreferrer">Discord</a>
+        <a href="../../../terms/">利用規約・免責事項</a>
+        <a href="../../../contact/">お問い合わせ</a>
       </nav>
       <p class="footer-copy">© 2026 せきたん / sekitan.net</p>
     </div>
   </footer>
 
-  <script src="../../docs.js?v=20261203c" defer></script>
+  <script src="../../docs.js?v=20261205a" defer></script>
 </body>
 
 </html>

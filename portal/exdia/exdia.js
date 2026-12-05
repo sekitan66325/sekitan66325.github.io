@@ -39,9 +39,9 @@
       },
       'tid-track': {
         src: 'assets/screenshots/tid-track-preview.png',
-        alt: 'ExDia Ultra マルチトラックTID・構内配線カスタムエディタ画面',
-        title: 'マルチトラックTID・構内配線',
-        caption: '3状態終端や留置線在線まで描ける構内配線エディタと、遅延波及リアルタイム指令盤TIDが連動します。',
+        alt: 'ExDia Ultra マルチトラックTID・盤面手書き配線エディタ画面',
+        title: 'マルチトラックTID・盤面手書き配線',
+        caption: '盤面上に直接線を描ける手書き配線エディタと、25〜400%自由ズーム・キロ比例対応の遅延波及指令盤TIDが連動します。',
         bridgeEdition: 'ultra',
         bridgeLabel: 'Ultra 限定機能 — 価格を見る'
       },

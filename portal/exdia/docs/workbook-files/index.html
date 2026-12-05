@@ -61,7 +61,7 @@
   "@type": "TechArticle",
   "headline": "複数路線ワークブック・OuDia入出力・バックアップ・FAQ | ExDia 公式マニュアル",
   "description": "1ファイル複数路線ワークブックの操作、自動下書き復元、20世代自動バックアップ（Pro〜）、.exdia / .exdia.json / .oud・.oud2 の互換仕様と出力パッチ、よくある質問 FAQ を解説します。",
-  "dateModified": "2026-12-03",
+  "dateModified": "2026-12-05",
   "author": {
     "@type": "Person",
     "name": "せきたん",
@@ -111,8 +111,8 @@
     }
   </script>
 
-  <link rel="stylesheet" href="../../exdia.css?v=20261203c">
-  <link rel="stylesheet" href="../../docs.css?v=20261203c">
+  <link rel="stylesheet" href="../../exdia.css?v=20261205a">
+  <link rel="stylesheet" href="../../docs.css?v=20261205a">
 </head>
 
 <body class="docs-page">
@@ -159,7 +159,7 @@
 
         <div class="docs-hero-meta">
           <span class="docs-chapter-tag">Chapter 06</span>
-          <span class="docs-version-tag tabular">Desktop v27.2.1 / Web v1.5.1</span>
+          <span class="docs-version-tag tabular">Desktop v27.3.0 / Web v1.6.0</span>
           <span class="edition-pill edition-pill--web">Web〜全版（20世代バックアップ・パッチは Pro〜）</span>
         </div>
 
@@ -181,6 +181,17 @@
 <li><a href="../yard-tid-runcurve/" class="docs-nav-link">04. 構内配線・TID・物理運転曲線</a></li>
 <li><a href="../staff-export/" class="docs-nav-link">05. 駅時刻表・乗務スタフ・印刷出力</a></li>
 <li><a href="../workbook-files/" class="docs-nav-link is-current">06. 複数路線ワークブック・ファイル入出力・FAQ</a></li>
+            </ul>
+          </div>
+          <div class="docs-sidebar-group">
+            <p class="docs-sidebar-heading">トピック別クイック解説</p>
+            <ul class="docs-nav-list">
+              <li><a href="../csv-oudia/" class="docs-nav-link">T1. CSV/TSV入出力・OuDia読込</a></li>
+<li><a href="../track-canvas-tid/" class="docs-nav-link">T2. 手書き配線キャンバス・TID</a></li>
+<li><a href="../through-outer-depot/" class="docs-nav-link">T3. 他路線直通・路線外発着・入出区表</a></li>
+<li><a href="../tracks-conflicts-direct-edit/" class="docs-nav-link">T4. 複々線・三複線・番線変更・競合</a></li>
+<li><a href="../speed-input-box-multiwindow/" class="docs-nav-link">T5. 時短入力・箱ダイヤ並替・別窓</a></li>
+<li><a href="../editions-addons-faq/" class="docs-nav-link">T6. 機能対応表・アドオン・逆引きFAQ</a></li>
             </ul>
           </div>
           
@@ -229,6 +240,15 @@
 <li><a href="../staff-export/" class="docs-nav-link">05. 駅時刻表・乗務スタフ・印刷出力</a></li>
 <li><a href="../workbook-files/" class="docs-nav-link is-current">06. 複数路線ワークブック・ファイル入出力・FAQ</a></li>
               </ul>
+              <p class="docs-mobile-toc-subhead">トピック別クイック解説</p>
+              <ul class="docs-nav-list">
+                <li><a href="../csv-oudia/" class="docs-nav-link">T1. CSV/TSV入出力・OuDia読込</a></li>
+<li><a href="../track-canvas-tid/" class="docs-nav-link">T2. 手書き配線キャンバス・TID</a></li>
+<li><a href="../through-outer-depot/" class="docs-nav-link">T3. 他路線直通・路線外発着・入出区表</a></li>
+<li><a href="../tracks-conflicts-direct-edit/" class="docs-nav-link">T4. 複々線・三複線・番線変更・競合</a></li>
+<li><a href="../speed-input-box-multiwindow/" class="docs-nav-link">T5. 時短入力・箱ダイヤ並替・別窓</a></li>
+<li><a href="../editions-addons-faq/" class="docs-nav-link">T6. 機能対応表・アドオン・逆引きFAQ</a></li>
+              </ul>
               
           <p class="docs-mobile-toc-subhead">このページの目次</p>
           <ul class="docs-toc-list">
@@ -258,57 +278,57 @@
           </details>
 
           <article class="docs-article">
-            <aside class="docs-callout docs-callout--tip"><span class="docs-callout-label">対応エディション</span><p>複数路線ワークブック（タブ管理・種別コピー）および <code>.exdia</code> / <code>.exdia.json</code> / <code>.oud</code>・<code>.oud2</code> 入出力は <strong>無料 Web 版を含む全エディション</strong> で利用できます。保存時の最大 20 世代自動バックアップ（<code>_exdia_backup/</code>）および出力カスタマイズパッチ（<code>.exdia-patch.json</code>）は <strong>Pro（¥2,980）以上</strong>、カスタム車両ファイル（<code>.exdia-vehicle.json</code>）や他路線車両取込・スタフ様式ファイル（<code>.exdia-staff-style.json</code>）は <strong>Ultra（¥4,980）</strong> で利用できます。</p></aside><h3 id="複数路線ワークブック機能-1-ファイル複数路線タブ">複数路線ワークブック機能（1 ファイル複数路線タブ）</h3>
+            <aside class="docs-callout docs-callout--tip"><span class="docs-callout-label">対応エディション</span><p>複数路線ワークブック（タブ管理・種別コピー・上下方向非依存の複数路線直通リンク）および <code>.exdia</code> / <code>.exdia.json</code> / <code>.oud</code>・<code>.oud2</code> 入出力は <strong>無料 Web 版を含む全エディション</strong> で利用できます。専用拡張アドオン（<code>.exdlc</code>）の読み込みは <strong>Plus（¥1,280）以上</strong>、保存時の最大 20 世代自動バックアップ（<code>_exdia_backup/</code>）および出力カスタマイズパッチ（<code>.exdia-patch.json</code>）は <strong>Pro（¥2,980）以上</strong>、カスタム車両ファイル（<code>.exdia-vehicle.json</code>）や他路線車両取込・スタフ様式ファイル（<code>.exdia-staff-style.json</code>）は <strong>Ultra（¥4,980）</strong> で利用できます。</p></aside><h3 id="複数路線ワークブック機能-1-ファイル複数路線タブ">複数路線ワークブック機能（1 ファイル複数路線タブ） <a class="docs-heading-anchor" href="#複数路線ワークブック機能-1-ファイル複数路線タブ" aria-label="この見出しへのリンク">#</a></h3>
 <p>1 つの <code>.exdia</code> / <code>.exdia.json</code> ファイルに複数の路線タブを収録して切り替えて編集できます。</p>
-<ul><li><strong>ヘッダー左 <code>＋ 路線 ▾</code> メニュー</strong>：<code>新規路線を追加</code>（2 駅の空路線）、<code>別ファイルを路線タブとして追加...</code>（<code>.exdia</code> / <code>.exdia.json</code> / <code>.oud</code> / <code>.oud2</code> をタブとして合流）、<code>現在の路線を複製</code>（内部識別 ID <code>routeId</code> を新規採番）、<code>現在の路線だけを単体保存 (.exdia)...</code> を実行できます。</li><li><strong>路線タブバー</strong>（2 路線以上でヘッダー直下に表示）：タブ切替、ドラッグ＆ドロップ／<code>‹</code>・<code>›</code> ボタンでの並び替え、ダブルクリック（または右クリック・鉛筆ボタン）での改名、<code>×</code> での削除が可能です（並び替え・改名しても各路線の不変 <code>routeId</code> は維持されます）。</li><li><strong>Smart Save ＆ 自動下書き対応</strong>：1 路線のときは従来互換の単一路線フォーマット、2 路線以上になると自動で Schema v3 ワークブック形式で保存され、自動下書き復元も複数路線状態ごと復元されます（<code>.oud2</code> 書き出しは現在のアクティブ路線を対象に出力）。</li></ul>
+<ul><li><strong>ヘッダー左 <code>＋ 路線 ▾</code> メニュー</strong>：<code>新規路線を追加</code>（2 駅の空路線）、<code>別ファイルを路線タブとして追加...</code>（<code>.exdia</code> / <code>.exdia.json</code> / <code>.oud</code> / <code>.oud2</code> をタブとして合流）、<code>現在の路線を複製</code>（内部識別 ID <code>routeId</code> を新規採番）、<code>現在の路線だけを単体保存 (.exdia)...</code> を実行できます。</li><li><strong>路線タブバー</strong>（2 路線以上でヘッダー直下に表示）：タブ切替、ドラッグ＆ドロップ／<code>‹</code>・<code>›</code> ボタンでの並び替え、ダブルクリック（または右クリック・鉛筆ボタン）での改名、<code>×</code> での削除が可能です（並び替え・改名しても各路線の不変 <code>routeId</code> は維持されます）。</li><li><strong>複数路線直通リンク（上下方向非依存）</strong>：<code>路線タブバー</code>／<code>ダイヤグラム</code>／<code>時刻表</code> から、ワークブック内の別路線タブとの直通リンク（<code>同じ方向</code> だけでなく <code>上り→下り</code> 等の逆方向スイッチバック直通にも対応）を設定できます。相手側路線の接続列車を自動生成したり、直通リンクの相手列車へワンクリックでジャンプしたりできます（直通継走は入出区表・運用表とも連動します）。</li><li><strong>Smart Save ＆ 自動下書き対応</strong>：1 路線のときは従来互換の単一路線フォーマット、2 路線以上になると自動で Schema v3 ワークブック形式で保存され、自動下書き復元も複数路線状態ごと復元されます（<code>.oud2</code> 書き出しは現在のアクティブ路線を対象に出力）。拡張データ（<code>dlcData</code>）も欠損せず透過保持されます。</li></ul>
 <hr>
-<h2 id="1-3-自動下書き保存・20-世代自動バックアップ・ファイル入出力">1.3 自動下書き保存・20 世代自動バックアップ・ファイル入出力</h2>
-<h3 id="自動下書き保存と復元">自動下書き保存と復元</h3>
+<h2 id="1-3-自動下書き保存・20-世代自動バックアップ・ファイル入出力">1.3 自動下書き保存・20 世代自動バックアップ・ファイル入出力 <a class="docs-heading-anchor" href="#1-3-自動下書き保存・20-世代自動バックアップ・ファイル入出力" aria-label="この見出しへのリンク">#</a></h2>
+<h3 id="自動下書き保存と復元">自動下書き保存と復元 <a class="docs-heading-anchor" href="#自動下書き保存と復元" aria-label="この見出しへのリンク">#</a></h3>
 <ul><li>未保存の変更（タイトル末尾に <code>*</code> が表示された状態）があると、最後の編集から <strong>約 0.9 秒後</strong> に自動で下書き保存されます。</li><li>次回アプリを起動した際、未保存の下書きが残っていれば画面上部に <strong>復元バナー</strong> が表示されます（「下書きを復元」で再開、「破棄」で削除）。ファイルを保存すると自動下書きは自動で消去されます（ファイルをダブルクリックして直接開いた起動時は復元バナーを抑止します）。</li></ul>
-<h3 id="保存時の最大-20-世代自動バックアップ-復元">保存時の最大 20 世代自動バックアップ ＆ 復元</h3>
+<h3 id="保存時の最大-20-世代自動バックアップ-復元">保存時の最大 20 世代自動バックアップ ＆ 復元 <a class="docs-heading-anchor" href="#保存時の最大-20-世代自動バックアップ-復元" aria-label="この見出しへのリンク">#</a></h3>
 <ul><li><code>.exdia</code> または <code>.exdia.json</code> を保存するたび、保存先と同じフォルダの中に <strong><code>_exdia_backup/</code></strong> フォルダが自動作成され、<code>{元のファイル名}_{YYYYMMDD_HHmmss}.exdia</code> 形式で圧縮バックアップが自動退避されます（非圧縮 <code>.exdia.json</code> 保存時も省容量の圧縮 <code>.exdia</code> で保管されます）。</li><li>同一プロジェクト名につき <strong>最新 20 世代</strong> まで保持され、古い世代から順に自動整理されます。</li><li><strong><code>ファイル ▾ → バックアップから復元...</code></strong> から日時を選んで復元でき、復元後は <strong><code>Ctrl + S</code></strong> でそのまま元のファイルへ書き戻せます。</li></ul>
-<h3 id="ファイル形式と入出力の注意点">ファイル形式と入出力の注意点</h3>
-<ol><li><strong><code>.exdia</code> 形式（推奨標準保存形式）</strong>： 高効率な圧縮 JSON 形式で、複々線・カレンダー・列車フォルダ・構内配線・運用所定両数・編成充当・乗務仕業・スタフ様式・運転曲線・箱ダイヤ配置まで <strong>すべての情報を 100% 無劣化で保存</strong> します。読み込み時は破損や整合性件数を自動検証します。他の ExDia エディションとも完全互換です。</li><li><strong><code>.exdia.json</code> 形式（非圧縮テキスト JSON）</strong>： 中身の確認や外部編集がしやすい非圧縮 JSON 形式です。<code>.exdia.json</code> として開いたファイルを <code>Ctrl + S</code> で上書きすると、非圧縮 JSON のまま上書き保存されます。</li><li><strong><code>.oud</code> / <code>.oud2</code> 形式（OuDia / OuDiaSecond 互換）</strong>：<ul><li>読込時は文字コードを自動判定（UTF-8 BOM 付 → UTF-8 → Shift_JIS）し、上下列車のすれ違いから複線区間を自動推定します（文字化け時は <code>ファイル ▾ → .oud読込文字コード</code> で切替）。また、<code>DispProp.</code> のフォント設定および路線外発着駅マスタ（<code>OuterTerminal.</code>）・列車の路線外始発/終着作業（<code>Operation=4/...</code>）も双方向に同期します。</li><li><strong>書き出し時の注意</strong>：書き出しは <strong>UTF-8（BOM 付）・CRLF の <code>.oud2</code> 形式固定</strong>（Shift_JIS 非対応）です。ExDia 独自機能（単複線/複々線、交換可否、番線展開、構内配線、列車フォルダ、編成管理、カレンダー、無視済み競合、基地在線、箱ダイヤ配置、乗務仕業・スタフ様式、運転曲線等）は <code>.oud2</code> には保存されません。</li></ul></li><li><strong>専用様式／車両ファイル・出力パッチ・CSV・TSV・コピペ連携</strong>：<ul><li>箱ダイヤ JSON、運転士スタフ様式（<code>.exdia-staff-style.json</code>）、車両性能諸元（<code>.exdia-vehicle.json</code>）の入出力に対応。</li><li><strong>出力カスタマイズパッチ（<code>.exdia-patch.json</code>）</strong>：ヘッダーの <strong><code>ファイル ▾ → カスタマイズパッチを読み込む (.exdia-patch.json)...</code></strong>、または各印刷プレビュー・設定パネル内の <strong>「スタイル/パッチ読込」</strong> から読み込み・解除できます。用紙・余白・配色・書体・テンプレートなどの出力スタイル適用に加え、パッチ定義に応じた <strong>カスタム項目入力欄（テキスト／数値／選択／チェックボックス等）</strong> が路線設定・駅設定・ダイヤ設定・列車プロパティ・運用表・乗務仕業・各印刷設定パネル内に自動表示され、<code>.exdia</code> / <code>.exdia.json</code> へそのまま保存されます（パッチ未適用時は非表示）。</li><li>時刻表 CSV/TSV、<strong>駅業務用時刻表 CSV（BOM 付）</strong>、運用表 CSV（箱ダイヤ形式 6 列／詳細形式・5 種並順）、車両編成管理 CSV 2 種（当日充当 8 列／充当履歴 6 列）を出力可能。</li><li><code>ファイル ▾ → Excel・他ソフトとコピペ連携...</code> から TSV / OuDiaSecond テキストを入出力できます。</li></ul></li></ol>
+<h3 id="ファイル形式と入出力の注意点">ファイル形式と入出力の注意点 <a class="docs-heading-anchor" href="#ファイル形式と入出力の注意点" aria-label="この見出しへのリンク">#</a></h3>
+<ol><li><strong><code>.exdia</code> 形式（推奨標準保存形式）</strong>： 高効率な圧縮 JSON 形式で、複々線・カレンダー・列車フォルダ・構内配線・運用所定両数・編成充当・乗務仕業・スタフ様式・運転曲線・箱ダイヤ配置まで <strong>すべての情報を 100% 無劣化で保存</strong> します。読み込み時は破損や整合性件数を自動検証します。他の ExDia エディションとも完全互換です。</li><li><strong><code>.exdia.json</code> 形式（非圧縮テキスト JSON）</strong>： 中身の確認や外部編集がしやすい非圧縮 JSON 形式です。<code>.exdia.json</code> として開いたファイルを <code>Ctrl + S</code> で上書きすると、非圧縮 JSON のまま上書き保存されます。</li><li><strong><code>.oud</code> / <code>.oud2</code> 形式（OuDia / OuDiaSecond 互換）</strong>：<ul><li>読込時は文字コードを自動判定（UTF-8 BOM 付 → UTF-8 → Shift_JIS）し、上下列車のすれ違いから複線区間を自動推定します（文字化け時は <code>ファイル ▾ → .oud読込文字コード</code> で切替）。また、<code>Ekijikokukeisiki</code> 全種別（発のみ・着発・下り発着・上り発着・下り着・上り着・着のみ）および <code>$番線</code> 指定の忠実再現、<code>DispProp.</code> のフォント設定、路線外発着駅マスタ（<code>OuterTerminal.</code>）・列車の路線外始発/終着作業（<code>Operation=4/...</code>）の双方向同期に対応しています。</li><li><strong>書き出し時の注意</strong>：書き出しは <strong>UTF-8（BOM 付）・CRLF の <code>.oud2</code> 形式固定</strong>（Shift_JIS 非対応）です。ExDia 独自機能（単複線/複々線、交換可否、番線展開、構内配線、列車フォルダ、編成管理、カレンダー、無視済み競合、基地在線、箱ダイヤ配置、乗務仕業・スタフ様式、運転曲線等）は <code>.oud2</code> には保存されません。</li></ul></li><li><strong>専用様式／車両ファイル・出力パッチ・CSV・TSV・コピペ連携</strong>：<ul><li>箱ダイヤ JSON、運転士スタフ様式（<code>.exdia-staff-style.json</code>）、車両性能諸元（<code>.exdia-vehicle.json</code>）の入出力に対応。</li><li><strong>出力カスタマイズパッチ（<code>.exdia-patch.json</code>）</strong>：ヘッダーの <strong><code>ファイル ▾ → カスタマイズパッチを読み込む (.exdia-patch.json)...</code></strong>、または各印刷プレビュー・設定パネル内の <strong>「スタイル/パッチ読込」</strong> から読み込み・解除できます。用紙・余白・配色・書体・テンプレートなどの出力スタイル適用に加え、パッチ定義に応じた <strong>カスタム項目入力欄（テキスト／数値／選択／チェックボックス等）</strong> が路線設定・駅設定・ダイヤ設定・列車プロパティ・運用表・乗務仕業・各印刷設定パネル内に自動表示され、<code>.exdia</code> / <code>.exdia.json</code> へそのまま保存されます（パッチ未適用時は非表示）。</li><li>時刻表 CSV/TSV（UTF-8 / Shift-JIS 自動判定の往復再インポートおよびスプレッドシート貼付にも対応）、<strong>駅業務用時刻表 CSV（BOM 付）</strong>、運用表 CSV（箱ダイヤ形式 6 列／詳細形式・5 種並順）、<strong>入出区表 CSV / TSV / A4 印刷（割当編成・両数付）</strong>、車両編成管理 CSV 2 種（当日充当 8 列／充当履歴 6 列）を出力可能。</li><li><code>ファイル ▾ → Excel・他ソフトとコピペ連携...</code> から TSV / OuDiaSecond テキストを入出力できます。</li></ul></li></ol>
 <hr>
-<h2 id="4-4-よくある質問-exdia-ultra-版-faq">4.4 よくある質問（ExDia Ultra 版 FAQ）</h2>
-<h3 id="q1-ダイヤグラム上で-着時刻だけ-発時刻だけ-を片方ずつドラッグしたいのですが-一緒に動いてしまいます">Q1. ダイヤグラム上で「着時刻だけ」「発時刻だけ」を片方ずつドラッグしたいのですが、一緒に動いてしまいます。</h3>
+<h2 id="4-4-よくある質問-exdia-ultra-版-faq">4.4 よくある質問（ExDia Ultra 版 FAQ） <a class="docs-heading-anchor" href="#4-4-よくある質問-exdia-ultra-版-faq" aria-label="この見出しへのリンク">#</a></h2>
+<h3 id="q1-ダイヤグラム上で-着時刻だけ-発時刻だけ-を片方ずつドラッグしたいのですが-一緒に動いてしまいます">Q1. ダイヤグラム上で「着時刻だけ」「発時刻だけ」を片方ずつドラッグしたいのですが、一緒に動いてしまいます。 <a class="docs-heading-anchor" href="#q1-ダイヤグラム上で-着時刻だけ-発時刻だけ-を片方ずつドラッグしたいのですが-一緒に動いてしまいます" aria-label="この見出しへのリンク">#</a></h3>
 <p><strong>A.</strong> 通常のドラッグで着・発を個別に動かすには、画面上で着頂点と発頂点が <strong>10px 以上</strong> 離れている必要があります（既定ズームでは 2 分 30 秒以上の停車）。1 分停車などの短い停車駅では、<strong>時間軸ズームを拡大して 10px 以上離す</strong> か、<strong>発頂点を <code>Shift</code> キーを押しながらドラッグ</strong>（着時刻を固定したまま発時刻と後続駅を移動）してください。</p>
-<h3 id="q2-誤って上書き保存してしまいました-前の状態に戻せますか">Q2. 誤って上書き保存してしまいました。前の状態に戻せますか？</h3>
+<h3 id="q2-誤って上書き保存してしまいました-前の状態に戻せますか">Q2. 誤って上書き保存してしまいました。前の状態に戻せますか？ <a class="docs-heading-anchor" href="#q2-誤って上書き保存してしまいました-前の状態に戻せますか" aria-label="この見出しへのリンク">#</a></h3>
 <p><strong>A.</strong> はい。保存するたび同じフォルダ内の <code>_exdia_backup/</code> へ最大 20 世代まで自動バックアップされています。<code>ファイル ▾ → バックアップから復元...</code> から保存日時を選んで復元し、<code>Ctrl + S</code> で元のファイルへ書き戻してください。</p>
-<h3 id="q3-印刷や-svg-出力の下部に出るクレジット表記を消したり-独自の文字列に変えたりできますか">Q3. 印刷や SVG 出力の下部に出るクレジット表記を消したり、独自の文字列に変えたりできますか？</h3>
+<h3 id="q3-印刷や-svg-出力の下部に出るクレジット表記を消したり-独自の文字列に変えたりできますか">Q3. 印刷や SVG 出力の下部に出るクレジット表記を消したり、独自の文字列に変えたりできますか？ <a class="docs-heading-anchor" href="#q3-印刷や-svg-出力の下部に出るクレジット表記を消したり-独自の文字列に変えたりできますか" aria-label="この見出しへのリンク">#</a></h3>
 <p><strong>A.</strong> はい。各印刷プレビュー、箱ダイヤ「用紙・レイアウト」タブ、<code>駅時刻表</code> タブ（掲示用／業務用）、運転士スタフ設定にあるフッタークレジット設定から、<strong>「非表示」</strong> または <strong>「カスタム文字」</strong> を選択できます。一括フォルダ書き出しにも反映されます。</p>
-<h3 id="q4-入出庫両数収支が一致しません-という警告は何を意味しますか">Q4. 「入出庫両数収支が一致しません」という警告は何を意味しますか？</h3>
+<h3 id="q4-入出庫両数収支が一致しません-という警告は何を意味しますか">Q4. 「入出庫両数収支が一致しません」という警告は何を意味しますか？ <a class="docs-heading-anchor" href="#q4-入出庫両数収支が一致しません-という警告は何を意味しますか" aria-label="この見出しへのリンク">#</a></h3>
 <p><strong>A.</strong> ある基地や駅から出庫した運用の所定両数の合計と、その基地へ入庫した所定両数の合計が一致していない状態です。運用一覧表で各運用の所定両数や入出庫駅を見直してください。</p>
-<h3 id="q5-運行シミュレーションで注入した遅延や抑止は保存されますか">Q5. 運行シミュレーションで注入した遅延や抑止は保存されますか？</h3>
+<h3 id="q5-運行シミュレーションで注入した遅延や抑止は保存されますか">Q5. 運行シミュレーションで注入した遅延や抑止は保存されますか？ <a class="docs-heading-anchor" href="#q5-運行シミュレーションで注入した遅延や抑止は保存されますか" aria-label="この見出しへのリンク">#</a></h3>
 <p><strong>A.</strong> いいえ、運行シミュレーションの外乱設定は一時的な運転整理検証用のため、プロジェクトファイルには保存されず、ダイヤを切り替えるとリセットされます。一方で、シミュレーション画面の駅名クリック等から編集した <strong>「構内配線・渡り線」</strong> は路線データとしてプロジェクトに保存され、基地在線とも自動連動します。</p>
-<h3 id="q6-tid-運行表示盤で列車プレートの枠がオレンジ色になっています">Q6. TID 運行表示盤で列車プレートの枠がオレンジ色になっています。</h3>
+<h3 id="q6-tid-運行表示盤で列車プレートの枠がオレンジ色になっています">Q6. TID 運行表示盤で列車プレートの枠がオレンジ色になっています。 <a class="docs-heading-anchor" href="#q6-tid-運行表示盤で列車プレートの枠がオレンジ色になっています" aria-label="この見出しへのリンク">#</a></h3>
 <p><strong>A.</strong> カスタム配線した駅構内で、その列車の番線と隣接駅の本線との間に渡り線・接続経路が繋がっていないことを示しています。TID 上の駅名をクリックして <strong>構内配線・渡り線エディタ</strong> を開き、必要な渡り線（片渡り／両渡り）や本線接続を追加してください。</p>
-<h3 id="q7-運転曲線で試算した時間を基準運転時分としてダイヤ全体に反映できますか">Q7. 運転曲線で試算した時間を基準運転時分としてダイヤ全体に反映できますか？</h3>
+<h3 id="q7-運転曲線で試算した時間を基準運転時分としてダイヤ全体に反映できますか">Q7. 運転曲線で試算した時間を基準運転時分としてダイヤ全体に反映できますか？ <a class="docs-heading-anchor" href="#q7-運転曲線で試算した時間を基準運転時分としてダイヤ全体に反映できますか" aria-label="この見出しへのリンク">#</a></h3>
 <p><strong>A.</strong> はい。<code>運転曲線</code> タブ上部の <strong><code>基準運転時分へ反映</code></strong> ボタンをクリックすると、各駅間の試算時分が路線全体の基準運転時分として登録され、ダイヤグラムの駅間隔や新規列車追加・区間延長時の自動計算に即座に使われます。</p>
-<h3 id="q8-乗務員仕業で-1-本の列車を途中駅で交代させたいのですが-重複エラーになりませんか">Q8. 乗務員仕業で 1 本の列車を途中駅で交代させたいのですが、重複エラーになりませんか？</h3>
+<h3 id="q8-乗務員仕業で-1-本の列車を途中駅で交代させたいのですが-重複エラーになりませんか">Q8. 乗務員仕業で 1 本の列車を途中駅で交代させたいのですが、重複エラーになりませんか？ <a class="docs-heading-anchor" href="#q8-乗務員仕業で-1-本の列車を途中駅で交代させたいのですが-重複エラーになりませんか" aria-label="この見出しへのリンク">#</a></h3>
 <p><strong>A.</strong> なりません。仕業明細の乗務列車行では「乗車駅」と「交代駅」を別々に指定でき、ある仕業の交代駅と別の仕業の乗車駅が同じ駅で引き継ぐ場合は正常な途中駅交代として扱われます。</p>
-<h3 id="q9-ダイヤグラム上でスジを描きながら途中停車を入れられますか">Q9. ダイヤグラム上でスジを描きながら途中停車を入れられますか？</h3>
+<h3 id="q9-ダイヤグラム上でスジを描きながら途中停車を入れられますか">Q9. ダイヤグラム上でスジを描きながら途中停車を入れられますか？ <a class="docs-heading-anchor" href="#q9-ダイヤグラム上でスジを描きながら途中停車を入れられますか" aria-label="この見出しへのリンク">#</a></h3>
 <p><strong>A.</strong> はい。<code>P</code> キー（<code>スジ描画</code> モード）で始発から終着へドラッグする途中、停車させたい駅の駅線付近で <strong>時間進行方向へ 1 分以上まっすぐ水平になぞる</strong> と途中停車が自動確定します。</p>
-<h3 id="q10-複数列車のコピー・一括複製・時刻順並べ替えはできますか">Q10. 複数列車のコピー・一括複製・時刻順並べ替えはできますか？</h3>
+<h3 id="q10-複数列車のコピー・一括複製・時刻順並べ替えはできますか">Q10. 複数列車のコピー・一括複製・時刻順並べ替えはできますか？ <a class="docs-heading-anchor" href="#q10-複数列車のコピー・一括複製・時刻順並べ替えはできますか" aria-label="この見出しへのリンク">#</a></h3>
 <p><strong>A.</strong> 時刻表で <code>Shift + クリック</code> / <code>Ctrl + クリック</code> / <code>Shift + ←→</code> で複数列車を選択し、<code>Ctrl + C</code> / <code>V</code> で別ダイヤへコピー、<code>Ctrl + D</code> で選択パターン丸ごとの等間隔複製（最大 24 周期）ができます。並び順はツールバー <code>並び替え ▾</code> または駅名セル右クリックから標準時刻順・指定駅時刻順に自動ソートできます。</p>
-<h3 id="q11-exdia-exdia-json-oud2-はどう使い分ければよいですか">Q11. <code>.exdia</code>、<code>.exdia.json</code>、<code>.oud2</code> はどう使い分ければよいですか？</h3>
+<h3 id="q11-exdia-exdia-json-oud2-はどう使い分ければよいですか">Q11. <code>.exdia</code>、<code>.exdia.json</code>、<code>.oud2</code> はどう使い分ければよいですか？ <a class="docs-heading-anchor" href="#q11-exdia-exdia-json-oud2-はどう使い分ければよいですか" aria-label="この見出しへのリンク">#</a></h3>
 <p><strong>A.</strong> 普段の保存は全データを最小容量・無劣化で保存でき、他の ExDia エディションとも完全互換な <strong><code>.exdia</code></strong> を推奨します。テキスト確認用には <strong><code>.exdia.json</code></strong>、OuDiaSecond との受け渡しには <strong><code>.oud2</code> 書き出し</strong> をお使いください（<code>.oud2</code> には ExDia 独自機能は保存されません）。</p>
-<h3 id="q12-箱ダイヤの編集を元に戻すにはどうすればよいですか">Q12. 箱ダイヤの編集を元に戻すにはどうすればよいですか？</h3>
+<h3 id="q12-箱ダイヤの編集を元に戻すにはどうすればよいですか">Q12. 箱ダイヤの編集を元に戻すにはどうすればよいですか？ <a class="docs-heading-anchor" href="#q12-箱ダイヤの編集を元に戻すにはどうすればよいですか" aria-label="この見出しへのリンク">#</a></h3>
 <p><strong>A.</strong> 箱ダイヤパネルの操作や注記移動は、箱ダイヤ上部ツールバーの <strong><code>↶ 戻す</code></strong> / <strong><code>↷ やり直す</code></strong>（専用 50 段階）を使います（<code>Ctrl + Z</code> は時刻表やダイヤグラム側の変更を取り消します）。</p>
-<h3 id="q13-ダークモードで黒い列車種別の線が見えづらくなりませんか-印刷も暗くなりますか">Q13. ダークモードで黒い列車種別の線が見えづらくなりませんか？印刷も暗くなりますか？</h3>
+<h3 id="q13-ダークモードで黒い列車種別の線が見えづらくなりませんか-印刷も暗くなりますか">Q13. ダークモードで黒い列車種別の線が見えづらくなりませんか？印刷も暗くなりますか？ <a class="docs-heading-anchor" href="#q13-ダークモードで黒い列車種別の線が見えづらくなりませんか-印刷も暗くなりますか" aria-label="この見出しへのリンク">#</a></h3>
 <p><strong>A.</strong> いいえ。ダークモード（チャコール／スレート系）では、普通列車などの黒・暗色系の種別カラーは元データを変更せず <strong>画面描画時のみ高コントラストな明色へ自動補正</strong> されます。印刷プレビュー内の用紙シートおよび PDF / SVG / PNG 出力は、ダークモード中も常に <strong>「白紙背景＋元の種別色」</strong> で出力されます。</p>
-<h3 id="q14-運転曲線でダイヤの所要時間に合わせて自動で惰行・再加速を計算できますか">Q14. 運転曲線でダイヤの所要時間に合わせて自動で惰行・再加速を計算できますか？</h3>
+<h3 id="q14-運転曲線でダイヤの所要時間に合わせて自動で惰行・再加速を計算できますか">Q14. 運転曲線でダイヤの所要時間に合わせて自動で惰行・再加速を計算できますか？ <a class="docs-heading-anchor" href="#q14-運転曲線でダイヤの所要時間に合わせて自動で惰行・再加速を計算できますか" aria-label="この見出しへのリンク">#</a></h3>
 <p><strong>A.</strong> はい。<code>運転曲線</code> タブで駅間ごとの制御方式に <strong><code>区間目標時分（逆算フィッティング）</code></strong> を選び、<strong><code>列車ダイヤ時分を各区間に読込</code></strong>（または <strong><code>基準運転時分を読込</code></strong>）を実行すると、通過駅を含むスパンも比率按分しながら、制限速度と安全制動包絡線を守って目標時分に合うカットオフ速度と複数回ノコギリ再加速を自動逆算します。</p>
-<h3 id="q15-乗務員運用で会社境界駅や乗務員区の境界を設定できますか">Q15. 乗務員運用で会社境界駅や乗務員区の境界を設定できますか？</h3>
+<h3 id="q15-乗務員運用で会社境界駅や乗務員区の境界を設定できますか">Q15. 乗務員運用で会社境界駅や乗務員区の境界を設定できますか？ <a class="docs-heading-anchor" href="#q15-乗務員運用で会社境界駅や乗務員区の境界を設定できますか" aria-label="この見出しへのリンク">#</a></h3>
 <p><strong>A.</strong> はい。<code>乗務・スタフ</code> の <code>境界駅設定</code>（または <code>路線設定 → 駅・番線</code>）で境界駅と所属乗務員区・通過列車交代ポリシーを指定すると、自動仕業生成時に境界を跨がず自動乗務分割・区内折返し結線を行い、運転士スタフにも「当駅にて交代」と自動印字されます。</p>
             <nav class="docs-pager" aria-label="前後の章"><a href="../staff-export/" class="docs-pager-link"><span class="docs-pager-dir">← 前の章</span><span class="docs-pager-title">05. 駅掲示時刻表・乗務員スタフ・印刷＆一括SVG出力</span></a><a href="../../guides/" class="docs-pager-link docs-pager-link--next"><span class="docs-pager-dir">用途別・実践ガイドへ →</span><span class="docs-pager-title">ExDia 活用ガイド一覧を見る</span></a></nav>
           </article>
 
           <div class="docs-support-box">
             <div class="docs-support-text">
-              <h2 class="docs-support-title">操作手順を画面例・用途別ガイドで確認する</h2>
+              <h2 class="docs-support-title">操作手順を画面例・用途別ガイド・お問い合わせで確認する</h2>
               <p class="docs-support-desc">
-                「箱ダイヤの作成」「OuDia 移行」「駅掲示時刻表（Plus〜）」「運転士スタフ」「物理運転曲線」は用途別ガイドでも手順を解説しています。質問がある場合は <a href="https://discord.gg/2MWfFE3Z2" target="_blank" rel="noopener noreferrer">公式 Discord</a> または <a href="../../#ai-manual">公式 AI マニュアル</a> もご活用ください。
+                「箱ダイヤの作成」「OuDia 移行」「駅掲示時刻表（Plus〜）」「運転士スタフ」「物理運転曲線」は用途別ガイドでも手順を解説しています。質問がある場合は <a href="https://discord.gg/2MWfFE3Z2" target="_blank" rel="noopener noreferrer">公式 Discord</a> または <a href="../../#ai-manual">公式 AI マニュアル</a> もご活用ください。なお、<strong>Discordをご利用でない方も、<a href="../../../contact/">Webのお問い合わせフォーム</a>から機能要望（原則返信なし）や不具合報告をお送りいただけます。</strong>
               </p>
             </div>
             <div class="docs-support-actions">
@@ -332,12 +352,14 @@
         <a href="https://exdia.sekitan.net/?from=docs_footer" data-ga-placement="docs_footer" target="_blank" rel="noopener noreferrer">無料Web版</a>
         <a href="https://sekitan66325.booth.pm/items/9206447" data-booth-url="default" data-ga-placement="docs_footer" target="_blank" rel="noopener noreferrer">BOOTH</a>
         <a href="https://discord.gg/2MWfFE3Z2" target="_blank" rel="noopener noreferrer">Discord</a>
+        <a href="../../../terms/">利用規約・免責事項</a>
+        <a href="../../../contact/">お問い合わせ</a>
       </nav>
       <p class="footer-copy">© 2026 せきたん / sekitan.net</p>
     </div>
   </footer>
 
-  <script src="../../docs.js?v=20261203c" defer></script>
+  <script src="../../docs.js?v=20261205a" defer></script>
 </body>
 
 </html>

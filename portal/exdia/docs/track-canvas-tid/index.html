@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>構内配線・手書き配線キャンバス ＆ 運行シミュ（TID）完全ガイド | ExDia 公式操作マニュアル</title>
+  <meta name="description" content="ExDia Ultraの自動配線プリセット13種と盤面手書きエディタ（下絵取込・線路ペン・渡り線スタンプ・立体交差切替・支線ポート・有効進路抽出）およびTID 25〜400%ズーム・予測ダイヤ調節を解説します。">
+  <meta name="keywords" content="ExDia Ultra, 手書き配線エディタ, TID 運行表示盤, 立体交差, 構内配線, 遅延波及">
+  <link rel="canonical" href="https://sekitan.net/exdia/docs/track-canvas-tid/">
+
+  <meta property="og:title" content="構内配線・手書き配線キャンバス ＆ 運行シミュ（TID）完全ガイド | ExDia 公式操作マニュアル">
+  <meta property="og:description" content="ExDia Ultraの自動配線プリセット13種と盤面手書きエディタ（下絵取込・線路ペン・渡り線スタンプ・立体交差切替・支線ポート・有効進路抽出）およびTID 25〜400%ズーム・予測ダイヤ調節を解説します。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://sekitan.net/exdia/docs/track-canvas-tid/">
+  <meta property="og:image" content="https://sekitan.net/exdia/assets/screenshots/diagram-preview.png">
+  <meta property="og:site_name" content="sekitan.net">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@sekitan66325">
+  <meta name="theme-color" content="#FFFFFF">
+
+  <link rel="icon" href="../../assets/brand/icon-web.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../../moka-railway/assets/apple-touch-icon.png">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "sekitan.net",
+      "item": "https://sekitan.net/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "ExDia",
+      "item": "https://sekitan.net/exdia/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "公式マニュアル",
+      "item": "https://sekitan.net/exdia/docs/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "構内配線・手書き配線キャンバス ＆ 運行シミュ（TID）完全ガイド",
+      "item": "https://sekitan.net/exdia/docs/track-canvas-tid/"
+    }
+  ]
+}
+  </script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "構内配線・手書き配線キャンバス ＆ 運行シミュ（TID）完全ガイド | ExDia トピック別ガイド",
+  "description": "ExDia Ultraの自動配線プリセット13種と盤面手書きエディタ（下絵取込・線路ペン・渡り線スタンプ・立体交差切替・支線ポート・有効進路抽出）およびTID 25〜400%ズーム・予測ダイヤ調節を解説します。",
+  "dateModified": "2026-12-05",
+  "author": {
+    "@type": "Person",
+    "name": "せきたん",
+    "url": "https://sekitan.net/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "sekitan.net"
+  },
+  "mainEntityOfPage": "https://sekitan.net/exdia/docs/track-canvas-tid/"
+}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Google tag (gtag.js) -->
+  <script>
+    (function () {
+      var gaId = 'G-0GM4B0FTW9';
+      var isProd = location.hostname === 'sekitan.net';
+      var isGaDebug = false;
+      try {
+        isGaDebug = new URLSearchParams(location.search).get('ga_debug') === '1';
+      } catch (_) {}
+      window.__exdiaGaDebug = isGaDebug;
+      if (!isProd && !isGaDebug) {
+        window['ga-disable-' + gaId] = true;
+        window.__exdiaGaDryRun = true;
+      } else {
+        window.__exdiaGaDryRun = false;
+      }
+    })();
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0GM4B0FTW9"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    if (!window.__exdiaGaDryRun) {
+      gtag('js', new Date());
+      if (location.hostname === 'sekitan.net') {
+        gtag('config', 'G-0GM4B0FTW9', { send_page_view: true });
+      } else {
+        gtag('config', 'G-0GM4B0FTW9', { debug_mode: true });
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="../../exdia.css?v=20261205a">
+  <link rel="stylesheet" href="../../docs.css?v=20261205a">
+</head>
+
+<body class="docs-page">
+  <div class="scroll-rail" aria-hidden="true">
+    <div class="scroll-rail-fill" id="scroll-rail-fill"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <div class="header-identity">
+        <a href="../../../" class="header-back">sekitan.net</a>
+        <span class="header-sep" aria-hidden="true">/</span>
+        <a href="../../" class="header-brand" aria-label="ExDia トップへ">
+          <img src="../../assets/brand/logo-web.svg" alt="ExDia" class="header-brand-logo" height="24">
+        </a>
+        <span class="docs-header-badge">公式マニュアル</span>
+      </div>
+
+      <nav class="header-nav" aria-label="マニュアルナビゲーション">
+        <a href="../../" class="header-nav-link">製品トップ</a>
+        <a href="../" class="header-nav-link is-active">公式マニュアル</a>
+        <a href="../../guides/" class="header-nav-link">活用ガイド</a>
+        <a href="../../#editions" class="header-nav-link">価格比較</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="https://exdia.sekitan.net/?from=docs_header" class="btn btn--sm btn--ghost-border" data-ga-placement="docs_header" target="_blank" rel="noopener noreferrer">Web版を開く</a>
+        <a href="https://sekitan66325.booth.pm/items/9206447" class="btn btn--sm btn--dark" data-booth-url="default" data-ga-placement="docs_header" target="_blank" rel="noopener noreferrer">BOOTHで見る</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="docs-hero">
+      <div class="container">
+        <nav class="docs-breadcrumb" aria-label="パンくずリスト">
+          <a href="../../../">sekitan.net</a>
+          <span class="docs-breadcrumb-sep" aria-hidden="true">/</span>
+          <a href="../../">ExDia</a>
+          <span class='docs-breadcrumb-sep' aria-hidden='true'>/</span><a href='../'>公式マニュアル</a>
+          <span class="docs-breadcrumb-sep" aria-hidden="true">/</span>
+          <span class="docs-breadcrumb-current">手書き配線キャンバス・TID</span>
+        </nav>
+
+        <div class="docs-hero-meta">
+          <span class="docs-chapter-tag">Topic T2</span>
+          <span class="docs-version-tag tabular">Desktop v27.3.0 / Web v1.6.0</span>
+          <span class="edition-pill edition-pill--ultra">Ultra 限定機能（¥4,980）</span>
+        </div>
+
+        <h1 class="docs-title">構内配線・手書き配線キャンバス ＆ 運行シミュ（TID）完全ガイド</h1>
+        <p class="docs-lead">自動・パラメータ設定（13種プリセット）と盤面手書きエディタの使い分けから、下絵取り込み・線路ペン・渡り線スタンプ・立体交差（オーバークロス）切替・支線ポート・進路抽出、25〜400%自由ズームTID、予測ダイヤ折りたたみまでを解説しています。</p>
+      </div>
+    </section>
+
+    <section class="docs-layout-section">
+      <div class="container docs-shell">
+        <aside class="docs-sidebar" aria-label="マニュアル目次">
+          <div class="docs-sidebar-group">
+            <p class="docs-sidebar-heading">操作マニュアル一覧</p>
+            <ul class="docs-nav-list">
+              <li><a href="../" class="docs-nav-link">総合目次・クイックスタート</a></li>
+<li><a href="../getting-started/" class="docs-nav-link">01. 基本構成・導入・路線設定</a></li>
+<li><a href="../diagram-timetable/" class="docs-nav-link">02. ダイヤグラム・時刻表編集</a></li>
+<li><a href="../operations-box/" class="docs-nav-link">03. 車両運用・箱ダイヤ・番線在線</a></li>
+<li><a href="../yard-tid-runcurve/" class="docs-nav-link">04. 構内配線・TID・物理運転曲線</a></li>
+<li><a href="../staff-export/" class="docs-nav-link">05. 駅時刻表・乗務スタフ・印刷出力</a></li>
+<li><a href="../workbook-files/" class="docs-nav-link">06. 複数路線ワークブック・ファイル入出力・FAQ</a></li>
+            </ul>
+          </div>
+          <div class="docs-sidebar-group">
+            <p class="docs-sidebar-heading">トピック別クイック解説</p>
+            <ul class="docs-nav-list">
+              <li><a href="../csv-oudia/" class="docs-nav-link">T1. CSV/TSV入出力・OuDia読込</a></li>
+<li><a href="../track-canvas-tid/" class="docs-nav-link is-current">T2. 手書き配線キャンバス・TID</a></li>
+<li><a href="../through-outer-depot/" class="docs-nav-link">T3. 他路線直通・路線外発着・入出区表</a></li>
+<li><a href="../tracks-conflicts-direct-edit/" class="docs-nav-link">T4. 複々線・三複線・番線変更・競合</a></li>
+<li><a href="../speed-input-box-multiwindow/" class="docs-nav-link">T5. 時短入力・箱ダイヤ並替・別窓</a></li>
+<li><a href="../editions-addons-faq/" class="docs-nav-link">T6. 機能対応表・アドオン・逆引きFAQ</a></li>
+            </ul>
+          </div>
+          
+        <div class="docs-sidebar-group">
+          <p class="docs-sidebar-heading">このページの目次</p>
+          <ul class="docs-toc-list">
+            <li><a href="#auto-vs-canvas" class="docs-toc-link">1. 「自動・パラメータ設定」と「盤面手書きエディタ」の使い分け</a></li>
+<li><a href="#canvas-steps" class="docs-toc-link">2. 盤面手書き配線エディタ 6 ステップ作成手順</a></li>
+<li><a href="#canvas-step1" class="docs-toc-link docs-toc-link--h3">ステップ 1：自動配線から下絵を取り込む</a></li>
+<li><a href="#canvas-step2" class="docs-toc-link docs-toc-link--h3">ステップ 2：線路ペンで本線・待避線・中線を描く</a></li>
+<li><a href="#canvas-step3" class="docs-toc-link docs-toc-link--h3">ステップ 3：渡り線スタンプで片渡り・両渡りを配置</a></li>
+<li><a href="#canvas-step4" class="docs-toc-link docs-toc-link--h3">ステップ 4：立体交差（オーバークロス）切替</a></li>
+<li><a href="#canvas-step5" class="docs-toc-link docs-toc-link--h3">ステップ 5：端点に支線ポート・車止めを設定</a></li>
+<li><a href="#canvas-step6" class="docs-toc-link docs-toc-link--h3">ステップ 6：認識された有効進路の確認と反映</a></li>
+<li><a href="#tid-controls" class="docs-toc-link">3. TID 運行表示盤の操作（自由ズーム・予測ダイヤ・キロ比例・駅番号・6本線）</a></li>
+<li><a href="#delay-and-depot" class="docs-toc-link">4. 外乱注入・独立車両基地 3 形態・留置線在線</a></li>
+          </ul>
+        </div>
+        </aside>
+
+        <div class="docs-main">
+          <details class="docs-mobile-toc" id="docs-mobile-toc">
+            <summary class="docs-mobile-toc-summary">
+              <span>目次・ページ切替を開く</span>
+              <svg class="docs-mobile-toc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="docs-mobile-toc-body">
+              <p class="docs-mobile-toc-subhead">マニュアル各章</p>
+              <ul class="docs-nav-list">
+                <li><a href="../" class="docs-nav-link">総合目次・クイックスタート</a></li>
+<li><a href="../getting-started/" class="docs-nav-link">01. 基本構成・導入・路線設定</a></li>
+<li><a href="../diagram-timetable/" class="docs-nav-link">02. ダイヤグラム・時刻表編集</a></li>
+<li><a href="../operations-box/" class="docs-nav-link">03. 車両運用・箱ダイヤ・番線在線</a></li>
+<li><a href="../yard-tid-runcurve/" class="docs-nav-link">04. 構内配線・TID・物理運転曲線</a></li>
+<li><a href="../staff-export/" class="docs-nav-link">05. 駅時刻表・乗務スタフ・印刷出力</a></li>
+<li><a href="../workbook-files/" class="docs-nav-link">06. 複数路線ワークブック・ファイル入出力・FAQ</a></li>
+              </ul>
+              <p class="docs-mobile-toc-subhead">トピック別クイック解説</p>
+              <ul class="docs-nav-list">
+                <li><a href="../csv-oudia/" class="docs-nav-link">T1. CSV/TSV入出力・OuDia読込</a></li>
+<li><a href="../track-canvas-tid/" class="docs-nav-link is-current">T2. 手書き配線キャンバス・TID</a></li>
+<li><a href="../through-outer-depot/" class="docs-nav-link">T3. 他路線直通・路線外発着・入出区表</a></li>
+<li><a href="../tracks-conflicts-direct-edit/" class="docs-nav-link">T4. 複々線・三複線・番線変更・競合</a></li>
+<li><a href="../speed-input-box-multiwindow/" class="docs-nav-link">T5. 時短入力・箱ダイヤ並替・別窓</a></li>
+<li><a href="../editions-addons-faq/" class="docs-nav-link">T6. 機能対応表・アドオン・逆引きFAQ</a></li>
+              </ul>
+              
+          <p class="docs-mobile-toc-subhead">このページの目次</p>
+          <ul class="docs-toc-list">
+            <li><a href="#auto-vs-canvas" class="docs-toc-link">1. 「自動・パラメータ設定」と「盤面手書きエディタ」の使い分け</a></li>
+<li><a href="#canvas-steps" class="docs-toc-link">2. 盤面手書き配線エディタ 6 ステップ作成手順</a></li>
+<li><a href="#canvas-step1" class="docs-toc-link docs-toc-link--h3">ステップ 1：自動配線から下絵を取り込む</a></li>
+<li><a href="#canvas-step2" class="docs-toc-link docs-toc-link--h3">ステップ 2：線路ペンで本線・待避線・中線を描く</a></li>
+<li><a href="#canvas-step3" class="docs-toc-link docs-toc-link--h3">ステップ 3：渡り線スタンプで片渡り・両渡りを配置</a></li>
+<li><a href="#canvas-step4" class="docs-toc-link docs-toc-link--h3">ステップ 4：立体交差（オーバークロス）切替</a></li>
+<li><a href="#canvas-step5" class="docs-toc-link docs-toc-link--h3">ステップ 5：端点に支線ポート・車止めを設定</a></li>
+<li><a href="#canvas-step6" class="docs-toc-link docs-toc-link--h3">ステップ 6：認識された有効進路の確認と反映</a></li>
+<li><a href="#tid-controls" class="docs-toc-link">3. TID 運行表示盤の操作（自由ズーム・予測ダイヤ・キロ比例・駅番号・6本線）</a></li>
+<li><a href="#delay-and-depot" class="docs-toc-link">4. 外乱注入・独立車両基地 3 形態・留置線在線</a></li>
+          </ul>
+            </div>
+          </details>
+
+          <article class="docs-article">
+            <h2 id="auto-vs-canvas">1. 「自動・パラメータ設定」と「盤面手書きエディタ」の使い分け <a class="docs-heading-anchor" href="#auto-vs-canvas" aria-label="この見出しへのリンク">#</a></h2>
+<p><strong>ExDia Ultra（¥4,980）</strong> では、<code>運行シミュ</code> タブの駅名クリック、ツールバーの <strong><code>配線編集</code></strong>、または <code>路線設定 → 駅・番線</code> の <strong><code>構内配線・渡り線エディタ</code></strong> から、駅構内の配線を自由に設計できます（5 番線以上の多番線駅でも内部領域が縦スクロールし、下部の保存フッターは常に固定表示されます）。</p>
+<div class="docs-table-wrap"><table class="docs-table"><thead><tr><th scope="col">モード</th><th scope="col">向いている駅構内</th><th scope="col">主な特徴</th></tr></thead><tbody><tr><td><strong>自動・パラメータ設定（標準）</strong></td><td>一般的な単線交換駅、2面3線、2面4線、複々線、三複線（3面6線）、奥引上線付駅</td><td><strong>13 種類の配線プリセット</strong>（<code>三複線駅 3面6線（方向別）</code> / <code>三複線駅 3面6線（線路別）</code> 等）や渡り線スロット・車止め・奥引上線・独立線路のパラメータ設定だけで即座に整った配線を作成</td></tr><tr><td><strong>手書き配線（盤面手書きエディタ）</strong></td><td>複雑な分岐駅、斜めクロスを多用するターミナル、中線オーバークロス支線直結、立体構造駅</td><td>格子盤面上に線路ペン・渡り線スタンプ・立体交差切替で直接線を描画し、<strong>認識された有効進路</strong>と平面交差競合を自動抽出</td></tr></tbody></table></div>
+<aside class="docs-callout docs-callout--tip"><span class="docs-callout-label">ポイント</span><p>まず「自動・パラメータ設定」で近いプリセット（例：<code>2面4線</code> や <code>三複線駅 3面6線</code>）を選び、そのあと <strong><code>手書き配線</code></strong> タブへ切り替えて <strong><code>自動配線から下絵を取り込む</code></strong> を押すと、ゼロから描く手間を省いて複雑な部分だけ手直しできます。</p></aside>
+<hr>
+<h2 id="canvas-steps">2. 盤面手書き配線エディタ 6 ステップ作成手順 <a class="docs-heading-anchor" href="#canvas-steps" aria-label="この見出しへのリンク">#</a></h2>
+<p>構内配線エディタ上部のタブから <strong><code>手書き配線</code></strong> を開き、次の手順で設計します。</p>
+<h3 id="canvas-step1">ステップ 1：自動配線から下絵を取り込む <a class="docs-heading-anchor" href="#canvas-step1" aria-label="この見出しへのリンク">#</a></h3>
+<ul><li>ツールバーの <strong><code>自動配線から下絵を取り込む</code></strong> をクリックすると、現在の番線数や渡り線をもとにした基準線分と端点が格子盤面へ配置されます（やり直したいときは手書き専用の <strong><code>元に戻す</code> / <code>やり直す</code></strong> が使えます）。</li></ul>
+<h3 id="canvas-step2">ステップ 2：線路ペンで本線・待避線・中線を描く <a class="docs-heading-anchor" href="#canvas-step2" aria-label="この見出しへのリンク">#</a></h3>
+<ul><li><strong><code>線路ペン</code></strong> を選び、格子点からクリック／ドラッグで水平線や 45° の斜め線を描画します（不要な線は <strong><code>消しゴム</code></strong> で消去）。</li><li>線分をクリックすると右側の属性パネルが開き、役割（<code>本線下り</code> / <code>本線上り</code> / <code>中線</code> / <code>副本線</code> / <code>待避線</code> / <code>入換・引上線</code>）・番線紐付け（または <code>未割当（渡り線・咽頭）</code>）・階層（<code>1F</code> / <code>B1F</code> 等）を指定できます。</li></ul>
+<h3 id="canvas-step3">ステップ 3：渡り線スタンプで片渡り・両渡りを配置 <a class="docs-heading-anchor" href="#canvas-step3" aria-label="この見出しへのリンク">#</a></h3>
+<ul><li><strong><code>渡り線スタンプ</code></strong> を選び、スタンプ種別（片渡り <code>＼</code> / 片渡り <code>／</code> / 両渡り <code>×</code>）を指定して上下 2 本の線路間をクリックすると、渡り線が 1 クリックで配置されます。</li></ul>
+<h3 id="canvas-step4">ステップ 4：立体交差（オーバークロス）切替 <a class="docs-heading-anchor" href="#canvas-step4" aria-label="この見出しへのリンク">#</a></h3>
+<ul><li>異なる線路が交差する点では既定で平面交差（進路競合あり）として扱われます。</li><li>立体交差にしたい場合は <strong><code>立体交差切替</code></strong> ツールを選び、盤面上の交差ポイントをクリックします（または属性パネルで <code>立体交差（オーバークロス）</code> に変更）。これにより平面交差の進路支障が解除され、上越し／下越しとして描画されます。</li></ul>
+<h3 id="canvas-step5">ステップ 5：端点に支線ポート・車止めを設定 <a class="docs-heading-anchor" href="#canvas-step5" aria-label="この見出しへのリンク">#</a></h3>
+<ul><li>線路の両端にあるノードをクリックし、属性パネルで種別を切り替えます：<ul><li><strong>本線接続ポート</strong>：隣接駅の本線へ直結します。</li><li><strong>車止め</strong>：頭端式ホームや行き止まり引上線の終端に設定します。</li><li><strong>支線ポート</strong>：分岐駅で接続先の支線路線や接続方向を指定し、中線からのオーバークロス支線直結なども正確に表現します。</li></ul></li></ul>
+<h3 id="canvas-step6">ステップ 6：認識された有効進路の確認と反映 <a class="docs-heading-anchor" href="#canvas-step6" aria-label="この見出しへのリンク">#</a></h3>
+<ul><li>右サイドパネルの <strong>「認識された有効進路」</strong> 一覧で、出発・到着番線と隣接方面のルートが正しく繋がっているか確認します（進路リストにカーソルを合わせると盤面上の該当ルートがハイライトされます）。</li><li>確認できたら右下の <strong><code>保存して反映</code></strong> をクリックすると、TID 運行表示盤と遅延波及シミュレーションへ即時反映されます。</li></ul>
+<hr>
+<h2 id="tid-controls">3. TID 運行表示盤の操作（自由ズーム・予測ダイヤ・キロ比例・駅番号・6本線） <a class="docs-heading-anchor" href="#tid-controls" aria-label="この見出しへのリンク">#</a></h2>
+<p><code>運行シミュ</code> タブでは、設定した構内配線をそのまま使ったリアルタイム列車追跡と遅延波及検証を行えます。</p>
+<ul><li><strong>自由拡大ズーム（<code>25%〜400%</code>・<code>Ctrl + ホイール</code>）</strong>：ツールバーの倍率操作、または盤面上で <strong><code>Ctrl + ホイール</code></strong> を回してカーソル位置基準で <code>25%</code>（全駅俯瞰に近い広域）から <code>400%</code>（渡り線や入換の細部確認）まで滑らかに拡大・縮小できます。</li><li><strong>予測ダイヤの折りたたみ ＆ 縦幅ドラッグ調節</strong>：画面下部の「予測ダイヤグラム」ペインは、ボタン 1 つで <strong>「下げる / 開く」折りたたみ</strong> ができるほか、上下境界スプリッターをドラッグして高さを自由に調節できます。予測ダイヤ上の時刻をクリックするとシミュレーション時刻がその瞬間へジャンプします。</li><li><strong>営業キロ比例モード ＆ 駅間個別倍率</strong>：<code>拡大</code> 表示時、駅間距離を <strong>営業キロ比例</strong> または <strong>標準運転時分比例</strong> で描画でき、長大区間を詰めたり主要駅間を広げたりできる <strong>駅間個別倍率</strong> にも対応します。</li><li><strong>駅ナンバリングバッジ ＆ 三複線（6本線）対応</strong>：駅に駅ナンバリングが設定されている場合、TID 上の駅見出しに駅番号バッジが表示されます。また、三複線区間は 6 本線（第 1〜第 3 走行系統）の配線・走行表示に対応します。</li></ul>
+<hr>
+<h2 id="delay-and-depot">4. 外乱注入・独立車両基地 3 形態・留置線在線 <a class="docs-heading-anchor" href="#delay-and-depot" aria-label="この見出しへのリンク">#</a></h2>
+<ul><li><strong>遅延・抑止の外乱注入</strong>：<code>+ 外乱追加</code>（または TID 上の列車プレートをクリック）から <code>遅延</code>（着発両方）／<code>抑止</code>（発のみ）を <code>1〜180 分</code> で追加でき、折返し伝播・単線交換待ち・続行時隔・退避維持の 4 制約が自動計算されます。メインの <code>ダイヤグラム</code> 画面へ戻ると赤い破線の予測スジとして比較できます（※外乱設定は一時検証用のため保存されません）。</li><li><strong>独立車両基地（3 形態）と留置線在線</strong>：<code>路線設定 → 基地・留置線</code> から「片側駅分岐」「同一駅両端スルー」「駅間・2駅両側スルー」の 3 形態で独立基地を定義でき、構内配線の <code>引上</code> / <code>電留</code> / <code>検修庫</code> と連動して TID 上の留置線へ車両プレートが表示されます。</li><li><strong>オレンジ警告枠が出たとき</strong>：構内配線上でその列車の番線と隣接駅本線との間に有効進路が繋がっていません。駅名をクリックして構内配線エディタを開き、渡り線や本線接続を追加してください。</li></ul>
+            <nav class="docs-pager" aria-label="前後のトピック"><a href="../csv-oudia/" class="docs-pager-link"><span class="docs-pager-dir">← 前のトピック</span><span class="docs-pager-title">T1. CSV / TSV 入出力 ＆ OuDia（.oud / .oud2）読込ガイド</span></a><a href="../through-outer-depot/" class="docs-pager-link docs-pager-link--next"><span class="docs-pager-dir">次のトピックへ →</span><span class="docs-pager-title">T3. 複数路線直通・路線外発着・路線外車庫・入出区表ガイド</span></a></nav>
+          </article>
+
+          <div class="docs-support-box">
+            <div class="docs-support-text">
+              <h2 class="docs-support-title">操作手順を画面例・用途別ガイド・お問い合わせで確認する</h2>
+              <p class="docs-support-desc">
+                「箱ダイヤの作成」「OuDia 移行」「駅掲示時刻表（Plus〜）」「運転士スタフ」「物理運転曲線」は用途別ガイドでも手順を解説しています。質問がある場合は <a href="https://discord.gg/2MWfFE3Z2" target="_blank" rel="noopener noreferrer">公式 Discord</a> または <a href="../../#ai-manual">公式 AI マニュアル</a> もご活用ください。なお、<strong>Discordをご利用でない方も、<a href="../../../contact/">Webのお問い合わせフォーム</a>から機能要望（原則返信なし）や不具合報告をお送りいただけます。</strong>
+              </p>
+            </div>
+            <div class="docs-support-actions">
+              <a href="../../guides/" class="btn btn--sm btn--ghost-border">活用ガイド一覧へ</a>
+              <a href="https://exdia.sekitan.net/?from=docs_bottom" class="btn btn--sm btn--web" data-ga-placement="docs_bottom" target="_blank" rel="noopener noreferrer">無料Web版を開く</a>
+              <a href="https://sekitan66325.booth.pm/items/9206447" class="btn btn--sm btn--dark" data-booth-url="default" data-ga-placement="docs_bottom" target="_blank" rel="noopener noreferrer">Windows版を見る</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <nav class="footer-nav" aria-label="フッターリンク">
+        <a href="../../../">sekitan.net トップ</a>
+        <a href="../../">ExDia 製品トップ</a>
+        <a href="../">公式マニュアル</a>
+        <a href="../../guides/">活用ガイド</a>
+        <a href="https://exdia.sekitan.net/?from=docs_footer" data-ga-placement="docs_footer" target="_blank" rel="noopener noreferrer">無料Web版</a>
+        <a href="https://sekitan66325.booth.pm/items/9206447" data-booth-url="default" data-ga-placement="docs_footer" target="_blank" rel="noopener noreferrer">BOOTH</a>
+        <a href="https://discord.gg/2MWfFE3Z2" target="_blank" rel="noopener noreferrer">Discord</a>
+        <a href="../../../terms/">利用規約・免責事項</a>
+        <a href="../../../contact/">お問い合わせ</a>
+      </nav>
+      <p class="footer-copy">© 2026 せきたん / sekitan.net</p>
+    </div>
+  </footer>
+
+  <script src="../../docs.js?v=20261205a" defer></script>
+</body>
+
+</html>

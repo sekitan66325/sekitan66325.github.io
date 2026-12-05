@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>複々線・三複線・番線競合 ＆ ダイレクト番線変更ガイド | ExDia 公式操作マニュアル</title>
+  <meta name="description" content="複々線・3線・三複線（6線区間・方向別/線路別・第1〜第3系統）の設定、ダイヤグラムおよび番線在線画面からの直接番線変更（メニュー＆ドラッグ）、待避不可一般駅の追越競合検知を解説します。">
+  <meta name="keywords" content="三複線, 複々線, 直接番線変更, 番線在線, 追越競合, 発着番線揃え">
+  <link rel="canonical" href="https://sekitan.net/exdia/docs/tracks-conflicts-direct-edit/">
+
+  <meta property="og:title" content="複々線・三複線・番線競合 ＆ ダイレクト番線変更ガイド | ExDia 公式操作マニュアル">
+  <meta property="og:description" content="複々線・3線・三複線（6線区間・方向別/線路別・第1〜第3系統）の設定、ダイヤグラムおよび番線在線画面からの直接番線変更（メニュー＆ドラッグ）、待避不可一般駅の追越競合検知を解説します。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://sekitan.net/exdia/docs/tracks-conflicts-direct-edit/">
+  <meta property="og:image" content="https://sekitan.net/exdia/assets/screenshots/diagram-preview.png">
+  <meta property="og:site_name" content="sekitan.net">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@sekitan66325">
+  <meta name="theme-color" content="#FFFFFF">
+
+  <link rel="icon" href="../../assets/brand/icon-web.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../../moka-railway/assets/apple-touch-icon.png">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "sekitan.net",
+      "item": "https://sekitan.net/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "ExDia",
+      "item": "https://sekitan.net/exdia/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "公式マニュアル",
+      "item": "https://sekitan.net/exdia/docs/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "複々線・三複線・番線競合 ＆ ダイレクト番線変更ガイド",
+      "item": "https://sekitan.net/exdia/docs/tracks-conflicts-direct-edit/"
+    }
+  ]
+}
+  </script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "複々線・三複線・番線競合 ＆ ダイレクト番線変更ガイド | ExDia トピック別ガイド",
+  "description": "複々線・3線・三複線（6線区間・方向別/線路別・第1〜第3系統）の設定、ダイヤグラムおよび番線在線画面からの直接番線変更（メニュー＆ドラッグ）、待避不可一般駅の追越競合検知を解説します。",
+  "dateModified": "2026-12-05",
+  "author": {
+    "@type": "Person",
+    "name": "せきたん",
+    "url": "https://sekitan.net/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "sekitan.net"
+  },
+  "mainEntityOfPage": "https://sekitan.net/exdia/docs/tracks-conflicts-direct-edit/"
+}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Google tag (gtag.js) -->
+  <script>
+    (function () {
+      var gaId = 'G-0GM4B0FTW9';
+      var isProd = location.hostname === 'sekitan.net';
+      var isGaDebug = false;
+      try {
+        isGaDebug = new URLSearchParams(location.search).get('ga_debug') === '1';
+      } catch (_) {}
+      window.__exdiaGaDebug = isGaDebug;
+      if (!isProd && !isGaDebug) {
+        window['ga-disable-' + gaId] = true;
+        window.__exdiaGaDryRun = true;
+      } else {
+        window.__exdiaGaDryRun = false;
+      }
+    })();
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0GM4B0FTW9"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    if (!window.__exdiaGaDryRun) {
+      gtag('js', new Date());
+      if (location.hostname === 'sekitan.net') {
+        gtag('config', 'G-0GM4B0FTW9', { send_page_view: true });
+      } else {
+        gtag('config', 'G-0GM4B0FTW9', { debug_mode: true });
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="../../exdia.css?v=20261205a">
+  <link rel="stylesheet" href="../../docs.css?v=20261205a">
+</head>
+
+<body class="docs-page">
+  <div class="scroll-rail" aria-hidden="true">
+    <div class="scroll-rail-fill" id="scroll-rail-fill"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <div class="header-identity">
+        <a href="../../../" class="header-back">sekitan.net</a>
+        <span class="header-sep" aria-hidden="true">/</span>
+        <a href="../../" class="header-brand" aria-label="ExDia トップへ">
+          <img src="../../assets/brand/logo-web.svg" alt="ExDia" class="header-brand-logo" height="24">
+        </a>
+        <span class="docs-header-badge">公式マニュアル</span>
+      </div>
+
+      <nav class="header-nav" aria-label="マニュアルナビゲーション">
+        <a href="../../" class="header-nav-link">製品トップ</a>
+        <a href="../" class="header-nav-link is-active">公式マニュアル</a>
+        <a href="../../guides/" class="header-nav-link">活用ガイド</a>
+        <a href="../../#editions" class="header-nav-link">価格比較</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="https://exdia.sekitan.net/?from=docs_header" class="btn btn--sm btn--ghost-border" data-ga-placement="docs_header" target="_blank" rel="noopener noreferrer">Web版を開く</a>
+        <a href="https://sekitan66325.booth.pm/items/9206447" class="btn btn--sm btn--dark" data-booth-url="default" data-ga-placement="docs_header" target="_blank" rel="noopener noreferrer">BOOTHで見る</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="docs-hero">
+      <div class="container">
+        <nav class="docs-breadcrumb" aria-label="パンくずリスト">
+          <a href="../../../">sekitan.net</a>
+          <span class="docs-breadcrumb-sep" aria-hidden="true">/</span>
+          <a href="../../">ExDia</a>
+          <span class='docs-breadcrumb-sep' aria-hidden='true'>/</span><a href='../'>公式マニュアル</a>
+          <span class="docs-breadcrumb-sep" aria-hidden="true">/</span>
+          <span class="docs-breadcrumb-current">複々線・三複線・番線変更・競合</span>
+        </nav>
+
+        <div class="docs-hero-meta">
+          <span class="docs-chapter-tag">Topic T4</span>
+          <span class="docs-version-tag tabular">Desktop v27.3.0 / Web v1.6.0</span>
+          <span class="edition-pill edition-pill--plus">Web〜全版（三複線は Plus〜 / TID 6本線は Ultra）</span>
+        </div>
+
+        <h1 class="docs-title">複々線・三複線・番線競合 ＆ ダイレクト番線変更ガイド</h1>
+        <p class="docs-lead">複々線・3線・三複線（6線区間）の設定と第1〜第3走行系統の割当、ダイヤグラムおよび「番線在線表」画面からの直接番線変更、待避不可一般駅での追越競合の見方と発着番線自動揃えをまとめています。</p>
+      </div>
+    </section>
+
+    <section class="docs-layout-section">
+      <div class="container docs-shell">
+        <aside class="docs-sidebar" aria-label="マニュアル目次">
+          <div class="docs-sidebar-group">
+            <p class="docs-sidebar-heading">操作マニュアル一覧</p>
+            <ul class="docs-nav-list">
+              <li><a href="../" class="docs-nav-link">総合目次・クイックスタート</a></li>
+<li><a href="../getting-started/" class="docs-nav-link">01. 基本構成・導入・路線設定</a></li>
+<li><a href="../diagram-timetable/" class="docs-nav-link">02. ダイヤグラム・時刻表編集</a></li>
+<li><a href="../operations-box/" class="docs-nav-link">03. 車両運用・箱ダイヤ・番線在線</a></li>
+<li><a href="../yard-tid-runcurve/" class="docs-nav-link">04. 構内配線・TID・物理運転曲線</a></li>
+<li><a href="../staff-export/" class="docs-nav-link">05. 駅時刻表・乗務スタフ・印刷出力</a></li>
+<li><a href="../workbook-files/" class="docs-nav-link">06. 複数路線ワークブック・ファイル入出力・FAQ</a></li>
+            </ul>
+          </div>
+          <div class="docs-sidebar-group">
+            <p class="docs-sidebar-heading">トピック別クイック解説</p>
+            <ul class="docs-nav-list">
+              <li><a href="../csv-oudia/" class="docs-nav-link">T1. CSV/TSV入出力・OuDia読込</a></li>
+<li><a href="../track-canvas-tid/" class="docs-nav-link">T2. 手書き配線キャンバス・TID</a></li>
+<li><a href="../through-outer-depot/" class="docs-nav-link">T3. 他路線直通・路線外発着・入出区表</a></li>
+<li><a href="../tracks-conflicts-direct-edit/" class="docs-nav-link is-current">T4. 複々線・三複線・番線変更・競合</a></li>
+<li><a href="../speed-input-box-multiwindow/" class="docs-nav-link">T5. 時短入力・箱ダイヤ並替・別窓</a></li>
+<li><a href="../editions-addons-faq/" class="docs-nav-link">T6. 機能対応表・アドオン・逆引きFAQ</a></li>
+            </ul>
+          </div>
+          
+        <div class="docs-sidebar-group">
+          <p class="docs-sidebar-heading">このページの目次</p>
+          <ul class="docs-toc-list">
+            <li><a href="#quad-triple-double" class="docs-toc-link">1. 複々線・3線・三複線（6線区間）の設定方法</a></li>
+<li><a href="#track-system" class="docs-toc-link">2. 第 1〜第 3 走行系統の割当方法</a></li>
+<li><a href="#direct-track-edit" class="docs-toc-link">3. ダイヤグラム ＆ 番線在線からの直接番線変更</a></li>
+<li><a href="#direct-track-diagram" class="docs-toc-link docs-toc-link--h3">方法 A：ダイヤグラム画面での直接変更</a></li>
+<li><a href="#direct-track-occupancy" class="docs-toc-link docs-toc-link--h3">方法 B：「番線在線表」画面での直接変更</a></li>
+<li><a href="#conflicts-overtake" class="docs-toc-link">4. 待避不可一般駅の追越競合検知 ＆ 発着番線自動揃え</a></li>
+<li><a href="#待避不可一般駅での追越競合の見方" class="docs-toc-link docs-toc-link--h3">待避不可一般駅での追越競合の見方</a></li>
+<li><a href="#track-align" class="docs-toc-link docs-toc-link--h3">つながっている運用の「発着番線自動揃え」</a></li>
+<li><a href="#inferred-arrival-turnaround" class="docs-toc-link">5. 発のみ駅の基準時分描画（着推定） ＆ 折返し線色・ラベル表記</a></li>
+<li><a href="#inferred-arrival" class="docs-toc-link docs-toc-link--h3">発時刻のみ入力駅における基準時分ベースの停車描画</a></li>
+<li><a href="#turnaround-label-color" class="docs-toc-link docs-toc-link--h3">折返しコネクタの線色統一 ＆ 「運用番号のみ」表記</a></li>
+          </ul>
+        </div>
+        </aside>
+
+        <div class="docs-main">
+          <details class="docs-mobile-toc" id="docs-mobile-toc">
+            <summary class="docs-mobile-toc-summary">
+              <span>目次・ページ切替を開く</span>
+              <svg class="docs-mobile-toc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="docs-mobile-toc-body">
+              <p class="docs-mobile-toc-subhead">マニュアル各章</p>
+              <ul class="docs-nav-list">
+                <li><a href="../" class="docs-nav-link">総合目次・クイックスタート</a></li>
+<li><a href="../getting-started/" class="docs-nav-link">01. 基本構成・導入・路線設定</a></li>
+<li><a href="../diagram-timetable/" class="docs-nav-link">02. ダイヤグラム・時刻表編集</a></li>
+<li><a href="../operations-box/" class="docs-nav-link">03. 車両運用・箱ダイヤ・番線在線</a></li>
+<li><a href="../yard-tid-runcurve/" class="docs-nav-link">04. 構内配線・TID・物理運転曲線</a></li>
+<li><a href="../staff-export/" class="docs-nav-link">05. 駅時刻表・乗務スタフ・印刷出力</a></li>
+<li><a href="../workbook-files/" class="docs-nav-link">06. 複数路線ワークブック・ファイル入出力・FAQ</a></li>
+              </ul>
+              <p class="docs-mobile-toc-subhead">トピック別クイック解説</p>
+              <ul class="docs-nav-list">
+                <li><a href="../csv-oudia/" class="docs-nav-link">T1. CSV/TSV入出力・OuDia読込</a></li>
+<li><a href="../track-canvas-tid/" class="docs-nav-link">T2. 手書き配線キャンバス・TID</a></li>
+<li><a href="../through-outer-depot/" class="docs-nav-link">T3. 他路線直通・路線外発着・入出区表</a></li>
+<li><a href="../tracks-conflicts-direct-edit/" class="docs-nav-link is-current">T4. 複々線・三複線・番線変更・競合</a></li>
+<li><a href="../speed-input-box-multiwindow/" class="docs-nav-link">T5. 時短入力・箱ダイヤ並替・別窓</a></li>
+<li><a href="../editions-addons-faq/" class="docs-nav-link">T6. 機能対応表・アドオン・逆引きFAQ</a></li>
+              </ul>
+              
+          <p class="docs-mobile-toc-subhead">このページの目次</p>
+          <ul class="docs-toc-list">
+            <li><a href="#quad-triple-double" class="docs-toc-link">1. 複々線・3線・三複線（6線区間）の設定方法</a></li>
+<li><a href="#track-system" class="docs-toc-link">2. 第 1〜第 3 走行系統の割当方法</a></li>
+<li><a href="#direct-track-edit" class="docs-toc-link">3. ダイヤグラム ＆ 番線在線からの直接番線変更</a></li>
+<li><a href="#direct-track-diagram" class="docs-toc-link docs-toc-link--h3">方法 A：ダイヤグラム画面での直接変更</a></li>
+<li><a href="#direct-track-occupancy" class="docs-toc-link docs-toc-link--h3">方法 B：「番線在線表」画面での直接変更</a></li>
+<li><a href="#conflicts-overtake" class="docs-toc-link">4. 待避不可一般駅の追越競合検知 ＆ 発着番線自動揃え</a></li>
+<li><a href="#待避不可一般駅での追越競合の見方" class="docs-toc-link docs-toc-link--h3">待避不可一般駅での追越競合の見方</a></li>
+<li><a href="#track-align" class="docs-toc-link docs-toc-link--h3">つながっている運用の「発着番線自動揃え」</a></li>
+<li><a href="#inferred-arrival-turnaround" class="docs-toc-link">5. 発のみ駅の基準時分描画（着推定） ＆ 折返し線色・ラベル表記</a></li>
+<li><a href="#inferred-arrival" class="docs-toc-link docs-toc-link--h3">発時刻のみ入力駅における基準時分ベースの停車描画</a></li>
+<li><a href="#turnaround-label-color" class="docs-toc-link docs-toc-link--h3">折返しコネクタの線色統一 ＆ 「運用番号のみ」表記</a></li>
+          </ul>
+            </div>
+          </details>
+
+          <article class="docs-article">
+            <h2 id="quad-triple-double">1. 複々線・3線・三複線（6線区間）の設定方法 <a class="docs-heading-anchor" href="#quad-triple-double" aria-label="この見出しへのリンク">#</a></h2>
+<p><code>路線設定 → 駅・番線</code> タブ（または <strong><code>駅を一括編集…</code></strong> モーダル）で、各駅の「次駅までの駅間線路」を区間ごとに設定できます。</p>
+<div class="docs-table-wrap"><table class="docs-table"><thead><tr><th scope="col">線路構成</th><th scope="col">本数・特徴</th><th scope="col">対応エディション</th></tr></thead><tbody><tr><td><code>単線</code></td><td>上下 1 本共用（交換可能駅設定で対向交換可）</td><td>全エディション（Web〜Ultra）</td></tr><tr><td><code>複線</code></td><td>上下各 1 本（計 2 本）</td><td>全エディション（Web〜Ultra）</td></tr><tr><td><code>片方向複々線・3線（下り2・上り1）</code> / <code>（下り1・上り2）</code></td><td>特定方向のみ 2 線</td><td>全エディション（Web〜Ultra）</td></tr><tr><td><code>複々線</code></td><td>上下各 2 本（計 4 本・第 1 / 第 2 系統）</td><td>全エディション（Web〜Ultra）</td></tr><tr><td><strong><code>方向別三複線</code></strong></td><td>6 線区間（急行・快速・各停等を方向別 3 系統で分離）</td><td><strong>Desktop版（Plus / Pro / Ultra）</strong> ※TID 6 本線走行は Ultra</td></tr><tr><td><strong><code>線路別三複線</code></strong></td><td>6 線区間（上下 3 系統ペアで分離）</td><td><strong>Desktop版（Plus / Pro / Ultra）</strong> ※TID 6 本線走行は Ultra</td></tr></tbody></table></div>
+<aside class="docs-callout docs-callout--note"><span class="docs-callout-label">補足</span><p>無料 Web 版で三複線データを含む <code>.exdia</code> ファイルを開いた場合でも、データ自体は欠損せず保持されます。編集・設定 UI および走行系統指定は Desktop 版（Plus / Pro / Ultra）で有効になります。</p></aside>
+<hr>
+<h2 id="track-system">2. 第 1〜第 3 走行系統の割当方法 <a class="docs-heading-anchor" href="#track-system" aria-label="この見出しへのリンク">#</a></h2>
+<p>複々線（第 1・第 2 系統）および三複線（第 1・第 2・第 3 走行系統）では、どの線路を走るかを 3 段階で指定できます（下ほど優先されます）：</p>
+<ol><li><strong>列車種別ごとの既定系統</strong>：<code>路線設定 → 列車種別</code> で種別ごとに既定の走行系統を設定します（例：特急＝第 1 系統、快速＝第 2 系統、普通＝第 3 系統）。</li><li><strong>列車ごとの走行系統</strong>：時刻表右インスペクタ等で、特定の列車だけ別系統を指定できます。</li><li><strong>駅間区間ごとの個別指定</strong>：複々線と三複線が混在する路線や途中で転線する列車では、区間ごとに走行系統を上書き指定できます。</li></ol>
+<hr>
+<h2 id="direct-track-edit">3. ダイヤグラム ＆ 番線在線からの直接番線変更 <a class="docs-heading-anchor" href="#direct-track-edit" aria-label="この見出しへのリンク">#</a></h2>
+<p>時刻表のセルを開かなくても、グラフィック画面から直感的に発着番線を変更できます（全エディション共通、<code>Ctrl + Z</code> で復元可）。</p>
+<h3 id="direct-track-diagram">方法 A：ダイヤグラム画面での直接変更 <a class="docs-heading-anchor" href="#direct-track-diagram" aria-label="この見出しへのリンク">#</a></h3>
+<ol><li><strong>スジ右クリックメニューで変更</strong>：列車スジや駅付近を右クリックして番線メニューを開きます。変更先の番線に同時間帯の他列車がいる場合は、メニュー内に <strong>事前競合注記</strong> が表示されるため衝突を防げます。</li><li><strong>番線レーン一括展開 ＋ ドラッグ変更</strong>：ツールバーの <strong>番線一括展開トグル</strong> で全駅の構内番線レーンを水平展開（または「路線設定 → 駅・番線」で特定駅のみ展開）した状態で、停車スジを上下の番線レーンへドラッグすると着発番線が直接切り替わります。</li></ol>
+<h3 id="direct-track-occupancy">方法 B：「番線在線表」画面での直接変更 <a class="docs-heading-anchor" href="#direct-track-occupancy" aria-label="この見出しへのリンク">#</a></h3>
+<ol><li>上部タブの <strong><code>番線在線表</code></strong> を開きます。</li><li><strong>クリックメニューから変更</strong>：在線バーをクリックして表示される <strong>発着番線変更メニュー</strong> から番線を選択します（競合がある番線は注記表示）。</li><li><strong>レーン間上下ドラッグで変更</strong>：変更したい列車の在線バーを、同じ駅ブロック内の上下の別番線レーンへ直接ドラッグしてドロップします。ドラッグ中は移動先レーンが強調され、重複がある場合は競合プレビューが表示されます。</li></ol>
+<hr>
+<h2 id="conflicts-overtake">4. 待避不可一般駅の追越競合検知 ＆ 発着番線自動揃え <a class="docs-heading-anchor" href="#conflicts-overtake" aria-label="この見出しへのリンク">#</a></h2>
+<h3 id="待避不可一般駅での追越競合の見方">待避不可一般駅での追越競合の見方 <a class="docs-heading-anchor" href="#待避不可一般駅での追越競合の見方" aria-label="この見出しへのリンク">#</a></h3>
+<ul><li>ダイヤグラム上部の <strong><code>競合 (N)</code></strong> ボタンから、ダイヤ上の矛盾を確認できます。</li><li>複線以上の区間であっても、<strong>待避ができない一般駅（発時刻のみ表示の駅や交換・待避設備のない番線構成の駅）で後続列車が先行列車を追い越す場合</strong> は追越競合として確実に検知・警告されます。</li><li>複々線・3 線・三複線の多線区間では、使用中の走行系統・線路本数の範囲内に収まる並走・追い越しは正常扱いとなり、線路本数を超える追い越しや同一系統内の追い越しのみ警告されます。</li><li>意図的な処理で許容したい競合項目は、行の <strong><code>無視</code></strong> ボタンで非表示にできます（<code>すべて再表示</code> で復元可）。</li></ul>
+<h3 id="track-align">つながっている運用の「発着番線自動揃え」 <a class="docs-heading-anchor" href="#track-align" aria-label="この見出しへのリンク">#</a></h3>
+<ul><li>折返し接続する「前列車の終着番線」と「次列車の始発番線」が食い違っている場合、<code>運用表</code>・<code>番線在線表</code>・<code>時刻表</code> の <strong><code>発着番線揃え…</code></strong>（または時刻表インスペクタの <strong><code>○○ に揃える</code></strong>）から 1 クリックで統一できます。</li><li>「前列車終着基準」「次列車始発基準」「未指定のみ補完」の 3 モードを選べ、適用前に競合警告や変更差分プレビューを確認でき、<code>Ctrl + Z</code> で元に戻せます。</li></ul>
+<hr>
+<h2 id="inferred-arrival-turnaround">5. 発のみ駅の基準時分描画（着推定） ＆ 折返し線色・ラベル表記 <a class="docs-heading-anchor" href="#inferred-arrival-turnaround" aria-label="この見出しへのリンク">#</a></h2>
+<h3 id="inferred-arrival">発時刻のみ入力駅における基準時分ベースの停車描画 <a class="docs-heading-anchor" href="#inferred-arrival" aria-label="この見出しへのリンク">#</a></h3>
+<ul><li>着時刻が未入力で発時刻のみ入力されている停車駅（例：ある駅間で基準時分 3 分に対し発時刻差が 7 分の列車）では、ダイヤグラムの表示設定 <strong>「発のみ駅の基準時分描画（着推定）」</strong>（既定 ON）により、元データの着時刻空欄を書き換えることなく <strong>「基準運転時分で走行（3 分の傾き）＋ 推定着時刻〜発時刻を水平停車線（4 分停車）」</strong> として描画できます。</li><li>基準運転時分が明示設定されていない区間でも、同一ダイヤ・同一方向における当該駅間の最小所要時分（同種別優先、該当なし時は全種別最小）を自動採用します。</li></ul>
+<h3 id="turnaround-label-color">折返しコネクタの線色統一 ＆ 「運用番号のみ」表記 <a class="docs-heading-anchor" href="#turnaround-label-color" aria-label="この見出しへのリンク">#</a></h3>
+<ul><li>折返しコネクタ（段差ステップ／ベジェ曲線／番線展開時）は、番線競合時の警告色等を除き <strong>列車スジ本来の描画色</strong>（種別色／併結編成色）と一致して描画されます（種別変更折返し時は着側〜中央を前列車色、中央〜発側を次列車色で色分け）。</li><li>表示ポップオーバーの <strong>「折返しラベル表記」</strong> セレクタから、<code>列車番号（401→500）</code>／<code>運用番号のみ（同一運用は 01A、異運用は 01A→02B）</code>／<code>運用＋列車番号（01A / 401→500）</code>／<code>ラベルなし</code> を切り替えられます。</li></ul>
+            <nav class="docs-pager" aria-label="前後のトピック"><a href="../through-outer-depot/" class="docs-pager-link"><span class="docs-pager-dir">← 前のトピック</span><span class="docs-pager-title">T3. 複数路線直通・路線外発着・路線外車庫・入出区表ガイド</span></a><a href="../speed-input-box-multiwindow/" class="docs-pager-link docs-pager-link--next"><span class="docs-pager-dir">次のトピックへ →</span><span class="docs-pager-title">T5. 時短入力・箱ダイヤ並び替え・マルチウィンドウ活用ガイド</span></a></nav>
+          </article>
+
+          <div class="docs-support-box">
+            <div class="docs-support-text">
+              <h2 class="docs-support-title">操作手順を画面例・用途別ガイド・お問い合わせで確認する</h2>
+              <p class="docs-support-desc">
+                「箱ダイヤの作成」「OuDia 移行」「駅掲示時刻表（Plus〜）」「運転士スタフ」「物理運転曲線」は用途別ガイドでも手順を解説しています。質問がある場合は <a href="https://discord.gg/2MWfFE3Z2" target="_blank" rel="noopener noreferrer">公式 Discord</a> または <a href="../../#ai-manual">公式 AI マニュアル</a> もご活用ください。なお、<strong>Discordをご利用でない方も、<a href="../../../contact/">Webのお問い合わせフォーム</a>から機能要望（原則返信なし）や不具合報告をお送りいただけます。</strong>
+              </p>
+            </div>
+            <div class="docs-support-actions">
+              <a href="../../guides/" class="btn btn--sm btn--ghost-border">活用ガイド一覧へ</a>
+              <a href="https://exdia.sekitan.net/?from=docs_bottom" class="btn btn--sm btn--web" data-ga-placement="docs_bottom" target="_blank" rel="noopener noreferrer">無料Web版を開く</a>
+              <a href="https://sekitan66325.booth.pm/items/9206447" class="btn btn--sm btn--dark" data-booth-url="default" data-ga-placement="docs_bottom" target="_blank" rel="noopener noreferrer">Windows版を見る</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <nav class="footer-nav" aria-label="フッターリンク">
+        <a href="../../../">sekitan.net トップ</a>
+        <a href="../../">ExDia 製品トップ</a>
+        <a href="../">公式マニュアル</a>
+        <a href="../../guides/">活用ガイド</a>
+        <a href="https://exdia.sekitan.net/?from=docs_footer" data-ga-placement="docs_footer" target="_blank" rel="noopener noreferrer">無料Web版</a>
+        <a href="https://sekitan66325.booth.pm/items/9206447" data-booth-url="default" data-ga-placement="docs_footer" target="_blank" rel="noopener noreferrer">BOOTH</a>
+        <a href="https://discord.gg/2MWfFE3Z2" target="_blank" rel="noopener noreferrer">Discord</a>
+        <a href="../../../terms/">利用規約・免責事項</a>
+        <a href="../../../contact/">お問い合わせ</a>
+      </nav>
+      <p class="footer-copy">© 2026 せきたん / sekitan.net</p>
+    </div>
+  </footer>
+
+  <script src="../../docs.js?v=20261205a" defer></script>
+</body>
+
+</html>

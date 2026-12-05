@@ -56,7 +56,7 @@
   "name": "ExDia 公式操作マニュアル",
   "description": "鉄道ダイヤ作成ソフト ExDia の全画面・全機能リファレンス、ショートカットキー早見表、エディション別仕様一覧。",
   "url": "https://sekitan.net/exdia/docs/",
-  "dateModified": "2026-12-03"
+  "dateModified": "2026-12-05"
 }
   </script>
 
@@ -96,8 +96,8 @@
     }
   </script>
 
-  <link rel="stylesheet" href="../exdia.css?v=20261203c">
-  <link rel="stylesheet" href="../docs.css?v=20261203c">
+  <link rel="stylesheet" href="../exdia.css?v=20261205a">
+  <link rel="stylesheet" href="../docs.css?v=20261205a">
 </head>
 
 <body class="docs-page">
@@ -144,7 +144,7 @@
 
         <div class="docs-hero-meta">
           <span class="docs-chapter-tag">公式リファレンス目次</span>
-          <span class="docs-version-tag tabular">Desktop v27.2.1 / Web v1.5.1</span>
+          <span class="docs-version-tag tabular">Desktop v27.3.0 / Web v1.6.0</span>
           <span class="edition-pill edition-pill--web">Web / Plus / Pro / Ultra 対応</span>
         </div>
 
@@ -168,11 +168,23 @@
 <li><a href="./workbook-files/" class="docs-nav-link">06. 複数路線ワークブック・ファイル入出力・FAQ</a></li>
             </ul>
           </div>
+          <div class="docs-sidebar-group">
+            <p class="docs-sidebar-heading">トピック別クイック解説</p>
+            <ul class="docs-nav-list">
+              <li><a href="./csv-oudia/" class="docs-nav-link">T1. CSV/TSV入出力・OuDia読込</a></li>
+<li><a href="./track-canvas-tid/" class="docs-nav-link">T2. 手書き配線キャンバス・TID</a></li>
+<li><a href="./through-outer-depot/" class="docs-nav-link">T3. 他路線直通・路線外発着・入出区表</a></li>
+<li><a href="./tracks-conflicts-direct-edit/" class="docs-nav-link">T4. 複々線・三複線・番線変更・競合</a></li>
+<li><a href="./speed-input-box-multiwindow/" class="docs-nav-link">T5. 時短入力・箱ダイヤ並替・別窓</a></li>
+<li><a href="./editions-addons-faq/" class="docs-nav-link">T6. 機能対応表・アドオン・逆引きFAQ</a></li>
+            </ul>
+          </div>
           
         <div class="docs-sidebar-group">
           <p class="docs-sidebar-heading">このページの目次</p>
           <ul class="docs-toc-list">
-            <li><a href="#chapters" class="docs-toc-link">マニュアル総合目次（全 6 章）</a></li>
+            <li><a href="#topic-guides" class="docs-toc-link">トピック別クイック解説（全 6 ガイド）</a></li>
+<li><a href="#chapters" class="docs-toc-link">マニュアル総合目次（全 6 章）</a></li>
 <li><a href="#quickstart" class="docs-toc-link">クイックスタート（3 ステップ）</a></li>
 <li><a href="#shortcuts" class="docs-toc-link">主要ショートカットキー早見表</a></li>
           </ul>
@@ -196,10 +208,20 @@
 <li><a href="./staff-export/" class="docs-nav-link">05. 駅時刻表・乗務スタフ・印刷出力</a></li>
 <li><a href="./workbook-files/" class="docs-nav-link">06. 複数路線ワークブック・ファイル入出力・FAQ</a></li>
               </ul>
+              <p class="docs-mobile-toc-subhead">トピック別クイック解説</p>
+              <ul class="docs-nav-list">
+                <li><a href="./csv-oudia/" class="docs-nav-link">T1. CSV/TSV入出力・OuDia読込</a></li>
+<li><a href="./track-canvas-tid/" class="docs-nav-link">T2. 手書き配線キャンバス・TID</a></li>
+<li><a href="./through-outer-depot/" class="docs-nav-link">T3. 他路線直通・路線外発着・入出区表</a></li>
+<li><a href="./tracks-conflicts-direct-edit/" class="docs-nav-link">T4. 複々線・三複線・番線変更・競合</a></li>
+<li><a href="./speed-input-box-multiwindow/" class="docs-nav-link">T5. 時短入力・箱ダイヤ並替・別窓</a></li>
+<li><a href="./editions-addons-faq/" class="docs-nav-link">T6. 機能対応表・アドオン・逆引きFAQ</a></li>
+              </ul>
               
           <p class="docs-mobile-toc-subhead">このページの目次</p>
           <ul class="docs-toc-list">
-            <li><a href="#chapters" class="docs-toc-link">マニュアル総合目次（全 6 章）</a></li>
+            <li><a href="#topic-guides" class="docs-toc-link">トピック別クイック解説（全 6 ガイド）</a></li>
+<li><a href="#chapters" class="docs-toc-link">マニュアル総合目次（全 6 章）</a></li>
 <li><a href="#quickstart" class="docs-toc-link">クイックスタート（3 ステップ）</a></li>
 <li><a href="#shortcuts" class="docs-toc-link">主要ショートカットキー早見表</a></li>
           </ul>
@@ -213,11 +235,11 @@
   <dl class="docs-edition-list">
     <div class="docs-edition-row">
       <dt class="docs-edition-term">Web（無料）</dt>
-      <dd class="docs-edition-desc">ダイヤグラム・時刻表・運用表・箱ダイヤ・番線在線表・<code>.oud</code> / <code>.oud2</code> 入出力・複数路線ワークブック</dd>
+      <dd class="docs-edition-desc">ダイヤグラム・時刻表・運用表・箱ダイヤ・番線在線表・別窓展開・<code>.oud</code> / <code>.oud2</code> 入出力・複数路線ワークブック・駅時刻表先頭2駅プレビュー</dd>
     </div>
     <div class="docs-edition-row">
       <dt class="docs-edition-term">Plus（¥1,280 買い切り）</dt>
-      <dd class="docs-edition-desc">完全オフライン軽快動作・Atomic Write 安全保存・自動下書き復元・多階層フォルダ・<strong>駅掲示時刻表（縦型ポスター）＆全駅一括 SVG</strong></dd>
+      <dd class="docs-edition-desc">完全オフライン動作・安全な上書き保存・自動下書き復元・<strong>三複線（6線区間）</strong>・多階層フォルダ・印刷縦分割拡張・<strong>駅掲示時刻表（縦型ポスター）＆全駅一括 SVG</strong>・専用拡張アドオン（<code>.exdlc</code>）</dd>
     </div>
     <div class="docs-edition-row">
       <dt class="docs-edition-term">Pro（¥2,980 買い切り）</dt>
@@ -225,12 +247,78 @@
     </div>
     <div class="docs-edition-row">
       <dt class="docs-edition-term">Ultra（¥4,980 買い切り）</dt>
-      <dd class="docs-edition-desc">Pro 全機能 ＋ 乗務員仕業＆運転士スタフ・TID 運行表示盤・構内配線カスタム・遅延波及・物理運転曲線（ランカーブ）</dd>
+      <dd class="docs-edition-desc">Pro 全機能 ＋ 乗務員仕業＆運転士スタフ・TID 運行表示盤（25〜400%ズーム・6本線対応）・盤面手書き配線エディタ・遅延波及・物理運転曲線（ランカーブ）</dd>
     </div>
   </dl>
 </section>
 
-<h2 id="chapters">マニュアル総合目次（全 6 章）</h2>
+<h2 id="topic-guides">トピック別クイック解説（URL 1本で参照できる詳細ガイド） <a class="docs-heading-anchor" href="#topic-guides" aria-label="この見出しへのリンク">#</a></h2>
+<p>「CSV の列構成を知りたい」「手書き配線キャンバスの手順を見たい」「複数路線直通と路線外発着の違いを確認したい」など、目的別の手順と設定例を 6 つの個別ページに整理しています。各見出し右側の <code>#</code> リンクから該当箇所へ直接アクセスできます。</p>
+<ol class="docs-chapter-list">
+  <li class="docs-chapter-item">
+  <a href="./csv-oudia/" class="docs-chapter-link">
+    <div class="docs-chapter-meta">
+      <span class="docs-chapter-num tabular">T1</span>
+      <span class="edition-pill edition-pill--web">全エディション対応（三複線は Plus〜）</span>
+    </div>
+    <h3 class="docs-chapter-title">CSV / TSV 入出力 ＆ OuDia（.oud / .oud2）読込ガイド</h3>
+    <p class="docs-chapter-desc">駅設定の一括CSV取込13列仕様・記入サンプル、時刻表CSV/TSVインポート、通過・運転停車・着発の書き方、スプレッドシートからのコピペ手順、.oud2着発再現仕様を解説します。</p>
+    <span class="docs-chapter-more">解説ページを開く →</span>
+  </a>
+</li><li class="docs-chapter-item">
+  <a href="./track-canvas-tid/" class="docs-chapter-link">
+    <div class="docs-chapter-meta">
+      <span class="docs-chapter-num tabular">T2</span>
+      <span class="edition-pill edition-pill--ultra">Ultra 限定機能（¥4,980）</span>
+    </div>
+    <h3 class="docs-chapter-title">構内配線・手書き配線キャンバス ＆ 運行シミュ（TID）完全ガイド</h3>
+    <p class="docs-chapter-desc">ExDia Ultraの自動配線プリセット13種と盤面手書きエディタ（下絵取込・線路ペン・渡り線スタンプ・立体交差切替・支線ポート・有効進路抽出）およびTID 25〜400%ズーム・予測ダイヤ調節を解説します。</p>
+    <span class="docs-chapter-more">解説ページを開く →</span>
+  </a>
+</li><li class="docs-chapter-item">
+  <a href="./through-outer-depot/" class="docs-chapter-link">
+    <div class="docs-chapter-meta">
+      <span class="docs-chapter-num tabular">T3</span>
+      <span class="edition-pill edition-pill--web">全エディション対応（編成併記は Pro〜）</span>
+    </div>
+    <h3 class="docs-chapter-title">複数路線直通・路線外発着・路線外車庫・入出区表ガイド</h3>
+    <p class="docs-chapter-desc">単一路線の路線外駅マスタと複数路線ワークブック直通リンクの違い、上り→下り等の異方向直通＆相手列車自動生成、路線外車庫・入出区表出力・翌朝出区⇄夜間滞泊バランスを解説します。</p>
+    <span class="docs-chapter-more">解説ページを開く →</span>
+  </a>
+</li><li class="docs-chapter-item">
+  <a href="./tracks-conflicts-direct-edit/" class="docs-chapter-link">
+    <div class="docs-chapter-meta">
+      <span class="docs-chapter-num tabular">T4</span>
+      <span class="edition-pill edition-pill--plus">Web〜全版（三複線は Plus〜 / TID 6本線は Ultra）</span>
+    </div>
+    <h3 class="docs-chapter-title">複々線・三複線・番線競合 ＆ ダイレクト番線変更ガイド</h3>
+    <p class="docs-chapter-desc">複々線・3線・三複線（6線区間・方向別/線路別・第1〜第3系統）の設定、ダイヤグラムおよび番線在線画面からの直接番線変更（メニュー＆ドラッグ）、待避不可一般駅の追越競合検知を解説します。</p>
+    <span class="docs-chapter-more">解説ページを開く →</span>
+  </a>
+</li><li class="docs-chapter-item">
+  <a href="./speed-input-box-multiwindow/" class="docs-chapter-link">
+    <div class="docs-chapter-meta">
+      <span class="docs-chapter-num tabular">T5</span>
+      <span class="edition-pill edition-pill--web">全エディション対応</span>
+    </div>
+    <h3 class="docs-chapter-title">時短入力・箱ダイヤ並び替え・マルチウィンドウ活用ガイド</h3>
+    <p class="docs-chapter-desc">基準運転時分抽出＆自動補完、/キー即時通過・号数カウントアップ複製・複数日一括設定、箱ダイヤの記号グループ順＆手動ドラッグ入れ替え、全エディション対応マルチウィンドウ同期を解説します。</p>
+    <span class="docs-chapter-more">解説ページを開く →</span>
+  </a>
+</li><li class="docs-chapter-item">
+  <a href="./editions-addons-faq/" class="docs-chapter-link">
+    <div class="docs-chapter-meta">
+      <span class="docs-chapter-num tabular">T6</span>
+      <span class="edition-pill edition-pill--pro">購入前確認・全エディション逆引き</span>
+    </div>
+    <h3 class="docs-chapter-title">エディション機能対応表・拡張アドオン（.exdlc）・困ったときは（逆引きFAQ）</h3>
+    <p class="docs-chapter-desc">Web / Plus / Pro / Ultra の正確な機能対応表、専用拡張アドオン（.exdlc）の読み込み手順、多番線スクロール・.oud2着発切替・別窓保存・法人利用等の逆引きFAQをまとめています。</p>
+    <span class="docs-chapter-more">解説ページを開く →</span>
+  </a>
+</li>
+</ol>
+
+<h2 id="chapters">マニュアル総合目次（全 6 章） <a class="docs-heading-anchor" href="#chapters" aria-label="この見出しへのリンク">#</a></h2>
 <p>知りたい操作・仕様のカテゴリを選んでお読みください。各ページ左側の目次（スマートフォンでは上部の折りたたみ目次）から目的の項目へすぐ移動できます。</p>
 <ol class="docs-chapter-list">
   <li class="docs-chapter-item">
@@ -362,9 +450,9 @@
 
           <div class="docs-support-box">
             <div class="docs-support-text">
-              <h2 class="docs-support-title">操作手順を画面例・用途別ガイドで確認する</h2>
+              <h2 class="docs-support-title">操作手順を画面例・用途別ガイド・お問い合わせで確認する</h2>
               <p class="docs-support-desc">
-                「箱ダイヤの作成」「OuDia 移行」「駅掲示時刻表（Plus〜）」「運転士スタフ」「物理運転曲線」は用途別ガイドでも手順を解説しています。質問がある場合は <a href="https://discord.gg/2MWfFE3Z2" target="_blank" rel="noopener noreferrer">公式 Discord</a> または <a href="../#ai-manual">公式 AI マニュアル</a> もご活用ください。
+                「箱ダイヤの作成」「OuDia 移行」「駅掲示時刻表（Plus〜）」「運転士スタフ」「物理運転曲線」は用途別ガイドでも手順を解説しています。質問がある場合は <a href="https://discord.gg/2MWfFE3Z2" target="_blank" rel="noopener noreferrer">公式 Discord</a> または <a href="../#ai-manual">公式 AI マニュアル</a> もご活用ください。なお、<strong>Discordをご利用でない方も、<a href="../../contact/">Webのお問い合わせフォーム</a>から機能要望（原則返信なし）や不具合報告をお送りいただけます。</strong>
               </p>
             </div>
             <div class="docs-support-actions">
@@ -388,12 +476,14 @@
         <a href="https://exdia.sekitan.net/?from=docs_footer" data-ga-placement="docs_footer" target="_blank" rel="noopener noreferrer">無料Web版</a>
         <a href="https://sekitan66325.booth.pm/items/9206447" data-booth-url="default" data-ga-placement="docs_footer" target="_blank" rel="noopener noreferrer">BOOTH</a>
         <a href="https://discord.gg/2MWfFE3Z2" target="_blank" rel="noopener noreferrer">Discord</a>
+        <a href="../../terms/">利用規約・免責事項</a>
+        <a href="../../contact/">お問い合わせ</a>
       </nav>
       <p class="footer-copy">© 2026 せきたん / sekitan.net</p>
     </div>
   </footer>
 
-  <script src="../docs.js?v=20261203c" defer></script>
+  <script src="../docs.js?v=20261205a" defer></script>
 </body>
 
 </html>

@@ -52,6 +52,12 @@ DOC_SLUGS = (
     "yard-tid-runcurve",
     "staff-export",
     "workbook-files",
+    "csv-oudia",
+    "track-canvas-tid",
+    "through-outer-depot",
+    "tracks-conflicts-direct-edit",
+    "speed-input-box-multiwindow",
+    "editions-addons-faq",
 )
 LEGACY_REDIRECT_SLUGS = (
     "box-diagram",
@@ -304,6 +310,10 @@ def sync_staging_files() -> list[Path]:
 
     rel_targets = [
         Path("index.html"),
+        Path("portal.css"),
+        Path("portal.js"),
+        Path("terms") / "index.html",
+        Path("contact") / "index.html",
         Path("sitemap.xml"),
         Path("robots.txt"),
         Path("exdia") / "index.html",
