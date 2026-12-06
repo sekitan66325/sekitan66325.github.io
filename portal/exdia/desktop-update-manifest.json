@@ -1,6 +1,6 @@
 {
   "format": "exdia-desktop-update-manifest-v1",
-  "generatedAt": "2026-12-06T03:41:39.472Z",
+  "generatedAt": "2026-12-06T04:41:42.984Z",
   "boothUrl": "https://sekitan66325.booth.pm/items/9206447",
   "editions": {
     "plus": {
@@ -8,30 +8,30 @@
       "shellVersion": 1,
       "minShellVersion": 1,
       "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Plus-v27.3.1.expatch",
-      "patchSizeBytes": 1974241,
-      "patchSha256": "8f7d42fb9ec830d57f820ef0987867a1a5cc854120e4835e76bcbbe7ff66154c",
+      "patchSizeBytes": 1975781,
+      "patchSha256": "db73fef94746e0b33d33d63e96e6cc74fbed810d9bb75233f9e4a4e1ddaf7bf5",
       "boothUrl": "https://sekitan66325.booth.pm/items/9206447",
-      "publishedAt": "2026-12-06T03:41:39.472Z"
+      "publishedAt": "2026-12-06T04:41:42.984Z"
     },
     "pro": {
       "version": "27.3.1",
       "shellVersion": 1,
       "minShellVersion": 1,
       "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Pro-v27.3.1.expatch",
-      "patchSizeBytes": 1971534,
-      "patchSha256": "803b6cccd5fe722ce83438631209e2d80ac5dc2d89fbc724303a2f808c47fbb3",
+      "patchSizeBytes": 1975954,
+      "patchSha256": "61ad24e087554defe01ea950a3bf59553c9002a523987400a14f4b5c731e8f6c",
       "boothUrl": "https://sekitan66325.booth.pm/items/9206447",
-      "publishedAt": "2026-12-06T03:41:39.472Z"
+      "publishedAt": "2026-12-06T04:41:42.984Z"
     },
     "ultra": {
       "version": "27.3.1",
       "shellVersion": 1,
       "minShellVersion": 1,
       "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Ultra-v27.3.1.expatch",
-      "patchSizeBytes": 1976723,
-      "patchSha256": "fc96cdfc4c01d7c3aeaac416ace911c84f2b36162de29ad4c44e4d00afbcec17",
+      "patchSizeBytes": 1978425,
+      "patchSha256": "95035aeaa4e5591b2e2572fdc45b90ac77b9c9887cd48491aba4524ff633c8b2",
       "boothUrl": "https://sekitan66325.booth.pm/items/9206447",
-      "publishedAt": "2026-12-06T03:41:39.472Z"
+      "publishedAt": "2026-12-06T04:41:42.984Z"
     }
   }
 }
