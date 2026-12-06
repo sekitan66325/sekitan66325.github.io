@@ -1,37 +1,37 @@
 {
   "format": "exdia-desktop-update-manifest-v1",
-  "generatedAt": "2026-12-06T04:41:42.984Z",
+  "generatedAt": "2026-12-06T06:11:27.023Z",
   "boothUrl": "https://sekitan66325.booth.pm/items/9206447",
   "editions": {
     "plus": {
-      "version": "27.3.1",
+      "version": "27.3.2",
       "shellVersion": 1,
       "minShellVersion": 1,
-      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Plus-v27.3.1.expatch",
-      "patchSizeBytes": 1975781,
-      "patchSha256": "db73fef94746e0b33d33d63e96e6cc74fbed810d9bb75233f9e4a4e1ddaf7bf5",
+      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Plus-v27.3.2.expatch",
+      "patchSizeBytes": 1980354,
+      "patchSha256": "b952b77822c6305d7c5b83e14c356cc686f5c0a24d189c7e45877dc52d29b674",
       "boothUrl": "https://sekitan66325.booth.pm/items/9206447",
-      "publishedAt": "2026-12-06T04:41:42.984Z"
+      "publishedAt": "2026-12-06T06:11:27.023Z"
     },
     "pro": {
-      "version": "27.3.1",
+      "version": "27.3.2",
       "shellVersion": 1,
       "minShellVersion": 1,
-      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Pro-v27.3.1.expatch",
-      "patchSizeBytes": 1975954,
-      "patchSha256": "61ad24e087554defe01ea950a3bf59553c9002a523987400a14f4b5c731e8f6c",
+      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Pro-v27.3.2.expatch",
+      "patchSizeBytes": 1977086,
+      "patchSha256": "a4c95dd63b8c47d4846a12f92a9459f9a51e060e4fa5e930fbaf1e584f90e6bb",
       "boothUrl": "https://sekitan66325.booth.pm/items/9206447",
-      "publishedAt": "2026-12-06T04:41:42.984Z"
+      "publishedAt": "2026-12-06T06:11:27.023Z"
     },
     "ultra": {
-      "version": "27.3.1",
+      "version": "27.3.2",
       "shellVersion": 1,
       "minShellVersion": 1,
-      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Ultra-v27.3.1.expatch",
-      "patchSizeBytes": 1978425,
-      "patchSha256": "95035aeaa4e5591b2e2572fdc45b90ac77b9c9887cd48491aba4524ff633c8b2",
+      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Ultra-v27.3.2.expatch",
+      "patchSizeBytes": 1977531,
+      "patchSha256": "fa5760ecc13313e565727e412f51142d32ee46363bf11a62121532d68ff7dce6",
       "boothUrl": "https://sekitan66325.booth.pm/items/9206447",
-      "publishedAt": "2026-12-06T04:41:42.984Z"
+      "publishedAt": "2026-12-06T06:11:27.023Z"
     }
   }
 }
