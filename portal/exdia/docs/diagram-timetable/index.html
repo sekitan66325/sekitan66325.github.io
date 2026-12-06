@@ -61,7 +61,7 @@
   "@type": "TechArticle",
   "headline": "スジ引き・時刻表入力・ショートカット一覧 | ExDia 公式マニュアル",
   "description": "ExDia のダイヤグラム画面（スジドラッグ3モード・着発片方ずらし・スジペン・秒ヒゲ・番線展開）と時刻表画面（短縮入力・一括シフト・自動付番・列車フォルダ）の操作リファレンス。",
-  "dateModified": "2026-12-05",
+  "dateModified": "2026-12-06",
   "author": {
     "@type": "Person",
     "name": "せきたん",
@@ -111,8 +111,8 @@
     }
   </script>
 
-  <link rel="stylesheet" href="../../exdia.css?v=20261205a">
-  <link rel="stylesheet" href="../../docs.css?v=20261205a">
+  <link rel="stylesheet" href="../../exdia.css?v=20261206a">
+  <link rel="stylesheet" href="../../docs.css?v=20261206a">
 </head>
 
 <body class="docs-page">
@@ -159,7 +159,7 @@
 
         <div class="docs-hero-meta">
           <span class="docs-chapter-tag">Chapter 02</span>
-          <span class="docs-version-tag tabular">Desktop v27.3.0 / Web v1.6.0</span>
+          <span class="docs-version-tag tabular">Desktop v27.3.1 / Web v1.6.1</span>
           <span class="edition-pill edition-pill--web">Web〜全版標準（多階層フォルダは Plus〜）</span>
         </div>
 
@@ -297,8 +297,14 @@
 <ul><li>ヘッダーのタブ横の別窓ボタン（またはタブ引き剥がし）から、利用可能な各画面タブを別ウィンドウへ展開できます。親ウィンドウとのリアルタイム同期により、どのウィンドウからでも元に戻す／やり直す（<code>Ctrl+Z</code> / <code>Ctrl+Y</code>）や列車選択連動が一貫して動作します。</li></ul>
 <hr>
 <h3 id="グローバルショートカット一覧">グローバルショートカット一覧 <a class="docs-heading-anchor" href="#グローバルショートカット一覧" aria-label="この見出しへのリンク">#</a></h3>
-<div class="docs-table-wrap"><table class="docs-table"><thead><tr><th scope="col">ショートカット</th><th scope="col">入力欄フォーカス中</th><th scope="col">動作</th></tr></thead><tbody><tr><td><code>Ctrl + O</code></td><td><strong>有効</strong></td><td>プロジェクトファイルを開く（<code>.exdia</code> / <code>.exdia.json</code> / <code>.json</code> / <code>.oud2</code> / <code>.oud</code>）</td></tr><tr><td><code>Ctrl + S</code></td><td><strong>有効</strong></td><td>上書き保存（未保存時は名前を付けて <code>.exdia</code> で保存）</td></tr><tr><td><code>Ctrl + Shift + P</code></td><td><strong>有効</strong></td><td>コマンドパレットを開く／閉じる</td></tr><tr><td><code>F1</code></td><td><strong>有効</strong></td><td>総合ヘルプ画面を開く／閉じる</td></tr><tr><td><code>F7</code></td><td><strong>有効</strong></td><td>「時刻表」タブへ切り替える</td></tr><tr><td><code>F8</code></td><td><strong>有効</strong></td><td>「ダイヤグラム」タブへ切り替える</td></tr><tr><td><code>Ctrl + D</code></td><td>無効</td><td>等間隔複製ダイアログを開く（時刻表で複数列車を選択中はまとめて複製・号数カウントアップ対応）</td></tr><tr><td><code>Ctrl + Z</code></td><td>無効</td><td>元に戻す（Undo・最大 80 段階）</td></tr><tr><td><code>Ctrl + Y</code> / <code>Ctrl + Shift + Z</code></td><td>無効</td><td>やり直す（Redo）</td></tr></tbody></table></div>
-<aside class="docs-callout docs-callout--note"><span class="docs-callout-label">補足</span><p>「箱ダイヤ」タブ左パネルのレイアウトや注記編集は、右側の箱ダイヤ専用ツールバーにある <code>↶ 戻す</code> / <code>↷ やり直す</code>（専用 50 段階）で操作します。<code>Ctrl + Z</code> は本体ダイヤ側の操作を取り消します。</p></aside>
+<div class="docs-table-wrap"><table class="docs-table"><thead><tr><th scope="col">ショートカット</th><th scope="col">入力欄フォーカス中</th><th scope="col">動作</th></tr></thead><tbody><tr><td><code>Ctrl + O</code></td><td><strong>有効</strong></td><td>プロジェクトファイルを開く（<code>.exdia</code> / <code>.exdia.json</code> / <code>.json</code> / <code>.oud2</code> / <code>.oud</code>）</td></tr><tr><td><code>Ctrl + S</code></td><td><strong>有効</strong></td><td>上書き保存（未保存時は名前を付けて <code>.exdia</code> で保存）</td></tr><tr><td><code>Ctrl + Shift + P</code></td><td><strong>有効</strong></td><td>コマンドパレットを開く／閉じる</td></tr><tr><td><code>F1</code></td><td><strong>有効</strong></td><td>総合ヘルプ画面を開く／閉じる</td></tr><tr><td><code>F7</code></td><td><strong>有効</strong></td><td>「時刻表」タブへ切り替える</td></tr><tr><td><code>F8</code></td><td><strong>有効</strong></td><td>「ダイヤグラム」タブへ切り替える</td></tr><tr><td><code>Ctrl + D</code></td><td>無効</td><td>等間隔複製ダイアログを開く（時刻表で複数列車を選択中はまとめて複製・号数カウントアップ対応）</td></tr><tr><td><code>Ctrl + Z</code></td><td>無効</td><td>元に戻す（Undo・最大 80 段階）</td></tr><tr><td><code>Ctrl + Y</code> / <code>Ctrl + Shift + Z</code></td><td>無効</td><td>やり直す（Redo）</td></tr>
+<tr><td><code>Alt + 1</code> 〜 <code>Alt + 9</code>, <code>Alt + 0</code></td><td>無効</td><td>メイン 10 タブ直接切替（<code>1</code> ダイヤ / <code>2</code> 時刻表 / <code>3</code> 駅時刻表 / <code>4</code> 運用表 / <code>5</code> 箱ダイヤ / <code>6</code> 番線在線表 / <code>7</code> 乗務・スタフ / <code>8</code> 運行シミュ / <code>9</code> 運転曲線 / <code>0</code> 路線設定 ※利用対象外タブは無視）</td></tr>
+<tr><td><code>Alt + Shift + N</code> / <code>Alt + [</code>・<code>]</code> / <code>Alt + \</code></td><td>無効</td><td>現在のビューを別窓展開（※Desktop）／前後のダイヤグラム（平日／土休日等）へ切替／次の路線タブへ切替</td></tr>
+<tr><td><code>Alt + -</code> / <code>=</code> (<code>;</code>) / <code>Backspace</code>（<code>+ Shift</code> で縦）</td><td>無効</td><td>ダイヤグラム表示時：横（時間軸）ズーム縮小・拡大・リセット ／ <code>+ Shift</code> で縦（駅間）スケール縮小・拡大・100% リセット</td></tr>
+<tr><td><code>Alt + D</code> / <code>J</code> / <code>K</code> / <code>M</code> / <code>S</code> / <code>T</code> / <code>G</code> / <code>E</code> / <code>P</code></td><td>無効</td><td>ダイヤグラム表示時：上下・下り・上り切替 / 標準⇄編成 / 秒ヒゲ / 番線展開 / 刻み幅順送り / スジ描画 / 右詳細パネル開閉</td></tr>
+<tr><td><code>Alt + ,</code> / <code>Alt + .</code></td><td>無効</td><td>ダイヤグラム表示時：選択中列車の全駅時刻を現在の刻み幅単位で前後に平行シフト</td></tr>
+<tr><td><code>Alt + B</code> / <code>Alt + X</code> / <code>Alt + W</code></td><td>無効</td><td>箱ダイヤ表示時：車両運用⇄乗務員仕業切替（Ultra）／横軸（時間⇄駅）切替／時間横軸の時刻表記（<code>時:分</code>⇄<code>分のみ</code>）切替</td></tr></tbody></table></div>
+<aside class="docs-callout docs-callout--note"><span class="docs-callout-label">補足・Stream Deck 連携</span><p><code>Alt + *</code> 系のショートカットは、テキスト入力欄（<code>&lt;input&gt;</code> / <code>&lt;textarea&gt;</code> / 日本語 IME 変換中）やモーダル表示中は自動で無効化されるため、Stream Deck 等の左手デバイスへ割り当てても文字入力と競合せず安全に高速操作できます。「箱ダイヤ」タブ左パネルのレイアウトや注記編集は、右側の箱ダイヤ専用ツールバーにある <code>↶ 戻す</code> / <code>↷ やり直す</code>（専用 50 段階）で操作します（<code>Ctrl + Z</code> は本体ダイヤ側の操作を取り消します）。</p></aside>
             <nav class="docs-pager" aria-label="前後の章"><a href="../getting-started/" class="docs-pager-link"><span class="docs-pager-dir">← 前の章</span><span class="docs-pager-title">01. 導入・基本画面構成・駅と路線設定</span></a><a href="../operations-box/" class="docs-pager-link docs-pager-link--next"><span class="docs-pager-dir">次の章へ →</span><span class="docs-pager-title">03. 車両運用・箱ダイヤ・番線在線・競合チェック</span></a></nav>
           </article>
 
@@ -337,7 +343,7 @@
     </div>
   </footer>
 
-  <script src="../../docs.js?v=20261205a" defer></script>
+  <script src="../../docs.js?v=20261206a" defer></script>
 </body>
 
 </html>

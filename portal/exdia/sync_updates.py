@@ -324,6 +324,7 @@ def sync_staging_files() -> list[Path]:
         Path("exdia") / "docs.css",
         Path("exdia") / "docs.js",
         Path("exdia") / "updates-data.js",
+        Path("exdia") / "desktop-update-manifest.json",
         Path("exdia") / "sync_updates.py",
         Path("exdia") / "guides" / "index.html",
         *(Path("exdia") / "guides" / slug / "index.html" for slug in GUIDE_SLUGS),
@@ -331,6 +332,10 @@ def sync_staging_files() -> list[Path]:
         *(Path("exdia") / "docs" / slug / "index.html" for slug in DOC_SLUGS),
         *(Path("exdia") / slug / "index.html" for slug in LEGACY_REDIRECT_SLUGS),
     ]
+    patches_dir = PORTAL_DIR / "exdia" / "patches"
+    if patches_dir.is_dir():
+        for patch_file in sorted(patches_dir.glob("*.expatch")):
+            rel_targets.append(Path("exdia") / "patches" / patch_file.name)
     for rel in rel_targets:
         src = PORTAL_DIR / rel
         if not src.exists():

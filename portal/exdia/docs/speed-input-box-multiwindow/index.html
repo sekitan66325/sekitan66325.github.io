@@ -61,7 +61,7 @@
   "@type": "TechArticle",
   "headline": "時短入力・箱ダイヤ並び替え・マルチウィンドウ活用ガイド | ExDia トピック別ガイド",
   "description": "基準運転時分抽出＆自動補完、/キー即時通過・号数カウントアップ複製・複数日一括設定、箱ダイヤの記号グループ順＆手動ドラッグ入れ替え、全エディション対応マルチウィンドウ同期を解説します。",
-  "dateModified": "2026-12-05",
+  "dateModified": "2026-12-06",
   "author": {
     "@type": "Person",
     "name": "せきたん",
@@ -111,8 +111,8 @@
     }
   </script>
 
-  <link rel="stylesheet" href="../../exdia.css?v=20261205a">
-  <link rel="stylesheet" href="../../docs.css?v=20261205a">
+  <link rel="stylesheet" href="../../exdia.css?v=20261206a">
+  <link rel="stylesheet" href="../../docs.css?v=20261206a">
 </head>
 
 <body class="docs-page">
@@ -159,7 +159,7 @@
 
         <div class="docs-hero-meta">
           <span class="docs-chapter-tag">Topic T5</span>
-          <span class="docs-version-tag tabular">Desktop v27.3.0 / Web v1.6.0</span>
+          <span class="docs-version-tag tabular">Desktop v27.3.1 / Web v1.6.1</span>
           <span class="edition-pill edition-pill--web">全エディション対応</span>
         </div>
 
@@ -258,7 +258,7 @@
 <h2 id="box-sort">3. 箱ダイヤの運用並び順 ＆ 手動ドラッグ入れ替え <a class="docs-heading-anchor" href="#box-sort" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>箱ダイヤ</code> タブ上部ツールバーの「運用並び順」セレクタ（または運用ブロックの右クリックメニュー）から、運用表の並び順を 4 モードで切り替えられます（全エディション共通）。</p>
 <div class="docs-table-wrap"><table class="docs-table"><thead><tr><th scope="col">並び順モード</th><th scope="col">並び替えの基準</th><th scope="col">向いている用途</th></tr></thead><tbody><tr><td><strong>運用番号順（標準）</strong></td><td>運用番号の自然な数値・文字順</td><td>基本的な運用番号整理</td></tr><tr><td><strong>運用記号グループ順</strong></td><td><code>01A, 02A, ..., 01B, 02B</code>（末尾記号）や <code>A01, A02, ..., B01</code>（先頭記号）のように <strong>記号グループごとにまとめて番号順</strong></td><td>運用群（A 運用・B 運用・休日運用記号など）ごとに段を分けて見たいとき</td></tr><tr><td><strong>始発・出区時刻順</strong></td><td>各運用の出区時刻・最初の列車の発時刻順（ダイヤ起点時刻考慮）</td><td>早朝から深夜への稼働順で並べたいとき</td></tr><tr><td><strong>カスタム順（手動入れ替え）</strong></td><td>ユーザー指定の任意の並び順</td><td>紙面の見開き・ページ収まりに合わせて細かく順番を調整したいとき</td></tr></tbody></table></div>
-<ul><li><strong>ドラッグで直感的に入れ替え</strong>：箱ダイヤ上で運用ブロックをドラッグして別の位置へ入れ替えると、自動的に <strong><code>カスタム順（手動入れ替え）</code></strong> に切り替わってその順序がプロジェクトに保存されます。標準順に戻したいときは右クリックメニューまたはセレクタから再度モードを選択してください。</li><li><strong>乗務員仕業の箱ダイヤ（Ultra）</strong>：ExDia Ultra（および対応アドオン有効環境）では、<code>箱ダイヤ</code> 上部ツールバーの対象切替または <code>乗務・スタフ</code> 内の <code>仕業箱ダイヤ</code> 切替・別窓展開から、乗務員行路（途中駅交代の実乗務区間・便乗破線・徒歩移動点線・休憩帯・出退勤/泊まり/明け記号・職種/乗務区フィルタ・4 モード並び替え）を箱ダイヤとして表示・出力できます。別窓展開を使えば、親窓に車両運用、子窓に乗務員仕業を並べて同時に見比べられます。</li></ul>
+<ul><li><strong>ドラッグで直感的に入れ替え</strong>：箱ダイヤ上で運用ブロックをドラッグして別の位置へ入れ替えると、自動的に <strong><code>カスタム順（手動入れ替え）</code></strong> に切り替わってその順序がプロジェクトに保存されます。標準順に戻したいときは右クリックメニューまたはセレクタから再度モードを選択してください。</li><li><strong>時間横軸「分のみ」表示 ＆ <code>Alt</code> ショートカット（Stream Deck 対応）</strong>：時間横軸モード時はツールバーから時刻表記を <strong><code>時:分</code> ⇄ <code>分のみ</code></strong> で切り替えられます。箱ダイヤ表示中は <code>Alt + X</code>（時間⇄駅軸）・<code>Alt + W</code>（<code>時:分</code>⇄<code>分のみ</code>）・<code>Alt + B</code>（Ultra: 車両運用⇄仕業）が使え、別窓展開（Desktop: <code>Alt + Shift + N</code>）を含め Stream Deck 等の左手デバイスへ割り当て可能です。</li><li><strong>乗務員仕業の箱ダイヤ（Ultra）</strong>：ExDia Ultra（および対応アドオン有効環境）では、<code>箱ダイヤ</code> 上部ツールバーの対象切替または <code>乗務・スタフ</code> 内の <code>仕業箱ダイヤ</code> 切替・別窓展開から、乗務員行路（途中駅交代の実乗務区間・便乗破線・徒歩移動点線・休憩帯・出退勤/泊まり/明け記号・職種/乗務区フィルタ・4 モード並び替え）を箱ダイヤとして表示・出力できます。別窓展開を使えば、親窓に車両運用、子窓に乗務員仕業を並べて同時に見比べられます。</li></ul>
 <hr>
 <h2 id="multi-window">4. マルチウィンドウ展開（別窓展開・タブ引き剥がし）活用ガイド <a class="docs-heading-anchor" href="#multi-window" aria-label="この見出しへのリンク">#</a></h2>
 <p>すべてのエディション（無料 Web 版・Plus・Pro・Ultra）で、現在利用可能な画面タブを別ウィンドウへ開くことができます。</p>
@@ -304,7 +304,7 @@
     </div>
   </footer>
 
-  <script src="../../docs.js?v=20261205a" defer></script>
+  <script src="../../docs.js?v=20261206a" defer></script>
 </body>
 
 </html>
