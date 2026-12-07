@@ -1671,6 +1671,88 @@ html:not(.js-enhanced) .viewer-tab[aria-selected="true"] {
   color: var(--ultra-ink-muted);
 }
 
+.edition-price-schedule {
+  margin-top: 6px;
+  font-size: 0.72rem;
+  line-height: 1.45;
+  color: var(--ink-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.edition-card--ultra .edition-price-schedule {
+  color: var(--ultra-gold-hi);
+}
+
+.edition-notice-box {
+  margin-bottom: 24px;
+  padding: 18px 22px;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+  border-left: 3px solid var(--brand-pro);
+  border-radius: var(--radius-md);
+}
+
+.edition-notice-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 12px;
+  margin-bottom: 10px;
+}
+
+.edition-notice-date {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--brand-pro);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+
+.edition-notice-title {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--ink-primary);
+}
+
+.edition-notice-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.83rem;
+  line-height: 1.68;
+  color: var(--ink-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.edition-notice-list li + li {
+  margin-top: 2px;
+}
+
+.edition-notice-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.edition-notice-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--brand-pro);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.edition-notice-link:hover {
+  opacity: 0.8;
+}
+
 .edition-cumul-label {
   font-size: 0.78rem;
   font-weight: 700;
