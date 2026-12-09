@@ -4,13 +4,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>運転士スタフ（携帯時刻表）・乗務員行路表の作成ガイド | ExDia Ultra</title>
-  <meta name="description" content="行路表作成ソフト・運転士スタフ作成に対応したExDia Ultraの機能を解説。車両運用からの仕業自動生成、連続運転・拘束時間・乗務員区境界駅チェック、3種のスタフ様式プリセットと9列カスタマイズ、PDF/SVG一括出力に対応。">
-  <meta name="keywords" content="行路表作成ソフト, 運転士スタフ 作成, 鉄道 スタフ 自作, 乗務員運用 作成, 仕業表, ExDia Ultra">
+  <title>運転士スタフの作り方・行路表作成ソフト｜自動生成＆印刷｜ExDia</title>
+  <meta name="description" content="運転士スタフ（携帯時刻表）と乗務員行路表の作り方を解説。無料Web版でダイヤ・運用を下準備でき、ExDia Ultraで仕業自動生成・境界駅交代・9列カスタム・PDF/SVG一括出力まで完結。">
+  <meta name="keywords" content="スタフ 作り方, 行路表作成ソフト, スタフ 作成 サイト, 運転士スタフ 作成, 鉄道 スタフ 自作, 仕業表, ExDia Ultra">
   <link rel="canonical" href="https://sekitan.net/exdia/guides/driver-staff/">
 
-  <meta property="og:title" content="運転士スタフ（携帯時刻表）・乗務員行路表の作成ガイド | ExDia Ultra">
-  <meta property="og:description" content="車両運用からの仕業自動生成、連続運転・拘束時間・境界駅チェック、3種のスタフ様式プリセットと9列カスタマイズ、PDF/SVG一括出力を解説します。">
+  <meta property="og:title" content="運転士スタフの作り方・行路表作成ソフト｜自動生成＆印刷｜ExDia">
+  <meta property="og:description" content="運転士スタフ（携帯時刻表）と乗務員行路表の作り方を解説。無料Web版でダイヤ・運用を下準備でき、ExDia Ultraで仕業自動生成・境界駅交代・9列カスタム・PDF/SVG一括出力まで完結。">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://sekitan.net/exdia/guides/driver-staff/">
   <meta property="og:image" content="https://sekitan.net/exdia/assets/screenshots/driver-staff-preview.png">
@@ -62,7 +62,8 @@
     "headline": "運転士スタフ（携帯時刻表）・乗務員行路表の作成ガイド",
     "description": "ExDia Ultra による車両運用からの仕業自動生成、連続運転・拘束時間・境界駅チェック、3種スタフ様式プリセットと9列カスタマイズ、PDF/SVG一括出力の手順を解説します。",
     "image": "https://sekitan.net/exdia/assets/screenshots/driver-staff-preview.png",
-    "dateModified": "2026-12-03",
+    "inLanguage": "ja",
+    "dateModified": "2026-12-09",
     "author": {
       "@type": "Person",
       "name": "せきたん",
@@ -103,6 +104,14 @@
         "acceptedAnswer": {
           "@type": "Answer",
           "text": "はい。カスタマイズしたスタフ様式は .exdia-staff-style.json として保存・再利用でき、出力は A5 / B5 / A4 / カスタムサイズの印刷・PDF、現在ページ SVG、2倍解像度 PNG に加え、「全スタフ SVG 一括保存」で全仕業を連番 SVG として一括書き出しできます。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "ブラウザの無料 Web サイトだけで運転士スタフや行路表は作れますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "運転士スタフの自動組版・印刷出力および乗務員仕業の自動生成は Windows 版の最上位「ExDia Ultra（¥4,980 買い切り）」限定機能です。ただし、土台となるダイヤグラム・時刻表・車両運用表の作成や .oud / .oud2 の読み込みまではブラウザ上の無料 Web 版で完結し、保存した .exdia ファイルをそのまま ExDia Ultra へ引き継いでスタフ化できます。"
         }
       }
     ]
@@ -145,8 +154,8 @@
     }
   </script>
 
-  <link rel="stylesheet" href="../../exdia.css?v=20261206b">
-  <link rel="stylesheet" href="../../guide.css?v=20261206b">
+  <link rel="stylesheet" href="../../exdia.css?v=20261209a">
+  <link rel="stylesheet" href="../../guide.css?v=20261209a">
 </head>
 
 <body>
@@ -238,6 +247,7 @@
       <div class="container guide-toc-inner">
         <span class="guide-toc-label">目次</span>
         <div class="guide-toc-links">
+          <a href="#how-to-make" class="guide-toc-link">スタフ・行路表の作り方</a>
           <a href="#auto-crew" class="guide-toc-link">仕業自動生成＆境界駅</a>
           <a href="#validation" class="guide-toc-link">全8種の制約検証</a>
           <a href="#staff-custom" class="guide-toc-link">3様式＆9列カスタマイズ</a>
@@ -246,6 +256,45 @@
         </div>
       </div>
     </nav>
+
+    <section class="guide-section guide-section--subtle" id="how-to-make">
+      <div class="container">
+        <h2 class="guide-h2">運転士時刻表（スタフ）・乗務員行路表の作り方（4 ステップ）</h2>
+        <p class="guide-prose">
+          Excel や描画ソフトで時刻を手打ちしてスタフを作る場合と比べ、ExDia ではダイヤデータ・車両運用表から直接行路を組んで帳票化できます（土台のダイヤ・車両運用までは無料 Web サイトで作成し、Ultra でスタフ出力が可能）。
+        </p>
+        <div class="guide-steps-grid">
+          <article class="guide-step-card">
+            <span class="guide-step-num">01</span>
+            <h3 class="guide-step-title">ダイヤ・車両運用を用意</h3>
+            <p class="guide-step-desc">
+              無料 Web 版または Windows 版でダイヤ・運用番号を組むか、既存の <code>.oud</code> / <code>.oud2</code> を読み込みます。
+            </p>
+          </article>
+          <article class="guide-step-card">
+            <span class="guide-step-num">02</span>
+            <h3 class="guide-step-title">運用から仕業を自動生成</h3>
+            <p class="guide-step-desc">
+              <code>乗務・スタフ</code> タブで境界駅を設定し、「運用から仕業を自動生成」で乗務行路・休憩・途中交代を一括生成します。
+            </p>
+          </article>
+          <article class="guide-step-card">
+            <span class="guide-step-num">03</span>
+            <h3 class="guide-step-title">制約チェック＆9列カスタマイズ</h3>
+            <p class="guide-step-desc">
+              連続運転・拘束時間などの検証バッジを確認し、3種のスタフ様式と全9列（運転時分・通過・番線・記事等）を調整します。
+            </p>
+          </article>
+          <article class="guide-step-card">
+            <span class="guide-step-num">04</span>
+            <h3 class="guide-step-title">PDF・全スタフ一括 SVG 出力</h3>
+            <p class="guide-step-desc">
+              A5 / B5 / A4 または任意サイズで印刷・PDF保存できるほか、全仕業を連番 SVG フォルダとして一括書き出しできます。
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
 
     <section class="guide-section" id="auto-crew">
       <div class="container guide-two-col">
@@ -392,6 +441,18 @@
               </p>
             </div>
           </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">
+              <span>ブラウザの無料 Web サイトだけで運転士スタフや行路表は作れますか？</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>
+                運転士スタフの自動組版・印刷出力および乗務員仕業の自動生成は Windows 版の最上位「ExDia Ultra（¥4,980 買い切り）」限定機能です。ただし、土台となるダイヤグラム・時刻表・車両運用表の作成や <code>.oud</code> / <code>.oud2</code> の読み込みまではブラウザ上の無料 Web 版で完結し、保存した <code>.exdia</code> ファイルをそのまま ExDia Ultra へ引き継いでスタフ化できます。
+              </p>
+            </div>
+          </details>
         </div>
       </div>
     </section>
@@ -407,7 +468,7 @@
           </div>
           <div class="guide-cta-bar">
             <a href="https://exdia.sekitan.net/?from=guide_staff_bottom" class="btn btn--pill btn--web" data-ga-placement="guide_staff_bottom" target="_blank" rel="noopener noreferrer">ブラウザで今すぐ試す（無料Web版）</a>
-            <a href="https://sekitan66325.booth.pm/items/9206447" class="btn btn--pill btn--dark" data-booth-url="ultra" data-ga-placement="guide_staff_bottom" target="_blank" rel="noopener noreferrer">全機能を使う（Windows版をBOOTHで見る）</a>
+            <a href="https://sekitan66325.booth.pm/items/9206447" class="btn btn--pill btn--dark" data-booth-url="ultra" data-ga-placement="guide_staff_bottom" target="_blank" rel="noopener noreferrer">Windows デスクトップ版（BOOTH）を見る</a>
           </div>
         </div>
 
@@ -486,7 +547,7 @@
     </div>
   </div>
 
-  <script src="../../guide.js?v=20261206b" defer></script>
+  <script src="../../guide.js?v=20261209a" defer></script>
 </body>
 
 </html>

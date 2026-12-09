@@ -4,13 +4,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>物理運転曲線（ランカーブ）の描画・検証ガイド | ExDia Ultra</title>
-  <meta name="description" content="鉄道の運転曲線（ランカーブ）作成・基準運転時分算出に対応した ExDia Ultra の機能を解説。7種の車両性能プリセット・勾配・曲線半径・Davis走行抵抗から速度曲線（V-S）と時間曲線（T-S）・消費電力量を算出し、逆算フィッティングや基準運転時分へ反映できます。">
+  <title>運転曲線（ランカーブ）作成・基準運転時分算出｜ExDia Ultra</title>
+  <meta name="description" content="鉄道の物理運転曲線（ランカーブ）作成ガイド。7種の車両性能・勾配・曲線制限からV-S/T-S曲線と概算消費電力量を算出し、逆算フィッティングや基準運転時分・ダイヤ時刻へ直接反映できます。">
   <meta name="keywords" content="運転曲線 作成, ランカーブ 鉄道, 基準運転時分 算出, 速度曲線 鉄道シミュレーション, ExDia Ultra">
   <link rel="canonical" href="https://sekitan.net/exdia/guides/run-curve/">
 
-  <meta property="og:title" content="物理運転曲線（ランカーブ）の描画・検証ガイド | ExDia Ultra">
-  <meta property="og:description" content="車両性能・勾配・曲線制限から物理運転曲線（V-S / T-S）と消費電力量を算出し、逆算フィッティングや基準運転時分反映まで行う手順を解説します。">
+  <meta property="og:title" content="運転曲線（ランカーブ）作成・基準運転時分算出｜ExDia Ultra">
+  <meta property="og:description" content="鉄道の物理運転曲線（ランカーブ）作成ガイド。7種の車両性能・勾配・曲線制限からV-S/T-S曲線と概算消費電力量を算出し、逆算フィッティングや基準運転時分・ダイヤ時刻へ直接反映できます。">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://sekitan.net/exdia/guides/run-curve/">
   <meta property="og:image" content="https://sekitan.net/exdia/assets/screenshots/run-curve-preview.png">
@@ -48,7 +48,7 @@
       {
         "@type": "ListItem",
         "position": 4,
-        "name": "物理運転曲線（ランカーブ）作成・検証ガイド",
+        "name": "物理運転曲線（ランカーブ）",
         "item": "https://sekitan.net/exdia/guides/run-curve/"
       }
     ]
@@ -62,7 +62,8 @@
     "headline": "物理運転曲線（ランカーブ）の描画・検証ガイド",
     "description": "ExDia Ultra による車両性能・勾配・曲線制限設定、最速／目標時分・惰行／区間目標時分（逆算フィッティング）の計算、基準運転時分・対象列車時刻への反映と技術帳票出力を解説します。",
     "image": "https://sekitan.net/exdia/assets/screenshots/run-curve-preview.png",
-    "dateModified": "2026-12-03",
+    "inLanguage": "ja",
+    "dateModified": "2026-12-09",
     "author": {
       "@type": "Person",
       "name": "せきたん",
@@ -145,8 +146,8 @@
     }
   </script>
 
-  <link rel="stylesheet" href="../../exdia.css?v=20261206b">
-  <link rel="stylesheet" href="../../guide.css?v=20261206b">
+  <link rel="stylesheet" href="../../exdia.css?v=20261209a">
+  <link rel="stylesheet" href="../../guide.css?v=20261209a">
 </head>
 
 <body>
@@ -264,6 +265,14 @@
           <img src="../../assets/screenshots/run-curve-preview.png" alt="ExDia Ultra 物理運転曲線（ランカーブ）V-S・T-S曲線と基準運転時分画面" loading="lazy">
           <figcaption>距離-速度曲線（V-S）・時間-距離曲線（T-S）・ノッチ操作・駅間基準運転時分検証表を算出し、ダイヤへ直接反映できます（クリックで拡大）。</figcaption>
         </figure>
+      </div>
+      <div class="container">
+        <div class="guide-callout">
+          <h3 class="guide-callout-title">消費電力量（kWh）の計算前提について</h3>
+          <p class="guide-callout-body">
+            運転曲線画面および技術帳票に表示される消費電力量（kWh）は、力行時の有効質量（編成質量×回転質量係数）・加速度・走行/勾配/曲線抵抗と固定駆動効率（86%）から積算する概算指標です（回生ブレーキによる電力回収や空調等の補機電力は含みません）。実車消費電力の厳密値ではなく、同一条件における運転パターン間（最速運転と省エネ惰行など）の相対比較の目安としてご利用ください。
+          </p>
+        </div>
       </div>
     </section>
 
@@ -414,8 +423,8 @@
             </p>
           </div>
           <div class="guide-cta-bar">
-            <a href="https://sekitan66325.booth.pm/items/9206447" class="btn btn--pill btn--dark" data-booth-url="ultra" data-ga-placement="guide_runcurve_bottom" target="_blank" rel="noopener noreferrer">ExDia Ultra を BOOTH で見る</a>
-            <a href="https://exdia.sekitan.net/?from=guide_runcurve_bottom" class="btn btn--pill btn--ghost-border" data-ga-placement="guide_runcurve_bottom" target="_blank" rel="noopener noreferrer">無料Web版で試す</a>
+            <a href="https://exdia.sekitan.net/?from=guide_runcurve_bottom" class="btn btn--pill btn--web" data-ga-placement="guide_runcurve_bottom" target="_blank" rel="noopener noreferrer">ブラウザで今すぐ試す（無料Web版）</a>
+            <a href="https://sekitan66325.booth.pm/items/9206447" class="btn btn--pill btn--dark" data-booth-url="ultra" data-ga-placement="guide_runcurve_bottom" target="_blank" rel="noopener noreferrer">Windows デスクトップ版（BOOTH）を見る</a>
           </div>
         </div>
 
@@ -447,6 +456,15 @@
             <h4 class="guide-card-title">構内配線・TID運行表示・物理運転曲線 リファレンス</h4>
             <p class="guide-card-desc">構内配線エディタ・独立車両基地・ランカーブの全パラメータ仕様。</p>
             <span class="guide-card-link"><span>マニュアルを読む</span><span class="arrow-glyph" aria-hidden="true">→</span></span>
+          </a>
+
+          <a href="../a-train-diagram/" class="guide-card">
+            <div class="guide-card-top">
+              <span class="edition-pill edition-pill--web">Web版（無料）で完結</span>
+            </div>
+            <h4 class="guide-card-title">鉄道経営ゲームのダイヤ事前設計ガイド</h4>
+            <p class="guide-card-desc">『A列車で行こう』等のダイヤ入力前に、追い抜き・番線競合・必要編成数を事前設計する手順。</p>
+            <span class="guide-card-link"><span>ガイドを読む</span><span class="arrow-glyph" aria-hidden="true">→</span></span>
           </a>
         </div>
       </div>
@@ -495,7 +513,7 @@
     </div>
   </div>
 
-  <script src="../../guide.js?v=20261206b" defer></script>
+  <script src="../../guide.js?v=20261209a" defer></script>
 </body>
 
 </html>

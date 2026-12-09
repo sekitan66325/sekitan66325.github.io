@@ -44,6 +44,7 @@ GUIDE_SLUGS = (
     "driver-staff",
     "station-timetable",
     "run-curve",
+    "a-train-diagram",
 )
 DOC_SLUGS = (
     "getting-started",
@@ -211,14 +212,14 @@ def sync_exdia_html(latest: dict, cache_version: str | None) -> bool:
     web_v = latest["webVersion"]
 
     updated = re.sub(
-        r'(<meta\s+name="description"\s+content="[^"]*Windowsデスクトップ版（)v[\d.]+([^"]*無料Web版（)v[\d.]+([^"]*")',
-        rf"\g<1>{desktop_v}\g<2>{web_v}\g<3>",
+        r'(<meta\s+name="description"\s+content="[^"]*無料Web版（)v[\d.]+([^"]*Windows版（)v[\d.]+([^"]*")',
+        rf"\g<1>{web_v}\g<2>{desktop_v}\g<3>",
         updated,
         count=1,
     )
     updated = re.sub(
-        r'(<meta\s+property="og:description"\s+content="[^"]*Windowsデスクトップ版（)v[\d.]+([^"]*無料Web版（)v[\d.]+([^"]*")',
-        rf"\g<1>{desktop_v}\g<2>{web_v}\g<3>",
+        r'(<meta\s+property="og:description"\s+content="[^"]*無料Web版（)v[\d.]+([^"]*Windows版（)v[\d.]+([^"]*")',
+        rf"\g<1>{web_v}\g<2>{desktop_v}\g<3>",
         updated,
         count=1,
     )

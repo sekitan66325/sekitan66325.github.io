@@ -4,13 +4,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>OuDia / OuDiaSecond（.oud・.oud2）取り込み・移行＆活用ガイド | ExDia</title>
-  <meta name="description" content="OuDia（.oud）・OuDiaSecond（.oud2）ファイルをExDiaへドラッグ＆ドロップで取り込み、箱ダイヤ・番線在線表・駅時刻表・運転士スタフへ展開する方法を解説。路線外発着駅マスタや文字コード自動判定にも対応。">
-  <meta name="keywords" content="OuDia 箱ダイヤ, oud2 変換, OuDia 路線外発着, 鉄道 ダイヤグラム ソフト, OuDiaSecond 互換, ExDia">
+  <title>OuDiaSecond(.oud2)移行・読込ガイド｜無料Web対応ExDia</title>
+  <meta name="description" content="OuDia(.oud)・OuDiaSecond(.oud2)をブラウザ無料Web版でそのまま読込・書き出し。時刻なし停車や他線区経由(||)対応、移行メリット（箱ダイヤ・スタフ・番線在線表）を解説。">
+  <meta name="keywords" content="OuDiaSecond, oud2, OuDia 箱ダイヤ, oud2 変換, ダイヤ作成ソフト, OuDia 路線外発着, ExDia">
   <link rel="canonical" href="https://sekitan.net/exdia/guides/oudia-migration/">
 
-  <meta property="og:title" content="OuDia / OuDiaSecond（.oud・.oud2）取り込み・移行＆活用ガイド | ExDia">
-  <meta property="og:description" content=".oud / .oud2 の文字コード自動判定読込、路線外発着駅マスタ＆延長破線対応、取り込んだダイヤから箱ダイヤ・番線在線表・駅時刻表・スタフを展開する手順を解説します。">
+  <meta property="og:title" content="OuDiaSecond(.oud2)移行・読込ガイド｜無料Web対応ExDia">
+  <meta property="og:description" content="OuDia(.oud)・OuDiaSecond(.oud2)をブラウザ無料Web版でそのまま読込・書き出し。時刻なし停車や他線区経由(||)対応、移行メリット（箱ダイヤ・スタフ・番線在線表）を解説。">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://sekitan.net/exdia/guides/oudia-migration/">
   <meta property="og:image" content="https://sekitan.net/exdia/assets/screenshots/diagram-preview.png">
@@ -62,7 +62,8 @@
     "headline": "OuDia / OuDiaSecond（.oud・.oud2）取り込み・移行＆活用ガイド",
     "description": ".oud / .oud2 のドラッグ＆ドロップ読込と文字コード自動判定、路線外発着駅マスタ＆延長破線対応、箱ダイヤ・番線在線表・駅時刻表・スタフへの展開手順を解説します。",
     "image": "https://sekitan.net/exdia/assets/screenshots/diagram-preview.png",
-    "dateModified": "2026-12-03",
+    "inLanguage": "ja",
+    "dateModified": "2026-12-09",
     "author": {
       "@type": "Person",
       "name": "せきたん",
@@ -110,7 +111,15 @@
         "name": "OuDia の「時刻移動（変更した駅以降の時刻をまとめてずらす）」機能はありますか？",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "はい、Desktop v27.2.1 / Web v1.5.1 より時刻表ツールバーに「以降も連動」トグルを搭載しました（初期状態で ON）。そのまま時刻を編集すると下流の駅時刻も同じ差分だけ自動シフトします。特定駅の 1 セルだけ単独で変更したいときはトグルを OFF に切り替えてください（OFF 時でもセル編集中に Ctrl+Enter［Mac は Cmd+Enter］で 1 回だけ連動確定でき、Ctrl+Z 1 回で元に戻せます）。"
+          "text": "はい、Desktop v27.2.1 / Web v1.5.1 より時刻表ツールバーに 以降も連動 トグルを搭載しました（初期状態で ON）。そのまま時刻を編集すると下流の駅時刻も同じ差分だけ自動シフトします。特定駅の 1 セルだけ単独で変更したいときはトグルを OFF に切り替えてください（OFF 時でもセル編集中に Ctrl+Enter［Mac は Cmd+Enter］で 1 回だけ連動確定でき、Ctrl+Z 1 回で元に戻せます）。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "時刻なし停車（ポツ）や他線区経由（||）を含む .oud / .oud2 データも読み込めますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "はい。EkiJikoku 内の時刻なし停車（1 や 1$番線 形式のポツ停車）、通過（2 / 2;時刻）、経由なし（空欄）、および他線区経由（||、内部コード 3）のすべてに対応して読み込み・書き出しを行います。駅時刻形式（Ekijikokukeisiki）全7種類と $番線 指定も自動で再現されます。"
         }
       }
     ]
@@ -153,8 +162,8 @@
     }
   </script>
 
-  <link rel="stylesheet" href="../../exdia.css?v=20261206b">
-  <link rel="stylesheet" href="../../guide.css?v=20261206b">
+  <link rel="stylesheet" href="../../exdia.css?v=20261209a">
+  <link rel="stylesheet" href="../../guide.css?v=20261209a">
 </head>
 
 <body>
@@ -249,8 +258,10 @@
         <span class="guide-toc-label">目次</span>
         <div class="guide-toc-links">
           <a href="#import-steps" class="guide-toc-link">ドラッグ＆ドロップ読込</a>
+          <a href="#compat-matrix" class="guide-toc-link">.oud / .oud2 対応仕様</a>
           <a href="#cascade-time-shift" class="guide-toc-link">時刻移動（以降も連動）</a>
           <a href="#outer-terminal" class="guide-toc-link">路線外発着駅・延長破線</a>
+          <a href="#migration-benefits" class="guide-toc-link">OuDiaSecond からの移行メリット</a>
           <a href="#one-click-expand" class="guide-toc-link">1クリックで多帳票展開</a>
           <a href="#export-notes" class="guide-toc-link">.oud2書出と.exdia保存</a>
           <a href="#guide-faq" class="guide-toc-link">FAQ</a>
@@ -276,6 +287,77 @@
           <img src="../../assets/screenshots/diagram-preview.png" alt="ExDia 大規模ダイヤグラムと番線展開・秒ヒゲ表示" loading="lazy">
           <figcaption>.oud / .oud2 から読み込んだ路線をそのままスジ編集・秒ヒゲ・番線展開して確認できます（クリックで拡大）。</figcaption>
         </figure>
+      </div>
+    </section>
+
+    <section class="guide-section guide-section--subtle" id="compat-matrix">
+      <div class="container">
+        <h2 class="guide-h2">.oud / .oud2 読み込み・書き出し対応状況一覧</h2>
+        <p class="guide-prose">
+          OuDia（<code>.oud</code>）および OuDiaSecond（<code>.oud2</code>）の駅設定・駅時刻・運用記法に対する ExDia の実対応状況です。
+        </p>
+        <div class="guide-table-wrap">
+          <table class="guide-table">
+            <thead>
+              <tr>
+                <th scope="col">データ項目・記法</th>
+                <th scope="col">読込（.oud / .oud2）</th>
+                <th scope="col">書出（.oud2）</th>
+                <th scope="col">ExDia 側での挙動・補足</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>営業停車（<code>1;着/発</code>）</td>
+                <td>対応</td>
+                <td>対応</td>
+                <td>着時刻のみ／発時刻のみ／着発両方・秒単位まで忠実変換</td>
+              </tr>
+              <tr>
+                <td>時刻なし停車・ポツ（<code>1</code> / <code>1$番線</code>）</td>
+                <td>対応</td>
+                <td>対応</td>
+                <td>時刻未確定の停車記号として保持し、番線指定も復元</td>
+              </tr>
+              <tr>
+                <td>通過（<code>2</code> / <code>2;時刻</code>）</td>
+                <td>対応</td>
+                <td>対応</td>
+                <td>時刻なし通過（<code>レ</code>）と時刻あり通過の両方を再現</td>
+              </tr>
+              <tr>
+                <td>他線区経由（<code>||</code>・コード <code>3</code>）</td>
+                <td>対応</td>
+                <td>対応</td>
+                <td>途中経由外（<code>||</code>）および経由なし（空欄）を区別して保持</td>
+              </tr>
+              <tr>
+                <td>駅時刻形式（<code>Ekijikokukeisiki</code> 7種）</td>
+                <td>対応</td>
+                <td>対応</td>
+                <td>発のみ／発着／着のみ／下り着発・上り着発など7種すべて再現</td>
+              </tr>
+              <tr>
+                <td>番線（<code>$番線</code> / <code>RessyaTrack</code>）</td>
+                <td>対応</td>
+                <td>対応</td>
+                <td>駅番線と自動照合し、番線在線表やダイヤ番線展開へ即反映</td>
+              </tr>
+              <tr>
+                <td>路線外発着（<code>OuterTerminal.</code> / <code>Operation=4</code>）</td>
+                <td>対応</td>
+                <td>対応</td>
+                <td>路線外始発・終着駅マスタ、時刻、延長破線表示まで双方向対応</td>
+              </tr>
+              <tr>
+                <td>文字コード（UTF-8 BOM / UTF-8 / Shift_JIS）</td>
+                <td>自動判定</td>
+                <td>UTF-8（BOM付）</td>
+                <td><code>ファイル ▾ → .oud読込文字コード</code> からの手動切替も可</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </section>
 
@@ -349,7 +431,64 @@
       </div>
     </section>
 
-    <section class="guide-section" id="one-click-expand">
+    <section class="guide-section" id="migration-benefits">
+      <div class="container">
+        <h2 class="guide-h2">OuDiaSecond から ExDia へ移行する主なメリット</h2>
+        <p class="guide-prose">
+          既存の <code>.oud</code> / <code>.oud2</code> 資産をそのまま活かしつつ、ダイヤ編集後の運用・帳票作成やクロスプラットフォーム閲覧まで 1 つのアプリで完結させられます。
+        </p>
+        <div class="guide-table-wrap">
+          <table class="guide-table">
+            <thead>
+              <tr>
+                <th scope="col">比較観点</th>
+                <th scope="col">ExDia で強化されるポイント</th>
+                <th scope="col">対応版</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>車両運用・箱ダイヤ</td>
+                <td>時刻表・運用番号から箱ダイヤ（駅軸 / 時刻軸）を自動結線・印刷/SVG出力</td>
+                <td><span class="edition-pill edition-pill--web">Web〜全版</span></td>
+              </tr>
+              <tr>
+                <td>番線在線表・競合検知</td>
+                <td>全駅の番線占有・折返し転線とダイヤ競合8種をリアルタイム警告</td>
+                <td><span class="edition-pill edition-pill--web">Web〜全版</span></td>
+              </tr>
+              <tr>
+                <td>OS・ブラウザ対応</td>
+                <td>Windows / Mac / タブレットのブラウザで無料Web版が動作（PWA対応）</td>
+                <td><span class="edition-pill edition-pill--web">Web（無料）</span></td>
+              </tr>
+              <tr>
+                <td>複数路線・直通管理</td>
+                <td>1つの <code>.exdia</code> ワークブック内に複数路線タブを束ね異方向直通リンク</td>
+                <td><span class="edition-pill edition-pill--web">Web〜全版</span></td>
+              </tr>
+              <tr>
+                <td>スジ直接ドラッグ編集</td>
+                <td>1,200本超の大規模ダイヤでも60fpsでスジ掴み移動・ペン描画・直接番線変更</td>
+                <td><span class="edition-pill edition-pill--web">Web〜全版</span></td>
+              </tr>
+              <tr>
+                <td>駅ポスター・業務用時刻表</td>
+                <td>縦型駅掲示ポスター一括SVG（Plus〜）、通過/番線付業務用駅運転時刻表（Pro〜）</td>
+                <td><span class="edition-pill edition-pill--plus">Plus / Pro</span></td>
+              </tr>
+              <tr>
+                <td>運転士スタフ・TID・運転曲線</td>
+                <td>乗務員仕業自動生成＆運転士スタフ、構内配線TID遅延波及、物理ランカーブ</td>
+                <td><span class="edition-pill edition-pill--ultra">Ultra 限定</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide-section guide-section--subtle" id="one-click-expand">
       <div class="container guide-two-col">
         <div>
           <h2 class="guide-h2">取り込んだダイヤから 1 クリックで全帳票を展開</h2>
@@ -403,7 +542,7 @@
       </div>
     </section>
 
-    <section class="guide-section guide-section--subtle" id="export-notes">
+    <section class="guide-section" id="export-notes">
       <div class="container">
         <h2 class="guide-h2">.oud2 書き出しの注意点と .exdia 無劣化保存の使い分け</h2>
         <p class="guide-prose">
@@ -424,7 +563,7 @@
       </div>
     </section>
 
-    <section class="guide-section" id="guide-faq">
+    <section class="guide-section guide-section--subtle" id="guide-faq">
       <div class="container">
         <h2 class="guide-h2">OuDia 移行に関するよくある質問</h2>
         <div class="faq-list">
@@ -475,11 +614,23 @@
               </p>
             </div>
           </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">
+              <span>時刻なし停車（ポツ）や他線区経由（||）を含む .oud / .oud2 データも読み込めますか？</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>
+                はい。<code>EkiJikoku</code> 内の時刻なし停車（<code>1</code> や <code>1$番線</code> 形式のポツ停車）、通過（<code>2</code> / <code>2;時刻</code>）、経由なし（空欄）、および他線区経由（<code>||</code>、内部コード <code>3</code>）のすべてに対応して読み込み・書き出しを行います。駅時刻形式（<code>Ekijikokukeisiki</code>）全7種類と <code>$番線</code> 指定も自動で再現されます。
+              </p>
+            </div>
+          </details>
         </div>
       </div>
     </section>
 
-    <section class="guide-section guide-section--subtle">
+    <section class="guide-section">
       <div class="container">
         <div class="guide-bottom-cta">
           <div class="guide-bottom-cta-text">
@@ -490,7 +641,7 @@
           </div>
           <div class="guide-cta-bar">
             <a href="https://exdia.sekitan.net/?from=guide_oudia_bottom" class="btn btn--pill btn--web" data-ga-placement="guide_oudia_bottom" target="_blank" rel="noopener noreferrer">ブラウザで今すぐ試す（無料Web版）</a>
-            <a href="https://sekitan66325.booth.pm/items/9206447" class="btn btn--pill btn--dark" data-booth-url="default" data-ga-placement="guide_oudia_bottom" target="_blank" rel="noopener noreferrer">全機能を使う（Windows版をBOOTHで見る）</a>
+            <a href="https://sekitan66325.booth.pm/items/9206447" class="btn btn--pill btn--dark" data-booth-url="default" data-ga-placement="guide_oudia_bottom" target="_blank" rel="noopener noreferrer">Windows デスクトップ版（BOOTH）を見る</a>
           </div>
         </div>
 
@@ -513,6 +664,15 @@
             <h4 class="guide-card-title">駅掲示時刻表（縦型ポスター）＆ 業務用駅時刻表の作成</h4>
             <p class="guide-card-desc">縦型駅ポスターの一括SVG出力（Plus〜）と業務用駅運転時刻表（Pro〜）。</p>
             <span class="guide-card-link"><span>ガイドを読む</span><span class="arrow-glyph" aria-hidden="true">→</span></span>
+          </a>
+
+          <a href="../../docs/csv-oudia/" class="guide-card">
+            <div class="guide-card-top">
+              <span class="edition-pill edition-pill--web">公式マニュアル</span>
+            </div>
+            <h4 class="guide-card-title">CSV/TSV取込・OuDia(.oud2)読込 仕様</h4>
+            <p class="guide-card-desc">駅設定CSV13列仕様、時刻表コピペ、.oud2着発再現と文字コード仕様。</p>
+            <span class="guide-card-link"><span>マニュアルを読む</span><span class="arrow-glyph" aria-hidden="true">→</span></span>
           </a>
 
           <a href="../../docs/workbook-files/" class="guide-card">
@@ -570,7 +730,7 @@
     </div>
   </div>
 
-  <script src="../../guide.js?v=20261206b" defer></script>
+  <script src="../../guide.js?v=20261209a" defer></script>
 </body>
 
 </html>

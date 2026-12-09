@@ -4,13 +4,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>複数路線ワークブック・OuDia入出力・バックアップ・FAQ | ExDia 公式操作マニュアル</title>
-  <meta name="description" content="1ファイル複数路線ワークブックの操作、自動下書き復元、20世代自動バックアップ（Pro〜）、.exdia / .exdia.json / .oud・.oud2 の互換仕様と出力パッチ、よくある質問 FAQ を解説します。">
+  <title>複数路線ワークブック・.oud2入出力・FAQ｜ExDiaマニュアル</title>
+  <meta name="description" content="1ファイル複数路線ワークブックの操作、自動下書き復元、20世代自動バックアップ（Pro〜）、.exdia/.oud/.oud2の互換仕様と出力カスタマイズパッチ、主要FAQをまとめています。">
   <meta name="keywords" content="複数路線ワークブック, OuDia oud2 変換, 20世代バックアップ, .exdia 形式, ExDia FAQ">
   <link rel="canonical" href="https://sekitan.net/exdia/docs/workbook-files/">
 
-  <meta property="og:title" content="複数路線ワークブック・OuDia入出力・バックアップ・FAQ | ExDia 公式操作マニュアル">
-  <meta property="og:description" content="1ファイル複数路線ワークブックの操作、自動下書き復元、20世代自動バックアップ（Pro〜）、.exdia / .exdia.json / .oud・.oud2 の互換仕様と出力パッチ、よくある質問 FAQ を解説します。">
+  <meta property="og:title" content="複数路線ワークブック・.oud2入出力・FAQ｜ExDiaマニュアル">
+  <meta property="og:description" content="1ファイル複数路線ワークブックの操作、自動下書き復元、20世代自動バックアップ（Pro〜）、.exdia/.oud/.oud2の互換仕様と出力カスタマイズパッチ、主要FAQをまとめています。">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://sekitan.net/exdia/docs/workbook-files/">
   <meta property="og:image" content="https://sekitan.net/exdia/assets/screenshots/diagram-preview.png">
@@ -48,7 +48,7 @@
     {
       "@type": "ListItem",
       "position": 4,
-      "name": "複数路線ワークブック・OuDia入出力・バックアップ・FAQ",
+      "name": "複数路線ワークブック・ファイル入出力・FAQ",
       "item": "https://sekitan.net/exdia/docs/workbook-files/"
     }
   ]
@@ -60,8 +60,10 @@
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "複数路線ワークブック・OuDia入出力・バックアップ・FAQ | ExDia 公式マニュアル",
-  "description": "1ファイル複数路線ワークブックの操作、自動下書き復元、20世代自動バックアップ（Pro〜）、.exdia / .exdia.json / .oud・.oud2 の互換仕様と出力パッチ、よくある質問 FAQ を解説します。",
-  "dateModified": "2026-12-06",
+  "description": "1ファイル複数路線ワークブックの操作、自動下書き復元、20世代自動バックアップ（Pro〜）、.exdia/.oud/.oud2の互換仕様と出力カスタマイズパッチ、主要FAQをまとめています。",
+  "image": "https://sekitan.net/exdia/assets/screenshots/diagram-preview.png",
+  "inLanguage": "ja",
+  "dateModified": "2026-12-09",
   "author": {
     "@type": "Person",
     "name": "せきたん",
@@ -72,6 +74,135 @@
     "name": "sekitan.net"
   },
   "mainEntityOfPage": "https://sekitan.net/exdia/docs/workbook-files/"
+}
+  </script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "ダイヤグラム上で「着時刻だけ」「発時刻だけ」を片方ずつドラッグしたいのですが、一緒に動いてしまいます。",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "通常のドラッグで着・発を個別に動かすには、画面上で着頂点と発頂点が 10px 以上 離れている必要があります（既定ズームでは 2 分 30 秒以上の停車）。1 分停車などの短い停車駅では、時間軸ズームを拡大して 10px 以上離す か、発頂点を Shift キーを押しながらドラッグ（着時刻を固定したまま発時刻と後続駅を移動）してください。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "誤って上書き保存してしまいました。前の状態に戻せますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい。保存するたび同じフォルダ内の _exdia_backup/ へ最大 20 世代まで自動バックアップされています。ファイル ▾ → バックアップから復元... から保存日時を選んで復元し、Ctrl + S で元のファイルへ書き戻してください。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "印刷や SVG 出力の下部に出るクレジット表記を消したり、独自の文字列に変えたりできますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい。各印刷プレビュー、箱ダイヤ「用紙・レイアウト」タブ、駅時刻表 タブ（掲示用／業務用）、運転士スタフ設定にあるフッタークレジット設定から、「非表示」 または 「カスタム文字」 を選択できます。一括フォルダ書き出しにも反映されます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "「入出庫両数収支が一致しません」という警告は何を意味しますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ある基地や駅から出庫した運用の所定両数の合計と、その基地へ入庫した所定両数の合計が一致していない状態です。運用一覧表で各運用の所定両数や入出庫駅を見直してください。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "運行シミュレーションで注入した遅延や抑止は保存されますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "いいえ、運行シミュレーションの外乱設定は一時的な運転整理検証用のため、プロジェクトファイルには保存されず、ダイヤを切り替えるとリセットされます。一方で、シミュレーション画面の駅名クリック等から編集した 「構内配線・渡り線」 は路線データとしてプロジェクトに保存され、基地在線とも自動連動します。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "TID 運行表示盤で列車プレートの枠がオレンジ色になっています。",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "カスタム配線した駅構内で、その列車の番線と隣接駅の本線との間に渡り線・接続経路が繋がっていないことを示しています。TID 上の駅名をクリックして 構内配線・渡り線エディタ を開き、必要な渡り線（片渡り／両渡り）や本線接続を追加してください。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "運転曲線で試算した時間を基準運転時分としてダイヤ全体に反映できますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい。運転曲線 タブ上部の 基準運転時分へ反映 ボタンをクリックすると、各駅間の試算時分が路線全体の基準運転時分として登録され、ダイヤグラムの駅間隔や新規列車追加・区間延長時の自動計算に即座に使われます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "乗務員仕業で 1 本の列車を途中駅で交代させたいのですが、重複エラーになりませんか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "なりません。仕業明細の乗務列車行では「乗車駅」と「交代駅」を別々に指定でき、ある仕業の交代駅と別の仕業の乗車駅が同じ駅で引き継ぐ場合は正常な途中駅交代として扱われます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "ダイヤグラム上でスジを描きながら途中停車を入れられますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい。P キー（スジ描画 モード）で始発から終着へドラッグする途中、停車させたい駅の駅線付近で 時間進行方向へ 1 分以上まっすぐ水平になぞる と途中停車が自動確定します。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "複数列車のコピー・一括複製・時刻順並べ替えはできますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "時刻表で Shift + クリック / Ctrl + クリック / Shift + ←→ で複数列車を選択し、Ctrl + C / V で別ダイヤへコピー、Ctrl + D で選択パターン丸ごとの等間隔複製（最大 24 周期）ができます。並び順はツールバー 並び替え ▾ または駅名セル右クリックから標準時刻順・指定駅時刻順に自動ソートできます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": ".exdia、.exdia.json、.oud2 はどう使い分ければよいですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "普段の保存は全データを最小容量・無劣化で保存でき、他の ExDia エディションとも完全互換な .exdia を推奨します。テキスト確認用には .exdia.json、OuDiaSecond との受け渡しには .oud2 書き出し をお使いください（.oud2 には ExDia 独自機能は保存されません）。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "箱ダイヤの編集を元に戻すにはどうすればよいですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "箱ダイヤパネルの操作や注記移動は、箱ダイヤ上部ツールバーの ↶ 戻す / ↷ やり直す（専用 50 段階）を使います（Ctrl + Z は時刻表やダイヤグラム側の変更を取り消します）。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "ダークモードで黒い列車種別の線が見えづらくなりませんか？印刷も暗くなりますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "いいえ。ダークモード（チャコール／スレート系）では、普通列車などの黒・暗色系の種別カラーは元データを変更せず 画面描画時のみ高コントラストな明色へ自動補正 されます。印刷プレビュー内の用紙シートおよび PDF / SVG / PNG 出力は、ダークモード中も常に 「白紙背景＋元の種別色」 で出力されます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "運転曲線でダイヤの所要時間に合わせて自動で惰行・再加速を計算できますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい。運転曲線 タブで駅間ごとの制御方式に 区間目標時分（逆算フィッティング） を選び、列車ダイヤ時分を各区間に読込（または 基準運転時分を読込）を実行すると、通過駅を含むスパンも比率按分しながら、制限速度と安全制動包絡線を守って目標時分に合うカットオフ速度と複数回ノコギリ再加速を自動逆算します。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "乗務員運用で会社境界駅や乗務員区の境界を設定できますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい。乗務・スタフ の 境界駅設定（または 路線設定 → 駅・番線）で境界駅と所属乗務員区・通過列車交代ポリシーを指定すると、自動仕業生成時に境界を跨がず自動乗務分割・区内折返し結線を行い、運転士スタフにも「当駅にて交代」と自動印字されます。"
+      }
+    }
+  ]
 }
   </script>
 
@@ -111,8 +242,8 @@
     }
   </script>
 
-  <link rel="stylesheet" href="../../exdia.css?v=20261206b">
-  <link rel="stylesheet" href="../../docs.css?v=20261206b">
+  <link rel="stylesheet" href="../../exdia.css?v=20261209a">
+  <link rel="stylesheet" href="../../docs.css?v=20261209a">
 </head>
 
 <body class="docs-page">
@@ -159,7 +290,7 @@
 
         <div class="docs-hero-meta">
           <span class="docs-chapter-tag">Chapter 06</span>
-          <span class="docs-version-tag tabular">Desktop v27.3.1 / Web v1.6.1</span>
+          <span class="docs-version-tag tabular">Desktop v27.3.2 / Web v1.6.1</span>
           <span class="edition-pill edition-pill--web">Web〜全版（20世代バックアップ・パッチは Pro〜）</span>
         </div>
 
@@ -332,9 +463,9 @@
               </p>
             </div>
             <div class="docs-support-actions">
+              <a href="https://exdia.sekitan.net/?from=docs_bottom" class="btn btn--sm btn--web" data-ga-placement="docs_bottom" target="_blank" rel="noopener noreferrer">ブラウザで今すぐ試す（無料Web版）</a>
+              <a href="https://sekitan66325.booth.pm/items/9206447" class="btn btn--sm btn--dark" data-booth-url="default" data-ga-placement="docs_bottom" target="_blank" rel="noopener noreferrer">Windows デスクトップ版（BOOTH）を見る</a>
               <a href="../../guides/" class="btn btn--sm btn--ghost-border">活用ガイド一覧へ</a>
-              <a href="https://exdia.sekitan.net/?from=docs_bottom" class="btn btn--sm btn--web" data-ga-placement="docs_bottom" target="_blank" rel="noopener noreferrer">無料Web版を開く</a>
-              <a href="https://sekitan66325.booth.pm/items/9206447" class="btn btn--sm btn--dark" data-booth-url="default" data-ga-placement="docs_bottom" target="_blank" rel="noopener noreferrer">Windows版を見る</a>
             </div>
           </div>
         </div>
@@ -359,7 +490,7 @@
     </div>
   </footer>
 
-  <script src="../../docs.js?v=20261206b" defer></script>
+  <script src="../../docs.js?v=20261209a" defer></script>
 </body>
 
 </html>

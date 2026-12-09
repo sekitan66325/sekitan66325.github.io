@@ -4,13 +4,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>車両運用・箱ダイヤ・番線在線・競合チェック | ExDia 公式操作マニュアル</title>
-  <meta name="description" content="時刻表からの自動運用接続、つながっている運用の発着番線自動揃え、箱ダイヤ（駅軸/時刻軸）、番線在線表、車両編成マスタ＆基地両数収支（Pro〜）、ダイヤ競合チェック8種を解説。">
+  <title>車両運用・番線在線・競合チェック仕様｜ExDia公式マニュアル</title>
+  <meta name="description" content="時刻表からの自動運用接続、発着番線自動揃え、箱ダイヤ（駅軸/時刻軸）操作仕様、番線在線表、車両編成マスタ＆基地両数収支（Pro〜）、ダイヤ競合チェック8種をリファレンス形式で解説。">
   <meta name="keywords" content="ExDia 箱ダイヤ, 車両運用表, 発着番線自動揃え, 番線在線表, 基地両数収支, ダイヤ競合チェック">
   <link rel="canonical" href="https://sekitan.net/exdia/docs/operations-box/">
 
-  <meta property="og:title" content="車両運用・箱ダイヤ・番線在線・競合チェック | ExDia 公式操作マニュアル">
-  <meta property="og:description" content="時刻表からの自動運用接続、つながっている運用の発着番線自動揃え、箱ダイヤ（駅軸/時刻軸）、番線在線表、車両編成マスタ＆基地両数収支（Pro〜）、ダイヤ競合チェック8種を解説。">
+  <meta property="og:title" content="車両運用・番線在線・競合チェック仕様｜ExDia公式マニュアル">
+  <meta property="og:description" content="時刻表からの自動運用接続、発着番線自動揃え、箱ダイヤ（駅軸/時刻軸）操作仕様、番線在線表、車両編成マスタ＆基地両数収支（Pro〜）、ダイヤ競合チェック8種をリファレンス形式で解説。">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://sekitan.net/exdia/docs/operations-box/">
   <meta property="og:image" content="https://sekitan.net/exdia/assets/screenshots/diagram-preview.png">
@@ -48,7 +48,7 @@
     {
       "@type": "ListItem",
       "position": 4,
-      "name": "車両運用・箱ダイヤ・番線在線・競合チェック",
+      "name": "車両運用・箱ダイヤ・番線在線",
       "item": "https://sekitan.net/exdia/docs/operations-box/"
     }
   ]
@@ -60,8 +60,10 @@
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "車両運用・箱ダイヤ・番線在線・競合チェック | ExDia 公式マニュアル",
-  "description": "時刻表からの自動運用接続、つながっている運用の発着番線自動揃え、箱ダイヤ（駅軸/時刻軸）、番線在線表、車両編成マスタ＆基地両数収支（Pro〜）、ダイヤ競合チェック8種を解説。",
-  "dateModified": "2026-12-06",
+  "description": "時刻表からの自動運用接続、発着番線自動揃え、箱ダイヤ（駅軸/時刻軸）操作仕様、番線在線表、車両編成マスタ＆基地両数収支（Pro〜）、ダイヤ競合チェック8種をリファレンス形式で解説。",
+  "image": "https://sekitan.net/exdia/assets/screenshots/box-diagram-preview.png",
+  "inLanguage": "ja",
+  "dateModified": "2026-12-09",
   "author": {
     "@type": "Person",
     "name": "せきたん",
@@ -111,8 +113,8 @@
     }
   </script>
 
-  <link rel="stylesheet" href="../../exdia.css?v=20261206b">
-  <link rel="stylesheet" href="../../docs.css?v=20261206b">
+  <link rel="stylesheet" href="../../exdia.css?v=20261209a">
+  <link rel="stylesheet" href="../../docs.css?v=20261209a">
 </head>
 
 <body class="docs-page">
@@ -159,7 +161,7 @@
 
         <div class="docs-hero-meta">
           <span class="docs-chapter-tag">Chapter 03</span>
-          <span class="docs-version-tag tabular">Desktop v27.3.1 / Web v1.6.1</span>
+          <span class="docs-version-tag tabular">Desktop v27.3.2 / Web v1.6.1</span>
           <span class="edition-pill edition-pill--pro">Web〜全版（編成・両数収支は Pro〜）</span>
         </div>
 
@@ -252,7 +254,7 @@
           </details>
 
           <article class="docs-article">
-            <aside class="docs-callout docs-callout--tip"><span class="docs-callout-label">対応エディション</span><p>車両運用表・自動運用接続・路線外車庫・入出区表（CSV/TSV/A4印刷）・翌朝出区⇄夜間滞泊バランスチェック・発着番線自動揃え・箱ダイヤ（駅軸 / 時刻軸）・番線在線表・全 8 種のダイヤ競合チェックは <strong>無料 Web 版を含む全エディション標準</strong> です。「入出区表への割当編成/両数併記・運用別所定両数・基地別入出庫両数収支・編成マスタ＆日別充当管理」と「全運用の箱ダイヤ SVG 一括保存・クレジット非表示」は <strong>Pro（¥2,980）以上</strong> が対応しています。</p></aside><h2 id="3-1-車両運用表・所定両数・編成管理の使い方">3.1 車両運用表・所定両数・編成管理の使い方 <a class="docs-heading-anchor" href="#3-1-車両運用表・所定両数・編成管理の使い方" aria-label="この見出しへのリンク">#</a></h2>
+            <aside class="docs-callout docs-callout--tip"><span class="docs-callout-label">操作仕様リファレンス（作り方ガイドとの役割分担）</span><p>本ページでは車両運用表・箱ダイヤ・番線在線表・ダイヤ競合チェック 8 種の<strong>操作仕様</strong>を解説しています。「箱ダイヤとは何か」「鉄道の車両運用表を一から作る実践手順」は <a href="../../guides/box-diagram/">箱ダイヤの作り方ガイド</a> をご覧ください。</p><p>車両運用表・自動運用接続・路線外車庫・入出区表・翌朝出区⇄夜間滞泊バランスチェック・発着番線自動揃え・箱ダイヤ（駅軸 / 時刻軸）・番線在線表・全 8 種のダイヤ競合チェックは <strong>無料 Web 版を含む全エディション標準</strong> です。「入出区表への割当編成/両数併記・運用別所定両数・基地別入出庫両数収支・編成マスタ＆日別充当管理」と「全運用の箱ダイヤ SVG 一括保存・クレジット非表示」は <strong>Pro（¥2,980）以上</strong> が対応しています。</p></aside><h2 id="3-1-車両運用表・所定両数・編成管理の使い方">3.1 車両運用表・所定両数・編成管理の使い方 <a class="docs-heading-anchor" href="#3-1-車両運用表・所定両数・編成管理の使い方" aria-label="この見出しへのリンク">#</a></h2>
 <p>「運用表」画面は、列車に設定された運用番号や駅作業・折返し時刻をもとに、1 日の車両の動きを自動で繋ぎ合わせて「運用一覧表」および「運用表（時系列）」として表示します。</p>
 <h3 id="自動運用接続の仕組みと設定モード">自動運用接続の仕組みと設定モード <a class="docs-heading-anchor" href="#自動運用接続の仕組みと設定モード" aria-label="この見出しへのリンク">#</a></h3>
 <p>路線設定タブで <strong>運用機能モード</strong> を以下の 3 つから選べます：</p>
@@ -270,7 +272,7 @@
 <hr>
 <h2 id="3-2-箱ダイヤの操作と仕様">3.2 箱ダイヤの操作と仕様 <a class="docs-heading-anchor" href="#3-2-箱ダイヤの操作と仕様" aria-label="この見出しへのリンク">#</a></h2>
 <p>「箱ダイヤ」タブでは、運行ダイヤと常時連動した印刷品質の車両運用図表を作成・出力できます。</p>
-<ul><li><strong>正本との自動連動とスタイル同期</strong>：時刻表・ダイヤグラムの変更が非破壊で反映され、左パネル（5 タブ）の調整内容は自動保存されます（運行日プレビュー中は自動保存を一時停止）。「ダイヤとスタイルを同期」が ON（既定）時は種別色・線幅・線種を本体ダイヤと同期します。</li><li><strong>駅軸／時刻軸（棒ダイヤ）＆ 運用並び順の切り替え</strong>：上部ツールバーから横軸が駅の「駅軸モード」と、横軸が線形時間軸（自動範囲フィット・重複時の自動多段レーン分け、<strong><code>時:分</code> ⇄ <code>分のみ</code></strong> の時刻表記切替対応）の「時刻軸モード」を切り替えられます。運用並び順は <strong><code>運用番号順（標準）</code></strong> / <strong><code>運用記号グループ順</code></strong>（<code>01A / 01B</code> 等） / <strong><code>始発・出区時刻順</code></strong> / <strong><code>カスタム順（手動ドラッグ入れ替え）</code></strong> の 4 モードに対応します（Stream Deck 等の左手デバイスにも割り当て可能な <code>Alt + X</code> で横軸切替、<code>Alt + W</code> で <code>時:分</code>⇄<code>分のみ</code> 切替、Ultra は <code>Alt + B</code> で車両運用⇄乗務員仕業切替）。</li><li><strong>駅名略称の 4 段階優先順位</strong>：<ol><li>箱ダイヤ左パネル「駅・位置」タブの <strong>個別カスタム略称</strong></li><li>路線設定の <strong>ダイヤグラム略称</strong></li><li>路線設定の <strong>時刻表駅名略称</strong></li><li><strong>正式駅名</strong></li></ol></li></ul>
+<ul><li><strong>正本との自動連動とスタイル同期</strong>：時刻表・ダイヤグラムの変更が非破壊で反映され、左パネル（5 タブ）の調整内容は自動保存されます（運行日プレビュー中は自動保存を一時停止）。「ダイヤとスタイルを同期」が ON（既定）時は種別色・線幅・線種を本体ダイヤと同期します。</li><li><strong>駅軸／時刻軸（棒ダイヤ）＆ 運用並び順の切り替え</strong>：上部ツールバーから横軸が駅の「駅軸モード」と、横軸が線形時間軸（自動範囲フィット・重複時の自動多段レーン分け、<strong><code>時:分</code> ⇄ <code>分のみ</code></strong> 時刻表記切替対応）の「時刻軸モード」を切り替えられます。運用並び順は <strong><code>運用番号順（標準）</code></strong> / <strong><code>運用記号グループ順</code></strong>（<code>01A / 01B</code> 等） / <strong><code>始発・出区時刻順</code></strong> / <strong><code>カスタム順（手動ドラッグ入れ替え）</code></strong> の 4 モードに対応します（キーボード / Stream Deck 向け：<code>Alt + B</code> で車両運用⇄乗務員仕業切替、<code>Alt + X</code> で時間⇄駅軸切替、<code>Alt + W</code> で <code>時:分</code>⇄<code>分のみ</code> 切替）。</li><li><strong>駅名略称の 4 段階優先順位</strong>：<ol><li>箱ダイヤ左パネル「駅・位置」タブの <strong>個別カスタム略称</strong></li><li>路線設定の <strong>ダイヤグラム略称</strong></li><li>路線設定の <strong>時刻表駅名略称</strong></li><li><strong>正式駅名</strong></li></ol></li></ul>
 <p>※「ヘッダー駅名にも略称を使用」はページ最上部ヘッダーのみを切り替えます（ブロック間サブヘッダーと時刻軸駅名は常に略称表示）。</p>
 <ul><li><strong>1 ページ自動収束と用紙サイズ</strong>：<code>A3</code>〜<code>B6</code>、<code>AUTO</code>、<code>CUSTOM</code> に対応。駅軸モードで単一運用が長大で 1 ページに収まらない場合は、下限 <strong>0.22 倍</strong> まで自動で縦倍率を縮小して 1 ページに収束させます。</li><li><strong>フッタークレジット設定</strong>：「用紙・レイアウト」タブ下部で標準／非表示／カスタム文字を切り替えられます。</li><li><strong>専用 Undo / Redo（50 段階）</strong>：箱ダイヤ上部ツールバーの <code>↶ 戻す</code> / <code>↷ やり直す</code> を使用します（グローバル <code>Ctrl + Z</code> は本体ダイヤ側）。</li><li><strong>逆引き編集ジャンプ ＆ 注記移動</strong>：列車線・バーをクリックして「ダイヤで編集」「時刻表で編集」「駅作業」へジャンプでき、出区/入区/折返し記号クリックで該当駅作業へ直接移動します。注記はドラッグで自由に配置できます（<code>Alt</code> 押下で微調整）。</li><li><strong>乗務員仕業（行路）の箱ダイヤ表示・並び替え・出力（Ultra）</strong>：上部ツールバーの「対象：車両運用 / 乗務員仕業」切替（および <code>乗務・スタフ</code> タブ内の <code>仕業箱ダイヤ</code> 切替・別窓展開）から、乗務員行路を箱ダイヤ形式で表示できます。途中駅交代（実乗務区間の発着時刻・駅切り出し）、本乗務（実線）・便乗（破線）・徒歩移動（点線）・休憩帯・出勤/退勤/泊まり/明け記号の描画、職種・乗務区フィルタ、4 モード並び替え（仕業番号順・仕業記号グループ順・出勤時刻順・カスタム順）、SVG / PNG / 印刷出力に対応します。別窓展開と併用すれば親窓に車両運用、子窓に乗務員仕業を並べて確認できます。</li></ul>
 <hr>
@@ -293,9 +295,9 @@
               </p>
             </div>
             <div class="docs-support-actions">
+              <a href="https://exdia.sekitan.net/?from=docs_bottom" class="btn btn--sm btn--web" data-ga-placement="docs_bottom" target="_blank" rel="noopener noreferrer">ブラウザで今すぐ試す（無料Web版）</a>
+              <a href="https://sekitan66325.booth.pm/items/9206447" class="btn btn--sm btn--dark" data-booth-url="default" data-ga-placement="docs_bottom" target="_blank" rel="noopener noreferrer">Windows デスクトップ版（BOOTH）を見る</a>
               <a href="../../guides/" class="btn btn--sm btn--ghost-border">活用ガイド一覧へ</a>
-              <a href="https://exdia.sekitan.net/?from=docs_bottom" class="btn btn--sm btn--web" data-ga-placement="docs_bottom" target="_blank" rel="noopener noreferrer">無料Web版を開く</a>
-              <a href="https://sekitan66325.booth.pm/items/9206447" class="btn btn--sm btn--dark" data-booth-url="default" data-ga-placement="docs_bottom" target="_blank" rel="noopener noreferrer">Windows版を見る</a>
             </div>
           </div>
         </div>
@@ -320,7 +322,7 @@
     </div>
   </footer>
 
-  <script src="../../docs.js?v=20261206b" defer></script>
+  <script src="../../docs.js?v=20261209a" defer></script>
 </body>
 
 </html>

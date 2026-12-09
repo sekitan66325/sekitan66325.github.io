@@ -4,13 +4,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CSV / TSV 入出力 ＆ OuDia（.oud / .oud2）読込ガイド | ExDia 公式操作マニュアル</title>
-  <meta name="description" content="駅設定の一括CSV取込13列仕様・記入サンプル、時刻表CSV/TSVインポート、通過・運転停車・着発の書き方、スプレッドシートからのコピペ手順、.oud2着発再現仕様を解説します。">
+  <title>CSV/TSV取込・OuDia(.oud2)読込仕様｜ExDiaマニュアル</title>
+  <meta name="description" content="駅設定の一括CSV取込13列仕様・記入サンプル、時刻表CSV/TSVインポート、Excel/スプレッドシートからのコピペ手順、.oud/.oud2着発再現と番線読込仕様を詳しく解説。">
   <meta name="keywords" content="ExDia CSV インポート, TSV コピペ, OuDia oud2 読込, 駅一括編集, 鉄道ダイヤ CSV">
   <link rel="canonical" href="https://sekitan.net/exdia/docs/csv-oudia/">
 
-  <meta property="og:title" content="CSV / TSV 入出力 ＆ OuDia（.oud / .oud2）読込ガイド | ExDia 公式操作マニュアル">
-  <meta property="og:description" content="駅設定の一括CSV取込13列仕様・記入サンプル、時刻表CSV/TSVインポート、通過・運転停車・着発の書き方、スプレッドシートからのコピペ手順、.oud2着発再現仕様を解説します。">
+  <meta property="og:title" content="CSV/TSV取込・OuDia(.oud2)読込仕様｜ExDiaマニュアル">
+  <meta property="og:description" content="駅設定の一括CSV取込13列仕様・記入サンプル、時刻表CSV/TSVインポート、Excel/スプレッドシートからのコピペ手順、.oud/.oud2着発再現と番線読込仕様を詳しく解説。">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://sekitan.net/exdia/docs/csv-oudia/">
   <meta property="og:image" content="https://sekitan.net/exdia/assets/screenshots/diagram-preview.png">
@@ -48,7 +48,7 @@
     {
       "@type": "ListItem",
       "position": 4,
-      "name": "CSV / TSV 入出力 ＆ OuDia（.oud / .oud2）読込ガイド",
+      "name": "CSV/TSV入出力・OuDia読込",
       "item": "https://sekitan.net/exdia/docs/csv-oudia/"
     }
   ]
@@ -60,8 +60,10 @@
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "CSV / TSV 入出力 ＆ OuDia（.oud / .oud2）読込ガイド | ExDia トピック別ガイド",
-  "description": "駅設定の一括CSV取込13列仕様・記入サンプル、時刻表CSV/TSVインポート、通過・運転停車・着発の書き方、スプレッドシートからのコピペ手順、.oud2着発再現仕様を解説します。",
-  "dateModified": "2026-12-06",
+  "description": "駅設定の一括CSV取込13列仕様・記入サンプル、時刻表CSV/TSVインポート、Excel/スプレッドシートからのコピペ手順、.oud/.oud2着発再現と番線読込仕様を詳しく解説。",
+  "image": "https://sekitan.net/exdia/assets/screenshots/diagram-preview.png",
+  "inLanguage": "ja",
+  "dateModified": "2026-12-09",
   "author": {
     "@type": "Person",
     "name": "せきたん",
@@ -111,8 +113,8 @@
     }
   </script>
 
-  <link rel="stylesheet" href="../../exdia.css?v=20261206b">
-  <link rel="stylesheet" href="../../docs.css?v=20261206b">
+  <link rel="stylesheet" href="../../exdia.css?v=20261209a">
+  <link rel="stylesheet" href="../../docs.css?v=20261209a">
 </head>
 
 <body class="docs-page">
@@ -159,7 +161,7 @@
 
         <div class="docs-hero-meta">
           <span class="docs-chapter-tag">Topic T1</span>
-          <span class="docs-version-tag tabular">Desktop v27.3.1 / Web v1.6.1</span>
+          <span class="docs-version-tag tabular">Desktop v27.3.2 / Web v1.6.1</span>
           <span class="edition-pill edition-pill--web">全エディション対応（三複線は Plus〜）</span>
         </div>
 
@@ -310,9 +312,9 @@
               </p>
             </div>
             <div class="docs-support-actions">
+              <a href="https://exdia.sekitan.net/?from=docs_bottom" class="btn btn--sm btn--web" data-ga-placement="docs_bottom" target="_blank" rel="noopener noreferrer">ブラウザで今すぐ試す（無料Web版）</a>
+              <a href="https://sekitan66325.booth.pm/items/9206447" class="btn btn--sm btn--dark" data-booth-url="default" data-ga-placement="docs_bottom" target="_blank" rel="noopener noreferrer">Windows デスクトップ版（BOOTH）を見る</a>
               <a href="../../guides/" class="btn btn--sm btn--ghost-border">活用ガイド一覧へ</a>
-              <a href="https://exdia.sekitan.net/?from=docs_bottom" class="btn btn--sm btn--web" data-ga-placement="docs_bottom" target="_blank" rel="noopener noreferrer">無料Web版を開く</a>
-              <a href="https://sekitan66325.booth.pm/items/9206447" class="btn btn--sm btn--dark" data-booth-url="default" data-ga-placement="docs_bottom" target="_blank" rel="noopener noreferrer">Windows版を見る</a>
             </div>
           </div>
         </div>
@@ -337,7 +339,7 @@
     </div>
   </footer>
 
-  <script src="../../docs.js?v=20261206b" defer></script>
+  <script src="../../docs.js?v=20261209a" defer></script>
 </body>
 
 </html>

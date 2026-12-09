@@ -4,13 +4,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>複数路線直通・路線外発着・路線外車庫・入出区表ガイド | ExDia 公式操作マニュアル</title>
-  <meta name="description" content="単一路線の路線外駅マスタと複数路線ワークブック直通リンクの違い、上り→下り等の異方向直通＆相手列車自動生成、路線外車庫・入出区表出力・翌朝出区⇄夜間滞泊バランスを解説します。">
+  <title>複数路線直通・路線外発着・入出区表の仕様｜ExDia公式マニュアル</title>
+  <meta name="description" content="単一路線の路線外駅マスタと複数路線ワークブック直通リンクの違い、上り→下りの異方向直通・相手列車自動生成、路線外車庫・入出区表出力と夜間滞泊バランスチェックを解説します。">
   <meta name="keywords" content="複数路線直通, 路線外発着, 路線外車庫, 入出区表, スイッチバック直通, ExDia">
   <link rel="canonical" href="https://sekitan.net/exdia/docs/through-outer-depot/">
 
-  <meta property="og:title" content="複数路線直通・路線外発着・路線外車庫・入出区表ガイド | ExDia 公式操作マニュアル">
-  <meta property="og:description" content="単一路線の路線外駅マスタと複数路線ワークブック直通リンクの違い、上り→下り等の異方向直通＆相手列車自動生成、路線外車庫・入出区表出力・翌朝出区⇄夜間滞泊バランスを解説します。">
+  <meta property="og:title" content="複数路線直通・路線外発着・入出区表の仕様｜ExDia公式マニュアル">
+  <meta property="og:description" content="単一路線の路線外駅マスタと複数路線ワークブック直通リンクの違い、上り→下りの異方向直通・相手列車自動生成、路線外車庫・入出区表出力と夜間滞泊バランスチェックを解説します。">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://sekitan.net/exdia/docs/through-outer-depot/">
   <meta property="og:image" content="https://sekitan.net/exdia/assets/screenshots/diagram-preview.png">
@@ -48,7 +48,7 @@
     {
       "@type": "ListItem",
       "position": 4,
-      "name": "複数路線直通・路線外発着・路線外車庫・入出区表ガイド",
+      "name": "他路線直通・路線外発着・入出区表",
       "item": "https://sekitan.net/exdia/docs/through-outer-depot/"
     }
   ]
@@ -60,8 +60,10 @@
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "複数路線直通・路線外発着・路線外車庫・入出区表ガイド | ExDia トピック別ガイド",
-  "description": "単一路線の路線外駅マスタと複数路線ワークブック直通リンクの違い、上り→下り等の異方向直通＆相手列車自動生成、路線外車庫・入出区表出力・翌朝出区⇄夜間滞泊バランスを解説します。",
-  "dateModified": "2026-12-06",
+  "description": "単一路線の路線外駅マスタと複数路線ワークブック直通リンクの違い、上り→下りの異方向直通・相手列車自動生成、路線外車庫・入出区表出力と夜間滞泊バランスチェックを解説します。",
+  "image": "https://sekitan.net/exdia/assets/screenshots/diagram-preview.png",
+  "inLanguage": "ja",
+  "dateModified": "2026-12-09",
   "author": {
     "@type": "Person",
     "name": "せきたん",
@@ -111,8 +113,8 @@
     }
   </script>
 
-  <link rel="stylesheet" href="../../exdia.css?v=20261206b">
-  <link rel="stylesheet" href="../../docs.css?v=20261206b">
+  <link rel="stylesheet" href="../../exdia.css?v=20261209a">
+  <link rel="stylesheet" href="../../docs.css?v=20261209a">
 </head>
 
 <body class="docs-page">
@@ -159,7 +161,7 @@
 
         <div class="docs-hero-meta">
           <span class="docs-chapter-tag">Topic T3</span>
-          <span class="docs-version-tag tabular">Desktop v27.3.1 / Web v1.6.1</span>
+          <span class="docs-version-tag tabular">Desktop v27.3.2 / Web v1.6.1</span>
           <span class="edition-pill edition-pill--web">全エディション対応（編成併記は Pro〜）</span>
         </div>
 
@@ -293,9 +295,9 @@
               </p>
             </div>
             <div class="docs-support-actions">
+              <a href="https://exdia.sekitan.net/?from=docs_bottom" class="btn btn--sm btn--web" data-ga-placement="docs_bottom" target="_blank" rel="noopener noreferrer">ブラウザで今すぐ試す（無料Web版）</a>
+              <a href="https://sekitan66325.booth.pm/items/9206447" class="btn btn--sm btn--dark" data-booth-url="default" data-ga-placement="docs_bottom" target="_blank" rel="noopener noreferrer">Windows デスクトップ版（BOOTH）を見る</a>
               <a href="../../guides/" class="btn btn--sm btn--ghost-border">活用ガイド一覧へ</a>
-              <a href="https://exdia.sekitan.net/?from=docs_bottom" class="btn btn--sm btn--web" data-ga-placement="docs_bottom" target="_blank" rel="noopener noreferrer">無料Web版を開く</a>
-              <a href="https://sekitan66325.booth.pm/items/9206447" class="btn btn--sm btn--dark" data-booth-url="default" data-ga-placement="docs_bottom" target="_blank" rel="noopener noreferrer">Windows版を見る</a>
             </div>
           </div>
         </div>
@@ -320,7 +322,7 @@
     </div>
   </footer>
 
-  <script src="../../docs.js?v=20261206b" defer></script>
+  <script src="../../docs.js?v=20261209a" defer></script>
 </body>
 
 </html>

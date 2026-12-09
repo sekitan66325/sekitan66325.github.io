@@ -4,13 +4,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>導入・基本画面構成・駅と路線設定 | ExDia 公式操作マニュアル</title>
-  <meta name="description" content="ExDia の Web版・Windows版導入手順、SmartScreen 対処、基本画面構成（全10タブ）、駅・番線・路線外発着駅・列車種別・2階層カレンダーの設定方法を解説します。">
+  <title>ExDiaの始め方｜無料Web版ですぐ使える鉄道ダイヤ作成入門</title>
+  <meta name="description" content="ブラウザで完結する無料Web版とWindows版の導入手順、サンプル路線からの始め方、基本10タブ・駅・番線・路線外発着・種別・カレンダー設定を解説。.oud/.oud2読込にも対応。">
   <meta name="keywords" content="ExDia マニュアル, ExDia 使い方, 路線設定, 路線外発着駅, SmartScreen, 鉄道ダイヤ作成">
   <link rel="canonical" href="https://sekitan.net/exdia/docs/getting-started/">
 
-  <meta property="og:title" content="導入・基本画面構成・駅と路線設定 | ExDia 公式操作マニュアル">
-  <meta property="og:description" content="ExDia の Web版・Windows版導入手順、SmartScreen 対処、基本画面構成（全10タブ）、駅・番線・路線外発着駅・列車種別・2階層カレンダーの設定方法を解説します。">
+  <meta property="og:title" content="ExDiaの始め方｜無料Web版ですぐ使える鉄道ダイヤ作成入門">
+  <meta property="og:description" content="ブラウザで完結する無料Web版とWindows版の導入手順、サンプル路線からの始め方、基本10タブ・駅・番線・路線外発着・種別・カレンダー設定を解説。.oud/.oud2読込にも対応。">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://sekitan.net/exdia/docs/getting-started/">
   <meta property="og:image" content="https://sekitan.net/exdia/assets/screenshots/diagram-preview.png">
@@ -48,7 +48,7 @@
     {
       "@type": "ListItem",
       "position": 4,
-      "name": "導入・基本画面構成・駅と路線設定",
+      "name": "基本構成・導入・路線設定",
       "item": "https://sekitan.net/exdia/docs/getting-started/"
     }
   ]
@@ -60,8 +60,10 @@
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "導入・基本画面構成・駅と路線設定 | ExDia 公式マニュアル",
-  "description": "ExDia の Web版・Windows版導入手順、SmartScreen 対処、基本画面構成（全10タブ）、駅・番線・路線外発着駅・列車種別・2階層カレンダーの設定方法を解説します。",
-  "dateModified": "2026-12-06",
+  "description": "ブラウザで完結する無料Web版とWindows版の導入手順、サンプル路線からの始め方、基本10タブ・駅・番線・路線外発着・種別・カレンダー設定を解説。.oud/.oud2読込にも対応。",
+  "image": "https://sekitan.net/exdia/assets/screenshots/diagram-preview.png",
+  "inLanguage": "ja",
+  "dateModified": "2026-12-09",
   "author": {
     "@type": "Person",
     "name": "せきたん",
@@ -111,8 +113,8 @@
     }
   </script>
 
-  <link rel="stylesheet" href="../../exdia.css?v=20261206b">
-  <link rel="stylesheet" href="../../docs.css?v=20261206b">
+  <link rel="stylesheet" href="../../exdia.css?v=20261209a">
+  <link rel="stylesheet" href="../../docs.css?v=20261209a">
 </head>
 
 <body class="docs-page">
@@ -159,7 +161,7 @@
 
         <div class="docs-hero-meta">
           <span class="docs-chapter-tag">Chapter 01</span>
-          <span class="docs-version-tag tabular">Desktop v27.3.1 / Web v1.6.1</span>
+          <span class="docs-version-tag tabular">Desktop v27.3.2 / Web v1.6.1</span>
           <span class="edition-pill edition-pill--web">Web〜全版基本（一部 Plus/Pro/Ultra）</span>
         </div>
 
@@ -263,14 +265,14 @@
 <h4 id="2-初回起動時の-windows-smartscreen-の対処">2. 初回起動時の Windows SmartScreen の対処</h4>
 <p>展開したフォルダ内の <strong><code>ExDia Ultra.exe</code></strong> をダブルクリックして起動します。初回起動時に「Windows によって PC が保護されました」と表示された場合は、以下の手順で許可してください（2 回目以降は表示されません）：</p>
 <ol><li>画面内の <strong>「詳細情報」</strong> リンクをクリックします。</li><li>右下に現れる <strong>「実行」</strong> ボタンをクリックします。</li></ol>
-<h4 id="3-アップデート-差し替え更新-の方法">3. アップデート方法（<code>.expatch</code> 差分更新 ／ オフライン適用 ／ フル ZIP 差し替え）</h4>
-<p>用途や環境に合わせて次の 3 通りの方法で更新できます（作成したプロジェクトファイルや <code>_exdia_backup/</code>、<code>.exdlc</code> アドオン設定は引き継がれます）。</p>
-<ul><li><strong>ワンクリック差分更新（手動「更新を確認」／ <code>.expatch</code>）</strong>：<code>？ ヘルプ</code> または <code>路線設定 → デスクトップ環境設定</code> の <strong>「更新を確認」</strong> から新しい版の有無を確認し、保護済み差分更新ファイル（<code>.expatch</code>）をダウンロードして再起動するだけで軽量に更新できます（起動時の自動更新確認トグルは <strong>初期値 OFF</strong> で、必要なときだけ ON に切り替えられます）。</li><li><strong>オフライン環境での <code>.expatch</code> ファイル直接適用</strong>：ネット未接続の PC でも、あらかじめ入手した <code>.expatch</code> ファイルをアップデート欄から直接選択して適用できます。</li><li><strong>BOOTH からのフル ZIP 差し替え</strong>：新規環境への導入やアプリ一式の再構築時は、新しいバージョンの ZIP を展開して差し替えてください（フォルダを移動した場合は、起動後に「Windows <code>.exdia</code> ファイル関連付け」を再度実行してください）。</li></ul>
+<h4 id="3-アップデート方法-expatch-差分更新-オフライン適用-フル-zip-差し替え">3. アップデート方法（<code>.expatch</code> 差分更新 ／ オフライン適用 ／ フル ZIP 差し替え）</h4>
+<p>用途や環境に合わせて次の 3 通りの方法で更新できます（作成したプロジェクトファイルや <code>_exdia_backup/</code>・<code>.exdlc</code> アドオン設定は引き継がれます）。</p>
+<ul><li><strong>ワンクリック差分更新（手動「更新を確認」／<code>.expatch</code>）</strong>：<code>？ ヘルプ</code> または <code>路線設定 → デスクトップ環境設定</code> の <strong>「更新を確認」</strong> から新しい版の有無を確認し、保護済み差分更新ファイル（<code>.expatch</code>）をダウンロードして再起動するだけで軽量に更新できます（起動時の自動更新確認トグルは <strong>初期値 OFF</strong> で、必要なときだけ ON に切り替えられます）。</li><li><strong>オフライン環境での <code>.expatch</code> ファイル直接適用</strong>：ネット未接続の PC でも、あらかじめ入手した <code>.expatch</code> ファイルをアップデート欄から直接選択して適用できます。</li><li><strong>BOOTH からのフル ZIP 差し替え</strong>：新規環境への導入やアプリ一式の再構築時は、新しい版の ZIP を展開して差し替えてください（フォルダを移動した場合は起動後に「Windows <code>.exdia</code> ファイル関連付け」を再度実行してください）。</li></ul>
 <h3 id="windows-デスクトップ版の特徴">Windows デスクトップ版の特徴 <a class="docs-heading-anchor" href="#windows-デスクトップ版の特徴" aria-label="この見出しへのリンク">#</a></h3>
 <ul><li><strong>完全オフライン動作</strong>：外部へのアクセス解析や通信を一切行わず、ローカル PC 上で完結して動作します。</li><li><strong>安全な上書き保存と終了ガード</strong>：一時ファイルへ安全に書き出してから元ファイルを置き換える仕組みにより、保存途中のトラブルでも既存ファイルが壊れにくくなっています。未保存の変更がある状態でウィンドウを閉じようとしたり、別のファイルを開こうとした場合は保存確認ダイアログが表示されます。</li><li><strong>最近使ったファイル（最大 10 件）</strong>：<code>ファイル ▾ → 最近使ったファイル</code> から直近に開いたプロジェクトをワンクリックで開き直せます。</li><li><strong>Windows <code>.exdia</code> ファイル関連付け</strong>：<code>ファイル ▾ → .exdia をこのアプリに関連付ける（Windows）</code> を実行すると、Windows のユーザー領域に関連付けが登録されます（管理者権限不要）。登録後は <code>.exdia</code> ファイルをダブルクリックするだけで ExDia Ultra が起動します。解除も同じメニューから行えます。</li><li><strong>専用拡張アドオン（<code>.exdlc</code>）の読み込み</strong>：<code>ファイル ▾ → アドオン（拡張機能）管理…</code> から専用拡張アドオン（<code>.exdlc</code>）を読み込んでオプション機能を追加できます（一度読み込むと次回起動時や本体 ZIP 更新後も自動で有効になります）。</li><li><strong>三複線（6 線区間）対応</strong>：路線設定および駅一括編集で方向別・線路別の三複線（6 線区間・第 1〜第 3 走行系統）を設定でき、TID 運行表示盤での 6 本線配線・走行にも対応します。</li></ul>
 <h3 id="初回起動と収録サンプル">初回起動と収録サンプル <a class="docs-heading-anchor" href="#初回起動と収録サンプル" aria-label="この見出しへのリンク">#</a></h3>
 <p>アプリを起動すると、すぐに路線制作を始められる <strong>「空のプロジェクト（新規路線・2 駅構成）」</strong> で開始します。動作確認や機能の試用を行いたい場合は、配布フォルダ内の <strong><code>samples/</code> フォルダに同梱されている <code>.exdia</code> サンプルファイル</strong>、またはヘッダーの <strong><code>ファイル ▾</code></strong> メニューから以下のサンプル路線をいつでも開けます。</p>
-<ul><li><strong>新規作成</strong>：2 駅構成・列車種別（普通・快速・特急・回送）・1 ダイヤ（基本ダイヤ）の空路線を作成します。</li><li><strong>サンプル1：桜川電鉄 本線</strong>（<code>samples/サンプル1_桜川電鉄_本線.exdia</code>）：複線・単線混在、3 ダイヤ（平日・土休日・60 分パターン）、3 両併結・増解結、待避クランク、構内入換、交差支障ルールまで網羅した本格サンプルです。</li><li><strong>サンプル2：緑川鉄道 シャトル</strong>（<code>samples/サンプル2_緑川鉄道_シャトル.exdia</code>）：単線・折返し運用を手軽に試せるコンパクトなサンプルです。</li><li><strong>サンプル3：白鷺急行電鉄</strong>（<code>ファイル ▾ → サンプル3: 白鷺急行電鉄</code>）：立体 2 層ターミナル・複々線〜単線・臨海支線直結・駅奥引上線・2 駅間両側スルー車両基地・勾配/曲線プロフィール（運転曲線）・基準運転時分・乗務員仕業（途中交代/便乗/徒歩/休憩）まで全機能を一括体験できるオールインワンサンプルです。</li></ul>
+<ul><li><strong>新規作成</strong>：2 駅構成・列車種別（普通・快速・特急・回送）・1 ダイヤ（基本ダイヤ）の空路線を作成します。</li><li><strong>サンプル1：桜川電鉄 本線</strong>（<code>samples/サンプル1_桜川電鉄_本線.exdia</code>）：複線・単線混在、3 ダイヤ（平日・土休日・60 分パターン）、3 両併結・増解結、待避クランク、構内入換、交差支障ルールまで網羅した本格サンプルです。</li><li><strong>サンプル2：緑川鉄道 シャトル</strong>（<code>samples/サンプル2_緑川鉄道_シャトル.exdia</code>）：単線・折返し運用を手軽に試せるコンパクトなサンプルです。</li><li><strong>サンプル3：白鷺急行電鉄</strong>（<code>ファイル ▾ → サンプル3: 白鷺急行電鉄</code>）：立体 2 層ターミナル・複々線〜単線・臨海支線直結・駅奥引上線・2 駅間両側スルー車両基地・勾配/曲線プロフィール（運転曲線）・基準運転時分・乗務員仕業（途中交代/便乗/徒歩/休憩）まで ExDia の全機能を一括体験できるオールインワンサンプルです。</li></ul>
 <hr>
 <h3 id="ヘッダー構成">ヘッダー構成 <a class="docs-heading-anchor" href="#ヘッダー構成" aria-label="この見出しへのリンク">#</a></h3>
 <ul><li><strong>ヘッダー左</strong>：ロゴ・バージョン表記、路線名ボタン＆ <strong><code>＋ 路線 ▾</code></strong>（複数路線ワークブック操作）、アクティブダイヤ選択、運行日プレビュー（<code>今日</code> ボタン・日付指定時の <code>運休: 破線</code> / <code>運休: 非表示</code> 切替）。※特定日プレビュー中の編集も元のダイヤ（正本）へ反映されます。</li><li><strong>ヘッダー中央（10 つのメイン画面タブ）</strong>：<ol><li><code>ダイヤグラム</code>（上段：運行図表＋遅延予測スジ重畳、下段：基地在線表／車両運用表）</li><li><code>時刻表</code>（上下方向別マトリクス・右インスペクタ・左列車フォルダパネル）</li><li><code>運用表</code>（解決済み運用数バッジ付・運用一覧表／時系列表・所定両数・編成管理）</li><li><code>箱ダイヤ</code>（鉄道車両運用図表の作成・レイアウト調整・出力）</li><li><code>番線在線表</code>（上段ミニダイヤ＋下段構内番線別の在線チャート・入出庫両数収支）</li><li><code>駅時刻表</code>（<strong>掲示用（駅ポスター）</strong> ＆ <strong>業務用（駅運転時刻表）</strong> の 2 モード切替）</li><li><code>路線設定</code>（路線設定／駅・番線／列車種別／ダイヤ管理／基地・留置線）</li><li><code>乗務・スタフ</code>（乗務員仕業の自動生成・制約検証・運転士スタフ様式カスタマイズ）</li><li><code>運行シミュ</code>（遅延/抑止波及・TID 運行表示盤・構内配線カスタム・予測ダイヤ）</li><li><code>運転曲線</code>（物理ランカーブ試算・技術帳票印刷プレビュー・ダイヤ時刻／基準運転時分反映）</li></ol></li><li><strong>ヘッダー右</strong>：元に戻す／やり直す（最大 80 段階）、<strong>ダークモード／ライトモード切替ボタン</strong>、<code>ファイル ▾</code> メニュー、<code>⌘ コマンド</code>（コマンドパレット：片方向表示切替・自動付番・テーマ切替も実行可）、<code>？ ヘルプ</code>、<code>お問い合わせ</code>（Discord をご利用でない方も Web お問い合わせフォーム <code>https://sekitan.net/contact/</code> から機能要望〈原則返信なし〉や不具合報告を送付可）、利用規約（<code>https://sekitan.net/terms/</code>）、公式 Discord 案内。</li><li><strong>マルチウィンドウ展開（別窓展開・タブ引き剥がし）</strong>：利用可能なタブを別ウィンドウへ展開でき、親ウィンドウとのリアルタイム同期により、どのウィンドウからでも元に戻す／やり直す（<code>Ctrl+Z</code> / <code>Ctrl+Y</code>）や列車選択連動が一貫して動作します（親追従／個別表示・選択連動／単独選択を切替可、親ウィンドウ終了時は読み取り専用へ自動保護）。</li></ul>
@@ -297,9 +299,9 @@
               </p>
             </div>
             <div class="docs-support-actions">
+              <a href="https://exdia.sekitan.net/?from=docs_bottom" class="btn btn--sm btn--web" data-ga-placement="docs_bottom" target="_blank" rel="noopener noreferrer">ブラウザで今すぐ試す（無料Web版）</a>
+              <a href="https://sekitan66325.booth.pm/items/9206447" class="btn btn--sm btn--dark" data-booth-url="default" data-ga-placement="docs_bottom" target="_blank" rel="noopener noreferrer">Windows デスクトップ版（BOOTH）を見る</a>
               <a href="../../guides/" class="btn btn--sm btn--ghost-border">活用ガイド一覧へ</a>
-              <a href="https://exdia.sekitan.net/?from=docs_bottom" class="btn btn--sm btn--web" data-ga-placement="docs_bottom" target="_blank" rel="noopener noreferrer">無料Web版を開く</a>
-              <a href="https://sekitan66325.booth.pm/items/9206447" class="btn btn--sm btn--dark" data-booth-url="default" data-ga-placement="docs_bottom" target="_blank" rel="noopener noreferrer">Windows版を見る</a>
             </div>
           </div>
         </div>
@@ -324,7 +326,7 @@
     </div>
   </footer>
 
-  <script src="../../docs.js?v=20261206b" defer></script>
+  <script src="../../docs.js?v=20261209a" defer></script>
 </body>
 
 </html>

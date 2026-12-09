@@ -4,13 +4,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>箱ダイヤ（車両運用図・棒ダイヤ）の作り方ガイド | ExDia 公式ガイド</title>
-  <meta name="description" content="箱ダイヤとは何かから、鉄道車両運用表・箱ダイヤの作成手順を解説。ExDiaなら時刻表・運用番号から自動結線し、駅軸／時刻軸（棒ダイヤ）切替、A3〜B6印刷・一括SVG出力まで完結します。">
-  <meta name="keywords" content="箱ダイヤ 作成, 箱ダイヤとは, 鉄道 運用表 作成, 車両運用 ソフト, 棒ダイヤ, BoxDia, ExDia">
+  <title>箱ダイヤとは？鉄道車両運用表を無料Webで自動作成｜ExDia</title>
+  <meta name="description" content="箱ダイヤとは何か・鉄道の車両運用表の作り方を図解。無料Web版ExDiaならブラウザで完結し、時刻表や.oud/.oud2から箱ダイヤ・棒ダイヤを自動生成。A3〜B6印刷やSVG出力にも対応。">
+  <meta name="keywords" content="箱ダイヤとは, 鉄道運用, 車両運用, 鉄道運用表, 箱ダイヤ 作成, 棒ダイヤ, BoxDia, ExDia">
   <link rel="canonical" href="https://sekitan.net/exdia/guides/box-diagram/">
 
-  <meta property="og:title" content="箱ダイヤ（車両運用図・棒ダイヤ）の作り方ガイド | ExDia">
-  <meta property="og:description" content="時刻表・運用番号からの自動結線、駅軸／時刻軸（棒ダイヤ）切替、A3〜B6印刷・一括SVG出力の手順と、旧BoxDia単体版からの進化点を解説します。">
+  <meta property="og:title" content="箱ダイヤとは？鉄道車両運用表を無料Webで自動作成｜ExDia">
+  <meta property="og:description" content="箱ダイヤとは何か・鉄道の車両運用表の作り方を図解。無料Web版ExDiaならブラウザで完結し、時刻表や.oud/.oud2から箱ダイヤ・棒ダイヤを自動生成。A3〜B6印刷やSVG出力にも対応。">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://sekitan.net/exdia/guides/box-diagram/">
   <meta property="og:image" content="https://sekitan.net/exdia/assets/screenshots/box-diagram-preview.png">
@@ -62,7 +62,8 @@
     "headline": "箱ダイヤ（車両運用図・棒ダイヤ）の作り方ガイド",
     "description": "箱ダイヤの基礎解説から、ExDiaを使った時刻表・運用番号からの自動結線、駅軸／時刻軸（棒ダイヤ）切替、A3〜B6印刷・一括SVG出力までの手順を解説します。",
     "image": "https://sekitan.net/exdia/assets/screenshots/box-diagram-preview.png",
-    "dateModified": "2026-12-03",
+    "inLanguage": "ja",
+    "dateModified": "2026-12-09",
     "author": {
       "@type": "Person",
       "name": "せきたん",
@@ -86,7 +87,7 @@
         "name": "運用番号を1本ずつ入力しなくても箱ダイヤは作れますか？",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "はい。路線設定タブの運用機能モードを「簡易」に切り替えると、運用番号を入力していなくても終着駅と折返し時刻の一致から「簡易_1」「簡易_2」…として自動的に運用を繋いで箱ダイヤを描画できます。通常の運用番号入力と併用する場合は既定の「通常」モードを使用します。"
+          "text": "はい。路線設定 タブの運用機能モードを「簡易」に切り替えると、運用番号を入力していなくても終着駅と折返し時刻の一致から「簡易_1」「簡易_2」…として自動的に運用を繋いで箱ダイヤを描画できます。通常の運用番号入力と併用する場合は既定の「通常」モードを使用します。"
         }
       },
       {
@@ -103,6 +104,14 @@
         "acceptedAnswer": {
           "@type": "Answer",
           "text": "はい。ExDia には単体ツール BoxDia のベクター描画エンジンが統合されており、箱ダイヤ JSON の読み込み・書き出しにも対応しています。さらに ExDia では時刻表・ダイヤグラムと常時リアルタイムに双方向連動し、列車時刻を修正しても箱ダイヤの注記やレイアウト設定が失われません。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "鉄道の車両運用表と箱ダイヤは別々に作成する必要がありますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "いいえ、1つの時刻表・ダイヤデータから車両運用表・箱ダイヤ（棒ダイヤ）・番線在線表がすべて自動で同時生成されます。無料 Web 版から追加登録なしで利用でき、運用番号または簡易モードを設定するだけで折返し・出区・入区までリアルタイムに連動します。"
         }
       }
     ]
@@ -145,8 +154,8 @@
     }
   </script>
 
-  <link rel="stylesheet" href="../../exdia.css?v=20261206b">
-  <link rel="stylesheet" href="../../guide.css?v=20261206b">
+  <link rel="stylesheet" href="../../exdia.css?v=20261209a">
+  <link rel="stylesheet" href="../../guide.css?v=20261209a">
 </head>
 
 <body>
@@ -252,7 +261,7 @@
     <section class="guide-section" id="what-is">
       <div class="container guide-two-col">
         <div>
-          <h2 class="guide-h2">箱ダイヤとは？通常のダイヤグラムとの違い</h2>
+          <h2 class="guide-h2">箱ダイヤとは？鉄道の車両運用・運用表との違い</h2>
           <p class="guide-prose">
             <strong>箱ダイヤ（車両運用図表）</strong>は、1編成（または1運用）の車両が1日にどの駅から出庫し、どの列車として折り返しながら走り、どの基地へ入庫するかを、車両単位のブロックとして整理した図表です。
           </p>
@@ -269,6 +278,36 @@
           <img src="../../assets/screenshots/box-diagram-preview.png" alt="ExDia 箱ダイヤ・車両運用図表の作成画面" loading="lazy">
           <figcaption>左パネルで段差・駅位置・用紙レイアウトを調整し、右ペインで実寸ベクターSVGを即時プレビューします（クリックで拡大）。</figcaption>
         </figure>
+      </div>
+      <div class="container" style="margin-top: 28px;">
+        <div class="guide-table-wrap">
+          <table class="guide-table">
+            <thead>
+              <tr>
+                <th scope="col">図表・帳票の種類</th>
+                <th scope="col">主な読み取り対象・用途</th>
+                <th scope="col">ExDia での扱い</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>ダイヤグラム（運行図表）</td>
+                <td>路線全体の列車スジ・すれ違い・追い越し・待避関係の確認</td>
+                <td><code>ダイヤグラム</code> タブで編集（<code>.oud</code> / <code>.oud2</code> 読込対応）</td>
+              </tr>
+              <tr>
+                <td>鉄道運用表（車両運用表）</td>
+                <td>各運用番号の列車順・出庫/入庫駅・折返し時間・所定両数・基地収支</td>
+                <td><code>運用表</code> タブで自動集計（発着番線自動揃え・両数収支対応）</td>
+              </tr>
+              <tr>
+                <td>箱ダイヤ（車両運用図表・棒ダイヤ）</td>
+                <td>1編成が1日に走る行路を駅軸の箱または時刻軸の棒として図式化</td>
+                <td><code>箱ダイヤ</code> タブへリアルタイム連動・A3〜B6印刷 / SVG出力</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </section>
 
@@ -464,6 +503,18 @@
               </p>
             </div>
           </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">
+              <span>鉄道の車両運用表と箱ダイヤは別々に作成する必要がありますか？</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>
+                いいえ、1つの時刻表・ダイヤデータから車両運用表・箱ダイヤ（棒ダイヤ）・番線在線表がすべて自動で同時生成されます。無料 Web 版から追加登録なしで利用でき、運用番号または簡易モードを設定するだけで折返し・出区・入区までリアルタイムに連動します。
+              </p>
+            </div>
+          </details>
         </div>
       </div>
     </section>
@@ -479,7 +530,7 @@
           </div>
           <div class="guide-cta-bar">
             <a href="https://exdia.sekitan.net/?from=guide_box_bottom" class="btn btn--pill btn--web" data-ga-placement="guide_box_bottom" target="_blank" rel="noopener noreferrer">ブラウザで今すぐ試す（無料Web版）</a>
-            <a href="https://sekitan66325.booth.pm/items/9206447" class="btn btn--pill btn--dark" data-booth-url="default" data-ga-placement="guide_box_bottom" target="_blank" rel="noopener noreferrer">全機能を使う（Windows版をBOOTHで見る）</a>
+            <a href="https://sekitan66325.booth.pm/items/9206447" class="btn btn--pill btn--dark" data-booth-url="default" data-ga-placement="guide_box_bottom" target="_blank" rel="noopener noreferrer">Windows デスクトップ版（BOOTH）を見る</a>
           </div>
         </div>
 
@@ -506,11 +557,20 @@
 
           <a href="../../docs/operations-box/" class="guide-card">
             <div class="guide-card-top">
-              <span class="edition-pill edition-pill--web">公式マニュアル</span>
+              <span class="edition-pill edition-pill--web">公式マニュアル（操作仕様）</span>
             </div>
-            <h4 class="guide-card-title">車両運用・箱ダイヤ・番線在線 リファレンス</h4>
-            <p class="guide-card-desc">発着番線自動揃え、基地別両数収支（Pro〜）、競合チェック8種の詳細仕様。</p>
+            <h4 class="guide-card-title">車両運用・番線在線・競合チェック仕様 リファレンス</h4>
+            <p class="guide-card-desc">自動接続の判定ルール、発着番線自動揃え、基地別両数収支（Pro〜）、競合チェック8種の詳細仕様。</p>
             <span class="guide-card-link"><span>マニュアルを読む</span><span class="arrow-glyph" aria-hidden="true">→</span></span>
+          </a>
+
+          <a href="../a-train-diagram/" class="guide-card">
+            <div class="guide-card-top">
+              <span class="edition-pill edition-pill--web">Web版（無料）で完結</span>
+            </div>
+            <h4 class="guide-card-title">鉄道経営ゲームのダイヤ事前設計ガイド</h4>
+            <p class="guide-card-desc">『A列車で行こう』等のダイヤ入力前に、追い抜き・番線競合・必要編成数を可視化する実践手順。</p>
+            <span class="guide-card-link"><span>ガイドを読む</span><span class="arrow-glyph" aria-hidden="true">→</span></span>
           </a>
         </div>
       </div>
@@ -559,7 +619,7 @@
     </div>
   </div>
 
-  <script src="../../guide.js?v=20261206b" defer></script>
+  <script src="../../guide.js?v=20261209a" defer></script>
 </body>
 
 </html>

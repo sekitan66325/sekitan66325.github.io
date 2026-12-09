@@ -4,13 +4,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>構内配線・手書き配線キャンバス ＆ 運行シミュ（TID）完全ガイド | ExDia 公式操作マニュアル</title>
-  <meta name="description" content="ExDia Ultraの自動配線プリセット13種と盤面手書きエディタ（下絵取込・線路ペン・渡り線スタンプ・立体交差切替・支線ポート・有効進路抽出）およびTID 25〜400%ズーム・予測ダイヤ調節を解説します。">
+  <title>手書き構内配線キャンバス・TID運行シミュ仕様｜ExDiaマニュアル</title>
+  <meta name="description" content="ExDia Ultraの自動配線プリセット13種と盤面手書きエディタ（下絵取込・渡り線・立体交差・支線ポート・進路抽出）、TID 25〜400%ズームと予測ダイヤ調節の操作仕様を解説。">
   <meta name="keywords" content="ExDia Ultra, 手書き配線エディタ, TID 運行表示盤, 立体交差, 構内配線, 遅延波及">
   <link rel="canonical" href="https://sekitan.net/exdia/docs/track-canvas-tid/">
 
-  <meta property="og:title" content="構内配線・手書き配線キャンバス ＆ 運行シミュ（TID）完全ガイド | ExDia 公式操作マニュアル">
-  <meta property="og:description" content="ExDia Ultraの自動配線プリセット13種と盤面手書きエディタ（下絵取込・線路ペン・渡り線スタンプ・立体交差切替・支線ポート・有効進路抽出）およびTID 25〜400%ズーム・予測ダイヤ調節を解説します。">
+  <meta property="og:title" content="手書き構内配線キャンバス・TID運行シミュ仕様｜ExDiaマニュアル">
+  <meta property="og:description" content="ExDia Ultraの自動配線プリセット13種と盤面手書きエディタ（下絵取込・渡り線・立体交差・支線ポート・進路抽出）、TID 25〜400%ズームと予測ダイヤ調節の操作仕様を解説。">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://sekitan.net/exdia/docs/track-canvas-tid/">
   <meta property="og:image" content="https://sekitan.net/exdia/assets/screenshots/diagram-preview.png">
@@ -48,7 +48,7 @@
     {
       "@type": "ListItem",
       "position": 4,
-      "name": "構内配線・手書き配線キャンバス ＆ 運行シミュ（TID）完全ガイド",
+      "name": "手書き配線キャンバス・TID",
       "item": "https://sekitan.net/exdia/docs/track-canvas-tid/"
     }
   ]
@@ -60,8 +60,10 @@
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "構内配線・手書き配線キャンバス ＆ 運行シミュ（TID）完全ガイド | ExDia トピック別ガイド",
-  "description": "ExDia Ultraの自動配線プリセット13種と盤面手書きエディタ（下絵取込・線路ペン・渡り線スタンプ・立体交差切替・支線ポート・有効進路抽出）およびTID 25〜400%ズーム・予測ダイヤ調節を解説します。",
-  "dateModified": "2026-12-06",
+  "description": "ExDia Ultraの自動配線プリセット13種と盤面手書きエディタ（下絵取込・渡り線・立体交差・支線ポート・進路抽出）、TID 25〜400%ズームと予測ダイヤ調節の操作仕様を解説。",
+  "image": "https://sekitan.net/exdia/assets/screenshots/diagram-preview.png",
+  "inLanguage": "ja",
+  "dateModified": "2026-12-09",
   "author": {
     "@type": "Person",
     "name": "せきたん",
@@ -111,8 +113,8 @@
     }
   </script>
 
-  <link rel="stylesheet" href="../../exdia.css?v=20261206b">
-  <link rel="stylesheet" href="../../docs.css?v=20261206b">
+  <link rel="stylesheet" href="../../exdia.css?v=20261209a">
+  <link rel="stylesheet" href="../../docs.css?v=20261209a">
 </head>
 
 <body class="docs-page">
@@ -159,7 +161,7 @@
 
         <div class="docs-hero-meta">
           <span class="docs-chapter-tag">Topic T2</span>
-          <span class="docs-version-tag tabular">Desktop v27.3.1 / Web v1.6.1</span>
+          <span class="docs-version-tag tabular">Desktop v27.3.2 / Web v1.6.1</span>
           <span class="edition-pill edition-pill--ultra">Ultra 限定機能（¥4,980）</span>
         </div>
 
@@ -278,7 +280,7 @@
 <hr>
 <h2 id="tid-controls">3. TID 運行表示盤の操作（自由ズーム・予測ダイヤ・キロ比例・駅番号・6本線） <a class="docs-heading-anchor" href="#tid-controls" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>運行シミュ</code> タブでは、設定した構内配線をそのまま使ったリアルタイム列車追跡と遅延波及検証を行えます。</p>
-<ul><li><strong>自由拡大ズーム（<code>25%〜400%</code>・<code>Ctrl + ホイール</code>）</strong>：ツールバーの倍率操作、または盤面上で <strong><code>Ctrl + ホイール</code></strong> を回してカーソル位置基準で <code>25%</code>（全駅俯瞰に近い広域）から <code>400%</code>（渡り線や入換の細部確認）まで滑らかに拡大・縮小できます。</li><li><strong>予測ダイヤの折りたたみ ＆ 縦幅ドラッグ調節</strong>：画面下部の「予測ダイヤグラム」ペインは、ボタン 1 つで <strong>「下げる / 開く」折りたたみ</strong> ができるほか、上下境界スプリッターをドラッグして高さを自由に調節できます。予測ダイヤ上の時刻をクリックするとシミュレーション時刻がその瞬間へジャンプします。</li><li><strong>営業キロ比例モード ＆ 駅間個別倍率</strong>：<code>拡大</code> 表示時、駅間距離を <strong>営業キロ比例</strong> または <strong>標準運転時分比例</strong> で描画でき、長大区間を詰めたり主要駅間を広げたりできる <strong>駅間個別倍率</strong> にも対応します。</li><li><strong>駅ナンバリングバッジ ＆ 三複線（6本線）・上り1番線自然上段表示</strong>：駅に駅ナンバリングが設定されている場合、TID 上の駅見出しに駅番号バッジが表示されます。また、三複線区間は 6 本線（第 1〜第 3 走行系統）の配線・走行表示に対応し、<code>1番線＝上り主本線</code> に設定した路線でも図面を上下反転させず、1番線（上り）を上段・2番線（下り）を下段に素直に描画します。</li></ul>
+<ul><li><strong>自由拡大ズーム（<code>25%〜400%</code>・<code>Ctrl + ホイール</code>）</strong>：ツールバーの倍率操作、または盤面上で <strong><code>Ctrl + ホイール</code></strong> を回してカーソル位置基準で <code>25%</code>（全駅俯瞰に近い広域）から <code>400%</code>（渡り線や入換の細部確認）まで滑らかに拡大・縮小できます。</li><li><strong>予測ダイヤの折りたたみ ＆ 縦幅ドラッグ調節</strong>：画面下部の「予測ダイヤグラム」ペインは、ボタン 1 つで <strong>「下げる / 開く」折りたたみ</strong> ができるほか、上下境界スプリッターをドラッグして高さを自由に調節できます。予測ダイヤ上の時刻をクリックするとシミュレーション時刻がその瞬間へジャンプします。</li><li><strong>営業キロ比例モード ＆ 駅間個別倍率</strong>：<code>拡大</code> 表示時、駅間距離を <strong>営業キロ比例</strong> または <strong>標準運転時分比例</strong> で描画でき、長大区間を詰めたり主要駅間を広げたりできる <strong>駅間個別倍率</strong> にも対応します。</li><li><strong>駅ナンバリングバッジ ＆ 三複線（6本線）・上り1番線自然上段表示</strong>：駅に駅ナンバリングが設定されている場合、TID 上の駅見出しに駅番号バッジが表示されます。また、三複線区間は 6 本線（第 1〜第 3 走行系統）の配線・走行表示に対応し、<code>1番線＝上り主本線</code> に設定した路線（<code>up_first</code>）でも図面を上下反転させず 1 番線（上り）を上段・2 番線（下り）を下段に素直に描画します。</li></ul>
 <hr>
 <h2 id="delay-and-depot">4. 外乱注入・独立車両基地 3 形態・留置線在線 <a class="docs-heading-anchor" href="#delay-and-depot" aria-label="この見出しへのリンク">#</a></h2>
 <ul><li><strong>遅延・抑止の外乱注入</strong>：<code>+ 外乱追加</code>（または TID 上の列車プレートをクリック）から <code>遅延</code>（着発両方）／<code>抑止</code>（発のみ）を <code>1〜180 分</code> で追加でき、折返し伝播・単線交換待ち・続行時隔・退避維持の 4 制約が自動計算されます。メインの <code>ダイヤグラム</code> 画面へ戻ると赤い破線の予測スジとして比較できます（※外乱設定は一時検証用のため保存されません）。</li><li><strong>独立車両基地（3 形態）と留置線在線</strong>：<code>路線設定 → 基地・留置線</code> から「片側駅分岐」「同一駅両端スルー」「駅間・2駅両側スルー」の 3 形態で独立基地を定義でき、構内配線の <code>引上</code> / <code>電留</code> / <code>検修庫</code> と連動して TID 上の留置線へ車両プレートが表示されます。</li><li><strong>オレンジ警告枠が出たとき</strong>：構内配線上でその列車の番線と隣接駅本線との間に有効進路が繋がっていません。駅名をクリックして構内配線エディタを開き、渡り線や本線接続を追加してください。</li></ul>
@@ -293,9 +295,9 @@
               </p>
             </div>
             <div class="docs-support-actions">
+              <a href="https://exdia.sekitan.net/?from=docs_bottom" class="btn btn--sm btn--web" data-ga-placement="docs_bottom" target="_blank" rel="noopener noreferrer">ブラウザで今すぐ試す（無料Web版）</a>
+              <a href="https://sekitan66325.booth.pm/items/9206447" class="btn btn--sm btn--dark" data-booth-url="default" data-ga-placement="docs_bottom" target="_blank" rel="noopener noreferrer">Windows デスクトップ版（BOOTH）を見る</a>
               <a href="../../guides/" class="btn btn--sm btn--ghost-border">活用ガイド一覧へ</a>
-              <a href="https://exdia.sekitan.net/?from=docs_bottom" class="btn btn--sm btn--web" data-ga-placement="docs_bottom" target="_blank" rel="noopener noreferrer">無料Web版を開く</a>
-              <a href="https://sekitan66325.booth.pm/items/9206447" class="btn btn--sm btn--dark" data-booth-url="default" data-ga-placement="docs_bottom" target="_blank" rel="noopener noreferrer">Windows版を見る</a>
             </div>
           </div>
         </div>
@@ -320,7 +322,7 @@
     </div>
   </footer>
 
-  <script src="../../docs.js?v=20261206b" defer></script>
+  <script src="../../docs.js?v=20261209a" defer></script>
 </body>
 
 </html>

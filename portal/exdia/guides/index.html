@@ -4,13 +4,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>用途別・実践ガイド一覧 | ExDia</title>
-  <meta name="description" content="鉄道ダイヤ作成ソフト ExDia の用途別・実践ガイド一覧。箱ダイヤ（車両運用図）の作成、OuDia / OuDiaSecond（.oud・.oud2）からの移行、駅掲示時刻表（Plus〜）・業務用時刻表（Pro〜）、運転士スタフ（Ultra）、物理運転曲線（Ultra）の手順をまとめています。">
-  <meta name="keywords" content="ExDia ガイド, 箱ダイヤ 作り方, OuDia 移行, 駅 時刻表 作成, 運転士スタフ, 物理運転曲線, ランカーブ">
+  <title>鉄道ダイヤ・時刻表・箱ダイヤ・スタフの作り方ガイド｜ExDia</title>
+  <meta name="description" content="無料Web版・Windows版ExDiaの用途別実践ガイド一覧。箱ダイヤ・OuDia移行・駅時刻表・運転士スタフ・物理運転曲線・鉄道経営ゲームのダイヤ事前設計を手順付きで解説します。">
+  <meta name="keywords" content="ExDia ガイド, 箱ダイヤ 作り方, OuDia 移行, 駅 時刻表 作成, 運転士スタフ, 物理運転曲線, ランカーブ, A列車で行こう ダイヤ">
   <link rel="canonical" href="https://sekitan.net/exdia/guides/">
 
-  <meta property="og:title" content="用途別・実践ガイド一覧 | ExDia">
-  <meta property="og:description" content="目的別に ExDia の実践手順を解説するガイド一覧。駅掲示時刻表は Plus（¥1,280）から、業務用時刻表・一括SVG・20世代バックアップは Pro（¥2,980）から利用可能です。">
+  <meta property="og:title" content="鉄道ダイヤ・時刻表・箱ダイヤ・スタフの作り方ガイド｜ExDia">
+  <meta property="og:description" content="無料Web版・Windows版ExDiaの用途別実践ガイド一覧。箱ダイヤ・OuDia移行・駅時刻表・運転士スタフ・物理運転曲線・鉄道経営ゲームのダイヤ事前設計を手順付きで解説します。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sekitan.net/exdia/guides/">
   <meta property="og:image" content="https://sekitan.net/exdia/assets/screenshots/diagram-preview.png">
@@ -54,9 +54,11 @@
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     "name": "ExDia 用途別・実践ガイド一覧",
-    "description": "箱ダイヤ、OuDia移行、駅掲示時刻表・業務用時刻表、運転士スタフ、物理運転曲線（ランカーブ）の実践ガイド集。",
+    "description": "無料Web版・Windows版ExDiaの用途別実践ガイド一覧。箱ダイヤ・OuDia移行・駅時刻表・運転士スタフ・物理運転曲線・鉄道経営ゲームのダイヤ事前設計を手順付きで解説します。",
     "url": "https://sekitan.net/exdia/guides/",
-    "dateModified": "2026-12-03"
+    "inLanguage": "ja",
+    "image": "https://sekitan.net/exdia/assets/screenshots/diagram-preview.png",
+    "dateModified": "2026-12-09"
   }
   </script>
 
@@ -96,8 +98,8 @@
     }
   </script>
 
-  <link rel="stylesheet" href="../exdia.css?v=20261206b">
-  <link rel="stylesheet" href="../guide.css?v=20261206b">
+  <link rel="stylesheet" href="../exdia.css?v=20261209a">
+  <link rel="stylesheet" href="../guide.css?v=20261209a">
 </head>
 
 <body>
@@ -142,7 +144,7 @@
 
         <h1 class="guide-title">用途別・実践ガイド一覧</h1>
         <p class="guide-lead">
-          作りたい帳票やデータ移行など、目的に合わせた実践ワークフローを 5 つのガイドに整理しました。各画面・コマンドの網羅的なリファレンスは <a href="../docs/" style="color: var(--brand-pro); font-weight: 700; text-decoration: underline;">公式操作マニュアル</a> をご覧ください。
+          作りたい帳票やデータ移行、鉄道ゲームの事前設計など、目的に合わせた実践ワークフローを 6 つのガイドに整理しました。各画面・コマンドの網羅的なリファレンスは <a href="../docs/" style="color: var(--brand-pro); font-weight: 700; text-decoration: underline;">公式操作マニュアル</a> をご覧ください。
         </p>
 
         <div class="guide-hero-actions">
@@ -252,6 +254,31 @@
             <p class="guide-card-desc">7 種の車両性能プリセット・勾配・曲線半径・走行抵抗から速度曲線（V-S / T-S）と消費電力量を算出し、逆算フィッティングや基準運転時分へ直接反映。</p>
             <span class="guide-card-link"><span>ガイドを読む</span><span class="arrow-glyph" aria-hidden="true">→</span></span>
           </a>
+
+          <a href="./a-train-diagram/" class="guide-card" data-ga-cta="guides_hub_a_train_diagram" data-ga-placement="guides_hub_grid">
+            <div class="guide-hub-thumb">
+              <img src="../assets/screenshots/diagram-preview.png" alt="鉄道経営ゲームのダイヤ事前設計・追い抜きと番線競合確認プレビュー" loading="lazy">
+            </div>
+            <div class="guide-card-top">
+              <span class="edition-pill edition-pill--web">Web版（無料）で完結</span>
+            </div>
+            <h2 class="guide-card-title">鉄道経営ゲームのダイヤ事前設計（追い抜き・必要編成数）</h2>
+            <p class="guide-card-desc">『A列車で行こう』等のゲームへ打ち込む前に、パターンダイヤの仮組み・待避調整・番線競合チェック・箱ダイヤでの必要編成数検算を無料Web版で行う手順。</p>
+            <span class="guide-card-link"><span>ガイドを読む</span><span class="arrow-glyph" aria-hidden="true">→</span></span>
+          </a>
+        </div>
+
+        <div class="guide-bottom-cta" style="margin-bottom: 24px;">
+          <div class="guide-bottom-cta-text">
+            <h2 class="guide-bottom-cta-title">ブラウザでそのまま試せる無料 Web 版からスタート</h2>
+            <p class="guide-bottom-cta-desc">
+              インストール不要・登録不要でダイヤグラム・時刻表・箱ダイヤ・<code>.oud</code> / <code>.oud2</code> 読込を今すぐお試しいただけます。オフライン高速保存や駅ポスター・業務用時刻表・運転士スタフが必要になったら Windows デスクトップ版をご検討ください。
+            </p>
+          </div>
+          <div class="guide-cta-bar">
+            <a href="https://exdia.sekitan.net/?from=guides_hub_bottom" class="btn btn--pill btn--web" data-ga-placement="guides_hub_bottom" target="_blank" rel="noopener noreferrer">ブラウザで今すぐ試す（無料Web版）</a>
+            <a href="https://sekitan66325.booth.pm/items/9206447" class="btn btn--pill btn--dark" data-booth-url="default" data-ga-placement="guides_hub_bottom" target="_blank" rel="noopener noreferrer">Windows デスクトップ版（BOOTH）を見る</a>
+          </div>
         </div>
 
         <div class="guide-docs-bridge">
@@ -280,7 +307,7 @@
     </div>
   </footer>
 
-  <script src="../guide.js?v=20261206b" defer></script>
+  <script src="../guide.js?v=20261209a" defer></script>
 </body>
 
 </html>

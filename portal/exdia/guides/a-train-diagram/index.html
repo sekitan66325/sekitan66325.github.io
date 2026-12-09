@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>『A列車で行こう』など鉄道経営ゲームのダイヤを事前設計する方法｜追い抜き・必要編成数をExDiaで可視化</title>
+  <meta name="description" content="鉄道経営シミュレーションゲーム（『A列車で行こう』シリーズ等）でダイヤを組む前に、無料Web版ExDiaで路線・パターンダイヤ・追い抜き位置・番線競合・必要編成数（箱ダイヤ）を事前設計・検算する実践手順を解説します。">
+  <meta name="keywords" content="A列車で行こう ダイヤ 作り方, 鉄道経営ゲーム ダイヤ, 追い抜き ダイヤグラム, 必要編成数 計算, 箱ダイヤ, 番線在線表, ExDia">
+  <link rel="canonical" href="https://sekitan.net/exdia/guides/a-train-diagram/">
+
+  <meta property="og:title" content="『A列車で行こう』など鉄道経営ゲームのダイヤを事前設計する方法｜追い抜き・必要編成数をExDiaで可視化">
+  <meta property="og:description" content="鉄道経営シミュレーションゲーム（『A列車で行こう』シリーズ等）でダイヤを組む前に、無料Web版ExDiaで路線・パターンダイヤ・追い抜き位置・番線競合・必要編成数（箱ダイヤ）を事前設計・検算する実践手順を解説します。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://sekitan.net/exdia/guides/a-train-diagram/">
+  <meta property="og:image" content="https://sekitan.net/exdia/assets/screenshots/diagram-preview.png">
+  <meta property="og:site_name" content="sekitan.net">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@sekitan66325">
+  <meta name="theme-color" content="#FFFFFF">
+
+  <link rel="icon" href="../../assets/brand/icon-web.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../../moka-railway/assets/apple-touch-icon.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "sekitan.net",
+        "item": "https://sekitan.net/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "ExDia",
+        "item": "https://sekitan.net/exdia/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "用途別ガイド",
+        "item": "https://sekitan.net/exdia/guides/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "鉄道経営ゲームのダイヤ事前設計ガイド",
+        "item": "https://sekitan.net/exdia/guides/a-train-diagram/"
+      }
+    ]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "『A列車で行こう』など鉄道経営ゲームのダイヤを事前設計する方法｜追い抜き・必要編成数をExDiaで可視化",
+    "description": "鉄道経営シミュレーションゲームでダイヤを組む前に、無料Web版ExDiaで駅・番線・基準運転時分・パターンダイヤ・追い抜き位置・番線競合・必要編成数を事前設計して検算する実践ガイドです。",
+    "image": "https://sekitan.net/exdia/assets/screenshots/diagram-preview.png",
+    "inLanguage": "ja",
+    "dateModified": "2026-12-09",
+    "author": {
+      "@type": "Person",
+      "name": "せきたん",
+      "url": "https://sekitan.net/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "sekitan.net"
+    },
+    "mainEntityOfPage": "https://sekitan.net/exdia/guides/a-train-diagram/"
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "ゲームのデータファイルを ExDia に直接読み込む機能はありますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "いいえ、ゲームのセーブデータを直接読み書きする機能はありません。本ガイドでは、ゲームへ線路やダイヤを打ち込む前に ExDia 上で時刻・追い抜き駅・折返し番線・必要編成数といった設計図を組み上げておき、破綻しないことを確認してからゲーム側に反映するワークフローを紹介しています。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "事前設計と追い抜き・編成数の確認は無料 Web 版だけで完結できますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "はい、無料 Web 版だけで完結します。路線設定、基準運転時分、パターンダイヤの仮組み、ダイヤグラムでのスジ調整、競合チェック、番線在線表によるホーム占有確認、箱ダイヤによる必要編成数の割り出しまで、インストールや会員登録なしですぐに利用できます。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "運用番号を1本ずつ入力しなくても必要な編成数は分かりますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "はい。路線設定 タブの運用機能モードを「簡易」に切り替えると、列車ごとに運用番号を付けなくても終着駅と折返し時刻から自動で車両運用が結線されます。そのまま 運用表 や 箱ダイヤ タブを開けば、作成したダイヤを回すために最低何編成必要かをすぐに把握できます。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "ゲームのプレイ画面の横で ExDia を開いたまま参照できますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "はい。無料 Web 版はブラウザや PWA として動作するため、別モニターに並べたり、スマートフォンやタブレットで設計図を表示しながら PC でゲームを操作したりできます。さらに別窓展開を使えば、ダイヤグラムと時刻表・番線在線表を別ウィンドウに並べて見比べることも可能です。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "YouTube やニコニコ動画などの実況動画・収益化配信で ExDia の画面やダイヤを使っても大丈夫ですか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "はい、個人による動画投稿・生配信であれば、YouTube の収益化チャンネル（広告収益・スーパーチャット・メンバーシップ等）を含め、事前連絡・追加料金なしで自由にご利用いただけます。ExDia の操作画面の録画・配信や、出力したダイヤグラム画像の掲載も可能です。概要欄などへのクレジット表記（ExDia / https://sekitan.net/exdia/）は任意ですが、記載いただけると励みになります。なお、法人名義チャンネルや企業案件・業務用途でのご利用は別途お問い合わせください（詳細は ExDia 公式サイトのライセンス案内 をご確認ください）。"
+        }
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Google tag (gtag.js) -->
+  <script>
+    (function () {
+      var gaId = 'G-0GM4B0FTW9';
+      var isProd = location.hostname === 'sekitan.net';
+      var isGaDebug = false;
+      try {
+        isGaDebug = new URLSearchParams(location.search).get('ga_debug') === '1';
+      } catch (_) {}
+      window.__exdiaGaDebug = isGaDebug;
+      if (!isProd && !isGaDebug) {
+        window['ga-disable-' + gaId] = true;
+        window.__exdiaGaDryRun = true;
+      } else {
+        window.__exdiaGaDryRun = false;
+      }
+    })();
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0GM4B0FTW9"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    if (!window.__exdiaGaDryRun) {
+      gtag('js', new Date());
+      if (location.hostname === 'sekitan.net') {
+        gtag('config', 'G-0GM4B0FTW9', { send_page_view: true });
+      } else {
+        gtag('config', 'G-0GM4B0FTW9', { debug_mode: true });
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="../../exdia.css?v=20261209a">
+  <link rel="stylesheet" href="../../guide.css?v=20261209a">
+</head>
+
+<body>
+  <div class="scroll-rail" aria-hidden="true">
+    <div class="scroll-rail-fill" id="scroll-rail-fill"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <div class="header-identity">
+        <a href="../../../" class="header-back">sekitan.net</a>
+        <span class="header-sep" aria-hidden="true">/</span>
+        <a href="../../" class="header-brand" aria-label="ExDia トップへ">
+          <img src="../../assets/brand/logo-web.svg" alt="ExDia" class="header-brand-logo" height="24">
+        </a>
+      </div>
+
+      <nav class="header-nav" aria-label="ガイドナビゲーション">
+        <a href="../../" class="header-nav-link">製品トップ</a>
+        <a href="../../docs/" class="header-nav-link">公式マニュアル</a>
+        <a href="../" class="header-nav-link">活用ガイド一覧</a>
+        <a href="../../#editions" class="header-nav-link">価格比較</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="https://exdia.sekitan.net/?from=guide_atrain_header" class="btn btn--sm btn--ghost-border" data-ga-placement="guide_header" target="_blank" rel="noopener noreferrer">Web版を開く</a>
+        <a href="https://sekitan66325.booth.pm/items/9206447" class="btn btn--sm btn--dark" data-booth-url="default" data-ga-placement="guide_header" target="_blank" rel="noopener noreferrer">BOOTHで見る</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="guide-hero">
+      <div class="container">
+        <nav class="guide-breadcrumb" aria-label="パンくずリスト">
+          <a href="../../../">sekitan.net</a>
+          <span class="guide-breadcrumb-sep" aria-hidden="true">/</span>
+          <a href="../../">ExDia</a>
+          <span class="guide-breadcrumb-sep" aria-hidden="true">/</span>
+          <a href="../">用途別ガイド</a>
+          <span class="guide-breadcrumb-sep" aria-hidden="true">/</span>
+          <span class="guide-breadcrumb-current">鉄道経営ゲームのダイヤ事前設計ガイド</span>
+        </nav>
+
+        <div class="guide-edition-row">
+          <span class="edition-pill edition-pill--web">Web版（無料）で完結</span>
+          <span class="edition-pill edition-pill--pro">Windows版：大規模路線・配線・運転曲線に対応</span>
+          <span class="guide-edition-note">※ 登録不要・ブラウザですぐ試せます</span>
+        </div>
+
+        <h1 class="guide-title">『A列車で行こう』など鉄道経営ゲームのダイヤを事前設計する方法｜追い抜き・必要編成数をExDiaで可視化</h1>
+        <p class="guide-lead">
+          路線が伸びて優等列車や直通列車が増えてくると、ゲーム内の時刻設定だけでは「どこで各停を追い抜くか」「終端駅のホームが詰まらないか」「結局何編成用意すれば回るのか」が見えにくくなります。このガイドでは、ゲームにダイヤを打ち込む前に ExDia で路線とダイヤの“設計図”を組み、破綻しないことを確かめておく実践手順をまとめました。
+        </p>
+
+        <div class="guide-callout" role="note" aria-label="本ガイドの位置づけ">
+          <p class="guide-callout-body">
+            本記事は、特定のゲームタイトルの操作攻略ではなく、「ゲーム内でダイヤを設定する前に、ブラウザやPC上で路線・ダイヤ・必要編成数の“設計図”を組む手順」を紹介する非公式活用ガイドです（記載の製品名・タイトル名は各権利者に帰属します）。なお、ExDia の操作画面やダイヤグラムは、個人による実況動画・収益化配信でも事前連絡不要でご利用いただけます（詳しくは <a href="../../#license" style="color: var(--brand-pro); font-weight: 700; text-decoration: underline;">ExDia 公式サイトのライセンス案内</a> をご確認ください）。
+          </p>
+        </div>
+
+        <div class="guide-hero-actions" style="margin-top: 24px;">
+          <div class="guide-cta-bar">
+            <a href="https://exdia.sekitan.net/?from=guide_atrain_top" class="btn btn--pill btn--web" data-ga-placement="guide_atrain_top" target="_blank" rel="noopener noreferrer">無料Web版を今すぐ開く</a>
+            <a href="../../#editions" class="btn btn--pill btn--ghost-border">ExDia 公式サイト・エディション比較を見る</a>
+          </div>
+          <p class="guide-cta-note">インストール・会員登録不要 / ダイヤグラム・番線在線表・箱ダイヤをリアルタイム連動</p>
+
+          <div class="mobile-handoff-bar" id="hero-mobile-handoff" role="region" aria-label="PCで開くための引き継ぎ操作">
+            <p class="mobile-handoff-label">PC画面や別モニターでの設計におすすめ — PCで開くためのURLをコピー / 共有</p>
+            <div class="mobile-handoff-actions">
+              <button type="button" class="mobile-handoff-btn" id="hero-handoff-copy">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span class="mobile-handoff-btn-text">PC用にURLをコピー</span>
+              </button>
+              <button type="button" class="mobile-handoff-btn" id="hero-handoff-share">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="18" cy="5" r="3"></circle>
+                  <circle cx="6" cy="12" r="3"></circle>
+                  <circle cx="18" cy="19" r="3"></circle>
+                  <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                  <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                </svg>
+                <span class="mobile-handoff-btn-text">自分に送る / 共有</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="guide-toc-band" aria-label="記事目次">
+      <div class="container guide-toc-inner">
+        <span class="guide-toc-label">目次</span>
+        <div class="guide-toc-links">
+          <a href="#why-draft" class="guide-toc-link">ダイヤグラムで下書きする理由</a>
+          <a href="#step1-stations" class="guide-toc-link">Step 1：駅・番線・基準運転時分</a>
+          <a href="#step2-pattern" class="guide-toc-link">Step 2：パターンダイヤ仮組み</a>
+          <a href="#step3-conflicts" class="guide-toc-link">Step 3：番線競合・在線表確認</a>
+          <a href="#step4-fleet" class="guide-toc-link">Step 4：箱ダイヤで必要編成数算出</a>
+          <a href="#editions-fit" class="guide-toc-link">Web版とデスクトップ版の使い分け</a>
+          <a href="#guide-faq" class="guide-toc-link">FAQ</a>
+        </div>
+      </div>
+    </nav>
+
+    <section class="guide-section" id="why-draft">
+      <div class="container guide-two-col">
+        <div>
+          <h2 class="guide-h2">なぜゲームに入れる前に「ダイヤグラムで下書き」すると破綻しないのか</h2>
+          <p class="guide-prose">
+            鉄道経営シミュレーションゲームで1路線・各停だけのうちは、画面を見ながら発車時刻を少しずらすだけで案外きれいに回ります。ところが複線化して急行を走らせたり、単線区間の本数を増やしたりすると、途端に想定外の渋滞や待ち時間が増えてやり直しになりがちです。
+          </p>
+          <p class="guide-prose">
+            こうした手戻りの多くは、路線全体の時間と空間のつながりを俯瞰しないまま、1本ずつ数値を打ち込んでしまうことが原因です。あらかじめダイヤグラム上でスジを引いておくと、次の3つの詰まりをゲームに入れる前に見つけられます。
+          </p>
+        </div>
+        <figure class="guide-figure">
+          <img src="../../assets/screenshots/diagram-preview.png" alt="ExDia ダイヤグラム画面で運行スジと待避・番線を確認する様子" loading="lazy">
+          <figcaption>優等列車と各駅停車の傾きの差、待避駅での停車、構内番線の割り当てを一つの画面上で俯瞰できます（クリックで拡大）。</figcaption>
+        </figure>
+      </div>
+
+      <div class="container">
+        <div class="guide-steps-grid">
+          <article class="guide-step-card">
+            <span class="guide-step-num">01</span>
+            <h3 class="guide-step-title">急行と各停の追い抜き駅ズレ</h3>
+            <p class="guide-step-desc">
+              頭の中で運転間隔を決めてから列車を入れると、待避設備のない途中駅で急行が各停に追いついてしまったり、逆に待避駅で10分以上も各停を待たせるダイヤになったりしがちです。スジの傾きを見れば、狙った待避駅できれいに抜かせる発車時刻がすぐ逆算できます。
+            </p>
+          </article>
+
+          <article class="guide-step-card">
+            <span class="guide-step-num">02</span>
+            <h3 class="guide-step-title">終端駅ホームの折返し渋滞</h3>
+            <p class="guide-step-desc">
+              本数を増やしたときに起きやすいのが、先に着いた列車が折返し発車する前に次の列車が同じ番線へ入ってしまう詰まりです。ダイヤと連動する番線在線表を使えば、折返し余裕が何分あるか、別のホームに逃がせるかを事前に確かめられます。
+            </p>
+          </article>
+
+          <article class="guide-step-card">
+            <span class="guide-step-num">03</span>
+            <h3 class="guide-step-title">必要編成数の見誤り</h3>
+            <p class="guide-step-desc">
+              時刻だけを先に組んでから車両を配置しようとすると、「朝ラッシュに1編成足りない」「車庫の収容本数を超えていた」といった行き詰まりが起きます。箱ダイヤ（車両運用図）で折返しのつながりを見れば、最低何編成あれば全便が回るかを組んでいる最中に把握できます。
+            </p>
+          </article>
+        </div>
+
+        <div class="guide-callout">
+          <h3 class="guide-callout-title">ゲームの横に「設計図」を置きながら組める無料 Web 版</h3>
+          <p class="guide-callout-body">
+            <a href="https://exdia.sekitan.net/?from=guide_atrain_draft" target="_blank" rel="noopener noreferrer" style="color: var(--brand-pro); font-weight: 700; text-decoration: underline;">ExDia 無料 Web 版</a> はブラウザ上でそのまま動くため、アプリのインストールや会員登録は不要です。ゲーム画面の隣のモニターに表示したり、手元のタブレットやスマートフォンで時刻表や箱ダイヤを見ながらゲーム側へ設定を写したりといった使い方ができます。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide-section guide-section--subtle" id="step1-stations">
+      <div class="container">
+        <h2 class="guide-h2">Step 1：駅一覧と番線・標準運転時分をすばやく並べる</h2>
+        <p class="guide-prose">
+          まずは路線の骨格を作ります。ExDia を開いて <strong><code>路線設定 → 駅・番線</code></strong> タブへ進み、ゲームの路線計画に合わせて駅を起点から終点まで順番に並べます。最初から細かく作り込む必要はなく、駅名・駅間の単線/複線区分・待避や交換ができる駅の番線構成だけを押さえておけば十分です。
+        </p>
+
+        <div class="guide-steps-grid">
+          <article class="guide-step-card">
+            <span class="guide-step-num">01</span>
+            <h3 class="guide-step-title">駅の一括編集・コピペで下地を作る</h3>
+            <p class="guide-step-desc">
+              駅数が多い路線では、上部の <strong><code>駅を一括編集…</code></strong> が便利です。駅名・略称・営業キロ・上下主本線を表形式でまとめて編集でき、メモ帳やスプレッドシートで作っておいた駅リストの CSV / TSV コピー＆ペースト取込にも対応しています。
+            </p>
+          </article>
+
+          <article class="guide-step-card">
+            <span class="guide-step-num">02</span>
+            <h3 class="guide-step-title">交換駅・待避駅の番線数を設定</h3>
+            <p class="guide-step-desc">
+              行き違いや追い抜きを行いたい駅では、構内番線を「1面2線」や「2面4線」の実態に合わせて増やしておきます。単線区間の途中駅では「列車交換可能」を ON にし、待避のない通過・停車だけの小駅は少ない番線にしておくと、後の競合チェックが正確に働きます。
+            </p>
+          </article>
+
+          <article class="guide-step-card">
+            <span class="guide-step-num">03</span>
+            <h3 class="guide-step-title">種別ごとの標準運転時分を登録</h3>
+            <p class="guide-step-desc">
+              <strong><code>基準運転時分</code></strong> に各停・急行など種別ごとの駅間目安所要時間を設定しておくと、以降のダイヤ作成が一気に速くなります。すでに試し入力した列車がある場合は、その列車から基準時分を自動抽出することも可能です。
+            </p>
+          </article>
+        </div>
+
+        <p class="guide-prose" style="margin-top: 22px;">
+          ゲーム側の駅間距離や車両の加減速感に合わせて「この駅間は普通で3分、急行で2分くらい」と大まかな運転時分を入れておくだけで、ダイヤグラムの縦軸が「運転時分比例」で描かれ、どの区間で差が縮まるかが直感的に読めるようになります。
+        </p>
+      </div>
+    </section>
+
+    <section class="guide-section" id="step2-pattern">
+      <div class="container">
+        <h2 class="guide-h2">Step 2：パターンダイヤで等間隔ベースを一瞬で仮組みする</h2>
+        <p class="guide-prose">
+          駅と基準運転時分ができたら、いきなり朝5時から終電まで全本数を手入力するのではなく、まずは日中の「基本パターン」を1サイクルだけ作ります。たとえば「20分ごとに急行1本、10分ごとに各停2本」といった等間隔の型が決まれば、あとはそれを繰り返すだけで全体の見通しが一気に立ちます。
+        </p>
+
+        <ul class="guide-list">
+          <li><strong>1サイクル分の列車を基準運転時分から起こす</strong>：時刻表またはダイヤグラム上で、各停と急行を1周期分だけ作成します。基準運転時分を設定済みなら、始発時刻を入れるだけで途中駅の時刻をワンタッチで補完できます。</li>
+          <li><strong>パターンダイヤ設定や等間隔複製で全体へ展開</strong>：<code>路線設定 → ダイヤ管理</code> でパターン周期（例：20分・30分・60分）を設定して表示設定の「パターンダイヤ終日プレビュー」を使うか、時刻表上で1周期分の複数列車を選んで <strong><code>Ctrl + D</code>（複数列車等間隔複製）</strong> を使えば、指定した間隔で一気に本数を並べてスジの重なりを確認できます。</li>
+          <li><strong>後続駅連動シフトで待避と停車時間を微調整する</strong>：急行と各停のスジが狙った待避駅以外で交差してしまった場合は、時刻表の <strong><code>以降も連動</code></strong> トグル（初期状態 ON）またはダイヤグラム上の <strong><code>Shift + ドラッグ</code></strong> を使います。着時刻を固定したまま発時刻を後ろへずらせば、その駅での待避時間とそれより先の全駅の時刻がまとめてスライドします。</li>
+        </ul>
+
+        <div class="guide-callout" style="margin-top: 26px;">
+          <h3 class="guide-callout-title">ここまでを実際の画面で試してみる</h3>
+          <p class="guide-callout-body">
+            空の路線から数駅だけ置いてパターンダイヤを引くだけでも、追い抜き駅の当たり外れがはっきり見えます。手元の設定をゲームに入れる前に、まずはブラウザ上で1サイクル試してみてください。
+          </p>
+          <div class="guide-cta-bar" style="margin-top: 14px;">
+            <a href="https://exdia.sekitan.net/?from=guide_atrain_mid" class="btn btn--sm btn--web" data-ga-placement="guide_atrain_mid" target="_blank" rel="noopener noreferrer">無料Web版を今すぐ開く</a>
+            <a href="../../#editions" class="btn btn--sm btn--ghost-border">ExDia 公式サイト・エディション比較</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide-section guide-section--subtle" id="step3-conflicts">
+      <div class="container">
+        <h2 class="guide-h2">Step 3：番線競合チェックと番線在線表で「ホーム詰まり」を事前に潰す</h2>
+        <p class="guide-prose">
+          スジの見た目上はきれいに追い抜けていても、同じホームに2本の列車が同時に入ってしまってはゲーム内で発車待ちや渋滞が起きます。ダイヤの骨格ができたら、ExDia の検証機能を使って構内と単線区間の詰まりを機械的に洗い出します。
+        </p>
+
+        <div class="guide-table-wrap">
+          <table class="guide-table">
+            <thead>
+              <tr>
+                <th scope="col">確認する画面・機能</th>
+                <th scope="col">見つけられるトラブルの例</th>
+                <th scope="col">その場での解消方法</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>ダイヤグラム <code>競合 (N)</code></td>
+                <td>同一番線での在線重複、待避不可駅での追い越し、単線区間の正面衝突、交換不可駅での行き違い</td>
+                <td>警告行をクリックして該当箇所へ飛び、時刻や追い抜き駅を修正</td>
+              </tr>
+              <tr>
+                <td><code>番線在線表</code> タブ</td>
+                <td>終端駅の折返し余裕不足、待避駅での2番線・3番線の埋まり具合、入出区時の占有状況</td>
+                <td>在線バーをクリックして番線を変更するか、同じ駅内の別番線レーンへ上下ドラッグ</td>
+              </tr>
+              <tr>
+                <td>ダイヤ上の直接番線変更</td>
+                <td>スジを見ながら「この各停だけ待避線へ入れたい」といった個別調整</td>
+                <td>スジ右クリックの番線メニュー（競合あり番線は注記表示）または番線展開からのドラッグで変更</td>
+              </tr>
+              <tr>
+                <td><code>発着番線揃え…</code></td>
+                <td>折返し接続する前列車と次列車で到着番線と出発番線が食い違っている状態</td>
+                <td><code>運用表</code>・<code>番線在線表</code>・<code>時刻表</code> からワンクリックで発着番線を統一</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="guide-prose" style="margin-top: 20px;">
+          とくに終端駅や折返し駅は、ダイヤグラムの折返し線だけで見ていると「隣の番線が空いているつもり」になりがちです。<code>番線在線表</code> を一度開いて赤枠の重複表示が出ない状態にしておくと、ゲーム側に移したあともホームが詰まりにくくなります。
+        </p>
+      </div>
+    </section>
+
+    <section class="guide-section" id="step4-fleet">
+      <div class="container guide-two-col">
+        <div>
+          <h2 class="guide-h2">Step 4：箱ダイヤ・車両運用で「必要な編成数」を正確に割り出す</h2>
+          <p class="guide-prose">
+            ダイヤと番線が決まったら、最後に「このダイヤを回すのに車両が何編成必要か」を検算します。<strong><code>運用表</code></strong> と <strong><code>箱ダイヤ</code></strong> タブを使えば、作成した時刻表から車両1編成ごとの1日の動きが自動で組み上がります。
+          </p>
+          <ul class="guide-list">
+            <li><strong>まずは「簡易」モードでざっくり本数を掴む</strong>：全列車に運用番号を手入力しなくても、<code>路線設定</code> の運用機能モードを <strong><code>簡易</code></strong> にすると、終着駅と折返し時刻のつながりから自動で運用が結線されます。並んだ行数（簡易_1、簡易_2…）を見るだけで、最低限必要な編成数が即座にわかります。</li>
+            <li><strong>本数を詰めたいときは運用番号で折返しを明示</strong>：たとえば終端駅での折返し待ちが長すぎて編成数が増えている場合は、箱ダイヤの駅軸／時刻軸（棒ダイヤ）表示を見比べると、どの折返しを短縮すれば1編成減らせるかが一目瞭然になります。</li>
+            <li><strong>逆引きジャンプでその場修正</strong>：箱ダイヤ上で「この編成だけ終電後の戻りが足りない」「折返しが数分きつすぎる」と気づいたら、該当の列車線をクリックしてダイヤグラムや時刻表へ直接戻り、1〜2分ずらして再計算できます。</li>
+          </ul>
+        </div>
+        <figure class="guide-figure">
+          <img src="../../assets/screenshots/showcase-boxdia.png" alt="ExDia 箱ダイヤと車両運用表・番線在線表で必要編成数と折返しを確認する画面" loading="lazy">
+          <figcaption>時刻表とダイヤグラムの編集内容が、箱ダイヤ（車両運用図表）と番線在線表へリアルタイムに反映されます（クリックで拡大）。</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="guide-section guide-section--subtle" id="editions-fit">
+      <div class="container">
+        <h2 class="guide-h2">無料Web版とデスクトップ版（Plus / Pro / Ultra）の使い分け</h2>
+        <p class="guide-prose">
+          鉄道経営ゲームの事前設計・追い抜き確認・番線競合チェック・箱ダイヤによる必要編成数の割り出しは、<strong>無料 Web 版だけで一通り完結します</strong>。さらに同じファイル内に複数の路線タブを持たせるワークブック機能や他路線直通リンクも無料 Web 版に含まれているため、支線や乗り入れ路線を合わせた設計も可能です。
+        </p>
+        <p class="guide-prose">
+          そのうえで、路線規模が大きくなってローカル PC で快適に保存・管理したい場合や、完成した架空鉄道・箱庭路線の資料を本格的な帳票やシミュレーションへ広げたい場合は、Windows デスクトップ版（買い切り）へのステップアップが向いています。
+        </p>
+
+        <div class="guide-table-wrap">
+          <table class="guide-table">
+            <thead>
+              <tr>
+                <th scope="col">やりたいこと・用途</th>
+                <th scope="col">適したエディション</th>
+                <th scope="col">主なポイント</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>ゲームのダイヤ事前設計・追い抜き・必要編成数確認</td>
+                <td><span class="edition-pill edition-pill--web">Web（無料）</span></td>
+                <td>ダイヤグラム、時刻表、パターンダイヤ、競合チェック、番線在線表、箱ダイヤ、複数路線タブ、<code>.oud</code> / <code>.oud2</code> 互換</td>
+              </tr>
+              <tr>
+                <td>完全オフラインでの安全保存・大規模路線の整理・駅ポスター出力</td>
+                <td><span class="edition-pill edition-pill--plus">Plus</span></td>
+                <td>Atomic Write 直接上書き保存、自動下書き復元、多階層列車フォルダ、三複線（6線区間）、駅掲示時刻表（縦型ポスター）＆全駅一括 SVG</td>
+              </tr>
+              <tr>
+                <td>運転時刻表の生成・20世代バックアップ・編成両数管理</td>
+                <td><span class="edition-pill edition-pill--pro">Pro</span></td>
+                <td>業務用「駅運転時刻表」、保存時20世代自動バックアップ、全ダイヤ/全運用一括 SVG、クレジット非表示、編成両数収支、ダークモード</td>
+              </tr>
+              <tr>
+                <td>構内配線検証・遅延波及テスト・運転曲線（ランカーブ）</td>
+                <td><span class="edition-pill edition-pill--ultra">Ultra</span></td>
+                <td>構内配線・渡り線エディタ、TID運行表示盤＆遅延波及シミュ、物理運転曲線からの基準運転時分反映、乗務員仕業＆運転士スタフ</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="guide-prose" style="margin-top: 18px;">
+          ※ 最新価格・エディションごとの詳しい機能比較は <a href="../../#editions" style="color: var(--brand-pro); font-weight: 700; text-decoration: underline;">ExDia 公式サイト（エディション比較表）</a> をご確認ください。
+        </p>
+      </div>
+    </section>
+
+    <section class="guide-section" id="guide-faq">
+      <div class="container">
+        <h2 class="guide-h2">鉄道ゲームのダイヤ事前設計に関するよくある質問</h2>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary class="faq-summary">
+              <span>ゲームのデータファイルを ExDia に直接読み込む機能はありますか？</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>
+                いいえ、ゲームのセーブデータを直接読み書きする機能はありません。本ガイドでは、ゲームへ線路やダイヤを打ち込む前に ExDia 上で時刻・追い抜き駅・折返し番線・必要編成数といった設計図を組み上げておき、破綻しないことを確認してからゲーム側に反映するワークフローを紹介しています。
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">
+              <span>事前設計と追い抜き・編成数の確認は無料 Web 版だけで完結できますか？</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>
+                はい、無料 Web 版だけで完結します。路線設定、基準運転時分、パターンダイヤの仮組み、ダイヤグラムでのスジ調整、競合チェック、番線在線表によるホーム占有確認、箱ダイヤによる必要編成数の割り出しまで、インストールや会員登録なしですぐに利用できます。
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">
+              <span>運用番号を1本ずつ入力しなくても必要な編成数は分かりますか？</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>
+                はい。<code>路線設定</code> タブの運用機能モードを「<strong>簡易</strong>」に切り替えると、列車ごとに運用番号を付けなくても終着駅と折返し時刻から自動で車両運用が結線されます。そのまま <code>運用表</code> や <code>箱ダイヤ</code> タブを開けば、作成したダイヤを回すために最低何編成必要かをすぐに把握できます。
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">
+              <span>ゲームのプレイ画面の横で ExDia を開いたまま参照できますか？</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>
+                はい。無料 Web 版はブラウザや PWA として動作するため、別モニターに並べたり、スマートフォンやタブレットで設計図を表示しながら PC でゲームを操作したりできます。さらに別窓展開を使えば、ダイヤグラムと時刻表・番線在線表を別ウィンドウに並べて見比べることも可能です。
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">
+              <span>YouTube やニコニコ動画などの実況動画・収益化配信で ExDia の画面やダイヤを使っても大丈夫ですか？</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>
+                はい、個人による動画投稿・生配信であれば、YouTube の収益化チャンネル（広告収益・スーパーチャット・メンバーシップ等）を含め、事前連絡・追加料金なしで自由にご利用いただけます。ExDia の操作画面の録画・配信や、出力したダイヤグラム画像の掲載も可能です。概要欄などへのクレジット表記（<code>ExDia</code> / <code>https://sekitan.net/exdia/</code>）は任意ですが、記載いただけると励みになります。なお、法人名義チャンネルや企業案件・業務用途でのご利用は別途お問い合わせください（詳細は <a href="../../#license" style="color: var(--brand-pro); font-weight: 700; text-decoration: underline;">ExDia 公式サイトのライセンス案内</a> をご確認ください）。
+              </p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide-section guide-section--subtle">
+      <div class="container">
+        <div class="guide-bottom-cta">
+          <div class="guide-bottom-cta-text">
+            <h2 class="guide-bottom-cta-title">まずは無料 Web 版で路線の設計図を組んでみる</h2>
+            <p class="guide-bottom-cta-desc">
+              インストール不要・登録不要で、ダイヤグラム・番線在線表・箱ダイヤの連動をすぐ試せます。大規模路線やオフライン管理・各種帳票出力が必要になったら Windows デスクトップ版もご検討ください（最新価格・機能比較は <a href="../../#editions" style="color: var(--brand-pro); font-weight: 700; text-decoration: underline;">ExDia 公式サイト</a> をご確認ください）。
+            </p>
+          </div>
+          <div class="guide-cta-bar">
+            <a href="https://exdia.sekitan.net/?from=guide_atrain_bottom" class="btn btn--pill btn--web" data-ga-placement="guide_atrain_bottom" target="_blank" rel="noopener noreferrer">無料Web版を今すぐ開く</a>
+            <a href="https://sekitan66325.booth.pm/items/9206447" class="btn btn--pill btn--dark" data-booth-url="default" data-ga-placement="guide_atrain_bottom" target="_blank" rel="noopener noreferrer">Windows デスクトップ版（BOOTH）を見る</a>
+          </div>
+        </div>
+
+        <h3 class="guide-h3">あわせて読みたいガイド・マニュアル</h3>
+        <div class="guide-related-grid">
+          <a href="../box-diagram/" class="guide-card">
+            <div class="guide-card-top">
+              <span class="edition-pill edition-pill--web">Web〜全版</span>
+            </div>
+            <h4 class="guide-card-title">箱ダイヤ（車両運用図・棒ダイヤ）の作り方ガイド</h4>
+            <p class="guide-card-desc">自動結線や簡易モードを使って1日の必要編成数・折返しを見える化する手順。</p>
+            <span class="guide-card-link"><span>ガイドを読む</span><span class="arrow-glyph" aria-hidden="true">→</span></span>
+          </a>
+
+          <a href="../../docs/diagram-timetable/" class="guide-card">
+            <div class="guide-card-top">
+              <span class="edition-pill edition-pill--web">公式マニュアル</span>
+            </div>
+            <h4 class="guide-card-title">スジ引き・時刻表入力・ショートカット一覧</h4>
+            <p class="guide-card-desc">スジのドラッグ編集、後続駅連動シフト、等間隔複製（Ctrl+D）の詳細仕様。</p>
+            <span class="guide-card-link"><span>マニュアルを読む</span><span class="arrow-glyph" aria-hidden="true">→</span></span>
+          </a>
+
+          <a href="../../docs/tracks-conflicts-direct-edit/" class="guide-card">
+            <div class="guide-card-top">
+              <span class="edition-pill edition-pill--web">公式マニュアル</span>
+            </div>
+            <h4 class="guide-card-title">複々線・番線変更・追い越し競合ガイド</h4>
+            <p class="guide-card-desc">待避不可一般駅での追い越し検知や、ダイヤ・番線在線表からの直接番線変更。</p>
+            <span class="guide-card-link"><span>マニュアルを読む</span><span class="arrow-glyph" aria-hidden="true">→</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <nav class="footer-nav" aria-label="フッターリンク">
+        <a href="../../../">sekitan.net トップ</a>
+        <a href="../../">ExDia 製品サイト</a>
+        <a href="../../docs/">公式マニュアル</a>
+        <a href="../">活用ガイド一覧</a>
+        <a href="https://exdia.sekitan.net/?from=guide_atrain_footer" data-ga-placement="guide_footer" target="_blank" rel="noopener noreferrer">ExDia 無料Web版</a>
+        <a href="https://sekitan66325.booth.pm/items/9206447" data-booth-url="default" data-ga-placement="guide_footer" target="_blank" rel="noopener noreferrer">BOOTH</a>
+      </nav>
+      <p class="footer-copy">© 2026 せきたん / sekitan.net</p>
+    </div>
+  </footer>
+
+  <div class="mobile-sticky-bar" id="mobile-sticky-bar" role="region" aria-label="クイック操作" aria-hidden="true">
+    <div class="mobile-sticky-bar-inner">
+      <button type="button" class="mobile-sticky-btn mobile-sticky-btn--ghost" id="sticky-handoff-copy">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+        </svg>
+        <span class="mobile-sticky-btn-text">PCで開く（URLコピー）</span>
+      </button>
+      <a href="../../#editions" class="mobile-sticky-btn mobile-sticky-btn--primary">価格・エディションを見る</a>
+    </div>
+  </div>
+
+  <div class="handoff-toast" id="handoff-toast" role="status" aria-live="polite" hidden>
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+    <span id="handoff-toast-text">PCで開く用のURLをコピーしました</span>
+  </div>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" hidden>
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="拡大表示を閉じる">×</button>
+    <div class="lightbox-content">
+      <img class="lightbox-img" id="lightbox-img" src="" alt="">
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <script src="../../guide.js?v=20261209a" defer></script>
+</body>
+
+</html>
