@@ -337,6 +337,11 @@ def sync_staging_files() -> list[Path]:
     if patches_dir.is_dir():
         for patch_file in sorted(patches_dir.glob("*.expatch")):
             rel_targets.append(Path("exdia") / "patches" / patch_file.name)
+    releases_dir = PORTAL_DIR / "exdia" / "releases"
+    if releases_dir.is_dir():
+        for release_file in sorted(releases_dir.iterdir()):
+            if release_file.is_file() and release_file.suffix.lower() in {".pdf", ".png"}:
+                rel_targets.append(Path("exdia") / "releases" / release_file.name)
     for rel in rel_targets:
         src = PORTAL_DIR / rel
         if not src.exists():
