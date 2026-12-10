@@ -505,7 +505,13 @@
     revealVisibleElements();
   }
 
-  if (prefersReducedMotion || !introOverlay) {
+  const shouldSkipIntro =
+    Boolean(window.__exdiaSkipIntro) ||
+    prefersReducedMotion ||
+    !introOverlay ||
+    Boolean(window.matchMedia && window.matchMedia('(max-width: 768px)').matches);
+
+  if (shouldSkipIntro) {
     finishIntroImmediately();
   } else {
     introCurtainTimer = window.setTimeout(() => {
@@ -513,8 +519,8 @@
       introOverlay.classList.add('is-curtain-up');
       document.documentElement.classList.add('hero-ready');
       revealVisibleElements();
-      introDoneTimer = window.setTimeout(finishIntroImmediately, 380);
-    }, 1480);
+      introDoneTimer = window.setTimeout(finishIntroImmediately, 280);
+    }, 880);
 
     if (introSkipBtn) {
       introSkipBtn.addEventListener('click', (e) => {

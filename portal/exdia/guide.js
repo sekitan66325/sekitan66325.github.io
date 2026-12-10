@@ -284,6 +284,11 @@
         placement: 'guide_hero_handoff',
         page_path: window.location.pathname
       });
+      trackEvent('exdia_mobile_handoff', {
+        action: 'hero_copy_url',
+        placement: 'guide_hero_handoff',
+        page_path: window.location.pathname
+      });
     });
   }
 
@@ -298,12 +303,22 @@
           placement: 'guide_hero_handoff',
           page_path: window.location.pathname
         });
+        trackEvent('exdia_mobile_handoff', {
+          action: 'hero_share_mailto',
+          placement: 'guide_hero_handoff',
+          page_path: window.location.pathname
+        });
         window.location.href = `mailto:?subject=${encodeURIComponent(shareTitle)}&body=${encodeURIComponent(`${shareText}\n${shareUrl}`)}`;
       };
 
       if (typeof navigator.share === 'function') {
         navigator.share({ title: shareTitle, text: shareText, url: shareUrl }).then(() => {
           trackEvent('exdia_pc_handoff_copy', {
+            action: 'hero_share_native',
+            placement: 'guide_hero_handoff',
+            page_path: window.location.pathname
+          });
+          trackEvent('exdia_mobile_handoff', {
             action: 'hero_share_native',
             placement: 'guide_hero_handoff',
             page_path: window.location.pathname
@@ -328,6 +343,11 @@
         }
       });
       trackEvent('exdia_pc_handoff_copy', {
+        action: 'sticky_copy_url',
+        placement: 'guide_mobile_sticky_bar',
+        page_path: window.location.pathname
+      });
+      trackEvent('exdia_mobile_handoff', {
         action: 'sticky_copy_url',
         placement: 'guide_mobile_sticky_bar',
         page_path: window.location.pathname

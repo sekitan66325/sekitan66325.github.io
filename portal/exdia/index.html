@@ -227,7 +227,13 @@
       d.style.setProperty('--theme-accent', p.accent);
       var fav = document.getElementById('site-favicon');
       if (fav) fav.setAttribute('href', 'assets/brand/icon-' + chosen + '.svg');
-      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      var ua = navigator.userAgent || '';
+      var isInAppWebView = /Twitter|X\/|FBAN|FBAV|Instagram|Line\/|MicroMessenger|wv\)|WebView/i.test(ua);
+      var isMobileViewport = Boolean(window.matchMedia && window.matchMedia('(max-width: 768px)').matches);
+      var reducedMotion = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      var skipIntro = reducedMotion || isMobileViewport || isInAppWebView;
+      window.__exdiaSkipIntro = skipIntro;
+      if (skipIntro) {
         d.classList.add('hero-ready');
       } else {
         d.classList.add('intro-active');
@@ -273,7 +279,7 @@
     }
   </script>
 
-  <link rel="stylesheet" href="exdia.css?v=20261210a">
+  <link rel="stylesheet" href="exdia.css?v=20261210b">
 </head>
 
 <body>
@@ -396,7 +402,6 @@
             <a href="#editions" class="btn btn--pill btn--dark" data-ga-cta="editions_section" data-ga-placement="hero_editions_btn">エディション・価格を見る</a>
             <a href="https://exdia.sekitan.net/?from=lp_hero" class="btn btn--pill btn--ghost-border" data-ga-placement="hero" target="_blank" rel="noopener noreferrer">無料Web版を開く</a>
           </div>
-          <p class="hero-microcopy tabular">登録不要 / .oud・.oud2 読込対応 / デスクトップ版は買い切り (Windows 10 / 11 64bit)</p>
           <div class="mobile-handoff-bar" id="hero-mobile-handoff" role="region" aria-label="PCで開くための引き継ぎ操作">
             <p class="mobile-handoff-label">Windows PCでのご利用・ご購入推奨 — PCで開くためのURLをコピー / 共有</p>
             <div class="mobile-handoff-actions">
@@ -419,6 +424,7 @@
               </button>
             </div>
           </div>
+          <p class="hero-microcopy tabular">登録不要 / .oud・.oud2 読込対応 / デスクトップ版は買い切り (Windows 10 / 11 64bit)</p>
         </div>
 
         <!-- ミニマル 16:9 製品ビジュアル枠 -->
@@ -1961,8 +1967,8 @@
     </div>
   </div>
 
-  <script src="updates-data.js?v=20261210a" defer></script>
-  <script src="exdia.js?v=20261210a" defer></script>
+  <script src="updates-data.js?v=20261210b" defer></script>
+  <script src="exdia.js?v=20261210b" defer></script>
 </body>
 
 </html>

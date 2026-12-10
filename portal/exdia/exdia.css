@@ -209,7 +209,7 @@ code {
     z-index: 9999;
     background-color: #FFFFFF;
     clip-path: inset(0 0 0 0);
-    transition: clip-path 360ms var(--ease-in-out-quart);
+    transition: clip-path 260ms var(--ease-in-out-quart);
   }
 
   html.intro-active .intro-overlay.is-curtain-up {
@@ -225,7 +225,7 @@ code {
 
   .intro-icon {
     transform: translateX(74px);
-    animation: introIconSlide 320ms var(--ease-in-out-quart) 820ms both;
+    animation: introIconSlide 200ms var(--ease-in-out-quart) 480ms both;
   }
 
   .intro-bg-rect,
@@ -235,7 +235,7 @@ code {
   }
 
   .intro-bg-rect {
-    animation: introRectIn 220ms var(--ease-out-expo) 0ms both;
+    animation: introRectIn 150ms var(--ease-out-expo) 0ms both;
   }
 
   .intro-stroke {
@@ -245,35 +245,35 @@ code {
   }
 
   .intro-grid-1 {
-    animation: introStrokeDraw 170ms var(--ease-out-expo) 190ms both;
+    animation: introStrokeDraw 110ms var(--ease-out-expo) 100ms both;
   }
 
   .intro-grid-2 {
-    animation: introStrokeDraw 170ms var(--ease-out-expo) 250ms both;
+    animation: introStrokeDraw 110ms var(--ease-out-expo) 140ms both;
   }
 
   .intro-grid-3 {
-    animation: introStrokeDraw 170ms var(--ease-out-expo) 310ms both;
+    animation: introStrokeDraw 110ms var(--ease-out-expo) 180ms both;
   }
 
   .intro-diag-sub {
-    animation: introStrokeDraw 210ms var(--ease-out-expo) 430ms both;
+    animation: introStrokeDraw 130ms var(--ease-out-expo) 250ms both;
   }
 
   .intro-diag-main {
-    animation: introStrokeDraw 220ms var(--ease-out-expo) 530ms both;
+    animation: introStrokeDraw 130ms var(--ease-out-expo) 310ms both;
   }
 
   .intro-node-1 {
-    animation: introNodeIn 150ms var(--ease-out-expo) 530ms both;
+    animation: introNodeIn 100ms var(--ease-out-expo) 310ms both;
   }
 
   .intro-node-2 {
-    animation: introNodeIn 150ms var(--ease-out-expo) 620ms both;
+    animation: introNodeIn 100ms var(--ease-out-expo) 360ms both;
   }
 
   .intro-node-3 {
-    animation: introNodeIn 150ms var(--ease-out-expo) 710ms both;
+    animation: introNodeIn 100ms var(--ease-out-expo) 410ms both;
   }
 
   .intro-wm-stroke {
@@ -283,35 +283,35 @@ code {
   }
 
   .intro-wm-1 {
-    animation: introWordDraw 220ms var(--ease-out-expo) 900ms both;
+    animation: introWordDraw 130ms var(--ease-out-expo) 540ms both;
   }
 
   .intro-wm-2 {
-    animation: introWordDraw 190ms var(--ease-out-expo) 950ms both;
+    animation: introWordDraw 110ms var(--ease-out-expo) 570ms both;
   }
 
   .intro-wm-3 {
-    animation: introWordDraw 190ms var(--ease-out-expo) 1000ms both;
+    animation: introWordDraw 110ms var(--ease-out-expo) 600ms both;
   }
 
   .intro-wm-4 {
-    animation: introWordDraw 220ms var(--ease-out-expo) 1050ms both;
+    animation: introWordDraw 130ms var(--ease-out-expo) 630ms both;
   }
 
   .intro-wm-5 {
-    animation: introWordDraw 180ms var(--ease-out-expo) 1100ms both;
+    animation: introWordDraw 110ms var(--ease-out-expo) 660ms both;
   }
 
   .intro-wm-dot {
-    animation: introNodeIn 150ms var(--ease-out-expo) 1135ms both;
+    animation: introNodeIn 100ms var(--ease-out-expo) 680ms both;
   }
 
   .intro-wm-6 {
-    animation: introWordDraw 210ms var(--ease-out-expo) 1145ms both;
+    animation: introWordDraw 130ms var(--ease-out-expo) 690ms both;
   }
 
   .intro-wm-7 {
-    animation: introWordDraw 170ms var(--ease-out-expo) 1190ms both;
+    animation: introWordDraw 110ms var(--ease-out-expo) 720ms both;
   }
 
   .intro-skip {
@@ -3548,6 +3548,10 @@ html:not(.js-enhanced) .compare-toggle-btn[aria-pressed="true"] {
     scroll-padding-top: 104px;
   }
 
+  .intro-overlay {
+    display: none !important;
+  }
+
   .container {
     padding: 0 16px;
   }
@@ -3579,14 +3583,30 @@ html:not(.js-enhanced) .compare-toggle-btn[aria-pressed="true"] {
   }
 
   .hero-section {
-    padding: 44px 0 48px;
+    padding: 20px 0 36px;
+  }
+
+  .hero-title {
+    font-size: clamp(1.55rem, 6.2vw, 2rem);
+    line-height: 1.2;
+    margin: 0 auto 10px;
+  }
+
+  .hero-sub {
+    font-size: 0.9rem;
+    line-height: 1.55;
+    margin: 0 auto 12px;
+  }
+
+  .hero-version-wrap {
+    margin: 0 auto 14px;
   }
 
   .hero-version-bar {
     border-radius: var(--radius-md);
-    padding: 9px 14px;
-    font-size: 0.8rem;
-    gap: 5px 10px;
+    padding: 6px 12px;
+    font-size: 0.76rem;
+    gap: 4px 8px;
   }
 
   .hero-version-divider {
@@ -3760,6 +3780,12 @@ html:not(.js-enhanced) .compare-toggle-btn[aria-pressed="true"] {
   .hero-actions {
     flex-direction: column;
     align-items: stretch;
+    gap: 8px;
+  }
+
+  .hero-actions .btn--pill {
+    padding: 10px 18px;
+    font-size: 0.9rem;
   }
 
   /* Switch desktop 4-column matrix to mobile 2-edition selector */
@@ -3791,16 +3817,18 @@ html:not(.js-enhanced) .compare-toggle-btn[aria-pressed="true"] {
   }
 
   .hero-microcopy {
-    margin-bottom: 14px;
+    margin-top: 8px;
+    margin-bottom: 24px;
+    font-size: 0.76rem;
   }
 
   .mobile-handoff-bar {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 6px;
     max-width: 420px;
-    margin: 0 auto 28px;
-    padding: 11px 12px;
+    margin: 10px auto 12px;
+    padding: 9px 10px;
     border-radius: var(--radius-md);
     background: var(--bg-subtle);
     border: 1px solid var(--border-hairline);
