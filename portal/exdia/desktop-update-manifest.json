@@ -1,37 +1,40 @@
 {
   "format": "exdia-desktop-update-manifest-v1",
-  "generatedAt": "2026-12-09T07:12:32.476Z",
+  "generatedAt": "2026-12-10T06:49:58.000Z",
   "boothUrl": "https://sekitan66325.booth.pm/items/9206447",
   "editions": {
     "plus": {
-      "version": "27.4.0",
+      "version": "27.4.1",
       "shellVersion": 1,
       "minShellVersion": 1,
-      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Plus-v27.4.0.expatch",
-      "patchSizeBytes": 2035470,
-      "patchSha256": "74972e692c3a799dc4a66b118dea8bb6ff4cc1268fe149e4bdae82866572994f",
+      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Plus-v27.4.1.expatch",
+      "patchSizeBytes": 2063448,
+      "patchSha256": "c50eaf0e43fd459baa3f8f232e48458d6c449308cbaadcbc2c6944a63af2b612",
       "boothUrl": "https://sekitan66325.booth.pm/items/9206447",
-      "publishedAt": "2026-12-09T07:12:32.476Z"
+      "releaseNotes": "・番線展開・番線在線表・運行検証の占有判定を共通化し、入換・入出区に伴う誤競合や留置線バー分断・交換不可駅での入出区誤検出を修正\n・DLC対応強化（秒ヒゲの左右識別性改善、区間別保安方式のみ設定時の検証反映漏れ修正）",
+      "publishedAt": "2026-12-10T06:49:58.000Z"
     },
     "pro": {
-      "version": "27.4.0",
+      "version": "27.4.1",
       "shellVersion": 1,
       "minShellVersion": 1,
-      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Pro-v27.4.0.expatch",
-      "patchSizeBytes": 2037330,
-      "patchSha256": "b63bba5395d60e00d52c8bf08fdd90fb46a91998784300729bbe5e781f765767",
+      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Pro-v27.4.1.expatch",
+      "patchSizeBytes": 2062341,
+      "patchSha256": "0fdd7087a8a283ea8ba251038f506b5cf038abc6d5d9b0af56d128adbd0bdc87",
       "boothUrl": "https://sekitan66325.booth.pm/items/9206447",
-      "publishedAt": "2026-12-09T07:12:32.476Z"
+      "releaseNotes": "・番線展開・番線在線表・運行検証の占有判定を共通化し、入換・入出区に伴う誤競合や留置線バー分断・交換不可駅での入出区誤検出を修正\n・DLC対応強化（秒ヒゲの左右識別性改善、区間別保安方式のみ設定時の検証反映漏れ修正）",
+      "publishedAt": "2026-12-10T06:49:58.000Z"
     },
     "ultra": {
-      "version": "27.4.0",
+      "version": "27.4.1",
       "shellVersion": 1,
       "minShellVersion": 1,
-      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Ultra-v27.4.0.expatch",
-      "patchSizeBytes": 2038526,
-      "patchSha256": "03cef22d746b46e7a1af9ed2b0d01ddc7863f81a3fc6feefce68a47f9ab9a7d5",
+      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Ultra-v27.4.1.expatch",
+      "patchSizeBytes": 2065118,
+      "patchSha256": "d92e91d3fb8f10102ec5c08fcc4377aa6f3182f3d5e16b11a20956e30ba27cbd",
       "boothUrl": "https://sekitan66325.booth.pm/items/9206447",
-      "publishedAt": "2026-12-09T07:12:32.476Z"
+      "releaseNotes": "・番線展開・番線在線表・運行検証の占有判定を共通化し、入換・入出区に伴う誤競合や留置線バー分断・交換不可駅での入出区誤検出を修正\n・DLC対応強化（秒ヒゲの左右識別性改善、区間別保安方式のみ設定時の検証反映漏れ修正）",
+      "publishedAt": "2026-12-10T06:49:58.000Z"
     }
   }
 }
