@@ -265,6 +265,7 @@ def sync_exdia_html(latest: dict, cache_version: str | None) -> bool:
 
     if cache_version:
         subpage_targets = [
+            BASE_DIR / "addons" / "index.html",
             BASE_DIR / "guides" / "index.html",
             *(BASE_DIR / "guides" / slug / "index.html" for slug in GUIDE_SLUGS),
             BASE_DIR / "docs" / "index.html",
@@ -327,6 +328,7 @@ def sync_staging_files() -> list[Path]:
         Path("exdia") / "updates-data.js",
         Path("exdia") / "desktop-update-manifest.json",
         Path("exdia") / "sync_updates.py",
+        Path("exdia") / "addons" / "index.html",
         Path("exdia") / "guides" / "index.html",
         *(Path("exdia") / "guides" / slug / "index.html" for slug in GUIDE_SLUGS),
         Path("exdia") / "docs" / "index.html",

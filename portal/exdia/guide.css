@@ -596,3 +596,171 @@
     margin-bottom: 0;
   }
 }
+
+/* Official Extension Add-ons (/exdia/addons/) */
+.addon-pack-card {
+  padding: 28px;
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-card);
+  margin-top: 20px;
+}
+
+.addon-pack-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.addon-pack-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.addon-pack-title {
+  font-size: clamp(1.22rem, 2vw, 1.5rem);
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: var(--ink-primary);
+}
+
+.addon-pack-file {
+  margin-top: 6px;
+  font-size: 0.8125rem;
+  color: var(--ink-secondary);
+}
+
+.addon-pack-price {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.addon-pack-price-main {
+  font-family: var(--font-price);
+  font-size: 1.85rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--ink-primary);
+}
+
+.addon-pack-price-sub {
+  margin-top: 4px;
+  font-size: 0.78rem;
+  color: var(--ink-secondary);
+}
+
+.addon-spec-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 22px;
+}
+
+.addon-spec-block-title {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--ink-primary);
+  margin-bottom: 8px;
+}
+
+.addon-preset-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.addon-preset-list li {
+  padding: 10px 12px;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+}
+
+.addon-preset-list strong {
+  color: var(--ink-primary);
+}
+
+.addon-pack-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.addon-pack-note {
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+  max-width: 600px;
+}
+
+.addon-roadmap-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.addon-roadmap-item {
+  padding: 18px 20px;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+}
+
+.addon-roadmap-title {
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: var(--ink-primary);
+  margin-bottom: 6px;
+}
+
+.addon-roadmap-desc {
+  font-size: 0.85rem;
+  line-height: 1.65;
+  color: var(--ink-secondary);
+}
+
+@media (max-width: 768px) {
+  .addon-pack-card {
+    padding: 20px 16px;
+  }
+
+  .addon-pack-price {
+    text-align: left;
+  }
+
+  .addon-spec-grid,
+  .addon-roadmap-list {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .addon-pack-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .addon-pack-actions .btn {
+    width: 100%;
+    text-align: center;
+  }
+}

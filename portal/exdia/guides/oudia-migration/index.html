@@ -4,13 +4,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>OuDiaSecond(.oud2)移行・読込ガイド｜無料Web対応ExDia</title>
-  <meta name="description" content="OuDia(.oud)・OuDiaSecond(.oud2)をブラウザ無料Web版でそのまま読込・書き出し。時刻なし停車や他線区経由(||)対応、移行メリット（箱ダイヤ・スタフ・番線在線表）を解説。">
-  <meta name="keywords" content="OuDiaSecond, oud2, OuDia 箱ダイヤ, oud2 変換, ダイヤ作成ソフト, OuDia 路線外発着, ExDia">
+  <title>OuDia / OuDiaSecond（.oud・.oud2）読込・移行ガイド｜ブラウザ＆Windowsで箱ダイヤ化【ExDia】</title>
+  <meta name="description" content="OuDia（.oud）・OuDiaSecond（.oud2）を無料Webブラウザ＆Windows版ExDiaでそのまま読込・書出。文字コード自動判定や路線外発着・時刻移動（以降も連動）に対応し、箱ダイヤ・番線在線表・スタフへ展開。">
+  <meta name="keywords" content="OuDiaSecond, oudiasecond, oud2, oud, OuDia 箱ダイヤ, oud2 変換, ダイヤ作成ソフト, OuDia 路線外発着, ExDia">
   <link rel="canonical" href="https://sekitan.net/exdia/guides/oudia-migration/">
 
-  <meta property="og:title" content="OuDiaSecond(.oud2)移行・読込ガイド｜無料Web対応ExDia">
-  <meta property="og:description" content="OuDia(.oud)・OuDiaSecond(.oud2)をブラウザ無料Web版でそのまま読込・書き出し。時刻なし停車や他線区経由(||)対応、移行メリット（箱ダイヤ・スタフ・番線在線表）を解説。">
+  <meta property="og:title" content="OuDia / OuDiaSecond（.oud・.oud2）読込・移行ガイド｜ブラウザ＆Windowsで箱ダイヤ化【ExDia】">
+  <meta property="og:description" content="OuDia（.oud）・OuDiaSecond（.oud2）を無料Webブラウザ＆Windows版ExDiaでそのまま読込・書出。文字コード自動判定や路線外発着・時刻移動（以降も連動）に対応し、箱ダイヤ・番線在線表・スタフへ展開。">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://sekitan.net/exdia/guides/oudia-migration/">
   <meta property="og:image" content="https://sekitan.net/exdia/assets/screenshots/diagram-preview.png">
@@ -59,11 +59,11 @@
   {
     "@context": "https://schema.org",
     "@type": "TechArticle",
-    "headline": "OuDia / OuDiaSecond（.oud・.oud2）取り込み・移行＆活用ガイド",
+    "headline": "OuDia / OuDiaSecond（.oud・.oud2）読込・移行＆箱ダイヤ化ガイド",
     "description": ".oud / .oud2 のドラッグ＆ドロップ読込と文字コード自動判定、路線外発着駅マスタ＆延長破線対応、箱ダイヤ・番線在線表・駅時刻表・スタフへの展開手順を解説します。",
     "image": "https://sekitan.net/exdia/assets/screenshots/diagram-preview.png",
     "inLanguage": "ja",
-    "dateModified": "2026-12-09",
+    "dateModified": "2026-12-11",
     "author": {
       "@type": "Person",
       "name": "せきたん",
@@ -183,6 +183,7 @@
 
       <nav class="header-nav" aria-label="ガイドナビゲーション">
         <a href="../../" class="header-nav-link">製品トップ</a>
+        <a href="../../addons/" class="header-nav-link">拡張アドオン</a>
         <a href="../../docs/" class="header-nav-link">公式マニュアル</a>
         <a href="../" class="header-nav-link">活用ガイド一覧</a>
         <a href="../../#editions" class="header-nav-link">価格比較</a>
@@ -215,9 +216,9 @@
           <span class="edition-pill edition-pill--ultra">Ultra：運転士スタフ・TID</span>
         </div>
 
-        <h1 class="guide-title">OuDia / OuDiaSecond（.oud・.oud2）取り込み・移行＆活用ガイド</h1>
+        <h1 class="guide-title">OuDia / OuDiaSecond（.oud・.oud2）読込・移行＆箱ダイヤ化ガイド</h1>
         <p class="guide-lead">
-          お手元の <code>.oud</code> / <code>.oud2</code> 路線データをドラッグ＆ドロップで ExDia に取り込み、文字コード自動判定・路線外発着駅・単複線自動推定を経て、箱ダイヤや番線在線表・駅時刻表・運転士スタフまで一気に展開する手順を解説します。
+          お手元の <code>.oud</code> / <code>.oud2</code> 路線データを無料 Web ブラウザや Windows 版 ExDia へドラッグ＆ドロップで取り込み、文字コード自動判定・路線外発着駅・単複線自動推定を経て、箱ダイヤや番線在線表・駅時刻表・運転士スタフまで一気に展開する手順を解説します。
         </p>
 
         <div class="guide-hero-actions">
@@ -693,6 +694,7 @@
       <nav class="footer-nav" aria-label="フッターリンク">
         <a href="../../../">sekitan.net トップ</a>
         <a href="../../">ExDia 製品サイト</a>
+        <a href="../../addons/">拡張アドオン</a>
         <a href="../../docs/">公式マニュアル</a>
         <a href="../">活用ガイド一覧</a>
         <a href="https://exdia.sekitan.net/?from=guide_oudia_footer" data-ga-placement="guide_footer" target="_blank" rel="noopener noreferrer">ExDia 無料Web版</a>

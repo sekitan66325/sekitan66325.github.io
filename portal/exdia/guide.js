@@ -54,15 +54,20 @@
     }
     el.addEventListener('click', () => {
       const placement = el.getAttribute('data-ga-placement') || 'guide_cta';
-      trackEvent('exdia_booth_click', {
+      const itemId = el.getAttribute('data-booth-item-id');
+      const boothParams = {
         edition: el.getAttribute('data-booth-url') || 'default',
         placement,
         page_path: window.location.pathname
-      });
+      };
+      if (itemId) {
+        boothParams.item_id = itemId;
+      }
+      trackEvent('exdia_booth_click', boothParams);
       trackEvent('exdia_cta_click', {
         source_app: 'exdia_guide',
         placement,
-        destination: 'booth',
+        destination: itemId ? `booth_${itemId}` : 'booth',
         link_url: el.href || BOOTH_URL
       });
     });
@@ -272,6 +277,7 @@
 
   const heroHandoffCopyBtn = document.getElementById('hero-handoff-copy');
   if (heroHandoffCopyBtn) {
+    const heroHandoffPlacement = heroHandoffCopyBtn.getAttribute('data-ga-placement') || 'guide_hero_handoff';
     heroHandoffCopyBtn.addEventListener('click', () => {
       copyTextToClipboard(copyUrl).then((ok) => {
         if (ok) {
@@ -281,12 +287,12 @@
       });
       trackEvent('exdia_pc_handoff_copy', {
         action: 'hero_copy_url',
-        placement: 'guide_hero_handoff',
+        placement: heroHandoffPlacement,
         page_path: window.location.pathname
       });
       trackEvent('exdia_mobile_handoff', {
         action: 'hero_copy_url',
-        placement: 'guide_hero_handoff',
+        placement: heroHandoffPlacement,
         page_path: window.location.pathname
       });
     });
@@ -294,18 +300,19 @@
 
   const heroHandoffShareBtn = document.getElementById('hero-handoff-share');
   if (heroHandoffShareBtn) {
+    const heroSharePlacement = heroHandoffShareBtn.getAttribute('data-ga-placement') || 'guide_hero_handoff';
     heroHandoffShareBtn.addEventListener('click', () => {
       const shareTitle = document.title;
       const shareText = `あとでPCで開く用：${document.querySelector('h1')?.textContent?.trim() || 'ExDia ガイド'}`;
       const triggerMailtoFallback = () => {
         trackEvent('exdia_pc_handoff_copy', {
           action: 'hero_share_mailto',
-          placement: 'guide_hero_handoff',
+          placement: heroSharePlacement,
           page_path: window.location.pathname
         });
         trackEvent('exdia_mobile_handoff', {
           action: 'hero_share_mailto',
-          placement: 'guide_hero_handoff',
+          placement: heroSharePlacement,
           page_path: window.location.pathname
         });
         window.location.href = `mailto:?subject=${encodeURIComponent(shareTitle)}&body=${encodeURIComponent(`${shareText}\n${shareUrl}`)}`;
@@ -315,12 +322,12 @@
         navigator.share({ title: shareTitle, text: shareText, url: shareUrl }).then(() => {
           trackEvent('exdia_pc_handoff_copy', {
             action: 'hero_share_native',
-            placement: 'guide_hero_handoff',
+            placement: heroSharePlacement,
             page_path: window.location.pathname
           });
           trackEvent('exdia_mobile_handoff', {
             action: 'hero_share_native',
-            placement: 'guide_hero_handoff',
+            placement: heroSharePlacement,
             page_path: window.location.pathname
           });
         }).catch((err) => {
@@ -335,21 +342,23 @@
 
   const stickyHandoffCopyBtn = document.getElementById('sticky-handoff-copy');
   if (stickyHandoffCopyBtn) {
+    const stickyHandoffPlacement = stickyHandoffCopyBtn.getAttribute('data-ga-placement') || 'guide_mobile_sticky_bar';
+    const stickyDefaultLabel = stickyHandoffCopyBtn.querySelector('.mobile-sticky-btn-text')?.textContent || 'PCで開く（URLコピー）';
     stickyHandoffCopyBtn.addEventListener('click', () => {
       copyTextToClipboard(stickyCopyUrl).then((ok) => {
         if (ok) {
-          flashCopiedFeedback(stickyHandoffCopyBtn, '.mobile-sticky-btn-text', 'PCで開く（URLコピー）');
+          flashCopiedFeedback(stickyHandoffCopyBtn, '.mobile-sticky-btn-text', stickyDefaultLabel);
           showHandoffToast('PCで開く用のURLをコピーしました');
         }
       });
       trackEvent('exdia_pc_handoff_copy', {
         action: 'sticky_copy_url',
-        placement: 'guide_mobile_sticky_bar',
+        placement: stickyHandoffPlacement,
         page_path: window.location.pathname
       });
       trackEvent('exdia_mobile_handoff', {
         action: 'sticky_copy_url',
-        placement: 'guide_mobile_sticky_bar',
+        placement: stickyHandoffPlacement,
         page_path: window.location.pathname
       });
     });

@@ -39,7 +39,8 @@
       "車両運用表・箱ダイヤ（駅軸/時刻軸棒ダイヤ）・番線在線表",
       "OuDia / OuDiaSecond（.oud / .oud2）双方向読込・書出",
       "駅掲示時刻表（縦型ポスター）＆業務用駅運転時刻表（Plus / Pro）",
-      "乗務員仕業・運転士スタフ・構内配線TID・物理運転曲線（Ultra）"
+      "乗務員仕業・運転士スタフ・構内配線TID・物理運転曲線（Ultra）",
+      "公式拡張アドオン（.exdlc）による保安方式チェッカー・秒ヒゲ記号拡張（Pro / Ultra）"
     ],
     "author": {
       "@type": "Person",
@@ -105,10 +106,10 @@
       },
       {
         "@type": "Question",
-        "name": "箱ダイヤや運転士スタフは自動で作れますか？",
+        "name": "箱ダイヤや鉄道運用表、運転士スタフは自動で作れますか？",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "箱ダイヤ（車両運用図表）は無料 Web 版を含む全エディションで、時刻表やダイヤグラムの運用番号・駅作業からリアルタイムに自動結線・生成されます。駅軸モードと時刻軸（棒ダイヤ）モードの切り替えや、A3〜B6 サイズの PDF / SVG / PNG 出力に対応しています（箱ダイヤ作成ガイド）。 運転士スタフ（携帯時刻表）と乗務員仕業（行路表）の自動生成機能は最上位の Windows 版「ExDia Ultra」限定機能として搭載されており、最小折返し・連続運転時間・拘束時間・乗務員区境界駅チェックを行ったうえで PDF / SVG へ一括出力できます（運転士スタフ作成ガイド）。"
+          "text": "箱ダイヤ（車両運用図表）や鉄道運用表は無料 Web 版を含む全エディションで、時刻表やダイヤグラムの運用番号・駅作業からリアルタイムに自動結線・生成されます。駅軸モードと時刻軸（棒ダイヤ）モードの切り替えや、A3〜B6 サイズの PDF / SVG / PNG 出力に対応しています（箱ダイヤ作成ガイド）。 運転士スタフ（携帯時刻表）と乗務員仕業（行路表）の作り方は、最上位の Windows 版「ExDia Ultra」限定機能として搭載されている自動生成機能で完結し、最小折返し・連続運転時間・拘束時間・乗務員区境界駅チェックを行ったうえで PDF / SVG へ一括出力できます（運転士スタフ作成ガイド）。"
         }
       },
       {
@@ -165,6 +166,14 @@
         "acceptedAnswer": {
           "@type": "Answer",
           "text": "はい、無料 Web 版・Plus・Pro・Ultra 共通で、個人による動画投稿・生配信（YouTube・ニコニコ動画・Twitch 等の収益化チャンネル、広告収益・スーパーチャット・メンバーシップ等を含む）は事前連絡・追加料金不要でご利用いただけます。ExDia の操作画面の録画・配信や、出力したダイヤグラム・時刻表等の画像・PDF・SVG の掲載も可能です。クレジット表記（ExDia / https://sekitan.net/exdia/）は任意ですが、概要欄等へ記載いただけると開発の励みになります。なお、事務所・プロダクション所属のクリエイター様であっても、個人としての通常の実況・配信活動（企業案件を除く）は個人利用の範囲でご利用いただけます。 一方、鉄道・バス事業者、交通コンサルタント、自治体、教育・研究機関等での業務・運行検討・教育研究利用（法人導入 / Enterprise）、および法人名義チャンネル・企業案件（タイアップ・PR等）・商業メディアでの利用は通常ライセンス（個人向け）の対象外のため、ご利用前にお問い合わせフォームよりご相談ください（詳しくは利用規約・免責事項をご確認ください）。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "公式拡張アドオン（.exdlc）とは何ですか？どのエディションで使えますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "公式拡張アドオン（.exdlc）は、ExDia Windows デスクトップ版に専門機能を追加できる買い切り型の拡張モジュールです。第1弾として「保安方式・運転時隔チェッカー パック（¥2,980）」と「秒ヒゲ記号・ずらし描画プリセットパック（¥1,480）」を BOOTH にて提供しています。第1弾アドオンは Windows 版 Pro / Ultra（v27.4.0 以降対応、v27.4.1 以降・最新 v27.5.0 推奨）専用で、無料 Web 版および Plus では利用できません。アプリ内の「ファイル ▾ → アドオン（拡張機能）管理…」から .exdlc ファイルを選択するだけでオフライン環境でも即時有効化されます（詳しくは 公式拡張アドオン一覧）。"
         }
       }
     ]
@@ -352,6 +361,7 @@
         <a href="#features" class="header-nav-link">特徴</a>
         <a href="#editions" class="header-nav-link">エディション・価格</a>
         <a href="#compare" class="header-nav-link">機能比較</a>
+        <a href="./addons/" class="header-nav-link">拡張アドオン</a>
         <a href="./docs/" class="header-nav-link">公式マニュアル</a>
         <a href="./guides/" class="header-nav-link">活用ガイド</a>
         <a href="#requirements" class="header-nav-link">動作環境・FAQ</a>
@@ -631,6 +641,7 @@
             <li><strong>対応環境：</strong>ExDia Windows デスクトップ版 Pro / Ultra（v27.4.0 以降専用／無料 Web 版・Plus 非対応）</li>
           </ul>
           <div class="edition-notice-links">
+            <a href="./addons/" class="edition-notice-link">公式拡張アドオン一覧・仕様を見る →</a>
             <a href="/exdia/releases/20261209-exdia-addon-vol1.pdf" class="edition-notice-link" target="_blank" rel="noopener">公式リリース資料（PDF）↗</a>
             <a href="/exdia/releases/20261209-exdia-addon-vol1-1.png" class="edition-notice-link" target="_blank" rel="noopener">お知らせ画像版 1/2（PNG）↗</a>
             <a href="/exdia/releases/20261209-exdia-addon-vol1-2.png" class="edition-notice-link" target="_blank" rel="noopener">お知らせ画像版 2/2（PNG）↗</a>
@@ -1341,7 +1352,7 @@
         </div>
 
         <div class="compare-footer-note">
-          <span>※ Atomic Write＝一時ファイル書き出しと同期後に置換するクラッシュ耐性保存方式。TID＝列車運行表示盤。</span>
+          <span>※ Atomic Write＝一時ファイル書き出しと同期後に置換するクラッシュ耐性保存方式。TID＝列車運行表示盤。<a href="./addons/">公式拡張アドオン（.exdlc）一覧はこちら</a></span>
           <a href="https://sekitan66325.booth.pm/items/9206447" class="text-arrow-link" data-booth-url="default" data-ga-placement="compare_footer" target="_blank" rel="noopener noreferrer">
             <span>BOOTH販売ページを見る</span>
             <span class="arrow-glyph" aria-hidden="true">→</span>
@@ -1593,15 +1604,15 @@
 
               <details class="faq-item" data-faq-id="box_staff_auto">
                 <summary class="faq-summary">
-                  <span>箱ダイヤや運転士スタフは自動で作れますか？</span>
+                  <span>箱ダイヤや鉄道運用表、運転士スタフは自動で作れますか？</span>
                   <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
                 </summary>
                 <div class="faq-answer">
                   <p>
-                    箱ダイヤ（車両運用図表）は無料 Web 版を含む全エディションで、時刻表やダイヤグラムの運用番号・駅作業からリアルタイムに自動結線・生成されます。駅軸モードと時刻軸（棒ダイヤ）モードの切り替えや、A3〜B6 サイズの PDF / SVG / PNG 出力に対応しています（<a href="./guides/box-diagram/">箱ダイヤ作成ガイド</a>）。
+                    箱ダイヤ（車両運用図表）や鉄道運用表は無料 Web 版を含む全エディションで、時刻表やダイヤグラムの運用番号・駅作業からリアルタイムに自動結線・生成されます。駅軸モードと時刻軸（棒ダイヤ）モードの切り替えや、A3〜B6 サイズの PDF / SVG / PNG 出力に対応しています（<a href="./guides/box-diagram/">箱ダイヤ作成ガイド</a>）。
                   </p>
                   <p>
-                    運転士スタフ（携帯時刻表）と乗務員仕業（行路表）の自動生成機能は最上位の Windows 版「ExDia Ultra」限定機能として搭載されており、最小折返し・連続運転時間・拘束時間・乗務員区境界駅チェックを行ったうえで PDF / SVG へ一括出力できます（<a href="./guides/driver-staff/">運転士スタフ作成ガイド</a>）。
+                    運転士スタフ（携帯時刻表）と乗務員仕業（行路表）の作り方は、最上位の Windows 版「ExDia Ultra」限定機能として搭載されている自動生成機能で完結し、最小折返し・連続運転時間・拘束時間・乗務員区境界駅チェックを行ったうえで PDF / SVG へ一括出力できます（<a href="./guides/driver-staff/">運転士スタフ作成ガイド</a>）。
                   </p>
                 </div>
               </details>
@@ -1704,6 +1715,18 @@
                   </p>
                   <p>
                     一方、鉄道・バス事業者、交通コンサルタント、自治体、教育・研究機関等での業務・運行検討・教育研究利用（法人導入 / Enterprise）、および法人名義チャンネル・企業案件（タイアップ・PR等）・商業メディアでの利用は通常ライセンス（個人向け）の対象外のため、ご利用前に<a href="../contact/">お問い合わせフォーム</a>よりご相談ください（詳しくは<a href="../terms/">利用規約・免責事項</a>をご確認ください）。
+                  </p>
+                </div>
+              </details>
+
+              <details class="faq-item" data-faq-id="official_addons">
+                <summary class="faq-summary">
+                  <span>公式拡張アドオン（.exdlc）とは何ですか？どのエディションで使えますか？</span>
+                  <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                </summary>
+                <div class="faq-answer">
+                  <p>
+                    公式拡張アドオン（<code>.exdlc</code>）は、ExDia Windows デスクトップ版に専門機能を追加できる買い切り型の拡張モジュールです。第1弾として「保安方式・運転時隔チェッカー パック（¥2,980）」と「秒ヒゲ記号・ずらし描画プリセットパック（¥1,480）」を BOOTH にて提供しています。第1弾アドオンは Windows 版 Pro / Ultra（v27.4.0 以降対応、v27.4.1 以降・最新 v27.5.0 推奨）専用で、無料 Web 版および Plus では利用できません。アプリ内の「ファイル ▾ → アドオン（拡張機能）管理…」から <code>.exdlc</code> ファイルを選択するだけでオフライン環境でも即時有効化されます（詳しくは <a href="./addons/">公式拡張アドオン一覧</a>）。
                   </p>
                 </div>
               </details>
@@ -1879,6 +1902,7 @@
         <a href="../" data-ga-outbound="portal" data-ga-placement="footer">ポータルトップ</a>
         <a href="https://exdia.sekitan.net/?from=lp_footer" data-ga-placement="footer" target="_blank" rel="noopener noreferrer">ExDia 無料Web版</a>
         <a href="./docs/">公式マニュアル</a>
+        <a href="./addons/">拡張アドオン（.exdlc）</a>
         <a href="./guides/">活用ガイド一覧</a>
         <a href="./guides/box-diagram/">箱ダイヤ作成</a>
         <a href="./guides/oudia-migration/">OuDia移行</a>

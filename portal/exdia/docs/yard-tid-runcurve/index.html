@@ -4,13 +4,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>運転曲線・構内配線・TIDの作成と確認方法｜ExDia公式マニュアル</title>
-  <meta name="description" content="ExDia Ultraの物理運転曲線（ランカーブ）・構内配線カスタム・TID遅延波及の作成と確認方法を解説。勾配・曲線制限から基準運転時分を自動算出。番線在線表・駅時刻表への導線も掲載。">
-  <meta name="keywords" content="ExDia Ultra, TID 運行表示盤, 構内配線 エディタ, 物理運転曲線, ランカーブ, 遅延波及">
+  <title>構内配線図・列車走行シミュ（TID）・運転曲線の作成方法｜ExDia公式マニュアル</title>
+  <meta name="description" content="構内配線図・渡り線エディタ、列車走行シミュレーション（TID・遅延波及）、物理運転曲線（ランカーブ）の作成と確認手順を解説。Windows版ExDia Ultraで勾配・曲線制限から基準運転時分を自動算出できます。">
+  <meta name="keywords" content="構内配線図, 列車走行シミュレーション, ExDia Ultra, TID 運行表示盤, 構内配線 エディタ, 物理運転曲線, ランカーブ, 遅延波及">
   <link rel="canonical" href="https://sekitan.net/exdia/docs/yard-tid-runcurve/">
 
-  <meta property="og:title" content="運転曲線・構内配線・TIDの作成と確認方法｜ExDia公式マニュアル">
-  <meta property="og:description" content="ExDia Ultraの物理運転曲線（ランカーブ）・構内配線カスタム・TID遅延波及の作成と確認方法を解説。勾配・曲線制限から基準運転時分を自動算出。番線在線表・駅時刻表への導線も掲載。">
+  <meta property="og:title" content="構内配線図・列車走行シミュ（TID）・運転曲線の作成方法｜ExDia公式マニュアル">
+  <meta property="og:description" content="構内配線図・渡り線エディタ、列車走行シミュレーション（TID・遅延波及）、物理運転曲線（ランカーブ）の作成と確認手順を解説。Windows版ExDia Ultraで勾配・曲線制限から基準運転時分を自動算出できます。">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://sekitan.net/exdia/docs/yard-tid-runcurve/">
   <meta property="og:image" content="https://sekitan.net/exdia/assets/screenshots/diagram-preview.png">
@@ -60,10 +60,10 @@
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "構内配線・TID運行表示・物理運転曲線（ランカーブ） | ExDia 公式マニュアル",
-  "description": "ExDia Ultraの物理運転曲線（ランカーブ）・構内配線カスタム・TID遅延波及の作成と確認方法を解説。勾配・曲線制限から基準運転時分を自動算出。番線在線表・駅時刻表への導線も掲載。",
+  "description": "構内配線図・渡り線エディタ、列車走行シミュレーション（TID・遅延波及）、物理運転曲線（ランカーブ）の作成と確認手順を解説。Windows版ExDia Ultraで勾配・曲線制限から基準運転時分を自動算出できます。",
   "image": "https://sekitan.net/exdia/assets/screenshots/run-curve-preview.png",
   "inLanguage": "ja",
-  "dateModified": "2026-12-09",
+  "dateModified": "2026-12-11",
   "author": {
     "@type": "Person",
     "name": "せきたん",
@@ -135,6 +135,7 @@
 
       <nav class="header-nav" aria-label="マニュアルナビゲーション">
         <a href="../../" class="header-nav-link">製品トップ</a>
+        <a href="../../addons/" class="header-nav-link">拡張アドオン</a>
         <a href="../" class="header-nav-link is-active">公式マニュアル</a>
         <a href="../../guides/" class="header-nav-link">活用ガイド</a>
         <a href="../../#editions" class="header-nav-link">価格比較</a>
@@ -161,7 +162,7 @@
 
         <div class="docs-hero-meta">
           <span class="docs-chapter-tag">Chapter 04</span>
-          <span class="docs-version-tag tabular">Desktop v27.3.2 / Web v1.6.1</span>
+          <span class="docs-version-tag tabular">Desktop v27.5.0 / Web v1.6.4</span>
           <span class="edition-pill edition-pill--ultra">Ultra 限定機能（¥4,980）</span>
         </div>
 
@@ -291,6 +292,7 @@
             <div class="docs-support-actions">
               <a href="https://exdia.sekitan.net/?from=docs_bottom" class="btn btn--sm btn--web" data-ga-placement="docs_bottom" target="_blank" rel="noopener noreferrer">ブラウザで今すぐ試す（無料Web版）</a>
               <a href="https://sekitan66325.booth.pm/items/9206447" class="btn btn--sm btn--dark" data-booth-url="default" data-ga-placement="docs_bottom" target="_blank" rel="noopener noreferrer">Windows デスクトップ版（BOOTH）を見る</a>
+              <a href="../../addons/" class="btn btn--sm btn--ghost-border">公式拡張アドオン一覧</a>
               <a href="../../guides/" class="btn btn--sm btn--ghost-border">活用ガイド一覧へ</a>
             </div>
           </div>
@@ -304,6 +306,7 @@
       <nav class="footer-nav" aria-label="フッターリンク">
         <a href="../../../">sekitan.net トップ</a>
         <a href="../../">ExDia 製品トップ</a>
+        <a href="../../addons/">拡張アドオン</a>
         <a href="../">公式マニュアル</a>
         <a href="../../guides/">活用ガイド</a>
         <a href="https://exdia.sekitan.net/?from=docs_footer" data-ga-placement="docs_footer" target="_blank" rel="noopener noreferrer">無料Web版</a>
