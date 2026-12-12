@@ -1,40 +1,37 @@
 {
   "format": "exdia-desktop-update-manifest-v1",
-  "generatedAt": "2026-12-11T00:43:15.342Z",
+  "generatedAt": "2026-12-12T10:07:20.210Z",
   "boothUrl": "https://sekitan66325.booth.pm/items/9206447",
   "editions": {
     "plus": {
-      "version": "27.5.0",
+      "version": "27.6.0",
       "shellVersion": 1,
       "minShellVersion": 1,
-      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Plus-v27.5.0.expatch",
-      "patchSizeBytes": 2091167,
-      "patchSha256": "496bdf5544bf93d93fcc0168180298e67ea54e4408dbbf922ab24d6e27e3643e",
+      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Plus-v27.6.0.expatch",
+      "patchSizeBytes": 2159026,
+      "patchSha256": "a77e416ddb0ee6a319c5d0d40bd9b48d7f40c2d742c39472ae36f1ee5183454f",
       "boothUrl": "https://sekitan66325.booth.pm/items/9206447",
-      "releaseNotes": "主本線の基準方向リセット・右側通行化不具合の修正、手書き配線の待避線属性・車両基地ポート接続修正、渡り線エディタのドットグリッド接続・Undo/Redo対応、狭画面モーダル見切れ修正・UI表示倍率対応、運行日の複数日一括選択強化、配線画面の駅ナンバリング表示、ダイヤグラム・競合パネルからの発着番線直接編集強化。",
-      "publishedAt": "2026-12-11T00:43:15.342Z"
+      "publishedAt": "2026-12-12T10:07:20.210Z"
     },
     "pro": {
-      "version": "27.5.0",
+      "version": "27.6.0",
       "shellVersion": 1,
       "minShellVersion": 1,
-      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Pro-v27.5.0.expatch",
-      "patchSizeBytes": 2096586,
-      "patchSha256": "1875d6afc468cf065e86090b028ce8c5404a9fdee745823b363a4029c745f1f3",
+      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Pro-v27.6.0.expatch",
+      "patchSizeBytes": 2160615,
+      "patchSha256": "8a7ffb41a18f76175d7a2cf15e194f14533dfce6426fcd07a786b170a1e21ed8",
       "boothUrl": "https://sekitan66325.booth.pm/items/9206447",
-      "releaseNotes": "主本線の基準方向リセット・右側通行化不具合の修正、手書き配線の待避線属性・車両基地ポート接続修正、渡り線エディタのドットグリッド接続・Undo/Redo対応、狭画面モーダル見切れ修正・UI表示倍率対応、運行日の複数日一括選択強化、配線画面の駅ナンバリング表示、ダイヤグラム・競合パネルからの発着番線直接編集強化。",
-      "publishedAt": "2026-12-11T00:43:15.342Z"
+      "publishedAt": "2026-12-12T10:07:20.210Z"
     },
     "ultra": {
-      "version": "27.5.0",
+      "version": "27.6.0",
       "shellVersion": 1,
       "minShellVersion": 1,
-      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Ultra-v27.5.0.expatch",
-      "patchSizeBytes": 2095660,
-      "patchSha256": "eb5dc463bfa089855a42d858f2376c6e4f725b9fe231fd5c6e99679440662f6b",
+      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Ultra-v27.6.0.expatch",
+      "patchSizeBytes": 2158054,
+      "patchSha256": "6f6fb8f31433103c49d3cadd7d261c43b9f3bb25ea5d20da9edb93f462eb984d",
       "boothUrl": "https://sekitan66325.booth.pm/items/9206447",
-      "releaseNotes": "主本線の基準方向リセット・右側通行化不具合の修正、手書き配線の待避線属性・車両基地ポート接続修正、渡り線エディタのドットグリッド接続・Undo/Redo対応、狭画面モーダル見切れ修正・UI表示倍率対応、運行日の複数日一括選択強化、配線画面の駅ナンバリング表示、ダイヤグラム・競合パネルからの発着番線直接編集強化。",
-      "publishedAt": "2026-12-11T00:43:15.342Z"
+      "publishedAt": "2026-12-12T10:07:20.210Z"
     }
   }
 }
