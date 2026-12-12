@@ -154,6 +154,27 @@ def build_latest_update_fallback(latest: dict) -> str:
         )
     joined_items = "\n".join(items_html)
 
+    links_html = ""
+    raw_links = latest.get("links") or []
+    if raw_links:
+        link_tags: list[str] = []
+        for link_def in raw_links:
+            href = str(link_def.get("href", "") or "")
+            label = str(link_def.get("label", "") or "")
+            if not href or not label:
+                continue
+            attrs = f'href="{html.escape(href, quote=True)}" class="edition-notice-link"'
+            if link_def.get("external"):
+                rel_val = "noopener noreferrer" if re.match(r"^https?://", href, re.I) else "noopener"
+                attrs += f' target="_blank" rel="{rel_val}"'
+            link_tags.append(f'                <a {attrs}>{html.escape(label)}</a>')
+        if link_tags:
+            links_html = (
+                '\n              <div class="edition-notice-links">\n'
+                + "\n".join(link_tags)
+                + "\n              </div>"
+            )
+
     return (
         f'          <details class="update-item" id="{entry_id}" open>\n'
         '            <summary class="update-summary">\n'
@@ -170,7 +191,7 @@ def build_latest_update_fallback(latest: dict) -> str:
         f'              <p class="update-lead">{lead_html}</p>\n'
         '              <ul class="update-changes">\n'
         f"{joined_items}\n"
-        "              </ul>\n"
+        f"              </ul>{links_html}\n"
         "            </div>\n"
         "          </details>"
     )

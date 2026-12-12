@@ -331,6 +331,25 @@
         });
 
         body.appendChild(ul);
+        if (Array.isArray(entry.links) && entry.links.length > 0) {
+          const linksDiv = document.createElement('div');
+          linksDiv.className = 'edition-notice-links';
+          entry.links.forEach((linkDef) => {
+            if (!linkDef || !linkDef.href || !linkDef.label) return;
+            const a = document.createElement('a');
+            a.className = 'edition-notice-link';
+            a.href = linkDef.href;
+            a.textContent = linkDef.label;
+            if (linkDef.external) {
+              a.target = '_blank';
+              a.rel = /^https?:\/\//i.test(linkDef.href) ? 'noopener noreferrer' : 'noopener';
+            }
+            linksDiv.appendChild(a);
+          });
+          if (linksDiv.childNodes.length > 0) {
+            body.appendChild(linksDiv);
+          }
+        }
         details.append(summary, body);
         updatesList.appendChild(details);
       });

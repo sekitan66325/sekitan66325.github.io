@@ -40,7 +40,7 @@
       "OuDia / OuDiaSecond（.oud / .oud2）双方向読込・書出",
       "駅掲示時刻表（縦型ポスター）＆業務用駅運転時刻表（Plus / Pro）",
       "乗務員仕業・運転士スタフ・構内配線TID・物理運転曲線（Ultra）",
-      "公式拡張アドオン（.exdlc）による保安方式チェッカー・秒ヒゲ記号拡張（Pro / Ultra）"
+      "公式拡張アドオン（.exdlc）による保安方式チェッカー・秒ヒゲ記号・多複線/縦列留置・高度運用/列車番号附番拡張（Pro / Ultra）"
     ],
     "author": {
       "@type": "Person",
@@ -173,7 +173,7 @@
         "name": "公式拡張アドオン（.exdlc）とは何ですか？どのエディションで使えますか？",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "公式拡張アドオン（.exdlc）は、ExDia Windows デスクトップ版に専門機能を追加できる買い切り型の拡張モジュールです。第1弾として「保安方式・運転時隔チェッカー パック（¥2,980）」と「秒ヒゲ記号・ずらし描画プリセットパック（¥1,480）」を BOOTH にて提供しています。第1弾アドオンは Windows 版 Pro / Ultra（v27.4.0 以降対応、v27.4.1 以降・最新 v27.5.0 推奨）専用で、無料 Web 版および Plus では利用できません。アプリ内の「ファイル ▾ → アドオン（拡張機能）管理…」から .exdlc ファイルを選択するだけでオフライン環境でも即時有効化されます（詳しくは 公式拡張アドオン一覧）。"
+          "text": "公式拡張アドオン（.exdlc）は、ExDia Windows デスクトップ版に専門機能を追加できる買い切り型の拡張モジュールです。第1弾として「保安方式・運転時隔チェッカー パック（¥2,980）」と「秒ヒゲ記号・ずらし描画プリセットパック（¥1,480）」（Pro / Ultra・v27.4.0 以降対応）を、第2弾として「多複線・可変線路＆縦列留置線パック（¥2,980・Ultra 専用）」と「高度運用ローテーション＆区間別列車番号附番パック（¥1,980・Pro / Ultra 対応）」（いずれも v27.6.0 以降対応）を BOOTH にて提供しています。無料 Web 版および Plus では利用できません。アプリ内の「ファイル ▾ → アドオン（拡張機能）管理…」から .exdlc ファイルを選択するだけでオフライン環境でも即時有効化されます（詳しくは 公式拡張アドオン一覧）。"
         }
       }
     ]
@@ -627,6 +627,26 @@
           </h2>
           <div class="motion-rule section-rule" data-reveal aria-hidden="true"></div>
         </div>
+
+        <!-- 拡張アドオン第2弾発売のお知らせ -->
+        <aside class="edition-notice-box" aria-labelledby="addon-vol2-notice-heading" data-reveal>
+          <div class="edition-notice-head">
+            <time class="edition-notice-date" datetime="2026-12-12">2026.12.12</time>
+            <h3 class="edition-notice-title" id="addon-vol2-notice-heading">ExDia 専用拡張アドオン（.exdlc）第2弾 発売のお知らせ</h3>
+          </div>
+          <ul class="edition-notice-list">
+            <li><strong>発売日時：</strong>2026年12月12日（土）20:00〜（BOOTH にて2種同時発売・買い切り）</li>
+            <li><strong>① 多複線・可変線路＆縦列留置線パック（<code>.exdlc</code>）：</strong>¥2,980（税込） — 任意本数の可変線路定義＆引き上げ線・留置線の縦列配置・進路支障検出（<strong>Ultra 専用</strong>・v27.6.0 以降対応）</li>
+            <li><strong>② 高度運用ローテーション＆区間別列車番号附番パック（<code>.exdlc</code>）：</strong>¥1,980（税込） — 複数法則の一括列車番号附番＆複数運用グループの循環ローテーション・例外固定管理（<strong>Pro / Ultra 対応</strong>・v27.6.0 以降対応）</li>
+            <li><strong>非対応環境：</strong>無料 Web 版・Windows デスクトップ版 Plus（製品①は Pro 版も非対応）</li>
+          </ul>
+          <div class="edition-notice-links">
+            <a href="./addons/" class="edition-notice-link">公式拡張アドオン一覧・仕様を見る →</a>
+            <a href="/exdia/releases/20261212-exdia-addon-vol2.pdf" class="edition-notice-link" target="_blank" rel="noopener">公式リリース資料（PDF）↗</a>
+            <a href="https://sekitan66325.booth.pm/items/9365693" class="edition-notice-link" target="_blank" rel="noopener noreferrer">BOOTH ① 多複線・縦列留置線パック ↗</a>
+            <a href="https://sekitan66325.booth.pm/items/9365726" class="edition-notice-link" target="_blank" rel="noopener noreferrer">BOOTH ② 高度運用・附番パック ↗</a>
+          </div>
+        </aside>
 
         <!-- 拡張アドオン第1弾発売のお知らせ -->
         <aside class="edition-notice-box" aria-labelledby="addon-vol1-notice-heading" data-reveal>
@@ -1726,7 +1746,7 @@
                 </summary>
                 <div class="faq-answer">
                   <p>
-                    公式拡張アドオン（<code>.exdlc</code>）は、ExDia Windows デスクトップ版に専門機能を追加できる買い切り型の拡張モジュールです。第1弾として「保安方式・運転時隔チェッカー パック（¥2,980）」と「秒ヒゲ記号・ずらし描画プリセットパック（¥1,480）」を BOOTH にて提供しています。第1弾アドオンは Windows 版 Pro / Ultra（v27.4.0 以降対応、v27.4.1 以降・最新 v27.5.0 推奨）専用で、無料 Web 版および Plus では利用できません。アプリ内の「ファイル ▾ → アドオン（拡張機能）管理…」から <code>.exdlc</code> ファイルを選択するだけでオフライン環境でも即時有効化されます（詳しくは <a href="./addons/">公式拡張アドオン一覧</a>）。
+                    公式拡張アドオン（<code>.exdlc</code>）は、ExDia Windows デスクトップ版に専門機能を追加できる買い切り型の拡張モジュールです。第1弾として「保安方式・運転時隔チェッカー パック（¥2,980）」と「秒ヒゲ記号・ずらし描画プリセットパック（¥1,480）」（Pro / Ultra・v27.4.0 以降対応）を、第2弾として「多複線・可変線路＆縦列留置線パック（¥2,980・Ultra 専用）」と「高度運用ローテーション＆区間別列車番号附番パック（¥1,980・Pro / Ultra 対応）」（いずれも v27.6.0 以降対応）を BOOTH にて提供しています。無料 Web 版および Plus では利用できません。アプリ内の「ファイル ▾ → アドオン（拡張機能）管理…」から <code>.exdlc</code> ファイルを選択するだけでオフライン環境でも即時有効化されます（詳しくは <a href="./addons/">公式拡張アドオン一覧</a>）。
                   </p>
                 </div>
               </details>
@@ -1870,7 +1890,17 @@
                   <span class="update-badge update-badge--fix">全版共通 / 不具合修正</span>
                   <span class="update-change-text">構内配線エディタで番線数が多い大規模駅（15番線以上）を編集する際、上部切替ボタンおよび下部保存ボタンが画面外に隠れないようスクロール構造を改善し、番線追加時の重複採番を防止しました。また、基準運転時分から時刻を生成・自動補完する際、種別別の通過設定および既存の通過駅が停車扱いになってしまう不具合を修正しました。</span>
                 </li>
+                <li class="update-change-row">
+                  <span class="update-badge update-badge--pro">Pro / Ultra / 拡張アドオン</span>
+                  <span class="update-change-text">専用拡張アドオン（<code>.exdlc</code>）第2弾として「多複線・可変線路＆縦列留置線パック（Ultra専用・¥2,980）」および「高度運用ローテーション＆区間別列車番号附番パック（Pro / Ultra対応・¥1,980）」に対応しました（2026年12月12日 20:00発売）。</span>
+                </li>
               </ul>
+              <div class="edition-notice-links">
+                <a href="/exdia/releases/20261212-exdia-addon-vol2.pdf" class="edition-notice-link" target="_blank" rel="noopener">拡張アドオン第2弾 発売のお知らせ（PDF）↗</a>
+                <a href="./addons/" class="edition-notice-link">公式拡張アドオン一覧・仕様を見る →</a>
+                <a href="https://sekitan66325.booth.pm/items/9365693" class="edition-notice-link" target="_blank" rel="noopener noreferrer">BOOTH ① 多複線・縦列留置線パック（¥2,980）↗</a>
+                <a href="https://sekitan66325.booth.pm/items/9365726" class="edition-notice-link" target="_blank" rel="noopener noreferrer">BOOTH ② 高度運用・列車番号附番パック（¥1,980）↗</a>
+              </div>
             </div>
           </details>
 <!-- EXDIA:UPDATES_FALLBACK_END -->

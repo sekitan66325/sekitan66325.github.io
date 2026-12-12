@@ -52,6 +52,33 @@
           badge: 'fix',
           label: '全版共通 / 不具合修正',
           text: '構内配線エディタで番線数が多い大規模駅（15番線以上）を編集する際、上部切替ボタンおよび下部保存ボタンが画面外に隠れないようスクロール構造を改善し、番線追加時の重複採番を防止しました。また、基準運転時分から時刻を生成・自動補完する際、種別別の通過設定および既存の通過駅が停車扱いになってしまう不具合を修正しました。'
+        },
+        {
+          badge: 'pro',
+          label: 'Pro / Ultra / 拡張アドオン',
+          text: '専用拡張アドオン（`.exdlc`）第2弾として「多複線・可変線路＆縦列留置線パック（Ultra専用・¥2,980）」および「高度運用ローテーション＆区間別列車番号附番パック（Pro / Ultra対応・¥1,980）」に対応しました（2026年12月12日 20:00発売）。'
+        }
+      ],
+      links: [
+        {
+          label: '拡張アドオン第2弾 発売のお知らせ（PDF）↗',
+          href: '/exdia/releases/20261212-exdia-addon-vol2.pdf',
+          external: true
+        },
+        {
+          label: '公式拡張アドオン一覧・仕様を見る →',
+          href: './addons/',
+          external: false
+        },
+        {
+          label: 'BOOTH ① 多複線・縦列留置線パック（¥2,980）↗',
+          href: 'https://sekitan66325.booth.pm/items/9365693',
+          external: true
+        },
+        {
+          label: 'BOOTH ② 高度運用・列車番号附番パック（¥1,980）↗',
+          href: 'https://sekitan66325.booth.pm/items/9365726',
+          external: true
         }
       ]
     },
