@@ -242,8 +242,8 @@
     }
   </script>
 
-  <link rel="stylesheet" href="../../exdia.css?v=20261213a">
-  <link rel="stylesheet" href="../../docs.css?v=20261213a">
+  <link rel="stylesheet" href="../../exdia.css?v=20261219a">
+  <link rel="stylesheet" href="../../docs.css?v=20261219a">
 </head>
 
 <body class="docs-page">
@@ -410,7 +410,7 @@
           </details>
 
           <article class="docs-article">
-            <aside class="docs-callout docs-callout--tip"><span class="docs-callout-label">対応エディション</span><p>複数路線ワークブック（タブ管理・種別コピー・上下方向非依存の複数路線直通リンク）および <code>.exdia</code> / <code>.exdia.json</code> / <code>.oud</code>・<code>.oud2</code> 入出力は <strong>無料 Web 版を含む全エディション</strong> で利用できます。専用拡張アドオン（<code>.exdlc</code>）の読み込みは <strong>Plus（¥1,280）以上</strong>、保存時の最大 20 世代自動バックアップ（<code>_exdia_backup/</code>）および出力カスタマイズパッチ（<code>.exdia-patch.json</code>）は <strong>Pro（¥2,980）以上</strong>、カスタム車両ファイル（<code>.exdia-vehicle.json</code>）や他路線車両取込・スタフ様式ファイル（<code>.exdia-staff-style.json</code>）は <strong>Ultra（¥4,980）</strong> で利用できます。</p></aside><h3 id="複数路線ワークブック機能-1-ファイル複数路線タブ">複数路線ワークブック機能（1 ファイル複数路線タブ） <a class="docs-heading-anchor" href="#複数路線ワークブック機能-1-ファイル複数路線タブ" aria-label="この見出しへのリンク">#</a></h3>
+            <aside class="docs-callout docs-callout--tip"><span class="docs-callout-label">対応エディション</span><p>複数路線ワークブック（タブ管理・種別コピー・上下方向非依存の複数路線直通リンク）および <code>.exdia</code> / <code>.exdia.json</code> / <code>.oud</code>・<code>.oud2</code> 入出力は <strong>無料 Web 版を含む全エディション</strong> で利用できます。専用拡張アドオン（<code>.exdlc</code>）の読み込みは <strong>Plus（¥1,280）以上</strong>、保存時の最大 20 世代自動バックアップ（<code>_exdia_backup/</code>）および出力カスタマイズパッチ（<code>.exdia-patch.json</code>）は <strong>Pro（¥4,980）以上</strong>、カスタム車両ファイル（<code>.exdia-vehicle.json</code>）や他路線車両取込・スタフ様式ファイル（<code>.exdia-staff-style.json</code>）は <strong>Ultra（¥7,980）</strong> で利用できます。</p></aside><h3 id="複数路線ワークブック機能-1-ファイル複数路線タブ">複数路線ワークブック機能（1 ファイル複数路線タブ） <a class="docs-heading-anchor" href="#複数路線ワークブック機能-1-ファイル複数路線タブ" aria-label="この見出しへのリンク">#</a></h3>
 <p>1 つの <code>.exdia</code> / <code>.exdia.json</code> ファイルに複数の路線タブを収録して切り替えて編集できます。</p>
 <ul><li><strong>ヘッダー左 <code>＋ 路線 ▾</code> メニュー</strong>：<code>新規路線を追加</code>（2 駅の空路線）、<code>別ファイルを路線タブとして追加...</code>（<code>.exdia</code> / <code>.exdia.json</code> / <code>.oud</code> / <code>.oud2</code> をタブとして合流）、<code>現在の路線を複製</code>（内部識別 ID <code>routeId</code> を新規採番）、<code>現在の路線だけを単体保存 (.exdia)...</code> を実行できます。</li><li><strong>路線タブバー</strong>（2 路線以上でヘッダー直下に表示）：タブ切替、ドラッグ＆ドロップ／<code>‹</code>・<code>›</code> ボタンでの並び替え、ダブルクリック（または右クリック・鉛筆ボタン）での改名、<code>×</code> での削除が可能です（並び替え・改名しても各路線の不変 <code>routeId</code> は維持されます）。</li><li><strong>複数路線直通リンク（上下方向非依存）</strong>：<code>路線タブバー</code>／<code>ダイヤグラム</code>／<code>時刻表</code> から、ワークブック内の別路線タブとの直通リンク（<code>同じ方向</code> だけでなく <code>上り→下り</code> 等の逆方向スイッチバック直通にも対応）を設定できます。相手側路線の接続列車を自動生成したり、直通リンクの相手列車へワンクリックでジャンプしたりできます（直通継走は入出区表・運用表とも連動します）。</li><li><strong>Smart Save ＆ 自動下書き対応</strong>：1 路線のときは従来互換の単一路線フォーマット、2 路線以上になると自動で Schema v3 ワークブック形式で保存され、自動下書き復元も複数路線状態ごと復元されます（<code>.oud2</code> 書き出しは現在のアクティブ路線を対象に出力）。拡張データ（<code>dlcData</code>）も欠損せず透過保持されます。</li></ul>
 <hr>
@@ -493,7 +493,7 @@
     </div>
   </footer>
 
-  <script src="../../docs.js?v=20261213a" defer></script>
+  <script src="../../docs.js?v=20261219a" defer></script>
 </body>
 
 </html>

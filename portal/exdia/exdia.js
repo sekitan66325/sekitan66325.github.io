@@ -963,22 +963,22 @@
     'pro-print': {
       editions: ['pro', 'ultra'],
       minEdition: 'pro',
-      guide: '業務用駅時刻表・クレジット非表示/任意文字印字・全ダイヤ/全運用一括SVG・20世代自動バックアップは「ExDia Pro（¥2,980）」から利用できます。'
+      guide: '業務用駅時刻表・クレジット非表示/任意文字印字・全ダイヤ/全運用一括SVG・20世代自動バックアップは「ExDia Pro（¥4,980）」から利用できます。'
     },
     'pro-fleet': {
       editions: ['pro', 'ultra'],
       minEdition: 'pro',
-      guide: '車両編成マスタ＆基地別両数収支・業務用駅時刻表・20世代自動バックアップは「ExDia Pro（¥2,980）」から利用できます。'
+      guide: '車両編成マスタ＆基地別両数収支・業務用駅時刻表・20世代自動バックアップは「ExDia Pro（¥4,980）」から利用できます。'
     },
     'ultra-tid': {
       editions: ['ultra'],
       minEdition: 'ultra',
-      guide: 'この用途には最上位の「ExDia Ultra（¥4,980）」が対応しています。'
+      guide: 'この用途には最上位の「ExDia Ultra（¥7,980）」が対応しています。'
     },
     'ultra-ops': {
       editions: ['ultra'],
       minEdition: 'ultra',
-      guide: 'この用途には最上位の「ExDia Ultra（¥4,980）」が対応しています。'
+      guide: 'この用途には最上位の「ExDia Ultra（¥7,980）」が対応しています。'
     }
   };
 
@@ -1148,8 +1148,8 @@
   const EDITION_META = {
     web: { colIndex: 1, label: 'ExDia Web（無料）' },
     plus: { colIndex: 2, label: 'Plus（¥1,280）' },
-    pro: { colIndex: 3, label: 'Pro（¥2,980）' },
-    ultra: { colIndex: 4, label: 'Ultra（¥4,980）' }
+    pro: { colIndex: 3, label: 'Pro（¥4,980）' },
+    ultra: { colIndex: 4, label: 'Ultra（¥7,980）' }
   };
 
   function syncCompareToggleIndicator() {

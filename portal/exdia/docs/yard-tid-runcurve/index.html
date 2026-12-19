@@ -113,8 +113,8 @@
     }
   </script>
 
-  <link rel="stylesheet" href="../../exdia.css?v=20261213a">
-  <link rel="stylesheet" href="../../docs.css?v=20261213a">
+  <link rel="stylesheet" href="../../exdia.css?v=20261219a">
+  <link rel="stylesheet" href="../../docs.css?v=20261219a">
 </head>
 
 <body class="docs-page">
@@ -163,7 +163,7 @@
         <div class="docs-hero-meta">
           <span class="docs-chapter-tag">Chapter 04</span>
           <span class="docs-version-tag tabular">Desktop v27.5.0 / Web v1.6.4</span>
-          <span class="edition-pill edition-pill--ultra">Ultra 限定機能（¥4,980）</span>
+          <span class="edition-pill edition-pill--ultra">Ultra 限定機能（¥7,980）</span>
         </div>
 
         <h1 class="docs-title">構内配線・TID運行表示・物理運転曲線（ランカーブ）</h1>
@@ -255,7 +255,7 @@
           </details>
 
           <article class="docs-article">
-            <aside class="docs-callout docs-callout--tip"><span class="docs-callout-label">この章で扱う機能と関連ページ案内</span><p>このページでは <strong>ExDia Ultra（¥4,980）</strong> 搭載の「構内配線カスタムエディタ」「独立車両基地」「TID 運行シミュレーション」「物理運転曲線（ランカーブ）」の作成と確認方法を解説します。</p><p>駅ごとの発着番線重複を確認する <strong>番線在線表</strong> は <a href="../operations-box/">第 3 章：車両運用・箱ダイヤ・番線在線</a>、<strong>駅掲示時刻表・業務用駅時刻表</strong> は <a href="../staff-export/">第 5 章：駅時刻表・乗務スタフ・印刷出力</a>、実践手順は <a href="../../guides/run-curve/">物理運転曲線（ランカーブ）ガイド</a> もあわせてご覧ください。</p></aside><h2 id="4-2-運行シミュレーション-構内配線・渡り線カスタムエディタ">4.2 運行シミュレーション ＆ 構内配線・渡り線カスタムエディタ <a class="docs-heading-anchor" href="#4-2-運行シミュレーション-構内配線・渡り線カスタムエディタ" aria-label="この見出しへのリンク">#</a></h2>
+            <aside class="docs-callout docs-callout--tip"><span class="docs-callout-label">この章で扱う機能と関連ページ案内</span><p>このページでは <strong>ExDia Ultra（¥7,980）</strong> 搭載の「構内配線カスタムエディタ」「独立車両基地」「TID 運行シミュレーション」「物理運転曲線（ランカーブ）」の作成と確認方法を解説します。</p><p>駅ごとの発着番線重複を確認する <strong>番線在線表</strong> は <a href="../operations-box/">第 3 章：車両運用・箱ダイヤ・番線在線</a>、<strong>駅掲示時刻表・業務用駅時刻表</strong> は <a href="../staff-export/">第 5 章：駅時刻表・乗務スタフ・印刷出力</a>、実践手順は <a href="../../guides/run-curve/">物理運転曲線（ランカーブ）ガイド</a> もあわせてご覧ください。</p></aside><h2 id="4-2-運行シミュレーション-構内配線・渡り線カスタムエディタ">4.2 運行シミュレーション ＆ 構内配線・渡り線カスタムエディタ <a class="docs-heading-anchor" href="#4-2-運行シミュレーション-構内配線・渡り線カスタムエディタ" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>運行シミュ</code> タブでは、特定の列車に遅延や抑止を与えたときのダイヤ全体への波及をリアルタイムで計算し、上段の <strong>マルチトラック TID（運行表示盤）</strong> と下段の <strong>予測ダイヤグラム</strong> で視覚的に検証できます。</p>
 <h3 id="1-外乱-遅延・抑止-の注入と-4-制約の自動波及">1. 外乱（遅延・抑止）の注入と 4 制約の自動波及 <a class="docs-heading-anchor" href="#1-外乱-遅延・抑止-の注入と-4-制約の自動波及" aria-label="この見出しへのリンク">#</a></h3>
 <ul><li><strong>外乱の追加</strong>：ツールバーの <code>+ 外乱追加</code>（または TID 上の列車プレートをクリック）から、対象列車・発生駅・時間（<code>1〜180 分</code>）・種別（<strong><code>遅延</code></strong>：着発両方に遅延を加算 ／ <strong><code>抑止</code></strong>：着時刻はそのまま発時刻のみ遅らせる）を指定します。<aside class="docs-callout docs-callout--note"><span class="docs-callout-label">補足</span><p>※ 外乱リストは運転整理シミュレーション用の一時検証データです（ダイヤを切り替えるとリセットされ、ファイルには保存されません）。</p></aside></li><li><strong>自動波及する 4 つの運行制約</strong>：<ol><li><strong>列車内回復運転</strong>：駅間運転時分は短縮せず維持しつつ、計画停車時分が長い駅では最小 <strong>20 秒</strong> まで停車時間を詰めて遅延を回復させます。</li><li><strong>車両折返し伝播</strong>：折返し接続する後続列車に対し、最小必要折返し時分（計画折返しまたは <strong>120 秒</strong> の短い方）を下回る場合、後続列車の出発を繰り下げます。</li><li><strong>単線区間の対向列車交換待ち</strong>：単線区間で対向列車と閉塞が重なる場合、計画先着列車を優先し、対向列車の出発を安全余裕（最大 <strong>30 秒</strong>）を空けて抑止します。</li><li><strong>続行時隔と計画追い越し・退避の維持</strong>：同方向の最小続行時隔を確保するとともに、複数番線のある駅で計画上追い抜きが行われる場合は、優等列車が遅れても退避列車が先に発車しないよう追い抜き順序を維持します。</li></ol></li></ul>
@@ -319,7 +319,7 @@
     </div>
   </footer>
 
-  <script src="../../docs.js?v=20261213a" defer></script>
+  <script src="../../docs.js?v=20261219a" defer></script>
 </body>
 
 </html>
