@@ -1,40 +1,40 @@
 {
   "format": "exdia-desktop-update-manifest-v1",
-  "generatedAt": "2026-12-19T08:09:43.380Z",
+  "generatedAt": "2026-12-19T12:04:25.363Z",
   "boothUrl": "https://sekitan66325.booth.pm/items/9206447",
   "editions": {
     "plus": {
-      "version": "27.7.0",
+      "version": "27.7.1",
       "shellVersion": 1,
       "minShellVersion": 1,
-      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Plus-v27.7.0.expatch",
-      "patchSizeBytes": 2538294,
-      "patchSha256": "15bbb4fa553238c39f8dd24e51d0772541e33ee89d243cafe0d4b153aa2665f2",
+      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Plus-v27.7.1.expatch",
+      "patchSizeBytes": 2567303,
+      "patchSha256": "03823454276fa9754e4e3b5a4fc61559d078aa5cf71078bd24ee76ebe10042bd",
       "boothUrl": "https://sekitan66325.booth.pm/items/9206447",
-      "releaseNotes": "UIフラット化・上部ビュータブ並び替え・ツールチップ/ガイドバー非表示設定、ダイヤ列番の駅間指定描写＆盤面D&D移動・複製、運行シミュ「区間運転見合わせ」外乱、運転曲線の編成長停止位置オフセット＆基準運転時分への一括反映、親子種別表示・基準時分一括コピー拡張、一括画像出力の単一ZIP化、番線展開SVG/PNG出力や次折返し候補・下部運用レーン等の不具合修正、利用規約改定",
-      "publishedAt": "2026-12-19T08:09:43.380Z"
+      "releaseNotes": "運行シミュの手動段組み（分岐路線対応・改行駅指定）・段間隔最適化・駅間最大長設定、駅時刻表の親種別/子種別表示切替、タブ切替時のスクロール位置保持、ダイヤ下部基地レーンのスクロール同期＆表示フィルタ・連絡線ON/OFF、途中駅出区増結連携と箱ダイヤ増結削除時の表記残存修正、車両基地エディタ見切れ・TID選択枠・表示項目メニュー・エディションロゴ色の修正",
+      "publishedAt": "2026-12-19T12:04:25.363Z"
     },
     "pro": {
-      "version": "27.7.0",
+      "version": "27.7.1",
       "shellVersion": 1,
       "minShellVersion": 1,
-      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Pro-v27.7.0.expatch",
-      "patchSizeBytes": 2540446,
-      "patchSha256": "f4283d2fcf043d36d0de8006d83c7684ebb47f65000b891d5fc85bf1c3098612",
+      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Pro-v27.7.1.expatch",
+      "patchSizeBytes": 2562593,
+      "patchSha256": "0435066e58f670cb1ed4df7fd6b8adf1c18025c1c69d97dde38f8e22efe9dc2c",
       "boothUrl": "https://sekitan66325.booth.pm/items/9206447",
-      "releaseNotes": "UIフラット化・上部ビュータブ並び替え・ツールチップ/ガイドバー非表示設定、ダイヤ列番の駅間指定描写＆盤面D&D移動・複製、運行シミュ「区間運転見合わせ」外乱、運転曲線の編成長停止位置オフセット＆基準運転時分への一括反映、親子種別表示・基準時分一括コピー拡張、一括画像出力の単一ZIP化、番線展開SVG/PNG出力や次折返し候補・下部運用レーン等の不具合修正、利用規約改定",
-      "publishedAt": "2026-12-19T08:09:43.380Z"
+      "releaseNotes": "運行シミュの手動段組み（分岐路線対応・改行駅指定）・段間隔最適化・駅間最大長設定、駅時刻表の親種別/子種別表示切替、タブ切替時のスクロール位置保持、ダイヤ下部基地レーンのスクロール同期＆表示フィルタ・連絡線ON/OFF、途中駅出区増結連携と箱ダイヤ増結削除時の表記残存修正、車両基地エディタ見切れ・TID選択枠・表示項目メニュー・エディションロゴ色の修正",
+      "publishedAt": "2026-12-19T12:04:25.363Z"
     },
     "ultra": {
-      "version": "27.7.0",
+      "version": "27.7.1",
       "shellVersion": 1,
       "minShellVersion": 1,
-      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Ultra-v27.7.0.expatch",
-      "patchSizeBytes": 2536020,
-      "patchSha256": "4796f2c608656743cf77610c8d1a206e223dee002d138795a49275075983be07",
+      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Ultra-v27.7.1.expatch",
+      "patchSizeBytes": 2567449,
+      "patchSha256": "aac12ea9bce2dd11475e1ec9af4c072776828cd5441b7182703675c9bcc13901",
       "boothUrl": "https://sekitan66325.booth.pm/items/9206447",
-      "releaseNotes": "UIフラット化・上部ビュータブ並び替え・ツールチップ/ガイドバー非表示設定、ダイヤ列番の駅間指定描写＆盤面D&D移動・複製、運行シミュ「区間運転見合わせ」外乱、運転曲線の編成長停止位置オフセット＆基準運転時分への一括反映、親子種別表示・基準時分一括コピー拡張、一括画像出力の単一ZIP化、番線展開SVG/PNG出力や次折返し候補・下部運用レーン等の不具合修正、利用規約改定",
-      "publishedAt": "2026-12-19T08:09:43.380Z"
+      "releaseNotes": "運行シミュの手動段組み（分岐路線対応・改行駅指定）・段間隔最適化・駅間最大長設定、駅時刻表の親種別/子種別表示切替、タブ切替時のスクロール位置保持、ダイヤ下部基地レーンのスクロール同期＆表示フィルタ・連絡線ON/OFF、途中駅出区増結連携と箱ダイヤ増結削除時の表記残存修正、車両基地エディタ見切れ・TID選択枠・表示項目メニュー・エディションロゴ色の修正",
+      "publishedAt": "2026-12-19T12:04:25.363Z"
     }
   }
 }
