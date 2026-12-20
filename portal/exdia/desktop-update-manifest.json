@@ -1,40 +1,40 @@
 {
   "format": "exdia-desktop-update-manifest-v1",
-  "generatedAt": "2026-12-20T01:37:26.951Z",
+  "generatedAt": "2026-12-20T08:53:52.377Z",
   "boothUrl": "https://sekitan66325.booth.pm/items/9206447",
   "editions": {
     "plus": {
-      "version": "27.7.2",
+      "version": "27.7.3",
       "shellVersion": 1,
       "minShellVersion": 1,
-      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Plus-v27.7.2.expatch",
-      "patchSizeBytes": 2594141,
-      "patchSha256": "f5731e37c20afd4639bb04acfaf4fca8ed140eb5170d8b8730f5dea5b2a347e4",
+      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Plus-v27.7.3.expatch",
+      "patchSizeBytes": 2595415,
+      "patchSha256": "431dde6554d38dd3e7cd3f23ff3c69b502b3c356ccb31b20db3113deaf21e979",
       "boothUrl": "https://sekitan66325.booth.pm/items/9206447",
-      "releaseNotes": "運転曲線（ランカーブ）タブのラグ解消・物理ソルバー高速化、時刻表フォルダ別の表示駅範囲＆駅時刻形式オーバーライド、複数フォルダの同時展開マルチペイン（最大3ペイン・リサイズ・駅フォーカス連動）、「発時刻のみ」駅等の非表示側時刻混入防止・可視化・一括クリア対応",
-      "publishedAt": "2026-12-20T01:37:26.951Z"
+      "releaseNotes": "列車インスペクタ（プロパティ）で別窓同期中に列車番号などを連続入力すると文字が消えたり巻き戻ったりする不具合の修正（入力バッファリング・IME保護・マルチウィンドウ同期の世代/ACK管理追加）",
+      "publishedAt": "2026-12-20T08:53:52.377Z"
     },
     "pro": {
-      "version": "27.7.2",
+      "version": "27.7.3",
       "shellVersion": 1,
       "minShellVersion": 1,
-      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Pro-v27.7.2.expatch",
-      "patchSizeBytes": 2587705,
-      "patchSha256": "5bfa43ea94de8ea3faefb89f7ffa78d1f8a62c0a15fa2cd169666b885295b5e2",
+      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Pro-v27.7.3.expatch",
+      "patchSizeBytes": 2594734,
+      "patchSha256": "5ab3eadf727a77d15f7d80f3a83082b1f43a32b5caf9d2dc65f4440a85edf656",
       "boothUrl": "https://sekitan66325.booth.pm/items/9206447",
-      "releaseNotes": "運転曲線（ランカーブ）タブのラグ解消・物理ソルバー高速化、時刻表フォルダ別の表示駅範囲＆駅時刻形式オーバーライド、複数フォルダの同時展開マルチペイン（最大3ペイン・リサイズ・駅フォーカス連動）、「発時刻のみ」駅等の非表示側時刻混入防止・可視化・一括クリア対応",
-      "publishedAt": "2026-12-20T01:37:26.951Z"
+      "releaseNotes": "列車インスペクタ（プロパティ）で別窓同期中に列車番号などを連続入力すると文字が消えたり巻き戻ったりする不具合の修正（入力バッファリング・IME保護・マルチウィンドウ同期の世代/ACK管理追加）",
+      "publishedAt": "2026-12-20T08:53:52.377Z"
     },
     "ultra": {
-      "version": "27.7.2",
+      "version": "27.7.3",
       "shellVersion": 1,
       "minShellVersion": 1,
-      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Ultra-v27.7.2.expatch",
-      "patchSizeBytes": 2594358,
-      "patchSha256": "89d633ee0e42fe3e8e00665bfc7a6bcc2081f191f1cc0650d91ee99adf2450ef",
+      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Ultra-v27.7.3.expatch",
+      "patchSizeBytes": 2598691,
+      "patchSha256": "33a62a3635b9fd72d2726e3e905b3625f31dbfd34c23c0051882254cf38d1fa6",
       "boothUrl": "https://sekitan66325.booth.pm/items/9206447",
-      "releaseNotes": "運転曲線（ランカーブ）タブのラグ解消・物理ソルバー高速化、時刻表フォルダ別の表示駅範囲＆駅時刻形式オーバーライド、複数フォルダの同時展開マルチペイン（最大3ペイン・リサイズ・駅フォーカス連動）、「発時刻のみ」駅等の非表示側時刻混入防止・可視化・一括クリア対応",
-      "publishedAt": "2026-12-20T01:37:26.951Z"
+      "releaseNotes": "列車インスペクタ（プロパティ）で別窓同期中に列車番号などを連続入力すると文字が消えたり巻き戻ったりする不具合の修正（入力バッファリング・IME保護・マルチウィンドウ同期の世代/ACK管理追加）",
+      "publishedAt": "2026-12-20T08:53:52.377Z"
     }
   }
 }
