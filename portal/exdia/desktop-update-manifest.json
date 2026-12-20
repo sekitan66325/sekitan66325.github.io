@@ -1,40 +1,40 @@
 {
   "format": "exdia-desktop-update-manifest-v1",
-  "generatedAt": "2026-12-19T12:04:25.363Z",
+  "generatedAt": "2026-12-20T01:37:26.951Z",
   "boothUrl": "https://sekitan66325.booth.pm/items/9206447",
   "editions": {
     "plus": {
-      "version": "27.7.1",
+      "version": "27.7.2",
       "shellVersion": 1,
       "minShellVersion": 1,
-      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Plus-v27.7.1.expatch",
-      "patchSizeBytes": 2567303,
-      "patchSha256": "03823454276fa9754e4e3b5a4fc61559d078aa5cf71078bd24ee76ebe10042bd",
+      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Plus-v27.7.2.expatch",
+      "patchSizeBytes": 2594141,
+      "patchSha256": "f5731e37c20afd4639bb04acfaf4fca8ed140eb5170d8b8730f5dea5b2a347e4",
       "boothUrl": "https://sekitan66325.booth.pm/items/9206447",
-      "releaseNotes": "運行シミュの手動段組み（分岐路線対応・改行駅指定）・段間隔最適化・駅間最大長設定、駅時刻表の親種別/子種別表示切替、タブ切替時のスクロール位置保持、ダイヤ下部基地レーンのスクロール同期＆表示フィルタ・連絡線ON/OFF、途中駅出区増結連携と箱ダイヤ増結削除時の表記残存修正、車両基地エディタ見切れ・TID選択枠・表示項目メニュー・エディションロゴ色の修正",
-      "publishedAt": "2026-12-19T12:04:25.363Z"
+      "releaseNotes": "運転曲線（ランカーブ）タブのラグ解消・物理ソルバー高速化、時刻表フォルダ別の表示駅範囲＆駅時刻形式オーバーライド、複数フォルダの同時展開マルチペイン（最大3ペイン・リサイズ・駅フォーカス連動）、「発時刻のみ」駅等の非表示側時刻混入防止・可視化・一括クリア対応",
+      "publishedAt": "2026-12-20T01:37:26.951Z"
     },
     "pro": {
-      "version": "27.7.1",
+      "version": "27.7.2",
       "shellVersion": 1,
       "minShellVersion": 1,
-      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Pro-v27.7.1.expatch",
-      "patchSizeBytes": 2562593,
-      "patchSha256": "0435066e58f670cb1ed4df7fd6b8adf1c18025c1c69d97dde38f8e22efe9dc2c",
+      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Pro-v27.7.2.expatch",
+      "patchSizeBytes": 2587705,
+      "patchSha256": "5bfa43ea94de8ea3faefb89f7ffa78d1f8a62c0a15fa2cd169666b885295b5e2",
       "boothUrl": "https://sekitan66325.booth.pm/items/9206447",
-      "releaseNotes": "運行シミュの手動段組み（分岐路線対応・改行駅指定）・段間隔最適化・駅間最大長設定、駅時刻表の親種別/子種別表示切替、タブ切替時のスクロール位置保持、ダイヤ下部基地レーンのスクロール同期＆表示フィルタ・連絡線ON/OFF、途中駅出区増結連携と箱ダイヤ増結削除時の表記残存修正、車両基地エディタ見切れ・TID選択枠・表示項目メニュー・エディションロゴ色の修正",
-      "publishedAt": "2026-12-19T12:04:25.363Z"
+      "releaseNotes": "運転曲線（ランカーブ）タブのラグ解消・物理ソルバー高速化、時刻表フォルダ別の表示駅範囲＆駅時刻形式オーバーライド、複数フォルダの同時展開マルチペイン（最大3ペイン・リサイズ・駅フォーカス連動）、「発時刻のみ」駅等の非表示側時刻混入防止・可視化・一括クリア対応",
+      "publishedAt": "2026-12-20T01:37:26.951Z"
     },
     "ultra": {
-      "version": "27.7.1",
+      "version": "27.7.2",
       "shellVersion": 1,
       "minShellVersion": 1,
-      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Ultra-v27.7.1.expatch",
-      "patchSizeBytes": 2567449,
-      "patchSha256": "aac12ea9bce2dd11475e1ec9af4c072776828cd5441b7182703675c9bcc13901",
+      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Ultra-v27.7.2.expatch",
+      "patchSizeBytes": 2594358,
+      "patchSha256": "89d633ee0e42fe3e8e00665bfc7a6bcc2081f191f1cc0650d91ee99adf2450ef",
       "boothUrl": "https://sekitan66325.booth.pm/items/9206447",
-      "releaseNotes": "運行シミュの手動段組み（分岐路線対応・改行駅指定）・段間隔最適化・駅間最大長設定、駅時刻表の親種別/子種別表示切替、タブ切替時のスクロール位置保持、ダイヤ下部基地レーンのスクロール同期＆表示フィルタ・連絡線ON/OFF、途中駅出区増結連携と箱ダイヤ増結削除時の表記残存修正、車両基地エディタ見切れ・TID選択枠・表示項目メニュー・エディションロゴ色の修正",
-      "publishedAt": "2026-12-19T12:04:25.363Z"
+      "releaseNotes": "運転曲線（ランカーブ）タブのラグ解消・物理ソルバー高速化、時刻表フォルダ別の表示駅範囲＆駅時刻形式オーバーライド、複数フォルダの同時展開マルチペイン（最大3ペイン・リサイズ・駅フォーカス連動）、「発時刻のみ」駅等の非表示側時刻混入防止・可視化・一括クリア対応",
+      "publishedAt": "2026-12-20T01:37:26.951Z"
     }
   }
 }
