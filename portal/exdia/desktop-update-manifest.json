@@ -11,7 +11,7 @@
       "patchSizeBytes": 2600362,
       "patchSha256": "329ab7108f85714cd5f58ad248d1bd9fd0bf5b9cc9431f3b0ec10a8556975d1b",
       "boothUrl": "https://sekitan66325.booth.pm/items/9206447",
-      "releaseNotes": "外部サイトの利用規約への配慮から、v27.8.0で追加した外部時刻表HTMLインポート機能を取り下げ・削除",
+      "releaseNotes": "内部構成の整理および安定性の改善",
       "publishedAt": "2026-12-21T12:30:02.448Z"
     },
     "pro": {
@@ -22,7 +22,7 @@
       "patchSizeBytes": 2603475,
       "patchSha256": "4abceba3ef4c0d1f38da39a817ad24a41236d18e4de7e97a441addd88ad6da71",
       "boothUrl": "https://sekitan66325.booth.pm/items/9206447",
-      "releaseNotes": "外部サイトの利用規約への配慮から、v27.8.0で追加した外部時刻表HTMLインポート機能を取り下げ・削除",
+      "releaseNotes": "内部構成の整理および安定性の改善",
       "publishedAt": "2026-12-21T12:30:02.448Z"
     },
     "ultra": {
@@ -33,7 +33,7 @@
       "patchSizeBytes": 2602299,
       "patchSha256": "6d19d949261c3485bbd76aa49eb21168234861d725ec61922267f0af89692bd7",
       "boothUrl": "https://sekitan66325.booth.pm/items/9206447",
-      "releaseNotes": "外部サイトの利用規約への配慮から、v27.8.0で追加した外部時刻表HTMLインポート機能を取り下げ・削除",
+      "releaseNotes": "内部構成の整理および安定性の改善",
       "publishedAt": "2026-12-21T12:30:02.448Z"
     }
   }
