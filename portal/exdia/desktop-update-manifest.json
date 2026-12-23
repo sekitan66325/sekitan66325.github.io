@@ -1,40 +1,40 @@
 {
   "format": "exdia-desktop-update-manifest-v1",
-  "generatedAt": "2026-12-21T12:30:02.448Z",
+  "generatedAt": "2026-12-23T00:50:36.354Z",
   "boothUrl": "https://sekitan66325.booth.pm/items/9206447",
   "editions": {
     "plus": {
-      "version": "27.8.2",
+      "version": "27.8.3",
       "shellVersion": 1,
       "minShellVersion": 1,
-      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Plus-v27.8.2.expatch",
-      "patchSizeBytes": 2600362,
-      "patchSha256": "329ab7108f85714cd5f58ad248d1bd9fd0bf5b9cc9431f3b0ec10a8556975d1b",
+      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Plus-v27.8.3.expatch",
+      "patchSizeBytes": 2607706,
+      "patchSha256": "b0f3bc863b9ee3f8e4d22b1e2d304086390c8ec5e1f17c51af31398a8b45388c",
       "boothUrl": "https://sekitan66325.booth.pm/items/9206447",
-      "releaseNotes": "内部構成の整理および安定性の改善",
-      "publishedAt": "2026-12-21T12:30:02.448Z"
+      "releaseNotes": "ダイヤ図で当日運休列車の路線外発着駅名・引出破線および列車ラベルが元の種別色のまま表示される不具合を修正",
+      "publishedAt": "2026-12-23T00:50:36.354Z"
     },
     "pro": {
-      "version": "27.8.2",
+      "version": "27.8.3",
       "shellVersion": 1,
       "minShellVersion": 1,
-      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Pro-v27.8.2.expatch",
-      "patchSizeBytes": 2603475,
-      "patchSha256": "4abceba3ef4c0d1f38da39a817ad24a41236d18e4de7e97a441addd88ad6da71",
+      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Pro-v27.8.3.expatch",
+      "patchSizeBytes": 2604262,
+      "patchSha256": "81b39fbd0d82037c0aa2f392b38d3ccd81a4c86040b8b9decad207e865315468",
       "boothUrl": "https://sekitan66325.booth.pm/items/9206447",
-      "releaseNotes": "内部構成の整理および安定性の改善",
-      "publishedAt": "2026-12-21T12:30:02.448Z"
+      "releaseNotes": "ダイヤ図で当日運休列車の路線外発着駅名・引出破線および列車ラベルが元の種別色のまま表示される不具合を修正",
+      "publishedAt": "2026-12-23T00:50:36.354Z"
     },
     "ultra": {
-      "version": "27.8.2",
+      "version": "27.8.3",
       "shellVersion": 1,
       "minShellVersion": 1,
-      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Ultra-v27.8.2.expatch",
-      "patchSizeBytes": 2602299,
-      "patchSha256": "6d19d949261c3485bbd76aa49eb21168234861d725ec61922267f0af89692bd7",
+      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Ultra-v27.8.3.expatch",
+      "patchSizeBytes": 2603036,
+      "patchSha256": "31039ce5988064cf1b5e007de0f4bcc8074774e722fc5e5060d5e4daada0078d",
       "boothUrl": "https://sekitan66325.booth.pm/items/9206447",
-      "releaseNotes": "内部構成の整理および安定性の改善",
-      "publishedAt": "2026-12-21T12:30:02.448Z"
+      "releaseNotes": "ダイヤ図で当日運休列車の路線外発着駅名・引出破線および列車ラベルが元の種別色のまま表示される不具合を修正",
+      "publishedAt": "2026-12-23T00:50:36.354Z"
     }
   }
 }
