@@ -1,40 +1,40 @@
 {
   "format": "exdia-desktop-update-manifest-v1",
-  "generatedAt": "2026-12-23T09:38:08.488Z",
+  "generatedAt": "2026-12-24T07:49:15.794Z",
   "boothUrl": "https://sekitan66325.booth.pm/items/9206447",
   "editions": {
     "plus": {
-      "version": "27.8.4",
+      "version": "27.8.5",
       "shellVersion": 1,
       "minShellVersion": 1,
-      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Plus-v27.8.4.expatch",
-      "patchSizeBytes": 2609458,
-      "patchSha256": "da2e4a545f9eaf4a4c7f317502ebb9f4d6b08068f2dcded69e5197a09fdc13d1",
+      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Plus-v27.8.5.expatch",
+      "patchSizeBytes": 2607823,
+      "patchSha256": "a5f27f165c5675a27620b28781cf0431d8e8ca614cbffc01e2f09fc46ebc0649",
       "boothUrl": "https://sekitan66325.booth.pm/items/9206447",
-      "releaseNotes": "等間隔複製で分＋秒（1秒単位）の間隔指定に対応し、着発時刻および入換・路線外発着等の付帯時刻を秒単位で正確に複製できるよう改善",
-      "publishedAt": "2026-12-23T09:38:08.488Z"
+      "releaseNotes": "運行シミュレーター（TID）で出区開始時刻を設定した際、出区開始時刻に車庫線から移動開始せず出区時刻まで動かない不具合を修正",
+      "publishedAt": "2026-12-24T07:49:15.794Z"
     },
     "pro": {
-      "version": "27.8.4",
+      "version": "27.8.5",
       "shellVersion": 1,
       "minShellVersion": 1,
-      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Pro-v27.8.4.expatch",
-      "patchSizeBytes": 2609591,
-      "patchSha256": "d0a3e2c7c0484fb5a0c841f0c8de9b5c6b672dc4ce4b3dcfdfe6295085f7168f",
+      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Pro-v27.8.5.expatch",
+      "patchSizeBytes": 2608201,
+      "patchSha256": "9a85eb26fe6a8448114870ac72cf63710c8421734cc51cbac88272f6e1daaf17",
       "boothUrl": "https://sekitan66325.booth.pm/items/9206447",
-      "releaseNotes": "等間隔複製で分＋秒（1秒単位）の間隔指定に対応し、着発時刻および入換・路線外発着等の付帯時刻を秒単位で正確に複製できるよう改善",
-      "publishedAt": "2026-12-23T09:38:08.488Z"
+      "releaseNotes": "運行シミュレーター（TID）で出区開始時刻を設定した際、出区開始時刻に車庫線から移動開始せず出区時刻まで動かない不具合を修正",
+      "publishedAt": "2026-12-24T07:49:15.794Z"
     },
     "ultra": {
-      "version": "27.8.4",
+      "version": "27.8.5",
       "shellVersion": 1,
       "minShellVersion": 1,
-      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Ultra-v27.8.4.expatch",
-      "patchSizeBytes": 2610166,
-      "patchSha256": "30af352abf1a097cbf900a4403db802cfa23fec4a9cd7f609c01c0353e56edb9",
+      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Ultra-v27.8.5.expatch",
+      "patchSizeBytes": 2606692,
+      "patchSha256": "f966f62ff0102894a38c229b71ae9af7a7626ef8840b31f36f60ad7d811f9065",
       "boothUrl": "https://sekitan66325.booth.pm/items/9206447",
-      "releaseNotes": "等間隔複製で分＋秒（1秒単位）の間隔指定に対応し、着発時刻および入換・路線外発着等の付帯時刻を秒単位で正確に複製できるよう改善",
-      "publishedAt": "2026-12-23T09:38:08.488Z"
+      "releaseNotes": "運行シミュレーター（TID）で出区開始時刻を設定した際、出区開始時刻に車庫線から移動開始せず出区時刻まで動かない不具合を修正",
+      "publishedAt": "2026-12-24T07:49:15.794Z"
     }
   }
 }
