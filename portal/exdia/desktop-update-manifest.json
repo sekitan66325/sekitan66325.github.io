@@ -1,40 +1,40 @@
 {
   "format": "exdia-desktop-update-manifest-v1",
-  "generatedAt": "2026-12-24T07:49:15.794Z",
+  "generatedAt": "2026-12-25T11:27:33.110Z",
   "boothUrl": "https://sekitan66325.booth.pm/items/9206447",
   "editions": {
     "plus": {
-      "version": "27.8.5",
+      "version": "27.8.6",
       "shellVersion": 1,
       "minShellVersion": 1,
-      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Plus-v27.8.5.expatch",
-      "patchSizeBytes": 2607823,
-      "patchSha256": "a5f27f165c5675a27620b28781cf0431d8e8ca614cbffc01e2f09fc46ebc0649",
+      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Plus-v27.8.6.expatch",
+      "patchSizeBytes": 2606349,
+      "patchSha256": "a78102f7fcbd3afa653ac951140d12c9c7970fd71240c9eb6f3a4cf6fb8d47c1",
       "boothUrl": "https://sekitan66325.booth.pm/items/9206447",
-      "releaseNotes": "運行シミュレーター（TID）で出区開始時刻を設定した際、出区開始時刻に車庫線から移動開始せず出区時刻まで動かない不具合を修正",
-      "publishedAt": "2026-12-24T07:49:15.794Z"
+      "releaseNotes": "支線直通列車の設定時に基準運転時分の非経由駅が停車扱いになる不具合を修正し、次折返し列車番号の候補に最小折返し時間（秒）・運用割当済み除外フィルタを追加",
+      "publishedAt": "2026-12-25T11:27:33.110Z"
     },
     "pro": {
-      "version": "27.8.5",
+      "version": "27.8.6",
       "shellVersion": 1,
       "minShellVersion": 1,
-      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Pro-v27.8.5.expatch",
-      "patchSizeBytes": 2608201,
-      "patchSha256": "9a85eb26fe6a8448114870ac72cf63710c8421734cc51cbac88272f6e1daaf17",
+      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Pro-v27.8.6.expatch",
+      "patchSizeBytes": 2608127,
+      "patchSha256": "3551549c26413f7431748401be6e92a383a087a7f24e4a9942a68eed72a2edc5",
       "boothUrl": "https://sekitan66325.booth.pm/items/9206447",
-      "releaseNotes": "運行シミュレーター（TID）で出区開始時刻を設定した際、出区開始時刻に車庫線から移動開始せず出区時刻まで動かない不具合を修正",
-      "publishedAt": "2026-12-24T07:49:15.794Z"
+      "releaseNotes": "支線直通列車の設定時に基準運転時分の非経由駅が停車扱いになる不具合を修正し、次折返し列車番号の候補に最小折返し時間（秒）・運用割当済み除外フィルタを追加",
+      "publishedAt": "2026-12-25T11:27:33.110Z"
     },
     "ultra": {
-      "version": "27.8.5",
+      "version": "27.8.6",
       "shellVersion": 1,
       "minShellVersion": 1,
-      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Ultra-v27.8.5.expatch",
-      "patchSizeBytes": 2606692,
-      "patchSha256": "f966f62ff0102894a38c229b71ae9af7a7626ef8840b31f36f60ad7d811f9065",
+      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Ultra-v27.8.6.expatch",
+      "patchSizeBytes": 2608279,
+      "patchSha256": "6f04f38c83777369ffb4a766e221022215b87fe5b5838e4bbb993b259ba08e2d",
       "boothUrl": "https://sekitan66325.booth.pm/items/9206447",
-      "releaseNotes": "運行シミュレーター（TID）で出区開始時刻を設定した際、出区開始時刻に車庫線から移動開始せず出区時刻まで動かない不具合を修正",
-      "publishedAt": "2026-12-24T07:49:15.794Z"
+      "releaseNotes": "支線直通列車の設定時に基準運転時分の非経由駅が停車扱いになる不具合を修正し、次折返し列車番号の候補に最小折返し時間（秒）・運用割当済み除外フィルタを追加",
+      "publishedAt": "2026-12-25T11:27:33.110Z"
     }
   }
 }
