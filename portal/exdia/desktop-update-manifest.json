@@ -1,37 +1,40 @@
 {
   "format": "exdia-desktop-update-manifest-v1",
-  "generatedAt": "2026-12-26T12:00:12.836Z",
+  "generatedAt": "2026-12-26T23:42:43.502Z",
   "boothUrl": "https://sekitan66325.booth.pm/items/9206447",
   "editions": {
     "plus": {
-      "version": "27.9.1",
+      "version": "27.9.2",
       "shellVersion": 1,
       "minShellVersion": 1,
-      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Plus-v27.9.1.expatch",
-      "patchSizeBytes": 4265751,
-      "patchSha256": "f55819d07bcde94b20fdb626eeab73d1611756f310c3f23b32c83eeee7ecbaa9",
+      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Plus-v27.9.2.expatch",
+      "patchSizeBytes": 4279845,
+      "patchSha256": "1401c255e081dd0d65d37932cae958f20432f5650d6c1a8cc8ac5b8843b63e15",
       "boothUrl": "https://sekitan66325.booth.pm/items/9206447",
-      "publishedAt": "2026-12-26T12:00:12.836Z"
+      "releaseNotes": "迂回路線の終点合流駅における営業キロ整合修正、運転曲線の線区スコープ分離および種別・親種別ごとの速度制限対応、番線在線表上側ミニダイヤの駅名・罫線視認性修正",
+      "publishedAt": "2026-12-26T23:42:43.502Z"
     },
     "pro": {
-      "version": "27.9.1",
+      "version": "27.9.2",
       "shellVersion": 1,
       "minShellVersion": 1,
-      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Pro-v27.9.1.expatch",
-      "patchSizeBytes": 4264416,
-      "patchSha256": "06919cfca8ea1ecb740c11ed429390cf41d611f291173ac54c1fc3da830a7e56",
+      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Pro-v27.9.2.expatch",
+      "patchSizeBytes": 4276705,
+      "patchSha256": "b3ad06026b6b165d6205737c3409791129c510a88dfb1dceb148d1e86d222636",
       "boothUrl": "https://sekitan66325.booth.pm/items/9206447",
-      "publishedAt": "2026-12-26T12:00:12.836Z"
+      "releaseNotes": "迂回路線の終点合流駅における営業キロ整合修正、運転曲線の線区スコープ分離および種別・親種別ごとの速度制限対応、番線在線表上側ミニダイヤの駅名・罫線視認性修正",
+      "publishedAt": "2026-12-26T23:42:43.502Z"
     },
     "ultra": {
-      "version": "27.9.1",
+      "version": "27.9.2",
       "shellVersion": 1,
       "minShellVersion": 1,
-      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Ultra-v27.9.1.expatch",
-      "patchSizeBytes": 4265082,
-      "patchSha256": "fdf7b892008342edc5e061427a2cbfb49dfc2fbc772e3995aa3e42324c8f5ae0",
+      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Ultra-v27.9.2.expatch",
+      "patchSizeBytes": 4276811,
+      "patchSha256": "75e76ce8310b824c2efbeb5b743b294218e0aba5712c1f4cf5de8be8b69e36e3",
       "boothUrl": "https://sekitan66325.booth.pm/items/9206447",
-      "publishedAt": "2026-12-26T12:00:12.836Z"
+      "releaseNotes": "迂回路線の終点合流駅における営業キロ整合修正、運転曲線の線区スコープ分離および種別・親種別ごとの速度制限対応、番線在線表上側ミニダイヤの駅名・罫線視認性修正",
+      "publishedAt": "2026-12-26T23:42:43.502Z"
     }
   }
 }
