@@ -1,40 +1,37 @@
 {
   "format": "exdia-desktop-update-manifest-v1",
-  "generatedAt": "2026-12-26T09:11:24.462Z",
+  "generatedAt": "2026-12-26T12:00:12.836Z",
   "boothUrl": "https://sekitan66325.booth.pm/items/9206447",
   "editions": {
     "plus": {
-      "version": "27.9.0",
+      "version": "27.9.1",
       "shellVersion": 1,
       "minShellVersion": 1,
-      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Plus-v27.9.0.expatch",
-      "patchSizeBytes": 4264320,
-      "patchSha256": "c3fce9f0bb01e2d16dd62d2b2e09f5c1004ad778f48c144d90266758943d2985",
+      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Plus-v27.9.1.expatch",
+      "patchSizeBytes": 4265751,
+      "patchSha256": "f55819d07bcde94b20fdb626eeab73d1611756f310c3f23b32c83eeee7ecbaa9",
       "boothUrl": "https://sekitan66325.booth.pm/items/9206447",
-      "releaseNotes": "Ultra標準機能としてダイヤ図の乗務員仕業モード・列車番号検索を追加。運行シミュレーション（TID）の終着後在線表示（[折]/[終]）に対応。拡張アドオン第3弾（箱ダイヤ式・横長行路表パック）に対応。",
-      "publishedAt": "2026-12-26T09:11:24.462Z"
+      "publishedAt": "2026-12-26T12:00:12.836Z"
     },
     "pro": {
-      "version": "27.9.0",
+      "version": "27.9.1",
       "shellVersion": 1,
       "minShellVersion": 1,
-      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Pro-v27.9.0.expatch",
-      "patchSizeBytes": 4265034,
-      "patchSha256": "ca7f67ed03284c096dbd771c41b8f9730968d67bae0420ca1d3a3274acd58eb4",
+      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Pro-v27.9.1.expatch",
+      "patchSizeBytes": 4264416,
+      "patchSha256": "06919cfca8ea1ecb740c11ed429390cf41d611f291173ac54c1fc3da830a7e56",
       "boothUrl": "https://sekitan66325.booth.pm/items/9206447",
-      "releaseNotes": "Ultra標準機能としてダイヤ図の乗務員仕業モード・列車番号検索を追加。運行シミュレーション（TID）の終着後在線表示（[折]/[終]）に対応。拡張アドオン第3弾（箱ダイヤ式・横長行路表パック）に対応。",
-      "publishedAt": "2026-12-26T09:11:24.462Z"
+      "publishedAt": "2026-12-26T12:00:12.836Z"
     },
     "ultra": {
-      "version": "27.9.0",
+      "version": "27.9.1",
       "shellVersion": 1,
       "minShellVersion": 1,
-      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Ultra-v27.9.0.expatch",
-      "patchSizeBytes": 4268935,
-      "patchSha256": "3b435421ed1b63b4afca5d1c22e4e739637dcc5eb39945602a1ec774ac1d25dc",
+      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Ultra-v27.9.1.expatch",
+      "patchSizeBytes": 4265082,
+      "patchSha256": "fdf7b892008342edc5e061427a2cbfb49dfc2fbc772e3995aa3e42324c8f5ae0",
       "boothUrl": "https://sekitan66325.booth.pm/items/9206447",
-      "releaseNotes": "Ultra標準機能としてダイヤ図の乗務員仕業モード・列車番号検索を追加。運行シミュレーション（TID）の終着後在線表示（[折]/[終]）に対応。拡張アドオン第3弾（箱ダイヤ式・横長行路表パック）に対応。",
-      "publishedAt": "2026-12-26T09:11:24.462Z"
+      "publishedAt": "2026-12-26T12:00:12.836Z"
     }
   }
 }
