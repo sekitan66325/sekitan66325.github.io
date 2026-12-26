@@ -1,40 +1,40 @@
 {
   "format": "exdia-desktop-update-manifest-v1",
-  "generatedAt": "2026-12-25T11:27:33.110Z",
+  "generatedAt": "2026-12-26T09:11:24.462Z",
   "boothUrl": "https://sekitan66325.booth.pm/items/9206447",
   "editions": {
     "plus": {
-      "version": "27.8.6",
+      "version": "27.9.0",
       "shellVersion": 1,
       "minShellVersion": 1,
-      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Plus-v27.8.6.expatch",
-      "patchSizeBytes": 2606349,
-      "patchSha256": "a78102f7fcbd3afa653ac951140d12c9c7970fd71240c9eb6f3a4cf6fb8d47c1",
+      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Plus-v27.9.0.expatch",
+      "patchSizeBytes": 4264320,
+      "patchSha256": "c3fce9f0bb01e2d16dd62d2b2e09f5c1004ad778f48c144d90266758943d2985",
       "boothUrl": "https://sekitan66325.booth.pm/items/9206447",
-      "releaseNotes": "支線直通列車の設定時に基準運転時分の非経由駅が停車扱いになる不具合を修正し、次折返し列車番号の候補に最小折返し時間（秒）・運用割当済み除外フィルタを追加",
-      "publishedAt": "2026-12-25T11:27:33.110Z"
+      "releaseNotes": "Ultra標準機能としてダイヤ図の乗務員仕業モード・列車番号検索を追加。運行シミュレーション（TID）の終着後在線表示（[折]/[終]）に対応。拡張アドオン第3弾（箱ダイヤ式・横長行路表パック）に対応。",
+      "publishedAt": "2026-12-26T09:11:24.462Z"
     },
     "pro": {
-      "version": "27.8.6",
+      "version": "27.9.0",
       "shellVersion": 1,
       "minShellVersion": 1,
-      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Pro-v27.8.6.expatch",
-      "patchSizeBytes": 2608127,
-      "patchSha256": "3551549c26413f7431748401be6e92a383a087a7f24e4a9942a68eed72a2edc5",
+      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Pro-v27.9.0.expatch",
+      "patchSizeBytes": 4265034,
+      "patchSha256": "ca7f67ed03284c096dbd771c41b8f9730968d67bae0420ca1d3a3274acd58eb4",
       "boothUrl": "https://sekitan66325.booth.pm/items/9206447",
-      "releaseNotes": "支線直通列車の設定時に基準運転時分の非経由駅が停車扱いになる不具合を修正し、次折返し列車番号の候補に最小折返し時間（秒）・運用割当済み除外フィルタを追加",
-      "publishedAt": "2026-12-25T11:27:33.110Z"
+      "releaseNotes": "Ultra標準機能としてダイヤ図の乗務員仕業モード・列車番号検索を追加。運行シミュレーション（TID）の終着後在線表示（[折]/[終]）に対応。拡張アドオン第3弾（箱ダイヤ式・横長行路表パック）に対応。",
+      "publishedAt": "2026-12-26T09:11:24.462Z"
     },
     "ultra": {
-      "version": "27.8.6",
+      "version": "27.9.0",
       "shellVersion": 1,
       "minShellVersion": 1,
-      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Ultra-v27.8.6.expatch",
-      "patchSizeBytes": 2608279,
-      "patchSha256": "6f04f38c83777369ffb4a766e221022215b87fe5b5838e4bbb993b259ba08e2d",
+      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Ultra-v27.9.0.expatch",
+      "patchSizeBytes": 4268935,
+      "patchSha256": "3b435421ed1b63b4afca5d1c22e4e739637dcc5eb39945602a1ec774ac1d25dc",
       "boothUrl": "https://sekitan66325.booth.pm/items/9206447",
-      "releaseNotes": "支線直通列車の設定時に基準運転時分の非経由駅が停車扱いになる不具合を修正し、次折返し列車番号の候補に最小折返し時間（秒）・運用割当済み除外フィルタを追加",
-      "publishedAt": "2026-12-25T11:27:33.110Z"
+      "releaseNotes": "Ultra標準機能としてダイヤ図の乗務員仕業モード・列車番号検索を追加。運行シミュレーション（TID）の終着後在線表示（[折]/[終]）に対応。拡張アドオン第3弾（箱ダイヤ式・横長行路表パック）に対応。",
+      "publishedAt": "2026-12-26T09:11:24.462Z"
     }
   }
 }
