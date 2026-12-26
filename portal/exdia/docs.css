@@ -883,6 +883,16 @@ body.docs-page .footer-copy {
 
   .docs-support-actions .btn {
     width: 100%;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+
+  .docs-pager-link,
+  .docs-chapter-link {
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
 
   body.docs-page .site-footer {

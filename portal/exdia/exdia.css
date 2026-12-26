@@ -723,6 +723,8 @@ code {
   align-items: center;
   justify-content: center;
   gap: 6px;
+  max-width: 100%;
+  min-width: 0;
   padding: 11px 18px;
   border-radius: var(--radius-btn);
   font-size: 0.9rem;
@@ -3780,6 +3782,20 @@ html:not(.js-enhanced) .compare-toggle-btn[aria-pressed="true"] {
     padding: 0 16px;
   }
 
+  .btn:not(.btn--sm) {
+    white-space: normal;
+    text-align: center;
+    overflow-wrap: anywhere;
+    line-height: 1.42;
+    padding: 11px 16px;
+  }
+
+  .btn--pill {
+    padding: 12px 18px;
+    font-size: 0.875rem;
+    border-radius: 26px;
+  }
+
   .intro-logo-svg {
     width: min(320px, 82vw);
   }
@@ -4008,8 +4024,9 @@ html:not(.js-enhanced) .compare-toggle-btn[aria-pressed="true"] {
   }
 
   .hero-actions .btn--pill {
-    padding: 10px 18px;
-    font-size: 0.9rem;
+    width: 100%;
+    padding: 11px 16px;
+    font-size: 0.88rem;
   }
 
   /* Switch desktop 4-column matrix to mobile 2-edition selector */
@@ -4038,6 +4055,10 @@ html:not(.js-enhanced) .compare-toggle-btn[aria-pressed="true"] {
   .closing-actions {
     flex-direction: column;
     align-items: stretch;
+  }
+
+  .closing-actions .btn {
+    width: 100%;
   }
 
   .hero-microcopy {
@@ -4078,16 +4099,19 @@ html:not(.js-enhanced) .compare-toggle-btn[aria-pressed="true"] {
     align-items: center;
     justify-content: center;
     gap: 5px;
-    min-height: 38px;
-    padding: 6px 8px;
+    min-width: 0;
+    min-height: 40px;
+    padding: 7px 8px;
     border-radius: var(--radius-btn);
     background: var(--bg-canvas);
     border: 1px solid var(--border-control);
     color: var(--ink-primary);
-    font-size: 0.76rem;
+    font-size: 0.74rem;
     font-weight: 600;
-    line-height: 1.25;
-    white-space: nowrap;
+    line-height: 1.32;
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
     transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
   }
 
@@ -4139,14 +4163,16 @@ html:not(.js-enhanced) .compare-toggle-btn[aria-pressed="true"] {
     align-items: center;
     justify-content: center;
     gap: 5px;
-    height: 36px;
-    padding: 0 10px;
+    min-width: 0;
+    min-height: 38px;
+    padding: 5px 8px;
     border-radius: var(--radius-btn);
-    font-size: 0.76rem;
+    font-size: 0.73rem;
     font-weight: 700;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    line-height: 1.25;
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
     transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
   }
 
@@ -4217,12 +4243,21 @@ html:not(.js-enhanced) .compare-toggle-btn[aria-pressed="true"] {
 }
 
 @media (max-width: 480px) {
+  .site-header-inner {
+    gap: 6px;
+  }
+
+  .header-identity {
+    gap: 4px;
+  }
+
   .header-back {
-    font-size: 0.76rem;
+    font-size: 0.72rem;
+    padding: 2px 3px;
   }
 
   .header-brand-logo {
-    height: 18px;
+    height: 17px;
   }
 
   .header-actions {
@@ -4230,7 +4265,27 @@ html:not(.js-enhanced) .compare-toggle-btn[aria-pressed="true"] {
   }
 
   .header-actions .btn--sm {
-    padding: 5px 8px;
-    font-size: 0.75rem;
+    padding: 4px 7px;
+    font-size: 0.72rem;
+  }
+}
+
+@media (max-width: 374px) {
+  .container {
+    padding: 0 12px;
+  }
+
+  .header-back {
+    font-size: 0.69rem;
+    padding: 2px 2px;
+  }
+
+  .header-brand-logo {
+    height: 16px;
+  }
+
+  .header-actions .btn--sm {
+    padding: 4px 6px;
+    font-size: 0.69rem;
   }
 }
