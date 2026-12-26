@@ -63,7 +63,7 @@
   "description": "1ファイル複数路線ワークブックの操作、自動下書き復元、20世代自動バックアップ（Pro〜）、.exdia/.oud/.oud2の互換仕様と出力カスタマイズパッチ、主要FAQをまとめています。",
   "image": "https://sekitan.net/exdia/assets/screenshots/diagram-preview.png",
   "inLanguage": "ja",
-  "dateModified": "2026-12-11",
+  "dateModified": "2026-12-26",
   "author": {
     "@type": "Person",
     "name": "せきたん",
@@ -242,8 +242,8 @@
     }
   </script>
 
-  <link rel="stylesheet" href="../../exdia.css?v=20261225a">
-  <link rel="stylesheet" href="../../docs.css?v=20261225a">
+  <link rel="stylesheet" href="../../exdia.css?v=20261226a">
+  <link rel="stylesheet" href="../../docs.css?v=20261226a">
 </head>
 
 <body class="docs-page">
@@ -291,7 +291,7 @@
 
         <div class="docs-hero-meta">
           <span class="docs-chapter-tag">Chapter 06</span>
-          <span class="docs-version-tag tabular">Desktop v27.5.0 / Web v1.6.4</span>
+          <span class="docs-version-tag tabular">Desktop v27.9.0 / Web v1.9.7</span>
           <span class="edition-pill edition-pill--web">Web〜全版（20世代バックアップ・パッチは Pro〜）</span>
         </div>
 
@@ -410,7 +410,7 @@
           </details>
 
           <article class="docs-article">
-            <aside class="docs-callout docs-callout--tip"><span class="docs-callout-label">対応エディション</span><p>複数路線ワークブック（タブ管理・種別コピー・上下方向非依存の複数路線直通リンク）および <code>.exdia</code> / <code>.exdia.json</code> / <code>.oud</code>・<code>.oud2</code> 入出力は <strong>無料 Web 版を含む全エディション</strong> で利用できます。専用拡張アドオン（<code>.exdlc</code>）の読み込みは <strong>Plus（¥1,280）以上</strong>、保存時の最大 20 世代自動バックアップ（<code>_exdia_backup/</code>）および出力カスタマイズパッチ（<code>.exdia-patch.json</code>）は <strong>Pro（¥4,980）以上</strong>、カスタム車両ファイル（<code>.exdia-vehicle.json</code>）や他路線車両取込・スタフ様式ファイル（<code>.exdia-staff-style.json</code>）は <strong>Ultra（¥7,980）</strong> で利用できます。</p></aside><h3 id="複数路線ワークブック機能-1-ファイル複数路線タブ">複数路線ワークブック機能（1 ファイル複数路線タブ） <a class="docs-heading-anchor" href="#複数路線ワークブック機能-1-ファイル複数路線タブ" aria-label="この見出しへのリンク">#</a></h3>
+            <aside class="docs-callout docs-callout--tip"><span class="docs-callout-label">対応エディション</span><p>複数路線ワークブック（タブ管理・種別コピー・上下方向非依存の複数路線直通リンク）および <code>.exdia</code> / <code>.exdia.json</code> / <code>.oud</code>・<code>.oud2</code> 入出力は <strong>無料 Web 版を含む全エディション</strong> で利用できます。拡張アドオン（<code>.exdlc</code>）ローダーは <strong>Plus（¥1,280）以上</strong>（現行第1〜第3弾は Pro / Ultra 専用）、保存時の最大 20 世代自動バックアップ（<code>_exdia_backup/</code>）および出力カスタマイズパッチ（<code>.exdia-patch.json</code>）は <strong>Pro（¥5,980）以上</strong>、カスタム車両ファイル（<code>.exdia-vehicle.json</code>）や他路線車両取込・スタフ様式ファイル（<code>.exdia-staff-style.json</code>）は <strong>Ultra（¥9,980）</strong> で利用できます。</p></aside><h3 id="複数路線ワークブック機能-1-ファイル複数路線タブ">複数路線ワークブック機能（1 ファイル複数路線タブ） <a class="docs-heading-anchor" href="#複数路線ワークブック機能-1-ファイル複数路線タブ" aria-label="この見出しへのリンク">#</a></h3>
 <p>1 つの <code>.exdia</code> / <code>.exdia.json</code> ファイルに複数の路線タブを収録して切り替えて編集できます。</p>
 <ul><li><strong>ヘッダー左 <code>＋ 路線 ▾</code> メニュー</strong>：<code>新規路線を追加</code>（2 駅の空路線）、<code>別ファイルを路線タブとして追加...</code>（<code>.exdia</code> / <code>.exdia.json</code> / <code>.oud</code> / <code>.oud2</code> をタブとして合流）、<code>現在の路線を複製</code>（内部識別 ID <code>routeId</code> を新規採番）、<code>現在の路線だけを単体保存 (.exdia)...</code> を実行できます。</li><li><strong>路線タブバー</strong>（2 路線以上でヘッダー直下に表示）：タブ切替、ドラッグ＆ドロップ／<code>‹</code>・<code>›</code> ボタンでの並び替え、ダブルクリック（または右クリック・鉛筆ボタン）での改名、<code>×</code> での削除が可能です（並び替え・改名しても各路線の不変 <code>routeId</code> は維持されます）。</li><li><strong>複数路線直通リンク（上下方向非依存）</strong>：<code>路線タブバー</code>／<code>ダイヤグラム</code>／<code>時刻表</code> から、ワークブック内の別路線タブとの直通リンク（<code>同じ方向</code> だけでなく <code>上り→下り</code> 等の逆方向スイッチバック直通にも対応）を設定できます。相手側路線の接続列車を自動生成したり、直通リンクの相手列車へワンクリックでジャンプしたりできます（直通継走は入出区表・運用表とも連動します）。</li><li><strong>Smart Save ＆ 自動下書き対応</strong>：1 路線のときは従来互換の単一路線フォーマット、2 路線以上になると自動で Schema v3 ワークブック形式で保存され、自動下書き復元も複数路線状態ごと復元されます（<code>.oud2</code> 書き出しは現在のアクティブ路線を対象に出力）。拡張データ（<code>dlcData</code>）も欠損せず透過保持されます。</li></ul>
 <hr>
@@ -420,7 +420,7 @@
 <h3 id="保存時の最大-20-世代自動バックアップ-復元">保存時の最大 20 世代自動バックアップ ＆ 復元 <a class="docs-heading-anchor" href="#保存時の最大-20-世代自動バックアップ-復元" aria-label="この見出しへのリンク">#</a></h3>
 <ul><li><code>.exdia</code> または <code>.exdia.json</code> を保存するたび、保存先と同じフォルダの中に <strong><code>_exdia_backup/</code></strong> フォルダが自動作成され、<code>{元のファイル名}_{YYYYMMDD_HHmmss}.exdia</code> 形式で圧縮バックアップが自動退避されます（非圧縮 <code>.exdia.json</code> 保存時も省容量の圧縮 <code>.exdia</code> で保管されます）。</li><li>同一プロジェクト名につき <strong>最新 20 世代</strong> まで保持され、古い世代から順に自動整理されます。</li><li><strong><code>ファイル ▾ → バックアップから復元...</code></strong> から日時を選んで復元でき、復元後は <strong><code>Ctrl + S</code></strong> でそのまま元のファイルへ書き戻せます。</li></ul>
 <h3 id="ファイル形式と入出力の注意点">ファイル形式と入出力の注意点 <a class="docs-heading-anchor" href="#ファイル形式と入出力の注意点" aria-label="この見出しへのリンク">#</a></h3>
-<ol><li><strong><code>.exdia</code> 形式（推奨標準保存形式）</strong>： 高効率な圧縮 JSON 形式で、複々線・カレンダー・列車フォルダ・構内配線・運用所定両数・編成充当・乗務仕業・スタフ様式・運転曲線・箱ダイヤ配置まで <strong>すべての情報を 100% 無劣化で保存</strong> します。読み込み時は破損や整合性件数を自動検証します。他の ExDia エディションとも完全互換です。</li><li><strong><code>.exdia.json</code> 形式（非圧縮テキスト JSON）</strong>： 中身の確認や外部編集がしやすい非圧縮 JSON 形式です。<code>.exdia.json</code> として開いたファイルを <code>Ctrl + S</code> で上書きすると、非圧縮 JSON のまま上書き保存されます。</li><li><strong><code>.oud</code> / <code>.oud2</code> 形式（OuDia / OuDiaSecond 互換）</strong>：<ul><li>読込時は文字コードを自動判定（UTF-8 BOM 付 → UTF-8 → Shift_JIS）し、上下列車のすれ違いから複線区間を自動推定します（文字化け時は <code>ファイル ▾ → .oud読込文字コード</code> で切替）。また、<code>Ekijikokukeisiki</code> 全種別（発のみ・着発・下り発着・上り発着・下り着・上り着・着のみ）および <code>$番線</code> 指定の忠実再現、<code>DispProp.</code> のフォント設定、路線外発着駅マスタ（<code>OuterTerminal.</code>）・列車の路線外始発/終着作業（<code>Operation=4/...</code>）の双方向同期に対応しています。</li><li><strong>書き出し時の注意</strong>：書き出しは <strong>UTF-8（BOM 付）・CRLF の <code>.oud2</code> 形式固定</strong>（Shift_JIS 非対応）です。ExDia 独自機能（単複線/複々線、交換可否、番線展開、構内配線、列車フォルダ、編成管理、カレンダー、無視済み競合、基地在線、箱ダイヤ配置、乗務仕業・スタフ様式、運転曲線等）は <code>.oud2</code> には保存されません。</li></ul></li><li><strong>専用様式／車両ファイル・出力パッチ・CSV・TSV・コピペ連携</strong>：<ul><li>箱ダイヤ JSON、運転士スタフ様式（<code>.exdia-staff-style.json</code>）、車両性能諸元（<code>.exdia-vehicle.json</code>）の入出力に対応。</li><li><strong>出力カスタマイズパッチ（<code>.exdia-patch.json</code>）</strong>：ヘッダーの <strong><code>ファイル ▾ → カスタマイズパッチを読み込む (.exdia-patch.json)...</code></strong>、または各印刷プレビュー・設定パネル内の <strong>「スタイル/パッチ読込」</strong> から読み込み・解除できます。用紙・余白・配色・書体・テンプレートなどの出力スタイル適用に加え、パッチ定義に応じた <strong>カスタム項目入力欄（テキスト／数値／選択／チェックボックス等）</strong> が路線設定・駅設定・ダイヤ設定・列車プロパティ・運用表・乗務仕業・各印刷設定パネル内に自動表示され、<code>.exdia</code> / <code>.exdia.json</code> へそのまま保存されます（パッチ未適用時は非表示）。</li><li>時刻表 CSV/TSV（UTF-8 / Shift-JIS 自動判定の往復再インポートおよびスプレッドシート貼付にも対応）、<strong>駅業務用時刻表 CSV（BOM 付）</strong>、運用表 CSV（箱ダイヤ形式 6 列／詳細形式・5 種並順）、<strong>入出区表 CSV / TSV / A4 印刷（割当編成・両数付）</strong>、車両編成管理 CSV 2 種（当日充当 8 列／充当履歴 6 列）を出力可能。</li><li><code>ファイル ▾ → Excel・他ソフトとコピペ連携...</code> から TSV / OuDiaSecond テキストを入出力できます。</li></ul></li></ol>
+<ol><li><strong><code>.exdia</code> 形式（推奨標準保存形式）</strong>： 高効率な圧縮 JSON 形式で、複々線・カレンダー・列車フォルダ・構内配線・運用所定両数・編成充当・乗務仕業・スタフ様式・運転曲線・箱ダイヤ配置まで <strong>すべての情報を 100% 無劣化で保存</strong> します。読み込み時は破損や整合性件数を自動検証します。他の ExDia エディションとも完全互換です。</li><li><strong><code>.exdia.json</code> 形式（非圧縮テキスト JSON）</strong>： 中身の確認や外部編集がしやすい非圧縮 JSON 形式です。<code>.exdia.json</code> として開いたファイルを <code>Ctrl + S</code> で上書きすると、非圧縮 JSON のまま上書き保存されます。</li><li><strong><code>.oud</code> / <code>.oud2</code> 形式（OuDia / OuDiaSecond 互換）</strong>：<ul><li>読込時は文字コードを自動判定（UTF-8 BOM 付 → UTF-8 → Shift_JIS）し、上下列車のすれ違いから複線区間を自動推定します（文字化け時は <code>ファイル ▾ → .oud読込文字コード</code> で切替）。また、<code>Ekijikokukeisiki</code> 全種別（発のみ・着発・下り発着・上り発着・下り着・上り着・着のみ）および <code>$番線</code> 指定の忠実再現、途中空トークンの他線区経由（<code>||</code>）解釈、<code>DispProp.</code> のフォント設定、路線外発着駅マスタ（<code>OuterTerminal.</code>）・列車の路線外始発/終着作業（<code>Operation=4/...</code>）の双方向同期に対応しています。</li><li><strong>書き出し時の注意</strong>：<code>.oud2</code> 書き出しは <strong>UTF-8（BOM 付）・CRLF 形式</strong>、初代 <strong><code>.oud</code> 書き出し時は OuDiaSecond 専用の運用番号・駅作業・番線サフィックス等を混入させない純粋互換分離</strong> に対応しています。ExDia 独自機能（単複線/複々線/三複線、交換可否、番線展開、構内配線、列車フォルダ、編成管理、カレンダー、無視済み競合、基地在線、箱ダイヤ配置、乗務仕業・スタフ様式、運転曲線、拡張アドオン設定 <code>dlcData</code> 等）は <code>.oud</code> / <code>.oud2</code> には保存されないため、普段の保存は必ず <code>.exdia</code> を使用してください。</li></ul></li><li><strong>専用様式／車両ファイル・出力パッチ・CSV・TSV・コピペ連携</strong>：<ul><li>箱ダイヤ JSON、運転士スタフ様式（<code>.exdia-staff-style.json</code>）、車両性能諸元（<code>.exdia-vehicle.json</code>）の入出力に対応。</li><li><strong>出力カスタマイズパッチ（<code>.exdia-patch.json</code>）</strong>：ヘッダーの <strong><code>ファイル ▾ → カスタマイズパッチを読み込む (.exdia-patch.json)...</code></strong>、または各印刷プレビュー・設定パネル内の <strong>「スタイル/パッチ読込」</strong> から読み込み・解除できます。用紙・余白・配色・書体・テンプレートなどの出力スタイル適用に加え、パッチ定義に応じた <strong>カスタム項目入力欄（テキスト／数値／選択／チェックボックス等）</strong> が路線設定・駅設定・ダイヤ設定・列車プロパティ・運用表・乗務仕業・各印刷設定パネル内に自動表示され、<code>.exdia</code> / <code>.exdia.json</code> へそのまま保存されます（パッチ未適用時は非表示）。</li><li>時刻表 CSV/TSV（UTF-8 / Shift-JIS 自動判定の往復再インポートおよびスプレッドシート貼付にも対応）、<strong>駅業務用時刻表 CSV（BOM 付）</strong>、運用表 CSV（箱ダイヤ形式 6 列／詳細形式・5 種並順）、<strong>入出区表 CSV / TSV / A4 印刷（割当編成・両数付）</strong>、車両編成管理 CSV 2 種（当日充当 8 列／充当履歴 6 列）を出力可能。</li><li><code>ファイル ▾ → Excel・他ソフトとコピペ連携...</code> から TSV / OuDiaSecond テキストを入出力できます。</li></ul></li></ol>
 <hr>
 <h2 id="4-4-よくある質問-exdia-ultra-版-faq">4.4 よくある質問（ExDia Ultra 版 FAQ） <a class="docs-heading-anchor" href="#4-4-よくある質問-exdia-ultra-版-faq" aria-label="この見出しへのリンク">#</a></h2>
 <h3 id="q1-ダイヤグラム上で-着時刻だけ-発時刻だけ-を片方ずつドラッグしたいのですが-一緒に動いてしまいます">Q1. ダイヤグラム上で「着時刻だけ」「発時刻だけ」を片方ずつドラッグしたいのですが、一緒に動いてしまいます。 <a class="docs-heading-anchor" href="#q1-ダイヤグラム上で-着時刻だけ-発時刻だけ-を片方ずつドラッグしたいのですが-一緒に動いてしまいます" aria-label="この見出しへのリンク">#</a></h3>
@@ -493,7 +493,7 @@
     </div>
   </footer>
 
-  <script src="../../docs.js?v=20261225a" defer></script>
+  <script src="../../docs.js?v=20261226a" defer></script>
 </body>
 
 </html>

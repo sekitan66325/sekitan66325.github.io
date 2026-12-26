@@ -63,7 +63,7 @@
   "description": "駅設定の一括CSV取込13列仕様・記入サンプル、時刻表CSV/TSVインポート、Excel/スプレッドシートからのコピペ手順、.oud/.oud2着発再現と番線読込仕様を詳しく解説。",
   "image": "https://sekitan.net/exdia/assets/screenshots/diagram-preview.png",
   "inLanguage": "ja",
-  "dateModified": "2026-12-11",
+  "dateModified": "2026-12-26",
   "author": {
     "@type": "Person",
     "name": "せきたん",
@@ -113,8 +113,8 @@
     }
   </script>
 
-  <link rel="stylesheet" href="../../exdia.css?v=20261225a">
-  <link rel="stylesheet" href="../../docs.css?v=20261225a">
+  <link rel="stylesheet" href="../../exdia.css?v=20261226a">
+  <link rel="stylesheet" href="../../docs.css?v=20261226a">
 </head>
 
 <body class="docs-page">
@@ -162,7 +162,7 @@
 
         <div class="docs-hero-meta">
           <span class="docs-chapter-tag">Topic T1</span>
-          <span class="docs-version-tag tabular">Desktop v27.5.0 / Web v1.6.4</span>
+          <span class="docs-version-tag tabular">Desktop v27.9.0 / Web v1.9.7</span>
           <span class="edition-pill edition-pill--web">全エディション対応（三複線は Plus〜）</span>
         </div>
 
@@ -211,7 +211,7 @@
 <li><a href="#spreadsheet-copy" class="docs-toc-link">3. Excel / スプレッドシートからのコピペ手順</a></li>
 <li><a href="#oudia-import" class="docs-toc-link">4. OuDia（.oud / .oud2）読込・書出の仕様</a></li>
 <li><a href="#oudia-hatsuchaku" class="docs-toc-link docs-toc-link--h3">.oud2 着発表示（Ekijikokukeisiki）と番線（$番線）の再現</a></li>
-<li><a href="#oudia-export" class="docs-toc-link docs-toc-link--h3">.oud2 書き出し時の注意点</a></li>
+<li><a href="#oudia-export" class="docs-toc-link docs-toc-link--h3">.oud / .oud2 書き出し時の注意点</a></li>
           </ul>
         </div>
         </aside>
@@ -255,7 +255,7 @@
 <li><a href="#spreadsheet-copy" class="docs-toc-link">3. Excel / スプレッドシートからのコピペ手順</a></li>
 <li><a href="#oudia-import" class="docs-toc-link">4. OuDia（.oud / .oud2）読込・書出の仕様</a></li>
 <li><a href="#oudia-hatsuchaku" class="docs-toc-link docs-toc-link--h3">.oud2 着発表示（Ekijikokukeisiki）と番線（$番線）の再現</a></li>
-<li><a href="#oudia-export" class="docs-toc-link docs-toc-link--h3">.oud2 書き出し時の注意点</a></li>
+<li><a href="#oudia-export" class="docs-toc-link docs-toc-link--h3">.oud / .oud2 書き出し時の注意点</a></li>
           </ul>
             </div>
           </details>
@@ -294,14 +294,14 @@
 終点	着	6:22	[6:25]	6:52</code></pre>
 <hr>
 <h2 id="spreadsheet-copy">3. Excel / スプレッドシートからのコピペ手順 <a class="docs-heading-anchor" href="#spreadsheet-copy" aria-label="この見出しへのリンク">#</a></h2>
-<ol><li>Excel または Google スプレッドシートで、上記の表（見出し列と列車列）を範囲選択して <strong><code>Ctrl + C</code></strong> でコピーします。</li><li>ExDia の時刻表画面上部にある <strong><code>CSV取込…</code></strong> をクリックします（<code>駅・番線</code> 取り込み時は <strong><code>駅を一括編集…</code></strong> を開きます）。</li><li><strong>「クリップボードから貼付」</strong> ボタンを押すか、テキスト欄へ直接 <strong><code>Ctrl + V</code></strong> で貼り付けます（ファイルから読み込む場合は <strong>「CSV / TSV ファイル読込…」</strong> を使用、UTF-8 / Shift-JIS 自動判定）。</li><li><strong>取り込み先方向</strong>（<code>下り</code> / <code>上り</code>）と <strong>取り込み方法</strong>（<code>現在のダイヤに列車を追加</code> または <code>対象方向の既存列車を置換</code>）を確認し、下部プレビューに誤りがないかチェックして <strong>「追加して取り込む」</strong>（または「置換して取り込む」）を押します。</li><li>取り込み結果に問題があれば <strong><code>Ctrl + Z</code></strong> で 1 回で取り込み前の状態に戻せます。</li></ol>
+<ol><li>Excel または Google スプレッドシートで、上記の表（見出し列と列車列）を範囲選択して <strong><code>Ctrl + C</code></strong> でコピーします。</li><li>ExDia の時刻表画面上部にある <strong><code>CSV取込…</code></strong> をクリックします（<code>駅・番線</code> 取り込み時は <strong><code>駅を一括編集…</code></strong> を開きます）。</li><li><strong>「クリップボードから貼付」</strong> ボタンを押すか、テキスト欄へ直接 <strong><code>Ctrl + V</code></strong> で貼り付けます（ファイルから読み込む場合は <strong>「CSV / TSV ファイル読込…」</strong> を使用、UTF-8 / Shift-JIS 自動判定）。</li><li><strong>取り込み先方向</strong>（<code>下り</code> / <code>上り</code>）と <strong>取り込み方法</strong>（<code>現在のダイヤに列車を追加</code> または <code>対象方向の既存列車を置換</code>）を確認し、下部プレビューに誤りがないかチェックして <strong>「追加して取り込む」</strong>（または「置換して取り込む」）を押します（「発時刻のみ」等の単一行表示駅では非表示側時刻の混入を防ぐガードが既定で機能します）。</li><li>取り込み結果に問題があれば <strong><code>Ctrl + Z</code></strong> で 1 回で取り込み前の状態に戻せます。</li></ol>
 <hr>
 <h2 id="oudia-import">4. OuDia（<code>.oud</code> / <code>.oud2</code>）読込・書出の仕様 <a class="docs-heading-anchor" href="#oudia-import" aria-label="この見出しへのリンク">#</a></h2>
 <p>ExDia は無料 Web 版・Desktop 版ともに <code>.oud</code> および <code>.oud2</code> のドラッグ＆ドロップ読み込み（または <code>ファイル ▾ → 開く...</code>）に対応しています。</p>
 <h3 id="oudia-hatsuchaku"><code>.oud2</code> 着発表示（<code>Ekijikokukeisiki</code>）と番線（<code>$番線</code>）の再現 <a class="docs-heading-anchor" href="#oudia-hatsuchaku" aria-label="この見出しへのリンク">#</a></h3>
-<ul><li><code>.oud2</code> の駅時刻形式（<code>Ekijikokukeisiki</code>）7 種類すべて（<code>Hatsuchaku</code> 発着両方 / <code>KudariHatsuchaku</code> 下り発着 / <code>NoboriHatsuchaku</code> 上り発着 / <code>KudariChaku</code> 下り着 / <code>NoboriChaku</code> 上り着 / <code>Chaku</code> 着のみ / <code>Hatsu</code> 発のみ）を、ファイルの改行コード（CRLF）や簡易表示設定（<code>JikokuhyouJikokuDisplay*</code>）に左右されず忠実に再現して読み込みます。</li><li>駅時刻文字列内の <code>$番線</code> 指定（例：<code>1;0810/0812$2</code>）も各駅の構内番線と照合してそのまま取り込みます。</li><li><strong>文字化けするとき</strong>：<code>ファイル ▾ → .oud読込文字コード</code> から <code>UTF-8</code> または <code>Shift_JIS</code> を切り替えて再度開いてください。</li><li><strong>路線外発着駅・フォント</strong>：<code>OuterTerminal.</code>・<code>Operation=4/...</code>・<code>DispProp.</code> のフォント設定も双方向で同期します。</li></ul>
-<h3 id="oudia-export"><code>.oud2</code> 書き出し時の注意点 <a class="docs-heading-anchor" href="#oudia-export" aria-label="この見出しへのリンク">#</a></h3>
-<ul><li>書き出し形式は <strong>UTF-8（BOM 付）・CRLF の <code>.oud2</code> 形式</strong> です（ワークブック時は現在アクティブな路線タブが出力対象になります）。</li><li>単複線・複々線・三複線・カレンダー・列車フォルダ・構内配線・運用所定両数・編成管理・乗務員仕業・運転曲線などの ExDia 独自情報は <code>.oud2</code> 仕様には含まれないため、<strong>ExDia 上の編集データは必ず <code>.exdia</code>（または <code>.exdia.json</code>）で保存</strong>してください。</li></ul>
+<ul><li><code>.oud2</code> の駅時刻形式（<code>Ekijikokukeisiki</code>）7 種類すべて（<code>Hatsuchaku</code> 発着両方 / <code>KudariHatsuchaku</code> 下り発着 / <code>NoboriHatsuchaku</code> 上り発着 / <code>KudariChaku</code> 下り着 / <code>NoboriChaku</code> 上り着 / <code>Chaku</code> 着のみ / <code>Hatsu</code> 発のみ）を、ファイルの改行コード（CRLF）や簡易表示設定（<code>JikokuhyouJikokuDisplay*</code>）に左右されず忠実に再現して読み込み、途中空トークンは他線区経由（<code>||</code>）として解釈します。</li><li>駅時刻文字列内の <code>$番線</code> 指定（例：<code>1;0810/0812$2</code>）も各駅の構内番線と照合してそのまま取り込みます。</li><li><strong>文字化けするとき</strong>：<code>ファイル ▾ → .oud読込文字コード</code> から <code>UTF-8</code> または <code>Shift_JIS</code> を切り替えて再度開いてください。</li><li><strong>路線外発着駅・フォント</strong>：<code>OuterTerminal.</code>・<code>Operation=4/...</code>・<code>DispProp.</code> のフォント設定も双方向で同期します。</li></ul>
+<h3 id="oudia-export"><code>.oud</code> / <code>.oud2</code> 書き出し時の注意点 <a class="docs-heading-anchor" href="#oudia-export" aria-label="この見出しへのリンク">#</a></h3>
+<ul><li><code>.oud2</code> 書き出しは <strong>UTF-8（BOM 付）・CRLF 形式</strong>、初代 <strong><code>.oud</code> 書き出し時は OuDiaSecond 専用の運用番号・駅作業・番線サフィックス等を混入させない純粋互換分離</strong> に対応しています（ワークブック時は現在アクティブな路線タブが出力対象になります）。</li><li>単複線・複々線・三複線・カレンダー・列車フォルダ・構内配線・運用所定両数・編成管理・乗務員仕業・運転曲線・拡張アドオン設定（<code>dlcData</code>）などの ExDia 独自情報は <code>.oud</code> / <code>.oud2</code> 仕様には含まれないため、<strong>ExDia 上の編集データは必ず <code>.exdia</code>（または <code>.exdia.json</code>）で保存</strong>してください。</li></ul>
             <nav class="docs-pager" aria-label="前後のトピック"><a href="../" class="docs-pager-link"><span class="docs-pager-dir">← 目次へ戻る</span><span class="docs-pager-title">公式マニュアル総合目次</span></a><a href="../track-canvas-tid/" class="docs-pager-link docs-pager-link--next"><span class="docs-pager-dir">次のトピックへ →</span><span class="docs-pager-title">T2. 構内配線・手書き配線キャンバス ＆ 運行シミュ（TID）完全ガイド</span></a></nav>
           </article>
 
@@ -342,7 +342,7 @@
     </div>
   </footer>
 
-  <script src="../../docs.js?v=20261225a" defer></script>
+  <script src="../../docs.js?v=20261226a" defer></script>
 </body>
 
 </html>

@@ -764,3 +764,151 @@
     text-align: center;
   }
 }
+
+/* ==========================================================================
+   Addon Gallery & News Page (/exdia/addons/, /exdia/news/)
+   ========================================================================== */
+.addon-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 20px 0 22px;
+}
+
+.addon-gallery-item {
+  margin: 0;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.addon-gallery-item img {
+  width: 100%;
+  height: auto;
+  display: block;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  cursor: zoom-in;
+}
+
+.addon-gallery-item figcaption {
+  padding: 9px 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  border-top: 1px solid var(--border-hairline);
+  background-color: var(--bg-canvas);
+}
+
+.news-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 22px;
+}
+
+.news-filter-btn {
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 0.825rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.news-filter-btn:hover {
+  color: var(--ink-primary);
+  border-color: var(--border-control);
+}
+
+.news-filter-btn.is-active,
+.news-filter-btn[aria-pressed="true"] {
+  background-color: var(--ink-primary);
+  color: var(--bg-canvas);
+  border-color: var(--ink-primary);
+}
+
+.news-article-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.news-card {
+  padding: 24px 26px;
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-card);
+  scroll-margin-top: 84px;
+}
+
+.news-card[hidden] {
+  display: none;
+}
+
+.news-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.news-card-date {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+.news-card-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 1.4;
+  color: var(--ink-primary);
+  margin-bottom: 10px;
+}
+
+.news-card-lead {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: var(--ink-secondary);
+  margin-bottom: 12px;
+}
+
+@media (max-width: 768px) {
+  .addon-gallery-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .news-filter-bar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+
+  .news-filter-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .news-filter-btn {
+    flex-shrink: 0;
+    min-height: 36px;
+  }
+
+  .guide-table-wrap {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .news-card {
+    padding: 18px 16px;
+  }
+
+  .news-card-title {
+    font-size: 1.02rem;
+  }
+}

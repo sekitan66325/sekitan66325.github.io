@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /admin/
 Disallow: /moka-railway/admin/
+Disallow: /exdia/patches/
 
 Sitemap: https://sekitan.net/sitemap.xml

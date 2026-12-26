@@ -215,7 +215,7 @@
       );
     }
 
-    // 3. #updates リストを EXDIA_UPDATES 全件で再描画（先頭のみ初期展開）
+    // 3. #updates リストを EXDIA_UPDATES 全件で描画（初期表示は直近5件、過去ログはワンクリック展開・#v27-x-x直リンク時は自動展開）
     const updatesList = document.getElementById('updates-list');
     if (updatesList) {
       updatesList.innerHTML = '';
@@ -224,6 +224,9 @@
       updates.forEach((entry, index) => {
         const details = document.createElement('details');
         details.className = 'update-item';
+        details.setAttribute('data-update-index', String(index));
+        const badgeSet = Array.from(new Set((entry.items || []).map((it) => it && it.badge).filter(Boolean)));
+        details.setAttribute('data-update-badges', badgeSet.join(' '));
         if (entry.id) {
           details.id = entry.id;
         }
@@ -356,7 +359,90 @@
     }
   }
 
+  const RECENT_UPDATES_LIMIT = 5;
+  let currentUpdatesFilter = 'recent';
+
+  function applyUpdatesFilter(mode) {
+    const updatesList = document.getElementById('updates-list');
+    if (!updatesList) return;
+    const items = Array.from(updatesList.querySelectorAll('.update-item'));
+    const total = items.length;
+    if (!total) return;
+
+    currentUpdatesFilter = mode || 'recent';
+    let visibleCount = 0;
+
+    items.forEach((el, idx) => {
+      const badges = (el.getAttribute('data-update-badges') || '').split(/\s+/).filter(Boolean);
+      let show = true;
+      if (currentUpdatesFilter === 'recent') {
+        show = idx < RECENT_UPDATES_LIMIT;
+      } else if (currentUpdatesFilter === 'feature') {
+        show = badges.some((b) => b === 'common' || b === 'pro' || b === 'ultra');
+      } else if (currentUpdatesFilter === 'pro-ultra') {
+        show = badges.some((b) => b === 'pro' || b === 'ultra');
+      } else if (currentUpdatesFilter === 'fix') {
+        show = badges.includes('fix');
+      }
+      el.hidden = !show;
+      if (show) visibleCount += 1;
+    });
+
+    document.querySelectorAll('[data-updates-filter]').forEach((btn) => {
+      const isActive = btn.getAttribute('data-updates-filter') === currentUpdatesFilter;
+      btn.classList.toggle('is-active', isActive);
+      btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+    });
+
+    const countEl = document.getElementById('updates-count');
+    if (countEl) {
+      countEl.textContent =
+        visibleCount === total
+          ? `全 ${total} 件を表示中`
+          : `全 ${total} 件中 ${visibleCount} 件を表示`;
+    }
+
+    const moreWrap = document.getElementById('updates-more-wrap');
+    const moreBtn = document.getElementById('updates-more-btn');
+    if (moreWrap && moreBtn) {
+      const remaining = Math.max(0, total - RECENT_UPDATES_LIMIT);
+      if (currentUpdatesFilter === 'recent' && remaining > 0) {
+        moreWrap.hidden = false;
+        moreBtn.textContent = `過去の更新履歴をすべて表示（残り ${remaining} 件）`;
+      } else if (currentUpdatesFilter === 'all' && total > RECENT_UPDATES_LIMIT) {
+        moreWrap.hidden = false;
+        moreBtn.textContent = `直近 ${RECENT_UPDATES_LIMIT} 件のみ表示に戻す`;
+      } else {
+        moreWrap.hidden = true;
+      }
+    }
+  }
+
   renderUpdatesFromData();
+  applyUpdatesFilter('recent');
+
+  document.querySelectorAll('[data-updates-filter]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const mode = btn.getAttribute('data-updates-filter') || 'recent';
+      applyUpdatesFilter(mode);
+      trackEvent('exdia_updates_filter', { filter_mode: mode });
+    });
+  });
+
+  const updatesMoreBtn = document.getElementById('updates-more-btn');
+  if (updatesMoreBtn) {
+    updatesMoreBtn.addEventListener('click', () => {
+      const nextMode = currentUpdatesFilter === 'recent' ? 'all' : 'recent';
+      applyUpdatesFilter(nextMode);
+      trackEvent('exdia_updates_filter', { filter_mode: nextMode, via: 'more_btn' });
+      if (nextMode === 'recent') {
+        const updatesSec = document.getElementById('updates');
+        if (updatesSec) {
+          updatesSec.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
+        }
+      }
+    });
+  }
 
   const revealNodes = Array.from(document.querySelectorAll('[data-reveal]'));
   let revealObserver = null;
@@ -416,6 +502,9 @@
     revealSectionImmediately(target);
 
     if (target.classList.contains('update-item')) {
+      if (target.hidden) {
+        applyUpdatesFilter('all');
+      }
       document.querySelectorAll('.update-item.is-anchor-target').forEach((el) => {
         el.classList.remove('is-anchor-target');
       });
@@ -963,22 +1052,22 @@
     'pro-print': {
       editions: ['pro', 'ultra'],
       minEdition: 'pro',
-      guide: '業務用駅時刻表・クレジット非表示/任意文字印字・全ダイヤ/全運用一括SVG・20世代自動バックアップは「ExDia Pro（¥4,980）」から利用できます。'
+      guide: '業務用駅時刻表・クレジット非表示/任意文字印字・全ダイヤ/全運用一括SVG・20世代自動バックアップは「ExDia Pro（¥5,980）」から利用できます。'
     },
     'pro-fleet': {
       editions: ['pro', 'ultra'],
       minEdition: 'pro',
-      guide: '車両編成マスタ＆基地別両数収支・業務用駅時刻表・20世代自動バックアップは「ExDia Pro（¥4,980）」から利用できます。'
+      guide: '車両編成マスタ＆基地別両数収支・業務用駅時刻表・20世代自動バックアップは「ExDia Pro（¥5,980）」から利用できます。'
     },
     'ultra-tid': {
       editions: ['ultra'],
       minEdition: 'ultra',
-      guide: 'この用途には最上位の「ExDia Ultra（¥7,980）」が対応しています。'
+      guide: 'この用途には最上位の「ExDia Ultra（¥9,980）」が対応しています。'
     },
     'ultra-ops': {
       editions: ['ultra'],
       minEdition: 'ultra',
-      guide: 'この用途には最上位の「ExDia Ultra（¥7,980）」が対応しています。'
+      guide: 'この用途には最上位の「ExDia Ultra（¥9,980）」が対応しています。'
     }
   };
 
@@ -1148,8 +1237,8 @@
   const EDITION_META = {
     web: { colIndex: 1, label: 'ExDia Web（無料）' },
     plus: { colIndex: 2, label: 'Plus（¥1,280）' },
-    pro: { colIndex: 3, label: 'Pro（¥4,980）' },
-    ultra: { colIndex: 4, label: 'Ultra（¥7,980）' }
+    pro: { colIndex: 3, label: 'Pro（¥5,980）' },
+    ultra: { colIndex: 4, label: 'Ultra（¥9,980）' }
   };
 
   function syncCompareToggleIndicator() {

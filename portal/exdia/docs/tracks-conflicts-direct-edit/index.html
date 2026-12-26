@@ -63,7 +63,7 @@
   "description": "複々線・3線・三複線（6線区間・方向別/線路別・第1〜第3系統）の設定方法、ダイヤグラム・番線在線表からの直接番線変更、待避不可一般駅の追越競合検知と発着番線自動揃えを解説。",
   "image": "https://sekitan.net/exdia/assets/screenshots/diagram-preview.png",
   "inLanguage": "ja",
-  "dateModified": "2026-12-11",
+  "dateModified": "2026-12-26",
   "author": {
     "@type": "Person",
     "name": "せきたん",
@@ -113,8 +113,8 @@
     }
   </script>
 
-  <link rel="stylesheet" href="../../exdia.css?v=20261225a">
-  <link rel="stylesheet" href="../../docs.css?v=20261225a">
+  <link rel="stylesheet" href="../../exdia.css?v=20261226a">
+  <link rel="stylesheet" href="../../docs.css?v=20261226a">
 </head>
 
 <body class="docs-page">
@@ -162,7 +162,7 @@
 
         <div class="docs-hero-meta">
           <span class="docs-chapter-tag">Topic T4</span>
-          <span class="docs-version-tag tabular">Desktop v27.5.0 / Web v1.6.4</span>
+          <span class="docs-version-tag tabular">Desktop v27.9.0 / Web v1.9.7</span>
           <span class="edition-pill edition-pill--plus">Web〜全版（三複線は Plus〜 / TID 6本線は Ultra）</span>
         </div>
 
@@ -268,7 +268,7 @@
 <hr>
 <h2 id="track-system">2. 第 1〜第 3 走行系統の割当方法 <a class="docs-heading-anchor" href="#track-system" aria-label="この見出しへのリンク">#</a></h2>
 <p>複々線（第 1・第 2 系統）および三複線（第 1・第 2・第 3 走行系統）では、どの線路を走るかを 3 段階で指定できます（下ほど優先されます）：</p>
-<ol><li><strong>列車種別ごとの既定系統</strong>：<code>路線設定 → 列車種別</code> で種別ごとに既定の走行系統を設定します（例：特急＝第 1 系統、快速＝第 2 系統、普通＝第 3 系統）。</li><li><strong>列車ごとの走行系統</strong>：時刻表右インスペクタ等で、特定の列車だけ別系統を指定できます。</li><li><strong>駅間区間ごとの個別指定</strong>：複々線と三複線が混在する路線や途中で転線する列車では、区間ごとに走行系統を上書き指定できます。</li></ol>
+<ol><li><strong>列車種別ごとの既定系統</strong>：<code>路線設定 → 列車種別</code> で種別ごとに既定の走行系統を設定します（例：特急＝第 1 系統、快速＝第 2 系統、普通＝第 3 系統）。</li><li><strong>列車ごとの走行系統</strong>：時刻表右インスペクタ等で、特定の列車だけ別系統を指定できます。</li><li><strong>駅間区間ごとの個別指定 ＆ 使用渡り線分岐指定</strong>：複々線と三複線が混在する路線や途中で転線する列車では、区間ごとに走行系統や発着時の使用渡り線分岐を上書き指定できます。経路探索では同一線路維持優先（直進優先）と転線ペナルティにより意図しない転線を防止します。</li></ol>
 <hr>
 <h2 id="direct-track-edit">3. ダイヤグラム ＆ 番線在線からの直接番線変更 <a class="docs-heading-anchor" href="#direct-track-edit" aria-label="この見出しへのリンク">#</a></h2>
 <p>時刻表のセルを開かなくても、グラフィック画面から直感的に発着番線を変更できます（全エディション共通、<code>Ctrl + Z</code> で復元可）。</p>
@@ -279,7 +279,7 @@
 <hr>
 <h2 id="conflicts-overtake">4. 待避不可一般駅の追越競合検知 ＆ 発着番線自動揃え <a class="docs-heading-anchor" href="#conflicts-overtake" aria-label="この見出しへのリンク">#</a></h2>
 <h3 id="待避不可一般駅での追越競合の見方">待避不可一般駅での追越競合の見方 <a class="docs-heading-anchor" href="#待避不可一般駅での追越競合の見方" aria-label="この見出しへのリンク">#</a></h3>
-<ul><li>ダイヤグラム上部の <strong><code>競合 (N)</code></strong> ボタンから、ダイヤ上の矛盾を確認できます。</li><li>複線以上の区間であっても、<strong>待避ができない一般駅（発時刻のみ表示の駅や交換・待避設備のない番線構成の駅）で後続列車が先行列車を追い越す場合</strong> は追越競合として確実に検知・警告されます。</li><li>複々線・3 線・三複線の多線区間では、使用中の走行系統・線路本数の範囲内に収まる並走・追い越しは正常扱いとなり、線路本数を超える追い越しや同一系統内の追い越しのみ警告されます。</li><li>意図的な処理で許容したい競合項目は、行の <strong><code>無視</code></strong> ボタンで非表示にできます（<code>すべて再表示</code> で復元可）。</li></ul>
+<ul><li>ダイヤグラム上部の <strong><code>競合 (N)</code></strong> ボタンから、ダイヤ上の矛盾を確認できます。</li><li>複線以上の区間であっても、<strong>待避ができない一般駅（発時刻のみ表示の駅や交換・待避設備のない番線構成の駅）で後続列車が先行列車を追い越す場合</strong> は追越競合として確実に検知・警告されます。</li><li>複々線・3 線・三複線の多線区間では、使用中の走行系統・線路本数の範囲内に収まる並走・追い越しは正常扱いとなり、線路本数を超える追い越しや同一系統内の追い越しのみ警告されます。</li><li>意図的な処理で許容したい競合項目は、行の <strong><code>無視</code></strong> ボタンで非表示にできます（<code>すべて再表示</code> で復元可）。</li><li><strong>共通占有リゾルバ統合 ＆ 主本線表記</strong>：番線展開・番線在線表・運行検証の占有判定は共通リゾルバへ統合されており、複数入換の時系列評価や入出区在線バーの既定時間設定に対応します。時刻表の番線選択 UI では列車方向に応じた <code>(主本線)</code> / <code>(下り主本線)</code> / <code>(上り主本線)</code> および <code>既定（主本線）</code> が表示されます。</li><li><strong>保安方式・運転時隔チェッカー（<code>.exdlc</code> 第1弾）</strong>：専用拡張アドオン導入時は、路線全体または駅間単位での保安方式オーバーライド（自動閉そく・電子閉そく15駅上限・単線通票閉そく等）、閉そく境界駅自動判定、単複線構成ミスマッチ検出を追加検証できます。</li></ul>
 <h3 id="track-align">つながっている運用の「発着番線自動揃え」 <a class="docs-heading-anchor" href="#track-align" aria-label="この見出しへのリンク">#</a></h3>
 <ul><li>折返し接続する「前列車の終着番線」と「次列車の始発番線」が食い違っている場合、<code>運用表</code>・<code>番線在線表</code>・<code>時刻表</code> の <strong><code>発着番線揃え…</code></strong>（または時刻表インスペクタの <strong><code>○○ に揃える</code></strong>）から 1 クリックで統一できます。</li><li>「前列車終着基準」「次列車始発基準」「未指定のみ補完」の 3 モードを選べ、適用前に競合警告や変更差分プレビューを確認でき、<code>Ctrl + Z</code> で元に戻せます。</li></ul>
 <hr>
@@ -328,7 +328,7 @@
     </div>
   </footer>
 
-  <script src="../../docs.js?v=20261225a" defer></script>
+  <script src="../../docs.js?v=20261226a" defer></script>
 </body>
 
 </html>

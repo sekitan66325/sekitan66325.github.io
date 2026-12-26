@@ -63,7 +63,7 @@
   "description": "無料Web版・Plus・Pro・Ultraの正確な機能対応表、専用拡張アドオン（.exdlc）の読み込み手順、多番線スクロール・.oud2着発切替・別窓保存・法人利用の逆引きFAQを解説。",
   "image": "https://sekitan.net/exdia/assets/screenshots/diagram-preview.png",
   "inLanguage": "ja",
-  "dateModified": "2026-12-11",
+  "dateModified": "2026-12-26",
   "author": {
     "@type": "Person",
     "name": "せきたん",
@@ -178,8 +178,8 @@
     }
   </script>
 
-  <link rel="stylesheet" href="../../exdia.css?v=20261225a">
-  <link rel="stylesheet" href="../../docs.css?v=20261225a">
+  <link rel="stylesheet" href="../../exdia.css?v=20261226a">
+  <link rel="stylesheet" href="../../docs.css?v=20261226a">
 </head>
 
 <body class="docs-page">
@@ -227,7 +227,7 @@
 
         <div class="docs-hero-meta">
           <span class="docs-chapter-tag">Topic T6</span>
-          <span class="docs-version-tag tabular">Desktop v27.5.0 / Web v1.6.4</span>
+          <span class="docs-version-tag tabular">Desktop v27.9.0 / Web v1.9.7</span>
           <span class="edition-pill edition-pill--pro">購入前確認・全エディション逆引き</span>
         </div>
 
@@ -268,6 +268,7 @@
           <ul class="docs-toc-list">
             <li><a href="#edition-matrix" class="docs-toc-link">1. 全 4 エディション機能対応表（実仕様準拠）</a></li>
 <li><a href="#addons" class="docs-toc-link">2. 専用拡張アドオン（.exdlc）の読み込み手順</a></li>
+<li><a href="#提供中の公式拡張アドオン-exdlc" class="docs-toc-link docs-toc-link--h3">提供中の公式拡張アドオン（.exdlc）</a></li>
 <li><a href="#faq-reverse" class="docs-toc-link">3. 困ったときは（逆引き FAQ）</a></li>
 <li><a href="#faq-scroll-footer" class="docs-toc-link docs-toc-link--h3">Q. 構内配線エディタで 5 番線以上にすると下の保存ボタンが画面外に隠れませんか？</a></li>
 <li><a href="#faq-oud2-hatsuchaku" class="docs-toc-link docs-toc-link--h3">Q. .oud2 を読み込んだのに着発表示や番線が意図どおりになりません。</a></li>
@@ -311,6 +312,7 @@
           <ul class="docs-toc-list">
             <li><a href="#edition-matrix" class="docs-toc-link">1. 全 4 エディション機能対応表（実仕様準拠）</a></li>
 <li><a href="#addons" class="docs-toc-link">2. 専用拡張アドオン（.exdlc）の読み込み手順</a></li>
+<li><a href="#提供中の公式拡張アドオン-exdlc" class="docs-toc-link docs-toc-link--h3">提供中の公式拡張アドオン（.exdlc）</a></li>
 <li><a href="#faq-reverse" class="docs-toc-link">3. 困ったときは（逆引き FAQ）</a></li>
 <li><a href="#faq-scroll-footer" class="docs-toc-link docs-toc-link--h3">Q. 構内配線エディタで 5 番線以上にすると下の保存ボタンが画面外に隠れませんか？</a></li>
 <li><a href="#faq-oud2-hatsuchaku" class="docs-toc-link docs-toc-link--h3">Q. .oud2 を読み込んだのに着発表示や番線が意図どおりになりません。</a></li>
@@ -326,10 +328,12 @@
           <article class="docs-article">
             <h2 id="edition-matrix">1. 全 4 エディション機能対応表（実仕様準拠） <a class="docs-heading-anchor" href="#edition-matrix" aria-label="この見出しへのリンク">#</a></h2>
 <p>以下の表は、ExDia 各エディション（無料 Web 版 / Desktop Plus / Desktop Pro / Desktop Ultra）の実際の機能境界と完全一致しています。</p>
-<div class="docs-table-wrap"><table class="docs-table"><thead><tr><th scope="col">機能・仕様項目</th><th scope="col">Web（無料）</th><th scope="col">Plus（¥1,280）</th><th scope="col">Pro（¥4,980）</th><th scope="col">Ultra（¥7,980）</th></tr></thead><tbody><tr><td><strong>動作環境</strong></td><td>ブラウザ / PWA</td><td>Windows 10/11 64bit</td><td>Windows 10/11 64bit</td><td>Windows 10/11 64bit</td></tr><tr><td><strong>完全オフライン動作・直接上書き保存・未保存終了ガード</strong></td><td>△（PWA/ブラウザ保存）</td><td>○</td><td>○</td><td>○</td></tr><tr><td><strong>ダイヤグラム・時刻表・運用表・箱ダイヤ・番線在線表</strong></td><td>○</td><td>○</td><td>○</td><td>○</td></tr><tr><td><strong>マルチウィンドウ展開（別窓展開・タブ引き剥がし・親同期）</strong></td><td>○（利用可能タブ）</td><td>○（利用可能タブ）</td><td>○（利用可能タブ）</td><td>○（利用可能タブ）</td></tr><tr><td><strong>複数路線ワークブック ＆ 異方向対応の直通リンク</strong></td><td>○</td><td>○</td><td>○</td><td>○</td></tr><tr><td><strong><code>.exdia</code> / <code>.exdia.json</code> / <code>.oud</code> / <code>.oud2</code>（着発再現）互換</strong></td><td>○</td><td>○</td><td>○</td><td>○</td></tr><tr><td><strong>駅表形式CSV一括編集・駅ナンバリング・時刻表CSV取込</strong></td><td>○</td><td>○</td><td>○</td><td>○</td></tr><tr><td><strong>ダイヤ＆番線在線直接番線変更 / 箱ダイヤ記号グループ・手動並替</strong></td><td>○</td><td>○</td><td>○</td><td>○</td></tr><tr><td><strong>単線・複線・3線・複々線 ＆ 競合検出（待避不可追越含む）</strong></td><td>○</td><td>○</td><td>○</td><td>○</td></tr><tr><td><strong>三複線（6線区間・方向別／線路別・第1〜第3走行系統）</strong></td><td>—</td><td>○</td><td>○</td><td>○（TID 6本線対応）</td></tr><tr><td><strong>ダイヤグラム印刷拡張（縦拡大複数ページ分割・60/90/120分幅）</strong></td><td>—</td><td>○</td><td>○</td><td>○</td></tr><tr><td><strong>多階層列車フォルダ ＆ フォルダ単位一括時刻シフト / 運休</strong></td><td>△（1階層のみ）</td><td>○</td><td>○</td><td>○</td></tr><tr><td><strong>駅掲示時刻表（縦型ポスター）＆ 全駅一括 SVG 出力</strong></td><td>△（先頭2駅プレビュー）</td><td>○</td><td>○</td><td>○</td></tr><tr><td><strong>専用拡張アドオン（<code>.exdlc</code>）読み込みによる機能追加</strong></td><td>—</td><td>○</td><td>○</td><td>○</td></tr><tr><td><strong>業務用「駅運転時刻表」＆ 全駅一括 SVG / CSV</strong></td><td>—</td><td>—</td><td>○</td><td>○</td></tr><tr><td><strong>保存時 20 世代自動バックアップ（<code>_exdia_backup/</code>）</strong></td><td>—</td><td>—</td><td>○</td><td>○</td></tr><tr><td><strong>全ダイヤ / 全運用の SVG 一括フォルダ書き出し</strong></td><td>—</td><td>—</td><td>○</td><td>○</td></tr><tr><td><strong>印刷・SVG フッタークレジット非表示 ＆ カスタム印字</strong></td><td>△（標準固定）</td><td>△（標準固定）</td><td>○</td><td>○</td></tr><tr><td><strong>車両編成マスタ・日別運用充当・所定両数・基地両数収支</strong></td><td>—</td><td>—</td><td>○</td><td>○</td></tr><tr><td><strong>出力カスタマイズパッチ（<code>.exdia-patch.json</code>）読込</strong></td><td>—</td><td>—</td><td>○</td><td>○</td></tr><tr><td><strong>ダークモードテーマ（印刷時は白紙保護）</strong></td><td>—</td><td>—</td><td>○</td><td>○</td></tr><tr><td><strong>乗務員仕業（行路）作成・境界駅・運転士スタフ SVG/PDF</strong></td><td>—</td><td>—</td><td>—</td><td>○</td></tr><tr><td><strong>乗務員仕業（行路）の箱ダイヤ表示・並び替え・SVG/PNG出力</strong></td><td>—</td><td>—</td><td>—</td><td>○</td></tr><tr><td><strong>TID 運行シミュ・25〜400%ズーム・予測ダイヤ折りたたみ・キロ比例</strong></td><td>—</td><td>—</td><td>—</td><td>○</td></tr><tr><td><strong>構内配線・渡り線エディタ ＆ 盤面手書き配線エディタ（立体交差）</strong></td><td>—</td><td>—</td><td>—</td><td>○</td></tr><tr><td><strong>物理運転曲線（ランカーブ）＆ 基準運転時分反映</strong></td><td>—</td><td>—</td><td>—</td><td>○</td></tr></tbody></table></div>
+<div class="docs-table-wrap"><table class="docs-table"><thead><tr><th scope="col">機能・仕様項目</th><th scope="col">Web（無料）</th><th scope="col">Plus（¥1,280）</th><th scope="col">Pro（¥5,980）</th><th scope="col">Ultra（¥9,980）</th></tr></thead><tbody><tr><td><strong>動作環境</strong></td><td>ブラウザ / PWA</td><td>Windows 10/11 64bit</td><td>Windows 10/11 64bit</td><td>Windows 10/11 64bit</td></tr><tr><td><strong>完全オフライン動作・直接上書き保存・未保存終了ガード</strong></td><td>△（PWA/ブラウザ保存）</td><td>○</td><td>○</td><td>○</td></tr><tr><td><strong>ダイヤグラム・時刻表・運用表・箱ダイヤ・番線在線表</strong></td><td>○</td><td>○</td><td>○</td><td>○</td></tr><tr><td><strong>マルチウィンドウ展開（別窓展開・タブ引き剥がし・親同期）</strong></td><td>○（利用可能タブ）</td><td>○（利用可能タブ）</td><td>○（利用可能タブ）</td><td>○（利用可能タブ）</td></tr><tr><td><strong>複数路線ワークブック ＆ 異方向対応の直通リンク</strong></td><td>○</td><td>○</td><td>○</td><td>○</td></tr><tr><td><strong><code>.exdia</code> / <code>.exdia.json</code> / <code>.oud</code> / <code>.oud2</code>（着発再現）互換</strong></td><td>○</td><td>○</td><td>○</td><td>○</td></tr><tr><td><strong>駅表形式CSV一括編集・駅ナンバリング・時刻表CSV取込</strong></td><td>○</td><td>○</td><td>○</td><td>○</td></tr><tr><td><strong>ダイヤ＆番線在線直接番線変更 / 箱ダイヤ記号グループ・手動並替</strong></td><td>○</td><td>○</td><td>○</td><td>○</td></tr><tr><td><strong>単線・複線・3線・複々線 ＆ 競合検出（待避不可追越含む）</strong></td><td>○</td><td>○</td><td>○</td><td>○</td></tr><tr><td><strong>三複線（6線区間・方向別／線路別・第1〜第3走行系統）</strong></td><td>—</td><td>○</td><td>○</td><td>○（TID 6本線対応）</td></tr><tr><td><strong>ダイヤグラム印刷拡張（縦拡大複数ページ分割・60/90/120分幅）</strong></td><td>—</td><td>○</td><td>○</td><td>○</td></tr><tr><td><strong>多階層列車フォルダ ＆ フォルダ別表示駅範囲／同時展開マルチペイン（最大3ペイン）</strong></td><td>△（1階層・範囲/マルチペイン共通）</td><td>○</td><td>○</td><td>○</td></tr><tr><td><strong>駅掲示時刻表（縦型ポスター）＆ 全駅一括 SVG 出力</strong></td><td>△（先頭2駅プレビュー）</td><td>○</td><td>○</td><td>○</td></tr><tr><td><strong>専用拡張アドオン（<code>.exdlc</code>）読み込みによる機能追加</strong></td><td>—</td><td>○</td><td>○</td><td>○</td></tr><tr><td><strong>業務用「駅運転時刻表」＆ 全駅一括 SVG / CSV</strong></td><td>—</td><td>—</td><td>○</td><td>○</td></tr><tr><td><strong>保存時 20 世代自動バックアップ（<code>_exdia_backup/</code>）</strong></td><td>—</td><td>—</td><td>○</td><td>○</td></tr><tr><td><strong>全ダイヤ / 全運用の SVG 一括フォルダ書き出し</strong></td><td>—</td><td>—</td><td>○</td><td>○</td></tr><tr><td><strong>印刷・SVG フッタークレジット非表示 ＆ カスタム印字</strong></td><td>△（標準固定）</td><td>△（標準固定）</td><td>○</td><td>○</td></tr><tr><td><strong>車両編成マスタ・日別運用充当・所定両数・基地両数収支</strong></td><td>—</td><td>—</td><td>○</td><td>○</td></tr><tr><td><strong>出力カスタマイズパッチ（<code>.exdia-patch.json</code>）読込</strong></td><td>—</td><td>—</td><td>○</td><td>○</td></tr><tr><td><strong>ダークモードテーマ（印刷時は白紙保護）</strong></td><td>—</td><td>—</td><td>○</td><td>○</td></tr><tr><td><strong>乗務員仕業（行路）作成・境界駅・運転士スタフ・列車番号検索＆未割当絞り込み</strong></td><td>—</td><td>—</td><td>—</td><td>○</td></tr><tr><td><strong>ダイヤグラム「乗務員仕業モード」（実乗務カバー濃淡可視化＆担当仕業ホバー）</strong></td><td>—</td><td>—</td><td>—</td><td>○</td></tr><tr><td><strong>乗務員仕業（行路）の箱ダイヤ表示・並び替え・SVG/PNG出力</strong></td><td>—</td><td>—</td><td>—</td><td>○</td></tr><tr><td><strong>TID 運行シミュ・終着後在線表示・区間運転見合わせ・手動段組み・25〜400%ズーム</strong></td><td>—</td><td>—</td><td>—</td><td>○</td></tr><tr><td><strong>構内配線・渡り線エディタ（ドットグリッド接続）＆ 32×24 盤面手書き配線（立体交差）</strong></td><td>—</td><td>—</td><td>—</td><td>○</td></tr><tr><td><strong>物理運転曲線（ランカーブ）・高速化/編成長停止位置補正＆基準運転時分一括反映</strong></td><td>—</td><td>—</td><td>—</td><td>○</td></tr></tbody></table></div>
 <hr>
 <h2 id="addons">2. 専用拡張アドオン（<code>.exdlc</code>）の読み込み手順 <a class="docs-heading-anchor" href="#addons" aria-label="この見出しへのリンク">#</a></h2>
-<p>Desktop版（Plus / Pro / Ultra）では専用拡張アドオン（<code>.exdlc</code>）の読み込みによるオプション機能追加に対応しています（無料 Web 版では拡張アドオンを適用できませんが、拡張データを含むプロジェクトを開いて編集・再保存しても拡張データ自体は欠損せず保持されます）。</p>
+<p>Desktop版（Plus / Pro / Ultra）では専用拡張アドオン（<code>.exdlc</code>）の読み込みによるオプション機能追加に対応しています（無料 Web 版や未導入エディションでは拡張アドオンを適用できませんが、拡張データを含む <code>.exdia</code> プロジェクトを開いて編集・再保存しても拡張データ自体は欠損せずそのまま保持されます）。</p>
+<h3 id="提供中の公式拡張アドオン-exdlc">提供中の公式拡張アドオン（<code>.exdlc</code>） <a class="docs-heading-anchor" href="#提供中の公式拡張アドオン-exdlc" aria-label="この見出しへのリンク">#</a></h3>
+<ul><li><strong>第1弾：保安方式・運転時隔チェッカー</strong>：自動閉そく・特殊自動閉そく・電子閉そく（15 駅上限）・単線通票閉そく等のプリセット検証、駅間単位の保安方式オーバーライド、閉そく境界駅自動判定、単複線構成ミスマッチ検出を追加します。</li><li><strong>第2弾：秒ヒゲ記号・ずらし描画プリセット</strong>：国鉄・一般（0秒・30秒ずらし描画時の 15秒/45秒 弧フック＋白丸一貫維持）や地下鉄 B 型直角記号など、鉄道様式別の秒ヒゲプリセットを追加します（Canvas / SVG / 印刷 / 一括出力整合）。</li><li><strong>第3弾：箱ダイヤ式・横長行路表パック（Ultra 専用）</strong>：B5 横／A4 横の自動組版による詳細行路表・勤怠サマリー付き簡易行路表、全 6 書体プリセット（オフライン同梱の手書き風ペン字書体 <code>Zen Kurenaido</code> 含む）＆ 注記ごとの個別書体切替、CAD 調直接編集、SVG / PNG / PDF および全仕業一括出力を追加します。</li></ul>
 <ol><li>ヘッダー右側の <strong><code>ファイル ▾ → アドオン（拡張機能）管理…</code></strong> を開きます。</li><li><strong><code>アドオンを追加 (.exdlc)…</code></strong> ボタンをクリックして手元の <code>.exdlc</code> ファイルを選択するか、ExDia ウィンドウへ直接ファイルをドラッグ＆ドロップします。</li><li>適用が完了すると即座に対象機能が有効になります（<strong>一度読み込むと次回起動時や本体 ZIP アップデート後も自動で有効になります</strong>）。</li><li>導入したアドオンを解除したい場合は、同じ「アドオン（拡張機能）管理」画面の各行にある <strong><code>削除</code></strong> ボタンからいつでも外せます。</li></ol>
 <hr>
 <h2 id="faq-reverse">3. 困ったときは（逆引き FAQ） <a class="docs-heading-anchor" href="#faq-reverse" aria-label="この見出しへのリンク">#</a></h2>
@@ -388,7 +392,7 @@
     </div>
   </footer>
 
-  <script src="../../docs.js?v=20261225a" defer></script>
+  <script src="../../docs.js?v=20261226a" defer></script>
 </body>
 
 </html>

@@ -63,7 +63,7 @@
   "description": "ExDia Ultraの自動配線プリセット13種と盤面手書きエディタ（下絵取込・渡り線・立体交差・支線ポート・進路抽出）、TID 25〜400%ズームと予測ダイヤ調節の操作仕様を解説。",
   "image": "https://sekitan.net/exdia/assets/screenshots/diagram-preview.png",
   "inLanguage": "ja",
-  "dateModified": "2026-12-11",
+  "dateModified": "2026-12-26",
   "author": {
     "@type": "Person",
     "name": "せきたん",
@@ -113,8 +113,8 @@
     }
   </script>
 
-  <link rel="stylesheet" href="../../exdia.css?v=20261225a">
-  <link rel="stylesheet" href="../../docs.css?v=20261225a">
+  <link rel="stylesheet" href="../../exdia.css?v=20261226a">
+  <link rel="stylesheet" href="../../docs.css?v=20261226a">
 </head>
 
 <body class="docs-page">
@@ -162,8 +162,8 @@
 
         <div class="docs-hero-meta">
           <span class="docs-chapter-tag">Topic T2</span>
-          <span class="docs-version-tag tabular">Desktop v27.5.0 / Web v1.6.4</span>
-          <span class="edition-pill edition-pill--ultra">Ultra 限定機能（¥7,980）</span>
+          <span class="docs-version-tag tabular">Desktop v27.9.0 / Web v1.9.7</span>
+          <span class="edition-pill edition-pill--ultra">Ultra 限定機能（¥9,980）</span>
         </div>
 
         <h1 class="docs-title">構内配線・手書き配線キャンバス ＆ 運行シミュ（TID）完全ガイド</h1>
@@ -260,8 +260,8 @@
 
           <article class="docs-article">
             <h2 id="auto-vs-canvas">1. 「自動・パラメータ設定」と「盤面手書きエディタ」の使い分け <a class="docs-heading-anchor" href="#auto-vs-canvas" aria-label="この見出しへのリンク">#</a></h2>
-<p><strong>ExDia Ultra（¥7,980）</strong> では、<code>運行シミュ</code> タブの駅名クリック、ツールバーの <strong><code>配線編集</code></strong>、または <code>路線設定 → 駅・番線</code> の <strong><code>構内配線・渡り線エディタ</code></strong> から、駅構内の配線を自由に設計できます（5 番線以上の多番線駅でも内部領域が縦スクロールし、下部の保存フッターは常に固定表示されます）。</p>
-<div class="docs-table-wrap"><table class="docs-table"><thead><tr><th scope="col">モード</th><th scope="col">向いている駅構内</th><th scope="col">主な特徴</th></tr></thead><tbody><tr><td><strong>自動・パラメータ設定（標準）</strong></td><td>一般的な単線交換駅、2面3線、2面4線、複々線、三複線（3面6線）、奥引上線付駅</td><td><strong>13 種類の配線プリセット</strong>（<code>三複線駅 3面6線（方向別）</code> / <code>三複線駅 3面6線（線路別）</code> 等）や渡り線スロット・車止め・奥引上線・独立線路のパラメータ設定だけで即座に整った配線を作成</td></tr><tr><td><strong>手書き配線（盤面手書きエディタ）</strong></td><td>複雑な分岐駅、斜めクロスを多用するターミナル、中線オーバークロス支線直結、立体構造駅</td><td>格子盤面上に線路ペン・渡り線スタンプ・立体交差切替で直接線を描画し、<strong>認識された有効進路</strong>と平面交差競合を自動抽出</td></tr></tbody></table></div>
+<p><strong>ExDia Ultra（¥9,980）</strong> では、<code>運行シミュ</code> タブの駅名クリック、ツールバーの <strong><code>配線編集</code></strong>、または <code>路線設定 → 駅・番線</code> の <strong><code>構内配線・渡り線エディタ</code></strong> から、駅構内の配線を自由に設計できます（5 番線以上の多番線駅でも内部領域が縦スクロールし、下部の保存フッターは常に固定表示されます）。</p>
+<div class="docs-table-wrap"><table class="docs-table"><thead><tr><th scope="col">モード</th><th scope="col">向いている駅構内</th><th scope="col">主な特徴</th></tr></thead><tbody><tr><td><strong>自動・パラメータ設定（標準）</strong></td><td>一般的な単線交換駅、2面3線、2面4線、複々線、三複線（3面6線）、奥引上線付駅</td><td><strong>13 種類の配線プリセット</strong>（<code>三複線駅 3面6線（方向別）</code> / <code>三複線駅 3面6線（線路別）</code> 等）、<strong>ドットグリッド接続（40手ローカル Undo/Redo 対応）</strong>／ボックス表示切替、渡り線スロット・車止め・奥引上線・独立線路のパラメータ設定だけで即座に整った配線を作成</td></tr><tr><td><strong>手書き配線（32×24 盤面手書きエディタ）</strong></td><td>複雑な分岐駅、斜めクロスを多用するターミナル、中線オーバークロス支線直結、立体構造駅</td><td>32×24 格子盤面上に線路ペン・渡り線スタンプ・立体交差切替・<strong>車両基地ポート（基）</strong> で直接線を描画し、<strong>認識された有効進路</strong>と平面交差競合を自動抽出（ライト／ダークテーマ切替を自動保存）</td></tr></tbody></table></div>
 <aside class="docs-callout docs-callout--tip"><span class="docs-callout-label">ポイント</span><p>まず「自動・パラメータ設定」で近いプリセット（例：<code>2面4線</code> や <code>三複線駅 3面6線</code>）を選び、そのあと <strong><code>手書き配線</code></strong> タブへ切り替えて <strong><code>自動配線から下絵を取り込む</code></strong> を押すと、ゼロから描く手間を省いて複雑な部分だけ手直しできます。</p></aside>
 <hr>
 <h2 id="canvas-steps">2. 盤面手書き配線エディタ 6 ステップ作成手順 <a class="docs-heading-anchor" href="#canvas-steps" aria-label="この見出しへのリンク">#</a></h2>
@@ -275,16 +275,16 @@
 <h3 id="canvas-step4">ステップ 4：立体交差（オーバークロス）切替 <a class="docs-heading-anchor" href="#canvas-step4" aria-label="この見出しへのリンク">#</a></h3>
 <ul><li>異なる線路が交差する点では既定で平面交差（進路競合あり）として扱われます。</li><li>立体交差にしたい場合は <strong><code>立体交差切替</code></strong> ツールを選び、盤面上の交差ポイントをクリックします（または属性パネルで <code>立体交差（オーバークロス）</code> に変更）。これにより平面交差の進路支障が解除され、上越し／下越しとして描画されます。</li></ul>
 <h3 id="canvas-step5">ステップ 5：端点に支線ポート・車止めを設定 <a class="docs-heading-anchor" href="#canvas-step5" aria-label="この見出しへのリンク">#</a></h3>
-<ul><li>線路の両端にあるノードをクリックし、属性パネルで種別を切り替えます：<ul><li><strong>本線接続ポート</strong>：隣接駅の本線へ直結します。</li><li><strong>車止め</strong>：頭端式ホームや行き止まり引上線の終端に設定します。</li><li><strong>支線ポート</strong>：分岐駅で接続先の支線路線や接続方向を指定し、中線からのオーバークロス支線直結なども正確に表現します。</li></ul></li></ul>
+<ul><li>線路の両端にあるノードをクリックし、属性パネルで種別を切り替えます：<ul><li><strong>本線接続ポート</strong>：隣接駅の本線へ直結します。</li><li><strong>車止め</strong>：頭端式ホームや行き止まり引上線の終端に設定します。</li><li><strong>支線ポート</strong>：分岐駅で接続先の支線路線や接続方向を指定し、中線からのオーバークロス支線直結なども正確に表現します。</li><li><strong>車両基地ポート（基）</strong>：独立車両基地への連絡線・入出区経路と TID 走行を連動させます。</li></ul></li></ul>
 <h3 id="canvas-step6">ステップ 6：認識された有効進路の確認と反映 <a class="docs-heading-anchor" href="#canvas-step6" aria-label="この見出しへのリンク">#</a></h3>
 <ul><li>右サイドパネルの <strong>「認識された有効進路」</strong> 一覧で、出発・到着番線と隣接方面のルートが正しく繋がっているか確認します（進路リストにカーソルを合わせると盤面上の該当ルートがハイライトされます）。</li><li>確認できたら右下の <strong><code>保存して反映</code></strong> をクリックすると、TID 運行表示盤と遅延波及シミュレーションへ即時反映されます。</li></ul>
 <hr>
 <h2 id="tid-controls">3. TID 運行表示盤の操作（自由ズーム・予測ダイヤ・キロ比例・駅番号・6本線） <a class="docs-heading-anchor" href="#tid-controls" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>運行シミュ</code> タブでは、設定した構内配線をそのまま使ったリアルタイム列車追跡と遅延波及検証を行えます。</p>
-<ul><li><strong>自由拡大ズーム（<code>25%〜400%</code>・<code>Ctrl + ホイール</code>）</strong>：ツールバーの倍率操作、または盤面上で <strong><code>Ctrl + ホイール</code></strong> を回してカーソル位置基準で <code>25%</code>（全駅俯瞰に近い広域）から <code>400%</code>（渡り線や入換の細部確認）まで滑らかに拡大・縮小できます。</li><li><strong>予測ダイヤの折りたたみ ＆ 縦幅ドラッグ調節</strong>：画面下部の「予測ダイヤグラム」ペインは、ボタン 1 つで <strong>「下げる / 開く」折りたたみ</strong> ができるほか、上下境界スプリッターをドラッグして高さを自由に調節できます。予測ダイヤ上の時刻をクリックするとシミュレーション時刻がその瞬間へジャンプします。</li><li><strong>営業キロ比例モード ＆ 駅間個別倍率</strong>：<code>拡大</code> 表示時、駅間距離を <strong>営業キロ比例</strong> または <strong>標準運転時分比例</strong> で描画でき、長大区間を詰めたり主要駅間を広げたりできる <strong>駅間個別倍率</strong> にも対応します。</li><li><strong>駅ナンバリングバッジ ＆ 三複線（6本線）・上り1番線自然上段表示</strong>：駅に駅ナンバリングが設定されている場合、TID 上の駅見出しに駅番号バッジが表示されます。また、三複線区間は 6 本線（第 1〜第 3 走行系統）の配線・走行表示に対応し、<code>1番線＝上り主本線</code> に設定した路線（<code>up_first</code>）でも図面を上下反転させず 1 番線（上り）を上段・2 番線（下り）を下段に素直に描画します。</li></ul>
+<ul><li><strong>自由拡大ズーム（<code>25%〜400%</code>・<code>Ctrl + ホイール</code>）</strong>：ツールバーの倍率操作、または盤面上で <strong><code>Ctrl + ホイール</code></strong> を回してカーソル位置基準で <code>25%</code>（全駅俯瞰に近い広域）から <code>400%</code>（渡り線や入換の細部確認）まで滑らかに拡大・縮小できます。</li><li><strong>予測ダイヤの折りたたみ ＆ 縦幅ドラッグ調節</strong>：画面下部の「予測ダイヤグラム」ペインは、ボタン 1 つで <strong>「下げる / 開く」折りたたみ</strong> ができるほか、上下境界スプリッターをドラッグして高さを自由に調節できます。予測ダイヤ上の時刻をクリックするとシミュレーション時刻がその瞬間へジャンプします。</li><li><strong>営業キロ比例モード ＆ 手動段組み・段間隔最適化・駅間最大長設定</strong>：<code>拡大</code> 表示時、駅間距離を <strong>営業キロ比例</strong> または <strong>標準運転時分比例</strong> で描画でき、<strong>駅間個別倍率</strong> や <strong>「駅間最大長」上限設定</strong> にも対応します。さらに分岐路線を含む任意の本線駅での <strong>手動段組み</strong>（駅名検索付き設定リスト・駅右クリック切替・段境界コネクタ）およびスカイライン衝突判定による上下段間隔自動最適化を備えています。</li><li><strong>終着駅到着後の在線表示継続（<code>[折]</code> / <code>[終]</code>）＆ 列車プレート表示拡張</strong>：終着駅到着後も番線上に在線表示を継続でき（折返し接続あり <code>[折]</code>、運用未連結 <code>[終]</code>、ツールバー <strong><code>表示項目 ▾ → 終着後も在線表示</code></strong> で ON/OFF 切替、入換・入区・路線外終着・通過終着と自動整合）、出区開始時刻を設定した場合は車庫線から移動開始します。また列車プレートへの種別・行き先表示切替、種別色枠＋右上隅遅延時分（<code>+2</code>）重ね表示にも対応します。</li><li><strong>駅ナンバリングバッジ ＆ 三複線（6本線）・直進優先経路探索</strong>：駅に駅ナンバリングが設定されている場合、TID 上の駅見出し（クリック判定全体拡大）に駅番号バッジが表示されます。また、複々線・三複線（6 本線）では直進優先経路探索と列車別・区間別の走行線路＆使用渡り線分岐指定に対応し、<code>1番線＝上り主本線</code> に設定した路線（<code>up_first</code>）でも図面を上下反転させず 1 番線（上り）を上段・2 番線（下り）を下段に素直に描画します。</li></ul>
 <hr>
 <h2 id="delay-and-depot">4. 外乱注入・独立車両基地 3 形態・留置線在線 <a class="docs-heading-anchor" href="#delay-and-depot" aria-label="この見出しへのリンク">#</a></h2>
-<ul><li><strong>遅延・抑止の外乱注入</strong>：<code>+ 外乱追加</code>（または TID 上の列車プレートをクリック）から <code>遅延</code>（着発両方）／<code>抑止</code>（発のみ）を <code>1〜180 分</code> で追加でき、折返し伝播・単線交換待ち・続行時隔・退避維持の 4 制約が自動計算されます。メインの <code>ダイヤグラム</code> 画面へ戻ると赤い破線の予測スジとして比較できます（※外乱設定は一時検証用のため保存されません）。</li><li><strong>独立車両基地（3 形態）と留置線在線</strong>：<code>路線設定 → 基地・留置線</code> から「片側駅分岐」「同一駅両端スルー」「駅間・2駅両側スルー」の 3 形態で独立基地を定義でき、構内配線の <code>引上</code> / <code>電留</code> / <code>検修庫</code> と連動して TID 上の留置線へ車両プレートが表示されます。</li><li><strong>オレンジ警告枠が出たとき</strong>：構内配線上でその列車の番線と隣接駅本線との間に有効進路が繋がっていません。駅名をクリックして構内配線エディタを開き、渡り線や本線接続を追加してください。</li></ul>
+<ul><li><strong>遅延・抑止・区間運転見合わせの外乱注入</strong>：<code>+ 外乱追加</code>（または TID 上の列車プレートをクリック）から <code>遅延</code>（着発両方）／<code>抑止</code>（発のみ）を <code>1〜180 分</code> で追加できるほか、<strong>外乱「区間運転見合わせ」</strong>（進入抑止・通過列車の境界駅臨時停車・次駅収容／駅間即時停止・TID 封鎖帯表示・ワンクリック運転再開と遅延波及）も検証できます。折返し伝播・単線交換待ち・続行時隔・退避維持の 4 制約が自動計算され、メインの <code>ダイヤグラム</code> 画面へ戻ると赤い破線の予測スジとして比較できます（※外乱設定は一時検証用のため保存されません）。</li><li><strong>独立車両基地（3 形態）と留置線在線</strong>：<code>路線設定 → 基地・留置線</code> から「片側駅分岐」「同一駅両端スルー」「駅間・2駅両側スルー」の 3 形態で独立基地を定義でき、構内配線の <code>引上</code> / <code>電留</code> / <code>検修庫</code> と連動して TID 上の留置線へ車両プレートが表示されます。</li><li><strong>オレンジ警告枠が出たとき</strong>：構内配線上でその列車の番線と隣接駅本線との間に有効進路が繋がっていません。駅名をクリックして構内配線エディタを開き、渡り線や本線接続を追加してください。</li></ul>
             <nav class="docs-pager" aria-label="前後のトピック"><a href="../csv-oudia/" class="docs-pager-link"><span class="docs-pager-dir">← 前のトピック</span><span class="docs-pager-title">T1. CSV / TSV 入出力 ＆ OuDia（.oud / .oud2）読込ガイド</span></a><a href="../through-outer-depot/" class="docs-pager-link docs-pager-link--next"><span class="docs-pager-dir">次のトピックへ →</span><span class="docs-pager-title">T3. 複数路線直通・路線外発着・路線外車庫・入出区表ガイド</span></a></nav>
           </article>
 
@@ -325,7 +325,7 @@
     </div>
   </footer>
 
-  <script src="../../docs.js?v=20261225a" defer></script>
+  <script src="../../docs.js?v=20261226a" defer></script>
 </body>
 
 </html>

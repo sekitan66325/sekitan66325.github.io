@@ -287,6 +287,7 @@ def sync_exdia_html(latest: dict, cache_version: str | None) -> bool:
     if cache_version:
         subpage_targets = [
             BASE_DIR / "addons" / "index.html",
+            BASE_DIR / "news" / "index.html",
             BASE_DIR / "guides" / "index.html",
             *(BASE_DIR / "guides" / slug / "index.html" for slug in GUIDE_SLUGS),
             BASE_DIR / "docs" / "index.html",
@@ -350,6 +351,7 @@ def sync_staging_files() -> list[Path]:
         Path("exdia") / "desktop-update-manifest.json",
         Path("exdia") / "sync_updates.py",
         Path("exdia") / "addons" / "index.html",
+        Path("exdia") / "news" / "index.html",
         Path("exdia") / "guides" / "index.html",
         *(Path("exdia") / "guides" / slug / "index.html" for slug in GUIDE_SLUGS),
         Path("exdia") / "docs" / "index.html",
@@ -365,6 +367,12 @@ def sync_staging_files() -> list[Path]:
         for release_file in sorted(releases_dir.iterdir()):
             if release_file.is_file() and release_file.suffix.lower() in {".pdf", ".png"}:
                 rel_targets.append(Path("exdia") / "releases" / release_file.name)
+    assets_dir = PORTAL_DIR / "exdia" / "assets"
+    if assets_dir.is_dir():
+        allowed_asset_exts = {".webp", ".png", ".svg", ".jpg", ".jpeg", ".ico"}
+        for asset_file in sorted(assets_dir.rglob("*")):
+            if asset_file.is_file() and asset_file.suffix.lower() in allowed_asset_exts:
+                rel_targets.append(asset_file.relative_to(PORTAL_DIR))
     for rel in rel_targets:
         src = PORTAL_DIR / rel
         if not src.exists():
