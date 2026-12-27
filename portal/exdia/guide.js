@@ -2,9 +2,78 @@
   'use strict';
 
   const GA_MEASUREMENT_ID = 'G-0GM4B0FTW9';
-  const BOOTH_URL = 'https://sekitan66325.booth.pm/items/9206447';
+  const BOOTH_MAIN_ITEM_ID = '9206447';
+  const BOOTH_URL = `https://sekitan66325.booth.pm/items/${BOOTH_MAIN_ITEM_ID}`;
+  const UTM_STORAGE_KEY = 'exdia_utm_params';
+  const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'];
   const prefersReducedMotion =
     Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  function readAndStoreUtmParams() {
+    let stored = {};
+    try {
+      const raw = window.sessionStorage && window.sessionStorage.getItem(UTM_STORAGE_KEY);
+      if (raw) stored = JSON.parse(raw) || {};
+    } catch (_) {}
+    let fromUrl = {};
+    try {
+      const sp = new URLSearchParams(window.location.search);
+      UTM_KEYS.forEach((key) => {
+        const val = (sp.get(key) || '').trim();
+        if (val) fromUrl[key] = val;
+      });
+    } catch (_) {}
+    const merged = Object.keys(fromUrl).length > 0 ? fromUrl : stored;
+    if (Object.keys(fromUrl).length > 0) {
+      try {
+        if (window.sessionStorage) {
+          window.sessionStorage.setItem(UTM_STORAGE_KEY, JSON.stringify(merged));
+        }
+      } catch (_) {}
+    }
+    return merged;
+  }
+
+  const activeUtmParams = readAndStoreUtmParams();
+
+  function getActiveCampaign() {
+    return activeUtmParams.utm_campaign || undefined;
+  }
+
+  function appendStoredUtmToUrl(rawUrl) {
+    if (!rawUrl || !Object.keys(activeUtmParams).length) return rawUrl;
+    try {
+      const u = new URL(rawUrl, window.location.href);
+      UTM_KEYS.forEach((key) => {
+        if (activeUtmParams[key] && !u.searchParams.has(key)) {
+          u.searchParams.set(key, activeUtmParams[key]);
+        }
+      });
+      return u.toString();
+    } catch (_) {
+      return rawUrl;
+    }
+  }
+
+  function buildHandoffUrl(baseUrl, fromValue) {
+    try {
+      const u = new URL(baseUrl, window.location.href);
+      u.search = '';
+      u.hash = '';
+      const hasOriginalUtm = Boolean(activeUtmParams.utm_source || activeUtmParams.utm_campaign || activeUtmParams.utm_content);
+      const originalContent = activeUtmParams.utm_content || 'direct';
+      u.searchParams.set('utm_source', hasOriginalUtm ? 'x_handoff' : 'mobile_handoff');
+      u.searchParams.set('utm_medium', 'social');
+      if (activeUtmParams.utm_campaign) {
+        u.searchParams.set('utm_campaign', activeUtmParams.utm_campaign);
+      }
+      u.searchParams.set('utm_content', `handoff_${originalContent}`);
+      u.searchParams.set('from', fromValue);
+      return u.toString();
+    } catch (_) {
+      return `${baseUrl}?from=${encodeURIComponent(fromValue)}`;
+    }
+  }
 
   function trackEvent(eventName, params = {}) {
     const payload = Object.assign({}, params, {
@@ -24,6 +93,16 @@
       window.gtag('event', eventName, payload);
     }
   }
+
+  try {
+    const entryFrom = (new URLSearchParams(window.location.search).get('from') || '').trim();
+    if (entryFrom) {
+      trackEvent('exdia_internal_entry', {
+        from_source: entryFrom,
+        page_path: window.location.pathname
+      });
+    }
+  } catch (_) {}
 
   // Scroll progress rail
   const railFill = document.getElementById('scroll-rail-fill');
@@ -54,38 +133,54 @@
     }
     el.addEventListener('click', () => {
       const placement = el.getAttribute('data-ga-placement') || 'guide_cta';
-      const itemId = el.getAttribute('data-booth-item-id');
+      const itemId = el.getAttribute('data-booth-item-id') || BOOTH_MAIN_ITEM_ID;
+      const campaign = getActiveCampaign();
       const boothParams = {
         edition: el.getAttribute('data-booth-url') || 'default',
         placement,
-        page_path: window.location.pathname
+        page_path: window.location.pathname,
+        item_id: itemId
       };
-      if (itemId) {
-        boothParams.item_id = itemId;
-      }
-      trackEvent('exdia_booth_click', boothParams);
-      trackEvent('exdia_cta_click', {
+      const ctaParams = {
         source_app: 'exdia_guide',
         placement,
-        destination: itemId ? `booth_${itemId}` : 'booth',
+        destination: itemId !== BOOTH_MAIN_ITEM_ID ? `booth_${itemId}` : 'booth',
+        item_id: itemId,
         link_url: el.href || BOOTH_URL
-      });
+      };
+      if (campaign) {
+        boothParams.campaign = campaign;
+        ctaParams.campaign = campaign;
+      }
+      trackEvent('exdia_booth_click', boothParams);
+      trackEvent('exdia_cta_click', ctaParams);
     });
   });
 
   document.querySelectorAll('a[href^="https://exdia.sekitan.net"]').forEach((el) => {
+    const propagatedHref = appendStoredUtmToUrl(el.getAttribute('href') || '');
+    if (propagatedHref) {
+      el.setAttribute('href', propagatedHref);
+    }
     el.addEventListener('click', () => {
       const placement = el.getAttribute('data-ga-placement') || 'guide_cta';
-      trackEvent('exdia_web_click', {
+      const campaign = getActiveCampaign();
+      const webParams = {
         placement,
         page_path: window.location.pathname
-      });
-      trackEvent('exdia_cta_click', {
+      };
+      const ctaParams = {
         source_app: 'exdia_guide',
         placement,
         destination: 'exdia_web',
         link_url: el.href || ''
-      });
+      };
+      if (campaign) {
+        webParams.campaign = campaign;
+        ctaParams.campaign = campaign;
+      }
+      trackEvent('exdia_web_click', webParams);
+      trackEvent('exdia_cta_click', ctaParams);
     });
   });
 
@@ -201,9 +296,9 @@
   const canonicalUrl =
     document.querySelector('link[rel="canonical"]')?.getAttribute('href') ||
     window.location.href.split('?')[0].split('#')[0];
-  const copyUrl = `${canonicalUrl}?from=mobile_handoff_copy`;
-  const shareUrl = `${canonicalUrl}?from=mobile_handoff_share`;
-  const stickyCopyUrl = `${canonicalUrl}?from=mobile_handoff_sticky`;
+  const copyUrl = buildHandoffUrl(canonicalUrl, 'mobile_handoff_copy');
+  const shareUrl = buildHandoffUrl(canonicalUrl, 'mobile_handoff_share');
+  const stickyCopyUrl = buildHandoffUrl(canonicalUrl, 'mobile_handoff_sticky');
 
   const handoffToastEl = document.getElementById('handoff-toast');
   const handoffToastTextEl = document.getElementById('handoff-toast-text');
@@ -275,26 +370,38 @@
     handoffFeedbackTimers.set(buttonEl, timerId);
   }
 
+  function handleHandoffCopyResult(ok, url, buttonEl, labelSelector, defaultLabel) {
+    if (ok) {
+      flashCopiedFeedback(buttonEl, labelSelector, defaultLabel);
+      showHandoffToast('PCで開く用のURLをコピーしました');
+      return;
+    }
+    showHandoffToast('長押しまたは選択してURLをコピーしてください');
+    if (typeof window.prompt === 'function') {
+      try {
+        window.prompt('PCで開く用のURL（長押ししてコピー）', url);
+      } catch (_) {}
+    }
+  }
+
   const heroHandoffCopyBtn = document.getElementById('hero-handoff-copy');
   if (heroHandoffCopyBtn) {
     const heroHandoffPlacement = heroHandoffCopyBtn.getAttribute('data-ga-placement') || 'guide_hero_handoff';
+    const heroDefaultLabel = heroHandoffCopyBtn.querySelector('.mobile-handoff-btn-text')?.textContent || 'PC用にURLをコピー';
     heroHandoffCopyBtn.addEventListener('click', () => {
       copyTextToClipboard(copyUrl).then((ok) => {
-        if (ok) {
-          flashCopiedFeedback(heroHandoffCopyBtn, '.mobile-handoff-btn-text', 'PC用にURLをコピー');
-          showHandoffToast('PCで開く用のURLをコピーしました');
-        }
+        handleHandoffCopyResult(ok, copyUrl, heroHandoffCopyBtn, '.mobile-handoff-btn-text', heroDefaultLabel);
       });
-      trackEvent('exdia_pc_handoff_copy', {
+      const handoffParams = {
         action: 'hero_copy_url',
         placement: heroHandoffPlacement,
         page_path: window.location.pathname
-      });
-      trackEvent('exdia_mobile_handoff', {
-        action: 'hero_copy_url',
-        placement: heroHandoffPlacement,
-        page_path: window.location.pathname
-      });
+      };
+      const campaign = getActiveCampaign();
+      if (campaign) handoffParams.campaign = campaign;
+      if (activeUtmParams.utm_content) handoffParams.utm_content = activeUtmParams.utm_content;
+      trackEvent('exdia_pc_handoff_copy', handoffParams);
+      trackEvent('exdia_mobile_handoff', handoffParams);
     });
   }
 
@@ -304,32 +411,22 @@
     heroHandoffShareBtn.addEventListener('click', () => {
       const shareTitle = document.title;
       const shareText = `あとでPCで開く用：${document.querySelector('h1')?.textContent?.trim() || 'ExDia ガイド'}`;
+      const campaign = getActiveCampaign();
+      const baseShareParams = { placement: heroSharePlacement, page_path: window.location.pathname };
+      if (campaign) baseShareParams.campaign = campaign;
+      if (activeUtmParams.utm_content) baseShareParams.utm_content = activeUtmParams.utm_content;
       const triggerMailtoFallback = () => {
-        trackEvent('exdia_pc_handoff_copy', {
-          action: 'hero_share_mailto',
-          placement: heroSharePlacement,
-          page_path: window.location.pathname
-        });
-        trackEvent('exdia_mobile_handoff', {
-          action: 'hero_share_mailto',
-          placement: heroSharePlacement,
-          page_path: window.location.pathname
-        });
+        const mailtoParams = Object.assign({ action: 'hero_share_mailto' }, baseShareParams);
+        trackEvent('exdia_pc_handoff_copy', mailtoParams);
+        trackEvent('exdia_mobile_handoff', mailtoParams);
         window.location.href = `mailto:?subject=${encodeURIComponent(shareTitle)}&body=${encodeURIComponent(`${shareText}\n${shareUrl}`)}`;
       };
 
       if (typeof navigator.share === 'function') {
         navigator.share({ title: shareTitle, text: shareText, url: shareUrl }).then(() => {
-          trackEvent('exdia_pc_handoff_copy', {
-            action: 'hero_share_native',
-            placement: heroSharePlacement,
-            page_path: window.location.pathname
-          });
-          trackEvent('exdia_mobile_handoff', {
-            action: 'hero_share_native',
-            placement: heroSharePlacement,
-            page_path: window.location.pathname
-          });
+          const shareParams = Object.assign({ action: 'hero_share_native' }, baseShareParams);
+          trackEvent('exdia_pc_handoff_copy', shareParams);
+          trackEvent('exdia_mobile_handoff', shareParams);
         }).catch((err) => {
           if (err && err.name === 'AbortError') return;
           triggerMailtoFallback();
@@ -346,21 +443,18 @@
     const stickyDefaultLabel = stickyHandoffCopyBtn.querySelector('.mobile-sticky-btn-text')?.textContent || 'PCで開く（URLコピー）';
     stickyHandoffCopyBtn.addEventListener('click', () => {
       copyTextToClipboard(stickyCopyUrl).then((ok) => {
-        if (ok) {
-          flashCopiedFeedback(stickyHandoffCopyBtn, '.mobile-sticky-btn-text', stickyDefaultLabel);
-          showHandoffToast('PCで開く用のURLをコピーしました');
-        }
+        handleHandoffCopyResult(ok, stickyCopyUrl, stickyHandoffCopyBtn, '.mobile-sticky-btn-text', stickyDefaultLabel);
       });
-      trackEvent('exdia_pc_handoff_copy', {
+      const stickyParams = {
         action: 'sticky_copy_url',
         placement: stickyHandoffPlacement,
         page_path: window.location.pathname
-      });
-      trackEvent('exdia_mobile_handoff', {
-        action: 'sticky_copy_url',
-        placement: stickyHandoffPlacement,
-        page_path: window.location.pathname
-      });
+      };
+      const campaign = getActiveCampaign();
+      if (campaign) stickyParams.campaign = campaign;
+      if (activeUtmParams.utm_content) stickyParams.utm_content = activeUtmParams.utm_content;
+      trackEvent('exdia_pc_handoff_copy', stickyParams);
+      trackEvent('exdia_mobile_handoff', stickyParams);
     });
   }
 

@@ -2,7 +2,56 @@
   'use strict';
 
   const GA_MEASUREMENT_ID = 'G-0GM4B0FTW9';
-  const BOOTH_URL = 'https://sekitan66325.booth.pm/items/9206447';
+  const BOOTH_MAIN_ITEM_ID = '9206447';
+  const BOOTH_URL = `https://sekitan66325.booth.pm/items/${BOOTH_MAIN_ITEM_ID}`;
+  const UTM_STORAGE_KEY = 'exdia_utm_params';
+  const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'];
+
+  function readAndStoreUtmParams() {
+    let stored = {};
+    try {
+      const raw = window.sessionStorage && window.sessionStorage.getItem(UTM_STORAGE_KEY);
+      if (raw) stored = JSON.parse(raw) || {};
+    } catch (_) {}
+    let fromUrl = {};
+    try {
+      const sp = new URLSearchParams(window.location.search);
+      UTM_KEYS.forEach((key) => {
+        const val = (sp.get(key) || '').trim();
+        if (val) fromUrl[key] = val;
+      });
+    } catch (_) {}
+    const merged = Object.keys(fromUrl).length > 0 ? fromUrl : stored;
+    if (Object.keys(fromUrl).length > 0) {
+      try {
+        if (window.sessionStorage) {
+          window.sessionStorage.setItem(UTM_STORAGE_KEY, JSON.stringify(merged));
+        }
+      } catch (_) {}
+    }
+    return merged;
+  }
+
+  const activeUtmParams = readAndStoreUtmParams();
+
+  function getActiveCampaign() {
+    return activeUtmParams.utm_campaign || undefined;
+  }
+
+  function appendStoredUtmToUrl(rawUrl) {
+    if (!rawUrl || !Object.keys(activeUtmParams).length) return rawUrl;
+    try {
+      const u = new URL(rawUrl, window.location.href);
+      UTM_KEYS.forEach((key) => {
+        if (activeUtmParams[key] && !u.searchParams.has(key)) {
+          u.searchParams.set(key, activeUtmParams[key]);
+        }
+      });
+      return u.toString();
+    } catch (_) {
+      return rawUrl;
+    }
+  }
 
   function trackEvent(eventName, params = {}) {
     const payload = Object.assign({}, params, {
@@ -22,6 +71,16 @@
       window.gtag('event', eventName, payload);
     }
   }
+
+  try {
+    const entryFrom = (new URLSearchParams(window.location.search).get('from') || '').trim();
+    if (entryFrom) {
+      trackEvent('exdia_internal_entry', {
+        from_source: entryFrom,
+        page_path: window.location.pathname
+      });
+    }
+  } catch (_) {}
 
   // Scroll progress rail
   const railFill = document.getElementById('scroll-rail-fill');
@@ -104,33 +163,54 @@
     }
     el.addEventListener('click', () => {
       const placement = el.getAttribute('data-ga-placement') || 'docs_cta';
-      trackEvent('exdia_booth_click', {
+      const itemId = el.getAttribute('data-booth-item-id') || BOOTH_MAIN_ITEM_ID;
+      const campaign = getActiveCampaign();
+      const boothPayload = {
         edition: el.getAttribute('data-booth-url') || 'default',
         placement,
-        page_path: window.location.pathname
-      });
-      trackEvent('exdia_cta_click', {
+        page_path: window.location.pathname,
+        item_id: itemId
+      };
+      const ctaPayload = {
         source_app: 'exdia_docs',
         placement,
-        destination: 'booth',
+        destination: itemId !== BOOTH_MAIN_ITEM_ID ? `booth_${itemId}` : 'booth',
+        item_id: itemId,
         link_url: el.href || BOOTH_URL
-      });
+      };
+      if (campaign) {
+        boothPayload.campaign = campaign;
+        ctaPayload.campaign = campaign;
+      }
+      trackEvent('exdia_booth_click', boothPayload);
+      trackEvent('exdia_cta_click', ctaPayload);
     });
   });
 
   document.querySelectorAll('a[href^="https://exdia.sekitan.net"]').forEach((el) => {
+    const propagatedHref = appendStoredUtmToUrl(el.getAttribute('href') || '');
+    if (propagatedHref) {
+      el.setAttribute('href', propagatedHref);
+    }
     el.addEventListener('click', () => {
       const placement = el.getAttribute('data-ga-placement') || 'docs_cta';
-      trackEvent('exdia_web_click', {
+      const campaign = getActiveCampaign();
+      const webPayload = {
         placement,
         page_path: window.location.pathname
-      });
-      trackEvent('exdia_cta_click', {
+      };
+      const ctaPayload = {
         source_app: 'exdia_docs',
         placement,
         destination: 'exdia_web',
         link_url: el.href || ''
-      });
+      };
+      if (campaign) {
+        webPayload.campaign = campaign;
+        ctaPayload.campaign = campaign;
+      }
+      trackEvent('exdia_web_click', webPayload);
+      trackEvent('exdia_cta_click', ctaPayload);
     });
   });
 })();
