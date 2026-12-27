@@ -1,40 +1,40 @@
 {
   "format": "exdia-desktop-update-manifest-v1",
-  "generatedAt": "2026-12-26T23:42:43.502Z",
+  "generatedAt": "2026-12-27T11:55:22.093Z",
   "boothUrl": "https://sekitan66325.booth.pm/items/9206447",
   "editions": {
     "plus": {
-      "version": "27.9.2",
+      "version": "27.9.3",
       "shellVersion": 1,
       "minShellVersion": 1,
-      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Plus-v27.9.2.expatch",
-      "patchSizeBytes": 4279845,
-      "patchSha256": "1401c255e081dd0d65d37932cae958f20432f5650d6c1a8cc8ac5b8843b63e15",
+      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Plus-v27.9.3.expatch",
+      "patchSizeBytes": 4290509,
+      "patchSha256": "61d458f5f1eabab9f4468662b9456e996a7f8d90761c66fa32e15a48806547d8",
       "boothUrl": "https://sekitan66325.booth.pm/items/9206447",
-      "releaseNotes": "迂回路線の終点合流駅における営業キロ整合修正、運転曲線の線区スコープ分離および種別・親種別ごとの速度制限対応、番線在線表上側ミニダイヤの駅名・罫線視認性修正",
-      "publishedAt": "2026-12-26T23:42:43.502Z"
+      "releaseNotes": "TID運行シミュレーターの線路別複々線（quad_route）対応、.oud2増解結出力のOuDiaSecond V2標準準拠化と.oud書き出し導線追加、2回目以降ファイル読込・運転曲線・箱ダイヤ増解結の安定性向上、旧本体インストーラでのアドオン導入エラー案内改善",
+      "publishedAt": "2026-12-27T11:55:22.093Z"
     },
     "pro": {
-      "version": "27.9.2",
+      "version": "27.9.3",
       "shellVersion": 1,
       "minShellVersion": 1,
-      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Pro-v27.9.2.expatch",
-      "patchSizeBytes": 4276705,
-      "patchSha256": "b3ad06026b6b165d6205737c3409791129c510a88dfb1dceb148d1e86d222636",
+      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Pro-v27.9.3.expatch",
+      "patchSizeBytes": 4285474,
+      "patchSha256": "93116f1491de271041a14210eba4d4b1bc740d46d62f2321a5c108c5b6ef0ab3",
       "boothUrl": "https://sekitan66325.booth.pm/items/9206447",
-      "releaseNotes": "迂回路線の終点合流駅における営業キロ整合修正、運転曲線の線区スコープ分離および種別・親種別ごとの速度制限対応、番線在線表上側ミニダイヤの駅名・罫線視認性修正",
-      "publishedAt": "2026-12-26T23:42:43.502Z"
+      "releaseNotes": "TID運行シミュレーターの線路別複々線（quad_route）対応、.oud2増解結出力のOuDiaSecond V2標準準拠化と.oud書き出し導線追加、2回目以降ファイル読込・運転曲線・箱ダイヤ増解結の安定性向上、旧本体インストーラでのアドオン導入エラー案内改善",
+      "publishedAt": "2026-12-27T11:55:22.093Z"
     },
     "ultra": {
-      "version": "27.9.2",
+      "version": "27.9.3",
       "shellVersion": 1,
       "minShellVersion": 1,
-      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Ultra-v27.9.2.expatch",
-      "patchSizeBytes": 4276811,
-      "patchSha256": "75e76ce8310b824c2efbeb5b743b294218e0aba5712c1f4cf5de8be8b69e36e3",
+      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Ultra-v27.9.3.expatch",
+      "patchSizeBytes": 4286843,
+      "patchSha256": "906909a12200e26e64cfc88c35b261d2d83bdaae14b39235d26933041ca1469f",
       "boothUrl": "https://sekitan66325.booth.pm/items/9206447",
-      "releaseNotes": "迂回路線の終点合流駅における営業キロ整合修正、運転曲線の線区スコープ分離および種別・親種別ごとの速度制限対応、番線在線表上側ミニダイヤの駅名・罫線視認性修正",
-      "publishedAt": "2026-12-26T23:42:43.502Z"
+      "releaseNotes": "TID運行シミュレーターの線路別複々線（quad_route）対応、.oud2増解結出力のOuDiaSecond V2標準準拠化と.oud書き出し導線追加、2回目以降ファイル読込・運転曲線・箱ダイヤ増解結の安定性向上、旧本体インストーラでのアドオン導入エラー案内改善",
+      "publishedAt": "2026-12-27T11:55:22.093Z"
     }
   }
 }
