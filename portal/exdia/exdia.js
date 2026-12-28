@@ -373,13 +373,18 @@
     if (!bar || !latest) return;
     bar.innerHTML = '';
 
-    const text = document.createElement('span');
-    text.className = 'tabular';
-    text.textContent = `Desktop ${latest.desktopVersion || ''} / Web ${latest.webVersion || ''}（最終更新 ${latest.date || ''}）`;
-    bar.appendChild(text);
+    const verSpan = document.createElement('span');
+    verSpan.className = 'tabular u-keep';
+    verSpan.textContent = `Desktop ${latest.desktopVersion || ''} / Web ${latest.webVersion || ''}`;
+    bar.appendChild(verSpan);
 
-    bar.appendChild(document.createTextNode('　'));
+    const dateSpan = document.createElement('span');
+    dateSpan.className = 'tabular u-keep';
+    dateSpan.textContent = `（最終更新 ${latest.date || ''}）`;
+    bar.appendChild(dateSpan);
+
     const link = document.createElement('a');
+    link.className = 'u-keep';
     link.href = '#updates';
     link.textContent = '更新履歴を見る';
     bar.appendChild(link);

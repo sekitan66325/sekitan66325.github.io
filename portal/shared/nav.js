@@ -198,10 +198,21 @@
       '駅掲示時刻表',
       '駅時刻表',
       '鉄道ダイヤ',
-      '箱ダイヤ'
+      '箱ダイヤ',
+      '自動バックアップ',
+      'マルチウィンドウ',
+      '車両運用',
+      '指令盤',
+      '携帯時刻表',
+      '棒ダイヤ',
+      '統合環境',
+      '拡張アドオン',
+      '買い切り',
+      'オフライン',
+      'スマートフォン'
     ];
     const ESC_TERMS = SPECIAL_TERMS.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
-    const TOKEN_RE = new RegExp('((?:' + ESC_TERMS + ')・?|[+＋]?[¥￥][0-9,]+〜?|\\.[A-Za-z][A-Za-z0-9.-]*|[ァ-ヶー]{2,}(?:・[ァ-ヶー]{2,})*・?|・[ァ-ヶー]{2,}|[A-Za-z0-9][A-Za-z0-9._/\\-]*[A-Za-z0-9])', 'g');
+    const TOKEN_RE = new RegExp('((?:' + ESC_TERMS + ')・?|（[^（）\\s]{1,10}）|[+＋]?[¥￥][0-9,]+〜?|\\.[A-Za-z][A-Za-z0-9.-]*|[ァ-ヶー]{2,}(?:・[ァ-ヶー]{2,})*・?|・[ァ-ヶー]{2,}|[A-Za-z0-9][A-Za-z0-9._/\\-]*[A-Za-z0-9])', 'g');
     const WIDOW_TAGS = new Set(['H1', 'H2', 'H3', 'P', 'LI', 'DD']);
     const SKIP_TAGS = new Set(['SCRIPT', 'STYLE', 'PRE', 'KBD', 'SAMP', 'SVG', 'TEXTAREA', 'OPTION', 'NOSCRIPT', 'BR', 'IMG', 'VIDEO', 'INPUT', 'BUTTON']);
 
@@ -297,12 +308,67 @@
     }
 
     function protectInlineCodes() {
-      const codes = document.querySelectorAll('code');
+      const codes = Array.prototype.slice.call(document.querySelectorAll('code'));
       codes.forEach((c) => {
-        if (c.closest('pre, svg, .sr-only')) return;
+        if (c.closest('pre, svg, .sr-only, .u-keep')) return;
         const txt = (c.textContent || '').trim();
         if (txt.length > 0 && txt.length <= 16) {
           c.classList.add('u-keep');
+        }
+      });
+      // Also wrap short （<code>...</code>） or （<code>.oud</code> / <code>.oud2</code>） groups so （ and ） never orphan on iOS WebKit
+      function visualWidthUnits(str) {
+        let u = 0;
+        for (let i = 0; i < str.length; i++) {
+          u += str.charCodeAt(i) > 0x7f ? 2 : 1;
+        }
+        return u;
+      }
+      codes.forEach((c) => {
+        if (c.closest('pre, svg, .sr-only, .u-keep')) return;
+        const prev = c.previousSibling;
+        if (!prev || prev.nodeType !== Node.TEXT_NODE || !prev.nodeValue || !prev.nodeValue.endsWith('（')) return;
+        const firstText = c.textContent || '';
+        if (/[（）]/.test(firstText)) return;
+        const nodes = [c];
+        let totalUnits = 2 + visualWidthUnits(firstText);
+        let cur = c.nextSibling;
+        let closeNode = null;
+        while (cur && totalUnits <= 20) {
+          if (cur.nodeType === Node.TEXT_NODE) {
+            const val = cur.nodeValue || '';
+            if (val.startsWith('）')) {
+              closeNode = cur;
+              totalUnits += 2;
+              break;
+            }
+            if (/^[\s/／・,、.A-Za-z0-9-]+$/.test(val) && val.length <= 6) {
+              nodes.push(cur);
+              totalUnits += visualWidthUnits(val);
+              cur = cur.nextSibling;
+              continue;
+            }
+            break;
+          }
+          if (cur.nodeType === Node.ELEMENT_NODE && cur.tagName === 'CODE') {
+            const cText = cur.textContent || '';
+            if (/[（）]/.test(cText)) break;
+            nodes.push(cur);
+            totalUnits += visualWidthUnits(cText);
+            cur = cur.nextSibling;
+            continue;
+          }
+          break;
+        }
+        if (closeNode && totalUnits <= 20 && c.parentNode) {
+          const wrap = document.createElement('span');
+          wrap.className = 'u-keep';
+          prev.nodeValue = prev.nodeValue.slice(0, -1);
+          wrap.appendChild(document.createTextNode('（'));
+          c.parentNode.insertBefore(wrap, nodes[0]);
+          nodes.forEach((n) => wrap.appendChild(n));
+          wrap.appendChild(document.createTextNode('）'));
+          closeNode.nodeValue = closeNode.nodeValue.slice(1);
         }
       });
     }

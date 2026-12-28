@@ -117,8 +117,9 @@ def build_version_bar_inner(latest: dict) -> str:
     web_v = html.escape(latest.get("webVersion", ""))
     date_str = html.escape(latest.get("date", ""))
     return (
-        f'              <span class="tabular">Desktop {desktop_v} / Web {web_v}（最終更新 {date_str}）</span>　'
-        '<a href="#updates">更新履歴を見る</a>'
+        f'              <span class="tabular u-keep">Desktop {desktop_v} / Web {web_v}</span>'
+        f'<span class="tabular u-keep">（最終更新 {date_str}）</span>'
+        '<a class="u-keep" href="#updates">更新履歴を見る</a>'
     )
 
 

@@ -73,9 +73,9 @@
   --text-sm: 0.875rem;      /* 14px */
   --text-base: 1rem;        /* 16px */
   --text-lg: 1.125rem;      /* 18px */
-  --text-h3: 1.25rem;       /* 20px */
-  --text-h2: clamp(1.5rem, 2.2vw, 1.75rem);      /* 24px - 28px */
-  --text-h1: clamp(1.875rem, 4vw, 2.875rem);     /* 30px - 46px */
+  --text-h3: clamp(1.125rem, 1.8vw, 1.25rem);    /* 18px - 20px */
+  --text-h2: clamp(1.25rem, 2.4vw, 1.75rem);     /* 20px - 28px */
+  --text-h1: clamp(1.5rem, 4.2vw, 2.625rem);     /* 24px - 42px */
   --text-price: clamp(1.875rem, 3vw, 2.25rem);   /* 30px - 36px */
   --text-price-lg: clamp(2.25rem, 3.2vw, 2.5rem); /* 36px - 40px */
 
