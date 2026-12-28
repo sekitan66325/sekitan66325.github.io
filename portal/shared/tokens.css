@@ -1,0 +1,96 @@
+@charset "UTF-8";
+
+/* Windows 游ゴシック Regular が細く見える問題を補正する混植定義 */
+@font-face {
+  font-family: "AdjustedYuGothic";
+  font-weight: 400;
+  src: local("Yu Gothic Medium"), local("YuGothic-Medium");
+}
+@font-face {
+  font-family: "AdjustedYuGothic";
+  font-weight: 500;
+  src: local("Yu Gothic Medium"), local("YuGothic-Medium");
+}
+@font-face {
+  font-family: "AdjustedYuGothic";
+  font-weight: 700;
+  src: local("Yu Gothic Bold"), local("YuGothic-Bold");
+}
+
+:root {
+  /* Palette — ライトテーマ固定・無彩色ベース */
+  --bg-base: #ffffff;
+  --bg-surface-1: #f6f8f9;
+  --bg-surface-2: #eef2f4;
+
+  --ink-primary: #111619;
+  --ink-secondary: #3e474d;
+  --ink-muted: #5a656d;
+
+  --border-subtle: #dfe5e8;
+  --border-strong: #c5cfd4;
+
+  /* ExDia ブランドアクセント（公式 SVG #2C6266 抽出 / 白文字コントラスト比 6.89:1） */
+  --accent-exdia: #2c6266;
+  --accent-exdia-hover: #214c4f;
+  --accent-exdia-ink: #ffffff;
+
+  /* リンク識別（DADS 準拠: 下線併用・既読区別） */
+  --link-default: #1a4b84;
+  --link-visited: #5e3a78;
+  --link-hover: #113259;
+
+  /* フォーカスリング（DADS 2層リング） */
+  --focus-ring-outer: #ffd43d;
+  --focus-ring-inner: #111619;
+
+  /* Fonts */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "Hiragino Sans", "Hiragino Kaku Gothic ProN", "AdjustedYuGothic",
+    "BIZ UDPGothic", "Noto Sans JP", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Type Scale — 下限 14px (0.875rem) 厳守 */
+  --text-sm: 0.875rem;      /* 14px */
+  --text-base: 1rem;        /* 16px */
+  --text-lg: 1.125rem;      /* 18px */
+  --text-h3: 1.25rem;       /* 20px */
+  --text-h2: clamp(1.5rem, 2.2vw, 1.75rem);      /* 24px - 28px */
+  --text-h1: clamp(1.875rem, 4vw, 2.875rem);     /* 30px - 46px */
+  --text-price: clamp(1.875rem, 3vw, 2.25rem);   /* 30px - 36px */
+
+  /* Line Heights */
+  --leading-tight: 1.25;
+  --leading-heading: 1.35;
+  --leading-body: 1.75;
+  --leading-ui: 1.5;
+
+  /* Radii — 上限 12px 厳守（ピル形状全面禁止） */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+
+  /* Spacing & Layout */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+
+  --section-gap-desktop: 96px;
+  --section-gap-mobile: 64px;
+  --container-max: 1120px;
+  --prose-max: 672px;
+  --header-height: 64px;
+
+  /* Motion */
+  --ease-press: cubic-bezier(0.23, 1, 0.32, 1);
+  --dur-hover: 140ms;
+  --dur-press: 100ms;
+}

@@ -4,86 +4,126 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>列車走行位置・時刻表 - 真岡鐵道 情報ポータル</title>
-  <meta name="description" content="真岡鐵道真岡線の現在の列車走行位置、ダイヤグラム、各駅の時刻表を確認できるWebアプリケーションです。">
-  <meta name="keywords" content="真岡鐵道, 真岡線, 列車走行位置, 運行情報, ダイヤグラム, 時刻表, モオカ14, SLもおか">
-  <link rel="canonical" href="https://sekitan66325.github.io/train-state/">
+  <title>列車走行位置・時刻表 | 真岡鐵道 情報ポータル</title>
+  <meta name="description" content="真岡鐵道真岡線の現在の列車走行位置、ダイヤグラム、各駅の時刻表を確認できる Web アプリケーションです。">
+  <link rel="canonical" href="https://sekitan.net/moka-railway/train-state/">
 
-  <meta property="og:title" content="列車走行位置・時刻表 - 真岡鐵道 情報ポータル">
-  <meta property="og:description" content="真岡鐵道真岡線の現在の列車走行位置、ダイヤグラム、路線時刻表を確認できるWebアプリです。">
+  <meta property="og:title" content="列車走行位置・時刻表 | 真岡鐵道 情報ポータル">
+  <meta property="og:description" content="真岡鐵道真岡線の現在の列車走行位置、ダイヤグラム、路線時刻表を確認できます。">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://sekitan66325.github.io/train-state/">
-  <meta property="og:image" content="https://sekitan66325.github.io/assets/moka14.png">
-  <meta property="og:site_name" content="真岡鐵道 情報ポータル">
+  <meta property="og:url" content="https://sekitan.net/moka-railway/train-state/">
+  <meta property="og:image" content="https://sekitan.net/moka-railway/assets/moka14.png">
+  <meta property="og:site_name" content="sekitan.net">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:site" content="@sekitan66325">
+  <meta name="theme-color" content="#ffffff">
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "トップ",
-        "item": "https://sekitan66325.github.io/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "列車走行位置",
-        "item": "https://sekitan66325.github.io/train-state/"
-      }
+      { "@type": "ListItem", "position": 1, "name": "sekitan.net", "item": "https://sekitan.net/" },
+      { "@type": "ListItem", "position": 2, "name": "真岡鐵道 情報ポータル", "item": "https://sekitan.net/moka-railway/" },
+      { "@type": "ListItem", "position": 3, "name": "列車走行位置", "item": "https://sekitan.net/moka-railway/train-state/" }
     ]
   }
   </script>
 
-  <link rel="stylesheet" href="../style.css?v=20261114_v2">
-  <link rel="stylesheet" href="style.css?v=20261106_v5">
-  <link rel="stylesheet" href="../admin/datepicker.css?v=20261101d">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/shared/tokens.css?v=20261228c">
+  <link rel="stylesheet" href="/shared/base.css?v=20261228c">
+  <link rel="stylesheet" href="/moka-railway/assets/css/moka.css?v=20261228c">
+  <link rel="stylesheet" href="style.css?v=20261228c">
+  <link rel="stylesheet" href="../admin/datepicker.css?v=20261228c">
   <link rel="manifest" href="../manifest.json">
-  <meta name="theme-color" content="#ffffff">
-  <link rel="icon" href="../assets/favicon.png" type="image/png">
-  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="icon" href="/moka-railway/assets/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="/moka-railway/assets/apple-touch-icon.png">
 
   <script defer src="../admin/datepicker.js?v=20261101d"></script>
 </head>
 
 <body>
+  <a href="#main-content" class="skip-link">本文へスキップ</a>
+
   <header class="site-header">
-    <div class="header-inner">
-      <div class="header-brand-nav">
-        <h1 class="logo"><a href="../index.html">真岡鐵道 情報ポータル</a></h1>
-        <nav class="global-nav" aria-label="メインナビゲーション">
-          <a href="../index.html" class="nav-link">トップ</a>
-          <a href="index.html" class="nav-link active">列車走行位置</a>
-          <a href="../operation-board/index.html" class="nav-link">目撃掲示板</a>
-          <a href="../database/unyou/index.html" class="nav-link">車両運用資料</a>
-        </nav>
-      </div>
+    <div class="container site-header-inner">
+      <a href="/moka-railway/" class="brand-link">真岡鐵道 情報ポータル</a>
+
+      <nav class="header-nav" aria-label="真岡鐵道ナビゲーション">
+        <a href="/moka-railway/" class="header-nav-link">トップ</a>
+        <a href="/moka-railway/train-state/" class="header-nav-link is-active" aria-current="page">列車走行位置</a>
+        <a href="/moka-railway/operation-board/" class="header-nav-link">目撃掲示板</a>
+        <a href="/moka-railway/database/unyou/" class="header-nav-link">車両運用資料</a>
+        <a href="/" class="header-nav-link">sekitan.net</a>
+      </nav>
+
       <div class="header-clock">
         <span id="service-date-label">----年--月--日</span>
         <strong id="clock">--:--:--</strong>
       </div>
+
+      <div class="header-mobile-controls">
+        <button type="button" class="menu-toggle-btn" data-drawer-open="mobile-drawer" aria-controls="mobile-drawer" aria-expanded="false" aria-label="メニューを開く">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
     </div>
   </header>
+
+  <dialog class="mobile-drawer" id="mobile-drawer" aria-label="真岡鐵道メニュー">
+    <div class="drawer-header">
+      <span class="drawer-title">真岡鐵道 情報ポータル</span>
+      <button type="button" class="drawer-close-btn" data-drawer-close="mobile-drawer" aria-label="メニューを閉じる">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <div class="drawer-body">
+      <nav class="drawer-nav" aria-label="モバイルナビゲーション">
+        <a href="/moka-railway/">トップ</a>
+        <a href="/moka-railway/train-state/" aria-current="page">列車走行位置・時刻表</a>
+        <a href="/moka-railway/operation-board/">目撃情報掲示板</a>
+        <a href="/moka-railway/database/unyou/">車両運用資料・月別報告書</a>
+        <a href="/">sekitan.net トップ</a>
+      </nav>
+    </div>
+  </dialog>
 
   <div id="offline-banner" class="offline-banner hidden">オフライン運用モード（基本ダイヤのみ表示中）</div>
   <div id="irregular-banner" class="irregular-banner hidden">
     通常ダイヤとは異なる運行状況が発表されています。詳細は真岡鐵道公式HPをご確認ください。
   </div>
 
-  <main class="container">
+  <main id="main-content" class="container" style="padding-block: 16px 64px;">
+    <nav class="breadcrumb" aria-label="パンくずリスト">
+      <ol class="breadcrumb-list">
+        <li><a href="/">sekitan.net</a><span aria-hidden="true">/</span></li>
+        <li><a href="/moka-railway/">真岡鐵道 情報ポータル</a><span aria-hidden="true">/</span></li>
+        <li><span class="breadcrumb-current">列車走行位置</span></li>
+      </ol>
+    </nav>
+
+    <h1 style="font-size: var(--text-h2); margin-bottom: 16px;">列車走行位置・時刻表</h1>
+
     <section id="notice" class="notice-bar status-normal">
       <div class="notice-left">
-        <span id="notice-icon" class="notice-icon">✓</span>
+        <span id="notice-icon" class="notice-icon" aria-hidden="true">•</span>
         <div class="notice-copy">
           <strong id="notice-title">公式運行情報を取得しています</strong>
           <span id="notice-updated">取得中…</span>
         </div>
       </div>
-      <a id="notice-link" class="notice-link hidden" target="_blank" rel="noopener">公式情報 ›</a>
+      <a id="notice-link" class="notice-link hidden" target="_blank" rel="noopener">公式情報 →</a>
     </section>
 
     <section class="toolbar">
@@ -111,7 +151,6 @@
       <button type="button" class="view-tab" data-view="station">各駅時刻表・駅情報</button>
     </nav>
 
-    <!-- 1. 列車走行位置ビュー -->
     <section id="view-position" class="view-panel active">
       <div class="panel-head">
         <h2>下館 〜 茂木 列車走行位置</h2>
@@ -138,7 +177,6 @@
       <div class="summary-grid" id="summary-grid"></div>
     </section>
 
-    <!-- 2. ダイヤグラムビュー -->
     <section id="view-diagram" class="view-panel">
       <div class="panel-head">
         <h2>ダイヤグラム</h2>
@@ -165,7 +203,6 @@
       <p class="helper">横スクロールで早朝〜深夜の全列車を確認できます。列車線をクリックすると各駅時刻を表示します。</p>
     </section>
 
-    <!-- 3. 路線時刻表ビュー -->
     <section id="view-timetable" class="view-panel">
       <div class="panel-head">
         <h2>路線時刻表</h2>
@@ -184,7 +221,6 @@
       </div>
     </section>
 
-    <!-- 4. 各駅時刻表・駅情報ビュー -->
     <section id="view-station" class="view-panel">
       <div class="panel-head">
         <h2>各駅時刻表・駅情報</h2>
@@ -194,18 +230,13 @@
         </div>
       </div>
 
-      <!-- 全17駅クイックセレクター -->
       <div class="station-selector-wrap">
         <div class="station-selector-bar" id="station-selector-bar" role="tablist" aria-label="駅選択"></div>
       </div>
 
-      <!-- 次の列車カウントダウンカード -->
       <div class="station-next-trains-card" id="station-next-trains-card"></div>
-
-      <!-- 駅情報カード -->
       <div class="station-info-card" id="station-info-card"></div>
 
-      <!-- 各駅発車時刻表セクション -->
       <div class="station-timetable-section">
         <div class="st-tt-toolbar">
           <div class="st-tt-title-wrap">
@@ -246,17 +277,37 @@
   </div>
 
   <footer class="site-footer">
-    <div class="footer-inner">
-      <ul class="footer-links">
-        <li><a href="../index.html" class="footer-link">トップ</a></li>
-        <li><a href="index.html" class="footer-link">列車走行位置</a></li>
-        <li><a href="../operation-board/index.html" class="footer-link">目撃掲示板</a></li>
-        <li><a href="../database/unyou/index.html" class="footer-link">車両運用資料</a></li>
-        <li><a href="/box-diagram/" class="footer-link" target="_blank" rel="noopener noreferrer">箱ダイヤ描画システム (β版)</a></li>
-        <li><a href="https://x.com/sekitan66325" class="footer-link" target="_blank" rel="noopener noreferrer">X (@sekitan66325)</a></li>
-        <li><a href="mailto:sekitan.info@gmail.com" class="footer-link">お問い合わせ</a></li>
-      </ul>
-      <p class="copyright">© 2026 せきたん / 真岡鐵道 非公式情報ポータル</p>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-col-title">真岡鐵道アーカイブ</p>
+          <ul class="footer-link-list">
+            <li><a href="/moka-railway/">情報ポータル</a></li>
+            <li><a href="/moka-railway/train-state/">列車走行位置・時刻表</a></li>
+            <li><a href="/moka-railway/operation-board/">目撃情報掲示板</a></li>
+            <li><a href="/moka-railway/database/unyou/">車両運用資料</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-col-title">関連ツール</p>
+          <ul class="footer-link-list">
+            <li><a href="/">sekitan.net トップ</a></li>
+            <li><a href="/exdia/">ExDia 製品概要</a></li>
+            <li><a href="https://boxdia.sekitan.net/" target="_blank" rel="noopener noreferrer">BoxDia</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-col-title">規約・窓口</p>
+          <ul class="footer-link-list">
+            <li><a href="/terms/">利用規約・免責事項</a></li>
+            <li><a href="/contact/">お問い合わせ</a></li>
+            <li><a href="https://x.com/sekitan66325" target="_blank" rel="noopener noreferrer">X（@sekitan66325）</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 せきたん / 真岡鐵道 非公式情報ポータル</p>
+      </div>
     </div>
   </footer>
 
@@ -266,10 +317,10 @@
     window.dataLayer = window.dataLayer || [];
     function gtag() { dataLayer.push(arguments); }
     gtag('js', new Date());
-
     gtag('config', 'G-0GM4B0FTW9');
   </script>
 
+  <script src="/shared/nav.js?v=20261228c" defer></script>
   <script src="../config.js?v=20261105e"></script>
   <script src="script.js?v=20261105e"></script>
 </body>

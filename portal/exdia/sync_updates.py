@@ -116,20 +116,9 @@ def build_version_bar_inner(latest: dict) -> str:
     desktop_v = html.escape(latest.get("desktopVersion", ""))
     web_v = html.escape(latest.get("webVersion", ""))
     date_str = html.escape(latest.get("date", ""))
-    dt_attr = html.escape(latest.get("datetimeAttr", latest.get("date", "")))
     return (
-        '          <span class="hero-version-dot" aria-hidden="true"></span>\n'
-        '          <span class="hero-version-items tabular">\n'
-        f'            <span class="hero-version-item">Desktop: <strong>{desktop_v}</strong></span>\n'
-        '            <span class="hero-version-sep" aria-hidden="true">/</span>\n'
-        f'            <span class="hero-version-item">Web: <strong>{web_v}</strong></span>\n'
-        "          </span>\n"
-        '          <span class="hero-version-divider" aria-hidden="true">|</span>\n'
-        f'          <time class="hero-version-date tabular" datetime="{dt_attr}">最終更新 {date_str}</time>\n'
-        '          <a href="#updates" class="hero-version-link">\n'
-        "            <span>更新履歴を見る</span>\n"
-        '            <span class="arrow-glyph" aria-hidden="true">→</span>\n'
-        "          </a>"
+        f'              <span class="tabular">Desktop {desktop_v} / Web {web_v}（最終更新 {date_str}）</span>　'
+        '<a href="#updates">更新履歴を見る</a>'
     )
 
 
@@ -139,61 +128,15 @@ def build_latest_update_fallback(latest: dict) -> str:
     date_str = html.escape(latest.get("date", ""))
     dt_attr = html.escape(latest.get("datetimeAttr", latest.get("date", "")))
     lead_html = format_inline_code(latest.get("lead", ""))
-
-    items_html: list[str] = []
-    for item in latest.get("items", []):
-        badge_key = item.get("badge", "common")
-        badge_cls = BADGE_CLASS_MAP.get(badge_key, "update-badge--all")
-        label = html.escape(item.get("label", ""))
-        text_html = format_inline_code(item.get("text", ""))
-        items_html.append(
-            '                <li class="update-change-row">\n'
-            f'                  <span class="update-badge {badge_cls}">{label}</span>\n'
-            f'                  <span class="update-change-text">{text_html}</span>\n'
-            "                </li>"
-        )
-    joined_items = "\n".join(items_html)
-
-    links_html = ""
-    raw_links = latest.get("links") or []
-    if raw_links:
-        link_tags: list[str] = []
-        for link_def in raw_links:
-            href = str(link_def.get("href", "") or "")
-            label = str(link_def.get("label", "") or "")
-            if not href or not label:
-                continue
-            attrs = f'href="{html.escape(href, quote=True)}" class="edition-notice-link"'
-            if link_def.get("external"):
-                rel_val = "noopener noreferrer" if re.match(r"^https?://", href, re.I) else "noopener"
-                attrs += f' target="_blank" rel="{rel_val}"'
-            link_tags.append(f'                <a {attrs}>{html.escape(label)}</a>')
-        if link_tags:
-            links_html = (
-                '\n              <div class="edition-notice-links">\n'
-                + "\n".join(link_tags)
-                + "\n              </div>"
-            )
-
     return (
-        f'          <details class="update-item" id="{entry_id}" open>\n'
-        '            <summary class="update-summary">\n'
-        '              <span class="update-summary-main">\n'
-        '                <span class="update-latest-pill">最新</span>\n'
-        f'                <span class="update-version tabular">{title}</span>\n'
-        "              </span>\n"
-        '              <span class="update-summary-meta">\n'
-        f'                <time class="update-date tabular" datetime="{dt_attr}">{date_str}</time>\n'
-        '                <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>\n'
-        "              </span>\n"
-        "            </summary>\n"
-        '            <div class="update-body">\n'
-        f'              <p class="update-lead">{lead_html}</p>\n'
-        '              <ul class="update-changes">\n'
-        f"{joined_items}\n"
-        f"              </ul>{links_html}\n"
+        f'          <article class="update-entry" id="{entry_id}">\n'
+        '            <div class="update-meta">\n'
+        f'              <time datetime="{dt_attr}">{date_str}</time>\n'
+        '              <span style="font-weight: 700; color: var(--ink-primary);">最新</span>\n'
         "            </div>\n"
-        "          </details>"
+        f'            <h3 class="update-title">{title}</h3>\n'
+        f'            <p class="update-lead">{lead_html}</p>\n'
+        "          </article>"
     )
 
 
@@ -271,7 +214,7 @@ def sync_exdia_html(latest: dict, cache_version: str | None) -> bool:
     )
 
     if cache_version:
-        for asset in ("exdia.css", "updates-data.js", "exdia.js"):
+        for asset in ("tokens.css", "base.css", "nav.js", "analytics.js", "updates-data.js", "exdia.js"):
             updated = re.sub(
                 rf"({re.escape(asset)}\?v=)[^\"']+",
                 rf"\g<1>{cache_version}",
@@ -286,6 +229,11 @@ def sync_exdia_html(latest: dict, cache_version: str | None) -> bool:
 
     if cache_version:
         subpage_targets = [
+            PORTAL_DIR / "index.html",
+            PORTAL_DIR / "terms" / "index.html",
+            PORTAL_DIR / "contact" / "index.html",
+            BASE_DIR / "pricing" / "index.html",
+            BASE_DIR / "updates" / "index.html",
             BASE_DIR / "addons" / "index.html",
             BASE_DIR / "news" / "index.html",
             BASE_DIR / "guides" / "index.html",
@@ -293,12 +241,17 @@ def sync_exdia_html(latest: dict, cache_version: str | None) -> bool:
             BASE_DIR / "docs" / "index.html",
             *(BASE_DIR / "docs" / slug / "index.html" for slug in DOC_SLUGS),
         ]
+        news_dir = BASE_DIR / "news"
+        if news_dir.is_dir():
+            for child in sorted(news_dir.iterdir()):
+                if child.is_dir() and (child / "index.html").is_file():
+                    subpage_targets.append(child / "index.html")
         for sub_path in subpage_targets:
             if not sub_path.exists():
                 continue
             sub_raw = sub_path.read_text(encoding="utf-8")
             sub_updated = sub_raw
-            for asset in ("exdia.css", "guide.css", "guide.js", "docs.css", "docs.js"):
+            for asset in ("tokens.css", "base.css", "nav.js", "analytics.js", "docs.js", "updates-data.js", "exdia.js"):
                 sub_updated = re.sub(
                     rf"({re.escape(asset)}\?v=)[^\"']+",
                     rf"\g<1>{cache_version}",
@@ -318,7 +271,8 @@ def sync_portal_html(latest: dict) -> bool:
         re.DOTALL,
     )
     if not pattern.search(raw):
-        raise ValueError("Markers not found in portal/index.html")
+        # トップページに細かいバージョン番号を掲載しない仕様のため安全にスキップ
+        return False
     body = build_portal_version_html(latest)
     updated = pattern.sub(lambda m: f"{m.group(1)}{body}{m.group(2)}", raw, count=1)
     if updated != raw:
@@ -336,11 +290,16 @@ def sync_staging_files() -> list[Path]:
         Path("index.html"),
         Path("portal.css"),
         Path("portal.js"),
+        Path("shared") / "tokens.css",
+        Path("shared") / "base.css",
+        Path("shared") / "nav.js",
+        Path("shared") / "analytics.js",
         Path("terms") / "index.html",
         Path("contact") / "index.html",
         Path("sitemap.xml"),
         Path("robots.txt"),
         Path("exdia") / "index.html",
+        Path("exdia") / "pricing" / "index.html",
         Path("exdia") / "exdia.css",
         Path("exdia") / "exdia.js",
         Path("exdia") / "guide.css",
@@ -350,14 +309,23 @@ def sync_staging_files() -> list[Path]:
         Path("exdia") / "updates-data.js",
         Path("exdia") / "desktop-update-manifest.json",
         Path("exdia") / "sync_updates.py",
+        Path("exdia") / "updates" / "index.html",
         Path("exdia") / "addons" / "index.html",
         Path("exdia") / "news" / "index.html",
+        Path("exdia") / "releases" / "index.html",
         Path("exdia") / "guides" / "index.html",
         *(Path("exdia") / "guides" / slug / "index.html" for slug in GUIDE_SLUGS),
         Path("exdia") / "docs" / "index.html",
         *(Path("exdia") / "docs" / slug / "index.html" for slug in DOC_SLUGS),
         *(Path("exdia") / slug / "index.html" for slug in LEGACY_REDIRECT_SLUGS),
     ]
+    news_dir = PORTAL_DIR / "exdia" / "news"
+    if news_dir.is_dir():
+        for child in sorted(news_dir.iterdir()):
+            if child.is_dir():
+                for f in sorted(child.iterdir()):
+                    if f.is_file() and f.suffix.lower() in {".html", ".pdf", ".png", ".webp"}:
+                        rel_targets.append(f.relative_to(PORTAL_DIR))
     patches_dir = PORTAL_DIR / "exdia" / "patches"
     if patches_dir.is_dir():
         for patch_file in sorted(patches_dir.glob("*.expatch")):

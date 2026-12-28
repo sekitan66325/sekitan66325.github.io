@@ -4,70 +4,110 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>目撃情報掲示板 - 真岡鐵道 情報ポータル</title>
+  <title>目撃情報掲示板 | 真岡鐵道 情報ポータル</title>
   <meta name="description" content="真岡鐵道（真岡線）の車両目撃情報掲示板。モオカ14形、SLもおか（C12 66・DE10）、臨時列車の現地目撃情報共有や過去ログ検索が可能です。">
-  <meta name="keywords" content="真岡鐵道, 真岡線, 目撃情報, 掲示板, 車両運用, モオカ14, SLもおか, 運用調査">
-  <link rel="canonical" href="https://sekitan66325.github.io/operation-board/">
+  <link rel="canonical" href="https://sekitan.net/moka-railway/operation-board/">
 
   <script src="https://www.google.com/recaptcha/api.js?render=6Le6FootAAAAAFJXorR6fmJznnlopnZCSC_9xK8f"></script>
 
-  <meta property="og:title" content="目撃情報掲示板 - 真岡鐵道 情報ポータル">
+  <meta property="og:title" content="目撃情報掲示板 | 真岡鐵道 情報ポータル">
   <meta property="og:description" content="真岡鐵道（モオカ14形・SLもおか・DE10）の現地目撃情報共有・検索掲示板。">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://sekitan66325.github.io/operation-board/">
-  <meta property="og:image" content="https://sekitan66325.github.io/assets/moka14.png">
-  <meta property="og:site_name" content="真岡鐵道 情報ポータル">
+  <meta property="og:url" content="https://sekitan.net/moka-railway/operation-board/">
+  <meta property="og:image" content="https://sekitan.net/moka-railway/assets/moka14.png">
+  <meta property="og:site_name" content="sekitan.net">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:site" content="@sekitan66325">
+  <meta name="theme-color" content="#ffffff">
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "トップ",
-        "item": "https://sekitan66325.github.io/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "目撃情報掲示板",
-        "item": "https://sekitan66325.github.io/operation-board/"
-      }
+      { "@type": "ListItem", "position": 1, "name": "sekitan.net", "item": "https://sekitan.net/" },
+      { "@type": "ListItem", "position": 2, "name": "真岡鐵道 情報ポータル", "item": "https://sekitan.net/moka-railway/" },
+      { "@type": "ListItem", "position": 3, "name": "目撃情報掲示板", "item": "https://sekitan.net/moka-railway/operation-board/" }
     ]
   }
   </script>
 
-  <link rel="stylesheet" href="../style.css?v=20261114_v2">
-  <link rel="icon" href="../assets/favicon.png" type="image/png">
-  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/shared/tokens.css?v=20261228c">
+  <link rel="stylesheet" href="/shared/base.css?v=20261228c">
+  <link rel="stylesheet" href="/moka-railway/assets/css/moka.css?v=20261228c">
+  <link rel="icon" href="/moka-railway/assets/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="/moka-railway/assets/apple-touch-icon.png">
   <link rel="manifest" href="../manifest.json">
 </head>
 
 <body>
+  <a href="#main-content" class="skip-link">本文へスキップ</a>
+
   <header class="site-header">
-    <div class="header-inner">
-      <div class="header-brand-nav">
-        <h1 class="logo"><a href="../index.html">真岡鐵道 情報ポータル</a></h1>
-        <nav class="global-nav" aria-label="メインナビゲーション">
-          <a href="../index.html" class="nav-link">トップ</a>
-          <a href="../train-state/index.html" class="nav-link">列車走行位置</a>
-          <a href="index.html" class="nav-link active">目撃掲示板</a>
-          <a href="../database/unyou/index.html" class="nav-link">車両運用資料</a>
-        </nav>
+    <div class="container site-header-inner">
+      <a href="/moka-railway/" class="brand-link">真岡鐵道 情報ポータル</a>
+
+      <nav class="header-nav" aria-label="真岡鐵道ナビゲーション">
+        <a href="/moka-railway/" class="header-nav-link">トップ</a>
+        <a href="/moka-railway/train-state/" class="header-nav-link">列車走行位置</a>
+        <a href="/moka-railway/operation-board/" class="header-nav-link is-active" aria-current="page">目撃掲示板</a>
+        <a href="/moka-railway/database/unyou/" class="header-nav-link">車両運用資料</a>
+        <a href="/" class="header-nav-link">sekitan.net</a>
+      </nav>
+
+      <div class="header-mobile-controls">
+        <button type="button" class="menu-toggle-btn" data-drawer-open="mobile-drawer" aria-controls="mobile-drawer" aria-expanded="false" aria-label="メニューを開く">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
       </div>
     </div>
   </header>
 
-  <main class="container">
+  <dialog class="mobile-drawer" id="mobile-drawer" aria-label="真岡鐵道メニュー">
+    <div class="drawer-header">
+      <span class="drawer-title">真岡鐵道 情報ポータル</span>
+      <button type="button" class="drawer-close-btn" data-drawer-close="mobile-drawer" aria-label="メニューを閉じる">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <div class="drawer-body">
+      <nav class="drawer-nav" aria-label="モバイルナビゲーション">
+        <a href="/moka-railway/">トップ</a>
+        <a href="/moka-railway/train-state/">列車走行位置・時刻表</a>
+        <a href="/moka-railway/operation-board/" aria-current="page">目撃情報掲示板</a>
+        <a href="/moka-railway/database/unyou/">車両運用資料・月別報告書</a>
+        <a href="/">sekitan.net トップ</a>
+      </nav>
+    </div>
+  </dialog>
+
+  <main id="main-content" class="container" style="padding-block: 16px 64px;">
+    <nav class="breadcrumb" aria-label="パンくずリスト">
+      <ol class="breadcrumb-list">
+        <li><a href="/">sekitan.net</a><span aria-hidden="true">/</span></li>
+        <li><a href="/moka-railway/">真岡鐵道 情報ポータル</a><span aria-hidden="true">/</span></li>
+        <li><span class="breadcrumb-current">目撃情報掲示板</span></li>
+      </ol>
+    </nav>
+
+    <h1 style="margin-bottom: 24px;">目撃情報掲示板</h1>
+
     <div class="board-form-accordion" id="form-accordion">
       <button type="button" class="form-accordion-summary" onclick="toggleFormAccordion()">
         <span>目撃情報を投稿する</span>
-        <svg class="accordion-icon" id="accordion-icon" viewBox="0 0 24 24" width="16" height="16"
-          stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <svg class="accordion-icon" id="accordion-icon" viewBox="0 0 24 24" width="18" height="18"
+          stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <polyline points="6 9 12 15 18 9"></polyline>
         </svg>
       </button>
@@ -77,9 +117,8 @@
           <div class="board-form-card">
             <div class="rule-box">
               <strong class="rule-title">記入ルール</strong>
-              <p class="rule-text">
-                ・原則として「年月日」「列車番号」「車両番号」を記入してください。<br>
-                ・時刻表記、運用番号表記は任意です。補足事項がある場合は「備考 / 」を使用してください。
+              <p>
+                原則として「年月日」「列車番号」「車両番号」を記入してください。時刻表記、運用番号表記は任意です。補足事項がある場合は「備考 / 」を使用してください。
               </p>
               <div class="rule-example-container">
                 <span class="rule-example-label">記入例</span>
@@ -102,8 +141,7 @@
 
               <div class="form-group">
                 <label class="form-label" for="board-password">削除・編集用暗証番号（半角英数字4桁以上）</label>
-                <input type="password" id="board-password" name="password" class="form-input" minlength="4"
-                  autocomplete="current-password" required>
+                <input type="password" id="board-password" name="password" class="form-input" minlength="4" autocomplete="current-password" required>
               </div>
 
               <button type="submit" id="submit-btn" class="form-submit-btn">投稿する</button>
@@ -113,12 +151,12 @@
       </div>
     </div>
 
-    <section class="content-section">
+    <section class="page-section--compact" style="padding-top: 0;">
       <div class="board-header-row">
         <h2 class="section-title">最新の目撃情報</h2>
         <div class="search-box">
-          <input type="search" id="board-search" class="search-input" placeholder="検索（日付・列車番号・車両）"
-            oninput="handleSearchInput()">
+          <label for="board-search" class="sr-only">目撃情報を検索</label>
+          <input type="search" id="board-search" class="search-input" placeholder="検索（日付・列車番号・車両）" oninput="handleSearchInput()">
         </div>
       </div>
 
@@ -128,16 +166,18 @@
       <div id="pagination" class="pagination-container"></div>
     </section>
 
-    <section class="notice-section board-rules-notice">
-      <strong>掲示板利用にあたっての注意事項</strong>
-      <ul class="board-rules-list">
-        <li>真岡鐵道真岡線の列車の運用情報専用の掲示板です。</li>
-        <li>自分で目撃した編成のみ書き込んでください。他人からの伝聞やライブカメラ映像など、現地で直接確認していない情報は書き込まないでください。</li>
-        <li>自分の書き込みを修正・削除する場合は、該当投稿の「編集」「削除」ボタンから設定した暗証番号を入力してください。</li>
-        <li>誤記を放置して連投訂正された場合は管理人判断で削除することがあります。投稿者ご自身での編集・削除にご協力ください。</li>
-        <li>規約違反の繰り返しや無断転載などのトラブルが確認された場合、アクセス制限を行うことがあります。</li>
-        <li>投稿いただいた全ての情報が運用調査報告に反映されるとは限りません。</li>
-      </ul>
+    <section class="page-section--compact">
+      <div class="moka-notice">
+        <strong>掲示板利用にあたっての注意事項</strong>
+        <ul class="board-rules-list">
+          <li>真岡鐵道真岡線の列車の運用情報専用の掲示板です。</li>
+          <li>自分で目撃した編成のみ書き込んでください。他人からの伝聞やライブカメラ映像など、現地で直接確認していない情報は書き込まないでください。</li>
+          <li>自分の書き込みを修正・削除する場合は、該当投稿の「編集」「削除」ボタンから設定した暗証番号を入力してください。</li>
+          <li>誤記を放置して連投訂正された場合は管理人判断で削除することがあります。投稿者ご自身での編集・削除にご協力ください。</li>
+          <li>規約違反の繰り返しや無断転載などのトラブルが確認された場合、アクセス制限を行うことがあります。</li>
+          <li>投稿いただいた全ての情報が運用調査報告に反映されるとは限りません。</li>
+        </ul>
+      </div>
     </section>
   </main>
 
@@ -180,22 +220,42 @@
   </div>
 
   <footer class="site-footer">
-    <div class="footer-inner">
-      <ul class="footer-links">
-        <li><a href="../index.html" class="footer-link">トップ</a></li>
-        <li><a href="../train-state/index.html" class="footer-link">列車走行位置</a></li>
-        <li><a href="index.html" class="footer-link">目撃掲示板</a></li>
-        <li><a href="../database/unyou/index.html" class="footer-link">車両運用資料</a></li>
-        <li><a href="/box-diagram/" class="footer-link" target="_blank" rel="noopener noreferrer">箱ダイヤ描画システム (β版)</a></li>
-        <li><a href="https://x.com/sekitan66325" class="footer-link" target="_blank" rel="noopener noreferrer">X (@sekitan66325)</a></li>
-        <li><a href="mailto:sekitan.info@gmail.com" class="footer-link">お問い合わせ</a></li>
-      </ul>
-      <p class="copyright">© 2026 せきたん / 真岡鐵道 非公式情報ポータル</p>
-      <p class="recaptcha-note">
-        This site is protected by reCAPTCHA and the Google
-        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacy Policy</a> and
-        <a href="https://policies.google.com/terms" target="_blank" rel="noopener">Terms of Service</a> apply.
-      </p>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-col-title">真岡鐵道アーカイブ</p>
+          <ul class="footer-link-list">
+            <li><a href="/moka-railway/">情報ポータル</a></li>
+            <li><a href="/moka-railway/train-state/">列車走行位置・時刻表</a></li>
+            <li><a href="/moka-railway/operation-board/">目撃情報掲示板</a></li>
+            <li><a href="/moka-railway/database/unyou/">車両運用資料</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-col-title">関連ツール</p>
+          <ul class="footer-link-list">
+            <li><a href="/">sekitan.net トップ</a></li>
+            <li><a href="/exdia/">ExDia 製品概要</a></li>
+            <li><a href="https://boxdia.sekitan.net/" target="_blank" rel="noopener noreferrer">BoxDia</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-col-title">規約・窓口</p>
+          <ul class="footer-link-list">
+            <li><a href="/terms/">利用規約・免責事項</a></li>
+            <li><a href="/contact/">お問い合わせ</a></li>
+            <li><a href="https://x.com/sekitan66325" target="_blank" rel="noopener noreferrer">X（@sekitan66325）</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 せきたん / 真岡鐵道 非公式情報ポータル</p>
+        <p class="recaptcha-note">
+          This site is protected by reCAPTCHA and the Google
+          <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacy Policy</a> and
+          <a href="https://policies.google.com/terms" target="_blank" rel="noopener">Terms of Service</a> apply.
+        </p>
+      </div>
     </div>
   </footer>
 
@@ -205,10 +265,10 @@
     window.dataLayer = window.dataLayer || [];
     function gtag() { dataLayer.push(arguments); }
     gtag('js', new Date());
-
     gtag('config', 'G-0GM4B0FTW9');
   </script>
 
+  <script src="/shared/nav.js?v=20261228c" defer></script>
   <script src="script.js"></script>
 </body>
 

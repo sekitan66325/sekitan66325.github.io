@@ -1359,7 +1359,7 @@ function renderNotice() {
         ? "!"
         : statusCode === "unknown"
           ? "?"
-          : "✓";
+          : "●";
   }
 
   if (statusCode === "delay" || statusCode === "suspend") {
@@ -2803,7 +2803,7 @@ function renderNextTrainsCard(station) {
     if (!next) {
       contentHtml = `
         <div class="next-train-empty">
-          <span class="empty-icon">✓</span>
+          <span class="empty-icon" aria-hidden="true">●</span>
           <span class="empty-text">本日の運行は終了しました</span>
         </div>
       `;

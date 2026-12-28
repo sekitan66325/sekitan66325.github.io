@@ -40,7 +40,7 @@ main.container {
 
 .header-clock {
   text-align: right;
-  font-size: 0.76rem;
+  font-size: 0.875rem;
   color: var(--c-muted);
   font-variant-numeric: tabular-nums;
   line-height: 1.3;
@@ -60,7 +60,7 @@ main.container {
 .irregular-banner {
   padding: 8px 16px;
   text-align: center;
-  font-size: 0.82rem;
+  font-size: 0.875rem;
   font-weight: 600;
 }
 
@@ -120,7 +120,7 @@ main.container {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.72rem;
+  font-size: 0.875rem;
   font-weight: 800;
   color: #ffffff;
   background-color: #94a3b8;
@@ -149,7 +149,7 @@ main.container {
 }
 
 .notice-copy strong {
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   font-weight: 600;
   color: var(--c-fg);
 }
@@ -160,14 +160,14 @@ main.container {
 }
 
 .notice-copy span {
-  font-size: 0.72rem;
+  font-size: 0.875rem;
   color: var(--c-muted);
   font-variant-numeric: tabular-nums;
 }
 
 .notice-link {
   flex-shrink: 0;
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   font-weight: 600;
   color: var(--c-accent);
 }
@@ -203,7 +203,7 @@ main.container {
 
 .toolbar-btn {
   padding: 6px 12px;
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   background-color: var(--c-bg);
 }
 
@@ -216,7 +216,7 @@ main.container {
   background-color: var(--c-bg);
   border: 1px solid var(--c-border-strong);
   border-radius: 5px;
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   color: var(--c-muted);
   cursor: pointer;
 }
@@ -253,7 +253,7 @@ main.container {
   border: none;
   background: transparent;
   color: var(--c-fg);
-  font-size: 0.82rem;
+  font-size: 0.875rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   outline: none;
@@ -291,11 +291,11 @@ input[type="time"]::-webkit-calendar-picker-indicator {
   border: none;
   border-radius: var(--radius-xs, 4px);
   padding: 6px 16px;
-  font-size: 0.84rem;
+  font-size: 0.875rem;
   font-weight: 500;
   color: var(--text2, #475569);
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color 140ms ease, color 140ms ease;
 }
 
 .view-tab:hover {
@@ -347,7 +347,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
   flex-wrap: wrap;
   gap: 14px;
   align-items: center;
-  font-size: 0.76rem;
+  font-size: 0.875rem;
   font-weight: 600;
   color: #475569;
 }
@@ -416,7 +416,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
   border: none;
   border-right: 1px solid var(--c-border);
   padding: 5px 13px;
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   font-weight: 600;
   color: var(--c-muted);
   cursor: pointer;
@@ -468,7 +468,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 }
 
 .position-time small {
-  font-size: 0.74rem;
+  font-size: 0.875rem;
   color: #64748b;
 }
 
@@ -481,7 +481,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
   padding: 7px 0;
   background-color: #ffffff;
   border-bottom: 1px solid var(--c-border);
-  font-size: 0.74rem;
+  font-size: 0.875rem;
   font-weight: 600;
   color: #64748b;
 }
@@ -700,7 +700,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 }
 
 .pos-train-no {
-  font-size: 0.82rem;
+  font-size: 0.875rem;
   font-weight: 700;
   color: #0f172a;
   font-variant-numeric: tabular-nums;
@@ -708,7 +708,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 }
 
 .pos-train-dest {
-  font-size: 0.72rem;
+  font-size: 0.875rem;
   font-weight: 500;
   color: #475569;
   white-space: nowrap;
@@ -721,7 +721,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
   align-items: center;
   padding: 1px 5px;
   border-radius: var(--radius-xs, 4px);
-  font-size: 0.65rem;
+  font-size: 0.875rem;
   font-weight: 600;
   background-color: #eef2f6;
   color: #475569;
@@ -735,7 +735,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
   align-items: center;
   padding: 1px 5px;
   border-radius: var(--radius-xs, 4px);
-  font-size: 0.65rem;
+  font-size: 0.875rem;
   font-weight: 700;
   background-color: #fee2e2;
   color: #dc2626;
@@ -790,7 +790,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 }
 
 .helper {
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   color: var(--c-muted);
   margin-top: 8px;
 }
@@ -815,7 +815,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
   padding: 6px 10px;
   border-bottom: 1px solid var(--c-border);
   border-right: 1px solid #eef2f6;
-  font-size: 0.76rem;
+  font-size: 0.875rem;
   white-space: nowrap;
   text-align: center;
 }
@@ -866,7 +866,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 }
 
 .tt-header-row.tt-type th {
-  font-size: 0.68rem;
+  font-size: 0.875rem;
   font-weight: 700;
   padding: 4px 10px;
 }
@@ -890,13 +890,13 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 }
 
 .tt-header-row.tt-trainno th {
-  font-size: 0.82rem;
+  font-size: 0.875rem;
   font-weight: 800;
   color: var(--c-fg);
 }
 
 .tt-header-row.tt-dest th {
-  font-size: 0.7rem;
+  font-size: 0.875rem;
   color: var(--c-muted);
 }
 
@@ -910,7 +910,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 .tt-st-labels {
   display: flex;
   flex-direction: column;
-  font-size: 0.62rem;
+  font-size: 0.875rem;
   color: var(--c-muted);
   line-height: 1.3;
   font-weight: 500;
@@ -924,24 +924,24 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 }
 
 .tt-arr {
-  font-size: 0.68rem;
+  font-size: 0.875rem;
   color: var(--c-muted);
 }
 
 .tt-dep {
-  font-size: 0.77rem;
+  font-size: 0.875rem;
   font-weight: 700;
   color: var(--c-fg);
 }
 
 .tt-pass {
   color: var(--c-muted);
-  font-size: 0.72rem;
+  font-size: 0.875rem;
 }
 
 .tt-cancel {
   color: var(--train-extra);
-  font-size: 0.7rem;
+  font-size: 0.875rem;
   font-weight: 600;
   text-decoration: line-through;
 }
@@ -982,7 +982,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 
 .modal-kicker {
   color: var(--c-muted);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 600;
 }
 
@@ -999,7 +999,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 }
 
 .badge {
-  font-size: 0.74rem;
+  font-size: 0.875rem;
   font-weight: 700;
   padding: 3px 9px;
   border-radius: 4px;
@@ -1049,7 +1049,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 .detail-cell small {
   display: block;
   color: var(--c-muted);
-  font-size: 0.7rem;
+  font-size: 0.875rem;
 }
 
 .detail-cell strong {
@@ -1065,7 +1065,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 .formation h4,
 
 .station-detail h4 {
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   font-weight: 700;
   color: var(--c-muted);
   margin-bottom: 6px;
@@ -1082,7 +1082,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
   border: 1px solid var(--c-border);
   background-color: var(--c-surface);
   border-radius: 4px;
-  font-size: 0.76rem;
+  font-size: 0.875rem;
   font-weight: 600;
 }
 
@@ -1093,7 +1093,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
   background-color: #fff9db;
   border-radius: 5px;
   color: var(--c-fg);
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   line-height: 1.5;
 }
 
@@ -1108,7 +1108,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
   grid-template-columns: 1fr 64px 64px;
   gap: 6px;
   padding: 5px 6px;
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   border-bottom: 1px solid var(--c-border);
   font-variant-numeric: tabular-nums;
 }
@@ -1157,12 +1157,12 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 
   .pos-station-name-col {
     padding-left: 5px;
-    font-size: 0.74rem;
+    font-size: 0.875rem;
   }
 
   .pth-down {
     padding-right: 4px;
-    font-size: 0.64rem;
+    font-size: 0.875rem;
   }
 
   .pth-rail,
@@ -1172,7 +1172,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
   }
 
   .pth-up {
-    font-size: 0.64rem;
+    font-size: 0.875rem;
     padding-left: 4px;
     padding-right: 4px;
   }
@@ -1202,17 +1202,17 @@ input[type="time"]::-webkit-calendar-picker-indicator {
   }
 
   .pos-train-no {
-    font-size: 0.72rem;
+    font-size: 0.875rem;
   }
 
   .pos-train-dest {
-    font-size: 0.62rem;
+    font-size: 0.875rem;
   }
 
   .pos-stopped-badge,
 
   .pos-delay-badge {
-    font-size: 0.56rem;
+    font-size: 0.875rem;
     padding: 0 3px;
   }
 
@@ -1246,7 +1246,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 .pos-veh-badge {
   display: inline-flex;
   align-items: center;
-  font-size: 0.65rem;
+  font-size: 0.875rem;
   font-weight: 700;
   padding: 1px 5px;
   border-radius: var(--radius-xs, 4px);
@@ -1266,7 +1266,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 /* 3. 路線時刻表：充当車両行 */
 
 .tt-veh-cell {
-  font-size: 0.72rem;
+  font-size: 0.875rem;
   font-weight: 700;
   color: #047857;
   line-height: 1.3;
@@ -1276,7 +1276,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 }
 
 .tt-op-badge {
-  font-size: 0.68rem;
+  font-size: 0.875rem;
   color: #64748b;
   font-weight: 600;
 }
@@ -1293,7 +1293,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
   border-radius: var(--radius-xs, 4px);
   margin-right: 6px;
   margin-bottom: 6px;
-  font-size: 0.82rem;
+  font-size: 0.875rem;
   color: #1e293b;
 }
 
@@ -1316,14 +1316,14 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 
 .st-nav-btn {
   padding: 6px 14px;
-  font-size: 0.82rem;
+  font-size: 0.875rem;
   font-weight: 600;
   border-radius: var(--radius-xs, 4px);
   border: 1px solid var(--c-border, #dce2ea);
   background: #ffffff;
   color: var(--c-fg, #18181b);
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color 140ms ease, color 140ms ease;
 }
 
 .st-nav-btn:hover:not(:disabled) {
@@ -1365,7 +1365,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
   border-radius: var(--radius-xs, 4px);
   cursor: pointer;
   color: var(--c-muted, #525866);
-  transition: all 0.15s ease;
+  transition: background-color 140ms ease, color 140ms ease;
   user-select: none;
 }
 
@@ -1389,14 +1389,14 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 }
 
 .st-sel-code {
-  font-size: 0.65rem;
+  font-size: 0.875rem;
   font-weight: 800;
   letter-spacing: 0.5px;
   opacity: 0.9;
 }
 
 .st-sel-name {
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   font-weight: 700;
   margin-top: 1px;
   white-space: nowrap;
@@ -1426,14 +1426,14 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 }
 
 .next-trains-title {
-  font-size: 0.82rem;
+  font-size: 0.875rem;
   font-weight: 700;
   color: #1e293b;
   letter-spacing: 0.02em;
 }
 
 .next-trains-clock-sync {
-  font-size: 0.72rem;
+  font-size: 0.875rem;
   color: #64748b;
   display: flex;
   align-items: center;
@@ -1473,7 +1473,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   font-weight: 700;
   color: #64748b;
 }
@@ -1512,7 +1512,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 }
 
 .next-dep-unit {
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   font-weight: 600;
   color: #64748b;
 }
@@ -1541,7 +1541,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 0.74rem;
+  font-size: 0.875rem;
   color: #64748b;
 }
 
@@ -1557,7 +1557,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
   background: #f1f5f9;
   padding: 1px 6px;
   border-radius: var(--radius-xs, 4px);
-  font-size: 0.72rem;
+  font-size: 0.875rem;
   color: #334155;
 }
 
@@ -1575,7 +1575,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
   display: inline-block;
   padding: 4px 9px;
   border-radius: var(--radius-xs, 4px);
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   font-weight: 700;
   white-space: nowrap;
 }
@@ -1614,14 +1614,14 @@ input[type="time"]::-webkit-calendar-picker-indicator {
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   color: #64748b;
   padding-top: 6px;
   border-top: 1px dashed var(--c-border, #dce2ea);
 }
 
 .fol-tag {
-  font-size: 0.68rem;
+  font-size: 0.875rem;
   padding: 1px 4px;
   background: #f1f5f9;
   border-radius: var(--radius-xs, 4px);
@@ -1647,7 +1647,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
   align-items: center;
   gap: 8px;
   color: #64748b;
-  font-size: 0.8rem;
+  font-size: 0.875rem;
 }
 
 @media (max-width: 640px) {
@@ -1725,7 +1725,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 }
 
 .st-telegram-pill {
-  font-size: 0.72rem;
+  font-size: 0.875rem;
   font-weight: 700;
   padding: 1px 6px;
   background: #f1f5f9;
@@ -1736,7 +1736,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 }
 
 .st-sub-name {
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   color: #64748b;
   margin-top: 2px;
   font-weight: 500;
@@ -1758,7 +1758,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 }
 
 .st-type-pill {
-  font-size: 0.72rem;
+  font-size: 0.875rem;
   font-weight: 700;
   padding: 3px 8px;
   border-radius: var(--radius-xs, 4px);
@@ -1777,7 +1777,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 }
 
 .st-exchange-badge {
-  font-size: 0.72rem;
+  font-size: 0.875rem;
   font-weight: 700;
   padding: 3px 8px;
   border-radius: var(--radius-xs, 4px);
@@ -1796,7 +1796,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 }
 
 .st-sl-badge {
-  font-size: 0.72rem;
+  font-size: 0.875rem;
   font-weight: 700;
   padding: 3px 8px;
   border-radius: var(--radius-xs, 4px);
@@ -1828,7 +1828,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 }
 
 .st-meta-lbl {
-  font-size: 0.72rem;
+  font-size: 0.875rem;
   font-weight: 600;
   color: #64748b;
 }
@@ -1851,7 +1851,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 
 .st-tag-conn {
   display: inline-block;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 600;
   padding: 2px 8px;
   background: #eff6ff;
@@ -1864,7 +1864,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 
 .st-tag-yes {
   display: inline-block;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 600;
   padding: 2px 7px;
   background: #ecfdf5;
@@ -1876,7 +1876,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 
 .st-tag-no {
   display: inline-block;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 500;
   padding: 2px 7px;
   background: #f8fafc;
@@ -1907,13 +1907,13 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 }
 
 .st-box-label {
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 800;
   color: #006633;
 }
 
 .st-box-text {
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   line-height: 1.55;
   color: #334155;
 }
@@ -1947,7 +1947,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 }
 
 .st-tt-date {
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   color: #64748b;
   font-weight: 500;
 }
@@ -1969,14 +1969,14 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 .st-tt-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   text-align: left;
 }
 
 .st-tt-table th {
   background: #f8fafc;
   padding: 10px 12px;
-  font-size: 0.74rem;
+  font-size: 0.875rem;
   font-weight: 700;
   color: #475569;
   border-bottom: 1px solid var(--c-border, #dce2ea);
@@ -2012,7 +2012,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 
 .st-dir-badge {
   display: inline-block;
-  font-size: 0.65rem;
+  font-size: 0.875rem;
   font-weight: 700;
   padding: 2px 5px;
   border-radius: var(--radius-xs, 4px);
@@ -2039,7 +2039,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 
 .st-type-badge {
   display: inline-block;
-  font-size: 0.72rem;
+  font-size: 0.875rem;
   font-weight: 700;
   padding: 2px 6px;
   border-radius: var(--radius-xs, 4px);
@@ -2061,15 +2061,15 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 }
 
 .st-trainno-text {
-  font-family: monospace;
-  font-size: 0.82rem;
+  font-family: var(--font-sans); font-variant-numeric: tabular-nums;
+  font-size: 0.875rem;
   font-weight: 600;
   color: #64748b;
 }
 
 .st-op-pill {
   display: inline-block;
-  font-size: 0.72rem;
+  font-size: 0.875rem;
   font-weight: 700;
   padding: 1px 6px;
   background: #f1f5f9;
@@ -2082,7 +2082,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   font-weight: 700;
   padding: 2px 8px;
   background: rgba(16, 185, 129, 0.1);
@@ -2101,13 +2101,13 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 }
 
 .st-tt-veh-unassigned {
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   color: #94a3b8;
 }
 
 .st-status-badge {
   display: inline-block;
-  font-size: 0.72rem;
+  font-size: 0.875rem;
   font-weight: 700;
   padding: 2px 6px;
   border-radius: var(--radius-xs, 4px);
@@ -2180,7 +2180,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
   .view-tab {
     flex: 0 0 auto;
     padding: 8px 12px;
-    font-size: 0.78rem;
+    font-size: 0.875rem;
   }
 
   .station-info-card {
@@ -2208,7 +2208,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 
   .st-tt-table th, .st-tt-table td {
     padding: 8px 8px;
-    font-size: 0.75rem;
+    font-size: 0.875rem;
   }
 
   .st-tt-time {

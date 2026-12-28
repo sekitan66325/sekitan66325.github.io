@@ -1,0 +1,89 @@
+{
+  "updatedAt": "2026-12-27T21:41:05+09:00",
+  "reports": [
+    {
+      "yearMonth": "202611",
+      "label": "2026年11月 車両運用報告書",
+      "filename": "202611.pdf",
+      "updatedAt": "2026-11-28T16:02:31+09:00",
+      "sizeBytes": 44592
+    },
+    {
+      "yearMonth": "202610",
+      "label": "2026年10月 車両運用報告書",
+      "filename": "202610.pdf",
+      "updatedAt": "2026-11-28T16:02:31+09:00",
+      "sizeBytes": 57324
+    },
+    {
+      "yearMonth": "202609",
+      "label": "2026年9月 車両運用報告書",
+      "filename": "202609.pdf",
+      "updatedAt": "2026-11-28T16:02:31+09:00",
+      "sizeBytes": 62101
+    },
+    {
+      "yearMonth": "202608",
+      "label": "2026年8月 車両運用報告書",
+      "filename": "202608.pdf",
+      "updatedAt": "2026-11-28T16:02:31+09:00",
+      "sizeBytes": 48384
+    },
+    {
+      "yearMonth": "202607",
+      "label": "2026年7月 車両運用報告書",
+      "filename": "202607.pdf",
+      "updatedAt": "2026-11-28T16:02:31+09:00",
+      "sizeBytes": 23890
+    },
+    {
+      "yearMonth": "202606",
+      "label": "2026年6月 車両運用報告書",
+      "filename": "202606.pdf",
+      "updatedAt": "2026-11-28T16:02:31+09:00",
+      "sizeBytes": 40641
+    },
+    {
+      "yearMonth": "202605",
+      "label": "2026年5月 車両運用報告書",
+      "filename": "202605.pdf",
+      "updatedAt": "2026-11-28T16:02:31+09:00",
+      "sizeBytes": 20983
+    },
+    {
+      "yearMonth": "202604",
+      "label": "2026年4月 車両運用報告書",
+      "filename": "202604.pdf",
+      "updatedAt": "2026-11-28T16:02:31+09:00",
+      "sizeBytes": 20625
+    },
+    {
+      "yearMonth": "202603",
+      "label": "2026年3月 車両運用報告書",
+      "filename": "202603.pdf",
+      "updatedAt": "2026-11-28T16:02:31+09:00",
+      "sizeBytes": 31554
+    },
+    {
+      "yearMonth": "202602",
+      "label": "2026年2月 車両運用報告書",
+      "filename": "202602.pdf",
+      "updatedAt": "2026-11-28T16:02:31+09:00",
+      "sizeBytes": 21093
+    },
+    {
+      "yearMonth": "202601",
+      "label": "2026年1月 車両運用報告書",
+      "filename": "202601.pdf",
+      "updatedAt": "2026-11-28T16:02:31+09:00",
+      "sizeBytes": 18317
+    },
+    {
+      "yearMonth": "202512",
+      "label": "2025年12月 車両運用報告書",
+      "filename": "202512.pdf",
+      "updatedAt": "2026-11-28T16:02:31+09:00",
+      "sizeBytes": 18116
+    }
+  ]
+}

@@ -527,7 +527,7 @@ function renderDailyOperation() {
             <td class="col-status">
               <span class="op-badge ${badgeClass}">${d.statusText}</span>
             </td>
-            <td class="col-category" style="color: var(--c-muted); font-size: 0.8rem;">
+            <td class="col-category" style="color: var(--ink-muted); font-size: 0.875rem;">
               ${d.categoryLabel}
             </td>
           </tr>
@@ -572,7 +572,7 @@ function renderDailyOperation() {
           <td class="col-status">
             <span class="op-badge ${badgeClass}">${v.statusText}</span>
           </td>
-          <td class="col-category" style="color: var(--c-muted); font-size: 0.8rem;">
+          <td class="col-category" style="color: var(--ink-muted); font-size: 0.875rem;">
             ${v.statusCategoryLabel}
           </td>
         </tr>
@@ -614,7 +614,7 @@ async function loadDate(year, month, day) {
       if (container) {
         let msg = `${year}年${month}月の運用データを読み込めませんでした。`;
         if (getSpreadsheetId()) {
-          msg += `<br><span style="display:inline-block; margin-top:6px; font-size:0.85rem; color:var(--c-muted);">Googleスプレッドシートの「共有」設定で「リンクを知っている全員が閲覧可能」になっているかご確認ください。</span>`;
+          msg += `<br><span style="display:inline-block; margin-top:6px; font-size:0.875rem; color:var(--ink-muted);">Googleスプレッドシートの「共有」設定で「リンクを知っている全員が閲覧可能」になっているかご確認ください。</span>`;
         }
         container.innerHTML = `<div class="empty-message" style="color: #dc2626; line-height: 1.6;">${msg}</div>`;
       }
@@ -735,28 +735,149 @@ async function initDailyOperation() {
   }
 }
 
-// 既存のPDFファイルサイズ取得処理
+// 年 × 12ヶ月 マトリクス自動描画（reports.json から最新データを反映）
+function renderReportsMatrix(data) {
+  const container = document.getElementById("reports-matrix-container");
+  const updatedNote = document.getElementById("reports-updated-note");
+  if (!container || !data || !Array.isArray(data.reports) || data.reports.length === 0) {
+    return;
+  }
+
+  const byYear = {};
+  data.reports.forEach((r) => {
+    const ym = String(r.yearMonth || "").trim();
+    if (!/^\d{6}$/.test(ym)) return;
+    const year = ym.slice(0, 4);
+    const month = parseInt(ym.slice(4, 6), 10);
+    if (month < 1 || month > 12) return;
+    if (!byYear[year]) byYear[year] = {};
+    byYear[year][month] = r;
+  });
+
+  const years = Object.keys(byYear).sort((a, b) => Number(b) - Number(a));
+  if (years.length === 0) return;
+
+  // Desktop <table>
+  const desktopWrap = document.createElement("div");
+  desktopWrap.className = "report-matrix-desktop table-scroll";
+  const table = document.createElement("table");
+  table.className = "report-matrix-table";
+
+  const thead = document.createElement("thead");
+  const headRow = document.createElement("tr");
+  const yearTh = document.createElement("th");
+  yearTh.scope = "col";
+  yearTh.textContent = "年";
+  headRow.appendChild(yearTh);
+  for (let m = 1; m <= 12; m++) {
+    const th = document.createElement("th");
+    th.scope = "col";
+    th.textContent = `${m}月`;
+    headRow.appendChild(th);
+  }
+  thead.appendChild(headRow);
+  table.appendChild(thead);
+
+  const tbody = document.createElement("tbody");
+  years.forEach((year) => {
+    const tr = document.createElement("tr");
+    const rowTh = document.createElement("th");
+    rowTh.scope = "row";
+    rowTh.textContent = `${year}年`;
+    tr.appendChild(rowTh);
+
+    for (let m = 1; m <= 12; m++) {
+      const td = document.createElement("td");
+      const entry = byYear[year][m];
+      if (entry && entry.filename) {
+        const a = document.createElement("a");
+        a.className = "report-month-link";
+        a.href = entry.filename;
+        a.target = "_blank";
+        a.rel = "noopener";
+        const kb = entry.sizeBytes ? Math.round(Number(entry.sizeBytes) / 1024) : 0;
+        const sizeLabel = kb > 0 ? `、${kb} KB` : "";
+        a.setAttribute("aria-label", `${year}年${m}月 車両運用報告書（PDF${sizeLabel}）`);
+        a.textContent = `${m}月`;
+        td.appendChild(a);
+      } else {
+        const span = document.createElement("span");
+        span.className = "report-month-empty";
+        span.setAttribute("aria-label", `${year}年${m}月 未発行`);
+        span.textContent = "—";
+        td.appendChild(span);
+      }
+      tr.appendChild(td);
+    }
+    tbody.appendChild(tr);
+  });
+  table.appendChild(tbody);
+  desktopWrap.appendChild(table);
+
+  // Mobile 4x3 Grid
+  const mobileWrap = document.createElement("div");
+  mobileWrap.className = "report-matrix-mobile";
+  years.forEach((year) => {
+    const block = document.createElement("div");
+    block.className = "report-year-block";
+    const h3 = document.createElement("h3");
+    h3.className = "report-year-title";
+    h3.textContent = `${year}年`;
+    block.appendChild(h3);
+
+    const grid = document.createElement("div");
+    grid.className = "report-month-grid";
+    for (let m = 1; m <= 12; m++) {
+      const entry = byYear[year][m];
+      if (entry && entry.filename) {
+        const a = document.createElement("a");
+        a.className = "report-month-link";
+        a.href = entry.filename;
+        a.target = "_blank";
+        a.rel = "noopener";
+        const kb = entry.sizeBytes ? Math.round(Number(entry.sizeBytes) / 1024) : 0;
+        const sizeLabel = kb > 0 ? `、${kb} KB` : "";
+        a.setAttribute("aria-label", `${year}年${m}月 車両運用報告書（PDF${sizeLabel}）`);
+        a.textContent = `${m}月`;
+        grid.appendChild(a);
+      } else {
+        const span = document.createElement("span");
+        span.className = "report-month-empty";
+        span.setAttribute("aria-label", `${year}年${m}月 未発行`);
+        span.textContent = "—";
+        grid.appendChild(span);
+      }
+    }
+    block.appendChild(grid);
+    mobileWrap.appendChild(block);
+  });
+
+  container.innerHTML = "";
+  container.appendChild(desktopWrap);
+  container.appendChild(mobileWrap);
+
+  if (updatedNote && data.updatedAt) {
+    const datePart = String(data.updatedAt).slice(0, 10);
+    if (/^\d{4}-\d{2}-\d{2}$/.test(datePart)) {
+      updatedNote.textContent = `最終反映日：${datePart}（全 ${data.reports.length} ヶ月分）`;
+    }
+  }
+}
+
+async function loadReportsArchive() {
+  try {
+    const res = await fetch(`./reports.json?t=${Date.now()}`, { cache: "no-store" });
+    if (!res.ok) return;
+    const data = await res.json();
+    renderReportsMatrix(data);
+  } catch (err) {
+    // 静的HTMLフォールバックを維持
+  }
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   initDailyOperation();
-
-  const sizeBadges = document.querySelectorAll("[data-file-size]");
-  sizeBadges.forEach(async (badge) => {
-    const fileUrl = badge.getAttribute("data-file-size");
-    if (!fileUrl) return;
-
-    try {
-      const response = await fetch(fileUrl, { method: "HEAD" });
-      if (!response.ok) return;
-
-      const contentLength = response.headers.get("Content-Length");
-      if (contentLength) {
-        const bytes = parseInt(contentLength, 10);
-        badge.textContent = `[PDF/${formatBytes(bytes)}]`;
-      }
-    } catch (error) {
-      // ignore
-    }
-  });
+  loadReportsArchive();
 });
 
 function formatBytes(bytes, decimals = 1) {

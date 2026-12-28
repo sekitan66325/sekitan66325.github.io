@@ -5,19 +5,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>せきたん | sekitan.net</title>
-  <meta name="description" content="せきたん（@sekitan66325）の総合ポータル。鉄道ダイヤ・車両運用統合システム「ExDia」、BoxDia、真岡鐵道データベース、私家版『真岡鐵道ダイヤ全録』の公開窓口です。">
-  <meta name="keywords" content="せきたん, sekitan.net, ExDia, エクスダイヤ, 鉄道ダイヤ統合システム, BoxDia, 箱ダイヤ描画ソフト, 真岡線 運賃料金シミュレーター, 真岡鐵道データベース, 真岡鐵道ダイヤ全録">
+  <meta name="description" content="せきたん（sekitan.net）の総合ポータル。鉄道ダイヤ・車両運用統合システム「ExDia」、BoxDia、真岡鐵道情報ポータル・車両運用資料、私家版『真岡鐵道ダイヤ全録』の公開窓口です。">
   <link rel="canonical" href="https://sekitan.net/">
 
   <meta property="og:title" content="せきたん | sekitan.net">
-  <meta property="og:description" content="鉄道ダイヤ関係システム開発／真岡鐵道データベース・ダイヤ同人誌の制作">
+  <meta property="og:description" content="鉄道ダイヤ・車両運用統合システム「ExDia」および真岡鐵道情報アーカイブ・刊行物の公開窓口。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sekitan.net/">
-  <meta property="og:image" content="https://sekitan.net/moka-railway/assets/apple-touch-icon.png">
+  <meta property="og:image" content="https://sekitan.net/exdia/assets/brand/ogp.png">
   <meta property="og:site_name" content="sekitan.net">
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@sekitan66325">
-  <meta name="theme-color" content="#f6f5f1">
+  <meta name="theme-color" content="#ffffff">
+
+  <link rel="icon" href="/moka-railway/assets/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="/moka-railway/assets/apple-touch-icon.png">
 
   <script type="application/ld+json">
   {
@@ -25,7 +27,7 @@
     "@type": "WebSite",
     "name": "sekitan.net",
     "url": "https://sekitan.net/",
-    "description": "鉄道ダイヤ関係システム開発／真岡鐵道データベース・ダイヤ同人誌の制作",
+    "description": "鉄道ダイヤ・車両運用統合システム「ExDia」および真岡鐵道情報アーカイブ・刊行物の公開窓口",
     "author": {
       "@type": "Person",
       "name": "せきたん",
@@ -36,534 +38,317 @@
         "https://www.youtube.com/@sekitan66325",
         "https://www.instagram.com/sekitan66325/?hl=ja",
         "https://note.com/sekitan66325",
-        "https://sekitan66325.booth.pm/",
-        "https://ofuse.me/sekitan66325"
+        "https://sekitan66325.booth.pm/"
       ]
     }
   }
   </script>
 
-  <script>
-    document.documentElement.classList.add('js-enhanced');
-  </script>
-
-  <link rel="icon" href="moka-railway/assets/favicon.png" type="image/png">
-  <link rel="apple-touch-icon" href="moka-railway/assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="portal.css?v=20261119">
-</head>
-
-<body>
-  <div class="scroll-rail" aria-hidden="true">
-    <div class="scroll-rail-fill" id="scroll-rail-fill"></div>
-  </div>
-
-  <header class="site-topbar">
-    <div class="topbar-inner">
-      <a href="#top" class="brand-mark">
-        <img src="moka-railway/assets/favicon.png" alt="せきたんアイコン" class="brand-mark-icon" width="24" height="24">
-        <span class="brand-mark-text">sekitan.net</span>
-      </a>
-
-      <nav class="topbar-nav" id="topbar-nav" aria-label="ページ内ナビゲーション">
-        <a href="#tools" class="topbar-link">ツール・通知</a>
-        <a href="#database" class="topbar-link">データベース</a>
-        <a href="#publications" class="topbar-link">刊行物</a>
-        <span class="topbar-indicator" id="topbar-indicator" aria-hidden="true"></span>
-      </nav>
-    </div>
-  </header>
-
-  <main class="portal-main" id="top">
-    <!-- 1. ヘッダー・プロフィール帯 -->
-    <section class="hero-band" aria-labelledby="hero-title" data-reveal>
-      <p class="hero-eyebrow">
-        <span class="hero-eyebrow-dot" aria-hidden="true"></span>
-        <span>Railway Diagram Systems &amp; Moka Railway Archive</span>
-      </p>
-
-      <div class="hero-identity">
-        <img src="moka-railway/assets/apple-touch-icon.png" alt="せきたん" class="hero-avatar" width="60" height="60">
-        <div class="hero-title-wrap">
-          <h1 class="hero-name" id="hero-title">
-            せきたん<span class="hero-name-sub">@sekitan66325</span>
-          </h1>
-          <p class="hero-bio">
-            鉄道ダイヤ関係システム開発／真岡鐵道データベース・ダイヤ同人誌の制作
-          </p>
-        </div>
-      </div>
-
-      <div class="profile-links-wrap" aria-label="公式リンク一覧">
-        <div class="profile-links-group">
-          <span class="profile-group-label">Official</span>
-
-          <a href="https://x.com/sekitan66325" class="chip-link" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-            </svg>
-            <span>X</span>
-            <span class="chip-link-handle">@sekitan66325</span>
-          </a>
-
-          <a href="https://github.com/sekitan66325" class="chip-link" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
-            </svg>
-            <span>GitHub</span>
-          </a>
-
-          <a href="https://sekitan66325.booth.pm/" class="chip-link" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M6 7h12l1 13H5L6 7z"/>
-              <path d="M9 7a3 3 0 0 1 6 0"/>
-            </svg>
-            <span>BOOTH</span>
-          </a>
-
-          <a href="https://note.com/sekitan66325" class="chip-link" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6z"/>
-              <path d="M14 3v6h6"/>
-              <path d="M8 13h8"/>
-              <path d="M8 17h5"/>
-            </svg>
-            <span>note</span>
-          </a>
-
-          <a href="https://ofuse.me/sekitan66325" class="chip-link chip-link--support" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="3" y="5" width="18" height="14" rx="2"/>
-              <path d="M3 7l9 6 9-6"/>
-            </svg>
-            <span>OFUSE（応援）</span>
-          </a>
-        </div>
-
-        <div class="profile-links-group">
-          <span class="profile-group-label">SNS / More</span>
-
-          <a href="https://www.youtube.com/@sekitan66325" class="chip-link chip-link--quiet" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="2.5" y="5.5" width="19" height="13" rx="3.5"/>
-              <polygon points="10,9.5 15.5,12 10,14.5" fill="currentColor" stroke="none"/>
-            </svg>
-            <span>YouTube</span>
-          </a>
-
-          <a href="https://www.instagram.com/sekitan66325/?hl=ja" class="chip-link chip-link--quiet" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="3" y="3" width="18" height="18" rx="5"/>
-              <circle cx="12" cy="12" r="4"/>
-              <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/>
-            </svg>
-            <span>Instagram</span>
-          </a>
-
-          <a href="https://discord.gg/2MWfFE3Z2" class="chip-link chip-link--quiet" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/>
-              <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
-            </svg>
-            <span>Discord</span>
-          </a>
-
-          <a href="mailto:sekitan.info@gmail.com" class="chip-link chip-link--quiet">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M4 6h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1z"/>
-              <path d="M3 7l9 6 9-6"/>
-            </svg>
-            <span>メール</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. Webアプリ・ダイヤツール・通知システム -->
-    <section class="portal-section" id="tools" aria-labelledby="tools-heading" data-reveal data-reveal-delay="60">
-      <div class="section-head">
-        <div class="section-title-group">
-          <span class="section-index">01</span>
-          <h2 class="section-heading" id="tools-heading">Webアプリ・ダイヤツール・通知システム</h2>
-        </div>
-      </div>
-
-      <div class="tools-grid">
-        <!-- ExDia（鉄道ダイヤ・車両運用 統合システム） -->
-        <article class="work-card work-card--wide" data-reveal>
-          <div>
-            <div class="work-card-top">
-              <div class="work-icon-box">
-                <img src="exdia-icon.svg" alt="ExDia アイコン" width="44" height="44">
-              </div>
-              <div class="work-heading-block">
-                <div class="work-title-row">
-                  <h3 class="work-title">ExDia</h3>
-                  <span class="meta-tag meta-tag--new">正式版</span>
-                  <span class="meta-tag meta-tag--accent">無料Web版 ＋ Windowsデスクトップ版</span>
-                  <span class="meta-tag">Plus / Pro / Ultra</span>
-                </div>
-                <p class="work-subtitle">鉄道ダイヤ・車両運用 統合システム</p>
-              </div>
-            </div>
-
-            <p class="work-desc">
-              スジのドラッグ編集から時刻表、運用表、箱ダイヤ、車両基地在線バーまでを完全リアルタイム連動させた次世代の鉄道運行図表システム。従来の「スジを1分直したらすべてやり直し」から解放され、OuDia（.oud / .oud2）形式の読込や横長1枚出力・A4分割印刷にも対応。登録・インストール不要の<!-- EXDIA:PORTAL_VERSION_START -->無料Web版（v1.9.11）に加え、完全オフライン・買い切り型のWindowsデスクトップ版（v27.9.3・Plus / Pro / Ultra）<!-- EXDIA:PORTAL_VERSION_END -->も正式公開しています。
-            </p>
-
-            <div class="work-feature-list">
-              <div class="work-feature-item">
-                <span class="work-feature-label">01 / 直感的なスジ・時刻表編集</span>
-                <p class="work-feature-text">スジを掴んでドラッグ移動、秒ヒゲ・番線在線・セル右クリックからの当駅始発/直通化に対応。</p>
-              </div>
-              <div class="work-feature-item">
-                <span class="work-feature-label">02 / 全自動リアルタイム連動</span>
-                <p class="work-feature-text">ダイヤ修正が時刻表・運用表・箱ダイヤ・車両基地在線バーへ即座に反映されます。</p>
-              </div>
-              <div class="work-feature-item">
-                <span class="work-feature-label">03 / 既存資産活用 ＆ デスクトップ版</span>
-                <p class="work-feature-text">既存の .oud / .oud2 読込対応。デスクトップ版では駅縦型時刻表・クレジット消去・乗務員仕業にも対応。</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="work-card-foot">
-            <div class="work-sublinks">
-              <a href="exdia/" class="action-link action-link--secondary action-link--arrow" data-exdia-cta data-cta-source="portal" data-cta-placement="top_card_editions" data-cta-destination="exdia_lp">
-                <span>エディション・価格案内（Plus / Pro / Ultra）</span>
-                <span class="arrow-glyph" aria-hidden="true">→</span>
-              </a>
-            </div>
-            <a href="https://exdia.sekitan.net/" class="action-link" data-exdia-cta data-cta-source="portal" data-cta-placement="top_card_web" data-cta-destination="exdia_web" target="_blank" rel="noopener noreferrer">
-              <span>無料Web版を開く</span>
-              <span class="arrow-glyph" aria-hidden="true">↗</span>
-            </a>
-          </div>
-        </article>
-
-        <!-- BoxDia -->
-        <article class="work-card">
-          <div>
-            <div class="work-card-top">
-              <div class="work-icon-box">
-                <img src="moka-railway/assets/hako-dia/favicon.svg" alt="BoxDia アイコン" width="44" height="44">
-              </div>
-              <div class="work-heading-block">
-                <div class="work-title-row">
-                  <h3 class="work-title">BoxDia</h3>
-                  <span class="meta-tag meta-tag--accent">v1.2.0</span>
-                  <span class="meta-tag">Webアプリ・無料</span>
-                </div>
-                <p class="work-subtitle">鉄道車両運用表・箱ダイヤ描画ソフト</p>
-              </div>
-            </div>
-
-            <p class="work-desc">
-              登録・インストール不要で、ブラウザ上から鉄道の箱ダイヤ（駅軸）および時刻軸運用線図を作成・編集できる無料ツール。OuDia（.oud / .oud2）の取込や A4 / B5 の 1:1 ベクター PDF・画像保存に対応しています。
-            </p>
-          </div>
-
-          <div class="work-card-foot">
-            <div class="work-sublinks">
-              <a href="https://github.com/sekitan66325/box-diagram/blob/main/MANUAL.md" target="_blank" rel="noopener noreferrer">取扱説明書 ↗</a>
-              <a href="https://youtu.be/rNZxBmkyHq0" target="_blank" rel="noopener noreferrer">紹介動画 ↗</a>
-            </div>
-            <a href="https://boxdia.sekitan.net/" class="action-link" target="_blank" rel="noopener noreferrer">
-              <span>アプリを開く</span>
-              <span class="arrow-glyph" aria-hidden="true">↗</span>
-            </a>
-          </div>
-        </article>
-
-        <!-- 真岡線 運賃料金シミュレーター -->
-        <article class="work-card">
-          <div>
-            <div class="work-card-top">
-              <div class="work-icon-box" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="4" y="3" width="16" height="18" rx="2"/>
-                  <line x1="8" y1="8" x2="16" y2="8"/>
-                  <line x1="8" y1="12.5" x2="11.5" y2="12.5"/>
-                  <line x1="14" y1="12.5" x2="16" y2="12.5"/>
-                  <line x1="8" y1="16.5" x2="11.5" y2="16.5"/>
-                  <line x1="14" y1="16.5" x2="16" y2="16.5"/>
-                </svg>
-              </div>
-              <div class="work-heading-block">
-                <div class="work-title-row">
-                  <h3 class="work-title">真岡線 運賃料金シミュレーター</h3>
-                  <span class="meta-tag">BOOTH 頒布</span>
-                </div>
-                <p class="work-subtitle">真岡鐵道 真岡線 運賃・料金計算ソフトウェア</p>
-              </div>
-            </div>
-
-            <p class="work-desc">
-              真岡鐵道真岡線（下館〜茂木間）の各駅間における運賃および各種料金の計算・シミュレーションを行える鉄道ソフトウェアです。BOOTH にて頒布しています。
-            </p>
-          </div>
-
-          <div class="work-card-foot">
-            <div class="work-sublinks">
-              <span>BOOTH 配布ページ</span>
-            </div>
-            <a href="https://sekitan66325.booth.pm/items/8281750" class="action-link" target="_blank" rel="noopener noreferrer">
-              <span>BOOTHで見る</span>
-              <span class="arrow-glyph" aria-hidden="true">↗</span>
-            </a>
-          </div>
-        </article>
-
-        <!-- 真岡鐵道 公式運行情報・新着情報 自動通知（Discord） -->
-        <article class="work-card work-card--wide">
-          <div>
-            <div class="work-card-top">
-              <div class="work-icon-box" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/>
-                  <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
-                  <circle cx="18" cy="5" r="2.2" fill="currentColor" stroke="none"/>
-                </svg>
-              </div>
-              <div class="work-heading-block">
-                <div class="work-title-row">
-                  <h3 class="work-title">真岡鐵道 公式運行情報・新着情報 自動通知サーバー（Discord）</h3>
-                  <span class="meta-tag meta-tag--accent">自動監視・即時通知</span>
-                  <span class="meta-tag">参加無料</span>
-                </div>
-                <p class="work-subtitle">公式HP巡回監視 ＆ API 経由リアルタイム配信システム</p>
-              </div>
-            </div>
-
-            <p class="work-desc">
-              真岡鐵道公式HPの運行情報および新着情報（公式発表）を常時巡回監視し、更新を検知した瞬間に API 経由で Discord へ自動配信する通知サーバーを運用しています。遅延・運休などの輸送障害や臨時列車・公式アナウンスをいち早く把握したい方に向けて公開しており、どなたでも無料でご参加いただけます。
-            </p>
-
-            <div class="work-feature-list">
-              <div class="work-feature-item">
-                <span class="work-feature-label">01 / 運行情報の即時検知</span>
-                <p class="work-feature-text">列車の遅延・運休・運転見合わせなど、公式運行情報ページの更新を即座に通知します。</p>
-              </div>
-              <div class="work-feature-item">
-                <span class="work-feature-label">02 / 公式新着の自動配信</span>
-                <p class="work-feature-text">臨時運行やダイヤ改正・イベント案内など、公式HPの新着発表を見逃さずキャッチできます。</p>
-              </div>
-              <div class="work-feature-item">
-                <span class="work-feature-label">03 / 誰でも参加・通知調整可</span>
-                <p class="work-feature-text">Discord アカウントがあれば招待リンクからすぐ参加でき、スマホ通知の受け取りにも対応しています。</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="work-card-foot">
-            <div class="work-sublinks">
-              <span>非公式・有志運用通知サーバー</span>
-            </div>
-            <a href="https://discord.gg/2MWfFE3Z2" class="action-link" target="_blank" rel="noopener noreferrer">
-              <span>Discordサーバーに参加</span>
-              <span class="arrow-glyph" aria-hidden="true">↗</span>
-            </a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- 3. データベース・研究資料 -->
-    <section class="portal-section" id="database" aria-labelledby="database-heading" data-reveal data-reveal-delay="80">
-      <div class="section-head">
-        <div class="section-title-group">
-          <span class="section-index">02</span>
-          <h2 class="section-heading" id="database-heading">データベース・研究資料</h2>
-        </div>
-      </div>
-
-      <div class="db-panel">
-        <div class="db-panel-hero">
-          <div class="db-panel-main">
-            <div class="db-path-row">
-              <h3 class="db-title">真岡鐵道データベース</h3>
-              <span class="db-path-pill">/moka-railway/</span>
-            </div>
-            <p class="db-desc">
-              これまでトップ直下に置いていた車両運用資料（C12 66・モオカ14形・DE10 1535）およびダイヤ変遷アーカイブの入口。列車走行位置・時刻表・月別運用報告書（PDF）・現地目撃情報掲示板へアクセスできます。
-            </p>
-          </div>
-
-          <a href="moka-railway/index.html" class="action-link action-link--arrow">
-            <span>データベースへ入る</span>
-            <span class="arrow-glyph" aria-hidden="true">→</span>
-          </a>
-        </div>
-
-        <div class="db-subgrid">
-          <a href="moka-railway/train-state/index.html" class="db-sublink">
-            <div class="db-sublink-head">
-              <span>列車走行位置・時刻表</span>
-              <span class="db-sublink-arrow" aria-hidden="true">→</span>
-            </div>
-            <p class="db-sublink-desc">現行ダイヤに基づく推定走行位置・運行図表・駅別時刻表</p>
-          </a>
-
-          <a href="moka-railway/database/unyou/index.html" class="db-sublink">
-            <div class="db-sublink-head">
-              <span>車両運用資料・報告書</span>
-              <span class="db-sublink-arrow" aria-hidden="true">→</span>
-            </div>
-            <p class="db-sublink-desc">C12 66・モオカ14形 定期行路表および月別運用報告書 PDF</p>
-          </a>
-
-          <a href="moka-railway/operation-board/index.html" class="db-sublink">
-            <div class="db-sublink-head">
-              <span>目撃情報掲示板</span>
-              <span class="db-sublink-arrow" aria-hidden="true">→</span>
-            </div>
-            <p class="db-sublink-desc">モオカ14形・SLもおかの現地目撃情報共有と過去ログ検索</p>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. 刊行物・同人誌（BOOTH / note） -->
-    <section class="portal-section" id="publications" aria-labelledby="publications-heading" data-reveal data-reveal-delay="80">
-      <div class="section-head">
-        <div class="section-title-group">
-          <span class="section-index">03</span>
-          <h2 class="section-heading" id="publications-heading">刊行物・同人誌</h2>
-        </div>
-        <div class="section-meta-links">
-          <a href="https://sekitan66325.booth.pm/" class="inline-arrow-link" target="_blank" rel="noopener noreferrer">
-            <span>BOOTH 一覧</span><span class="arrow-glyph" aria-hidden="true">↗</span>
-          </a>
-          <a href="https://note.com/sekitan66325" class="inline-arrow-link" target="_blank" rel="noopener noreferrer">
-            <span>note 一覧</span><span class="arrow-glyph" aria-hidden="true">↗</span>
-          </a>
-        </div>
-      </div>
-
-      <p class="pub-intro">
-        <strong>『私家版 真岡鐵道ダイヤ全録』</strong> — 臨時ダイヤ施行時の運転時刻から車両運用までを体系的に記録した私家版資料集です。
-      </p>
-
-      <ul class="ledger-list">
-        <li class="ledger-item">
-          <a href="https://sekitan66325.booth.pm/items/9148510" class="ledger-row" target="_blank" rel="noopener noreferrer">
-            <div class="ledger-main">
-              <div class="ledger-title">真岡鐵道ダイヤ全録 ―2026年 陶器市総集編（春・秋）―</div>
-              <div class="ledger-meta">
-                <span>BOOTH</span>
-                <span>/</span>
-                <span>初版 2026.11.14</span>
-              </div>
-            </div>
-            <div class="ledger-side">
-              <span class="meta-tag meta-tag--new">新刊</span>
-              <span class="ledger-arrow" aria-hidden="true">↗</span>
-            </div>
-          </a>
-        </li>
-
-        <li class="ledger-item">
-          <a href="https://sekitan66325.booth.pm/items/8682952" class="ledger-row ledger-row--featured" target="_blank" rel="noopener noreferrer">
-            <div class="ledger-cover">
-              <img src="moka-railway/assets/zenroku/2026hanabi.png" alt="私家版 真岡鐵道ダイヤ全録 ー2026花火臨時編ー 表紙" loading="lazy">
-            </div>
-            <div class="ledger-main">
-              <div class="ledger-title">私家版 真岡鐵道ダイヤ全録 ー2026花火臨時編ー</div>
-              <div class="ledger-meta">
-                <span>C108・BOOTH</span>
-                <span>/</span>
-                <span>初版 2026.08.16</span>
-              </div>
-            </div>
-            <div class="ledger-side">
-              <span class="meta-tag meta-tag--accent">頒布中</span>
-              <span class="ledger-arrow" aria-hidden="true">↗</span>
-            </div>
-          </a>
-
-          <a href="moka-railway/book/zenroku/2026hanabi/errata.pdf" class="ledger-subnote" target="_blank" rel="noopener noreferrer">
-            <span class="ledger-subnote-left">
-              <span class="meta-tag">正誤表</span>
-              <span>『花火臨時編』誌面訂正とお詫び・正誤表 (PDF)</span>
-            </span>
-            <span aria-hidden="true">↗</span>
-          </a>
-        </li>
-
-        <li class="ledger-item">
-          <a href="https://note.com/sekitan66325/n/ndb16fc170dab" class="ledger-row" target="_blank" rel="noopener noreferrer">
-            <div class="ledger-main">
-              <div class="ledger-title">私家版 真岡鐵道ダイヤ全録 Shortー2026年8月23日編ー</div>
-              <div class="ledger-meta">
-                <span>note</span>
-                <span>/</span>
-                <span>2026.08.25 公開</span>
-              </div>
-            </div>
-            <div class="ledger-side">
-              <span class="ledger-arrow" aria-hidden="true">↗</span>
-            </div>
-          </a>
-        </li>
-
-        <li class="ledger-item">
-          <a href="https://note.com/sekitan66325/n/n6dae8103cac6" class="ledger-row" target="_blank" rel="noopener noreferrer">
-            <div class="ledger-main">
-              <div class="ledger-title">私家版 真岡鐵道ダイヤ全録 Shortー2026秋減車編ー</div>
-              <div class="ledger-meta">
-                <span>note</span>
-                <span>/</span>
-                <span>2026.09.01 公開</span>
-              </div>
-            </div>
-            <div class="ledger-side">
-              <span class="ledger-arrow" aria-hidden="true">↗</span>
-            </div>
-          </a>
-        </li>
-
-        <li class="ledger-item">
-          <div class="ledger-row ledger-row--static">
-            <div class="ledger-main">
-              <div class="ledger-title">私家版 真岡鐵道ダイヤ全録 ー2026年春 陶器市臨時ダイヤ編ー</div>
-              <div class="ledger-meta">
-                <span>BOOTH</span>
-                <span>/</span>
-                <span>初版 2026.06.12</span>
-              </div>
-            </div>
-            <div class="ledger-side">
-              <span class="meta-tag meta-tag--ended">頒布終了</span>
-            </div>
-          </div>
-        </li>
-      </ul>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <nav class="footer-nav" aria-label="フッターリンク">
-        <a href="https://x.com/sekitan66325" target="_blank" rel="noopener noreferrer">X</a>
-        <a href="https://github.com/sekitan66325" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://sekitan66325.booth.pm/" target="_blank" rel="noopener noreferrer">BOOTH</a>
-        <a href="terms/">利用規約・免責事項</a>
-        <a href="contact/">お問い合わせ</a>
-      </nav>
-      <p class="footer-copy">© 2026 せきたん / sekitan.net</p>
-    </div>
-  </footer>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
 
   <!-- Google tag (gtag.js) -->
+  <script>
+    (function () {
+      var gaId = 'G-0GM4B0FTW9';
+      var isProd = location.hostname === 'sekitan.net';
+      var isGaDebug = false;
+      try {
+        isGaDebug = new URLSearchParams(location.search).get('ga_debug') === '1';
+      } catch (_) {}
+      window.__exdiaGaDebug = isGaDebug;
+      window.__exdiaGaDryRun = !isProd && !isGaDebug;
+      if (window.__exdiaGaDryRun) window['ga-disable-' + gaId] = true;
+    })();
+  </script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-0GM4B0FTW9"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
-
-    gtag('config', 'G-0GM4B0FTW9');
+    if (!window.__exdiaGaDryRun) {
+      gtag('js', new Date());
+      if (location.hostname === 'sekitan.net') {
+        gtag('config', 'G-0GM4B0FTW9', { send_page_view: true });
+      } else {
+        gtag('config', 'G-0GM4B0FTW9', { debug_mode: true });
+      }
+    }
   </script>
 
-  <script src="portal.js?v=20261128" defer></script>
+  <link rel="stylesheet" href="/shared/tokens.css?v=20261228c">
+  <link rel="stylesheet" href="/shared/base.css?v=20261228c">
+</head>
+
+<body>
+  <a href="#main-content" class="skip-link">本文へスキップ</a>
+
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <a href="/" class="brand-link" aria-current="page">sekitan.net</a>
+
+      <nav class="header-nav" aria-label="メインナビゲーション">
+        <a href="/exdia/" class="header-nav-link">ExDia</a>
+        <a href="/#projects" class="header-nav-link">プロジェクト</a>
+        <a href="/moka-railway/" class="header-nav-link">真岡鐵道資料</a>
+        <a href="/contact/" class="header-nav-link">お問い合わせ</a>
+      </nav>
+
+      <div class="header-mobile-controls">
+        <button type="button" class="menu-toggle-btn" data-drawer-open="mobile-drawer" aria-controls="mobile-drawer" aria-expanded="false" aria-label="メニューを開く">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <dialog class="mobile-drawer" id="mobile-drawer" aria-label="サイトメニュー">
+    <div class="drawer-header">
+      <span class="drawer-title">sekitan.net</span>
+      <button type="button" class="drawer-close-btn" data-drawer-close="mobile-drawer" aria-label="メニューを閉じる">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <div class="drawer-body">
+      <nav class="drawer-nav" aria-label="モバイルナビゲーション">
+        <a href="/" aria-current="page">トップ</a>
+        <a href="/exdia/">ExDia</a>
+        <a href="/#projects">プロジェクト</a>
+        <a href="/moka-railway/">真岡鐵道資料</a>
+        <a href="/contact/">お問い合わせ</a>
+      </nav>
+    </div>
+  </dialog>
+
+  <main id="main-content">
+    <section class="hero-section" aria-labelledby="hero-heading">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <h1 id="hero-heading">鉄道ダイヤ・<wbr>車両運用の<wbr>統合環境 ExDia</h1>
+            <p class="hero-lead">
+              スジ引き編集・時刻表・箱ダイヤ・運転曲線・TID運行シミュレーションをひとつの環境で扱うソフトウェアです。登録不要の無料Web版と、オフライン動作のWindowsデスクトップ版を提供しています。
+            </p>
+            <div class="btn-group hero-cta-row">
+              <a href="https://exdia.sekitan.net/?from=portal_hero" class="btn btn--primary" data-ga-placement="portal_hero" target="_blank" rel="noopener noreferrer">無料Web版を開く</a>
+              <a href="/exdia/" class="btn btn--secondary">製品詳細・価格を見る</a>
+            </div>
+          </div>
+
+          <div>
+            <figure class="media-frame">
+              <img src="/exdia/assets/screenshots/exdia-hero-portal.webp" alt="ExDia ダイヤグラム・時刻表編集画面のスクリーンショット" width="1280" height="800" loading="eager">
+            </figure>
+          </div>
+        </div>
+
+        <div class="developer-strip">
+          <p class="developer-bio">
+            開発・運営：せきたん。鉄道ダイヤ・車両運用に関するソフトウェア開発と、真岡鐵道の運用資料・私家版ダイヤ誌の制作を行っています。
+          </p>
+          <ul class="inline-link-list" aria-label="公式アカウント・外部窓口">
+            <li><a href="https://x.com/sekitan66325" target="_blank" rel="noopener noreferrer">X</a></li>
+            <li><a href="https://github.com/sekitan66325" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://sekitan66325.booth.pm/" target="_blank" rel="noopener noreferrer">BOOTH</a></li>
+            <li><a href="https://note.com/sekitan66325" target="_blank" rel="noopener noreferrer">note</a></li>
+            <li><a href="https://discord.gg/2CuBw4AswU" target="_blank" rel="noopener noreferrer">ExDia 公式 Discord</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section" id="projects" aria-labelledby="projects-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 id="projects-heading">関連プロジェクト</h2>
+            <p class="section-lead">ExDia 以外に公開・運用しているWebツールおよび自動通知サーバーです。</p>
+          </div>
+        </div>
+
+        <ul class="asset-list">
+          <li class="asset-item">
+            <a href="https://boxdia.sekitan.net/" class="asset-row" target="_blank" rel="noopener noreferrer">
+              <div class="asset-row-main">
+                <span class="asset-row-title">BoxDia</span>
+                <p class="asset-row-desc">ブラウザ上で動作する箱ダイヤ・車両運用図作成ツール。</p>
+              </div>
+              <span class="asset-row-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a href="https://github.com/sekitan66325/box-diagram/blob/main/MANUAL.md" class="asset-sublink" target="_blank" rel="noopener noreferrer">
+              <span>取扱説明書（GitHub）</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </li>
+
+          <li class="asset-item">
+            <div class="asset-row asset-row--static">
+              <div class="asset-row-main">
+                <span class="asset-row-title">真岡鐵道 運行・新着情報 自動通知サーバー（Discord）</span>
+                <p class="asset-row-desc">真岡鐵道公式Webサイトの運行情報・新着発表を自動巡回して配信する非公式の通知サーバーです。現在、新しい招待リンクを準備中のため、参加希望の方は X（@sekitan66325）またはお問い合わせ窓口をご確認ください。</p>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="page-section" id="moka-archive" aria-labelledby="moka-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 id="moka-heading">真岡鐵道 情報アーカイブ</h2>
+            <p class="section-lead">下館〜真岡〜茂木間の列車走行位置、車両運用資料、目撃情報掲示板をまとめた非公式アーカイブです。</p>
+          </div>
+        </div>
+
+        <ul class="asset-list">
+          <li class="asset-item">
+            <a href="/moka-railway/" class="asset-row">
+              <div class="asset-row-main">
+                <span class="asset-row-title">真岡鐵道 情報ポータル</span>
+                <p class="asset-row-desc">各資料・ツールへの総合案内と関連刊行物の一覧。</p>
+              </div>
+              <span class="asset-row-arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+          <li class="asset-item">
+            <a href="/moka-railway/train-state/" class="asset-row">
+              <div class="asset-row-main">
+                <span class="asset-row-title">列車走行位置・時刻表</span>
+                <p class="asset-row-desc">現行ダイヤに基づく推定走行位置、ダイヤグラム、駅別時刻表。</p>
+              </div>
+              <span class="asset-row-arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+          <li class="asset-item">
+            <a href="/moka-railway/database/unyou/" class="asset-row">
+              <div class="asset-row-main">
+                <span class="asset-row-title">車両運用資料・月別報告書</span>
+                <p class="asset-row-desc">モオカ14形・SLもおか・DE10 の定期行路表と月別運用報告書 PDF。</p>
+              </div>
+              <span class="asset-row-arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+          <li class="asset-item">
+            <a href="/moka-railway/operation-board/" class="asset-row">
+              <div class="asset-row-main">
+                <span class="asset-row-title">目撃情報掲示板</span>
+                <p class="asset-row-desc">現地目撃情報の投稿・確認と過去ログ検索。</p>
+              </div>
+              <span class="asset-row-arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="page-section" id="publications" aria-labelledby="publications-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 id="publications-heading">刊行物・同人誌</h2>
+            <p class="section-lead">BOOTH および note で頒布・公開している『真岡鐵道ダイヤ全録』シリーズです。</p>
+          </div>
+        </div>
+
+        <ul class="asset-list">
+          <li class="asset-item">
+            <a href="https://sekitan66325.booth.pm/items/9148510" class="asset-row" target="_blank" rel="noopener noreferrer">
+              <div class="asset-row-main">
+                <span class="asset-row-title">真岡鐵道ダイヤ全録 ―2026年 陶器市総集編（春・秋）―</span>
+                <p class="asset-row-meta">BOOTH / 初版 2026.11.14 / 頒布中</p>
+              </div>
+              <span class="asset-row-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li class="asset-item">
+            <a href="https://sekitan66325.booth.pm/items/8682952" class="asset-row" target="_blank" rel="noopener noreferrer">
+              <div class="asset-row-main">
+                <span class="asset-row-title">私家版 真岡鐵道ダイヤ全録 ー2026花火臨時編ー</span>
+                <p class="asset-row-meta">C108・BOOTH / 初版 2026.08.16 / 頒布中</p>
+              </div>
+              <span class="asset-row-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a href="/moka-railway/book/zenroku/2026hanabi/errata.pdf" class="asset-sublink" target="_blank" rel="noopener noreferrer">
+              <span>正誤表（PDF）：『2026花火臨時編』誌面訂正とお詫び</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li class="asset-item">
+            <a href="https://note.com/sekitan66325/n/ndb16fc170dab" class="asset-row" target="_blank" rel="noopener noreferrer">
+              <div class="asset-row-main">
+                <span class="asset-row-title">私家版 真岡鐵道ダイヤ全録 Shortー2026年8月23日編ー</span>
+                <p class="asset-row-meta">note / 2026.08.25 公開</p>
+              </div>
+              <span class="asset-row-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li class="asset-item">
+            <a href="https://note.com/sekitan66325/n/n6dae8103cac6" class="asset-row" target="_blank" rel="noopener noreferrer">
+              <div class="asset-row-main">
+                <span class="asset-row-title">私家版 真岡鐵道ダイヤ全録 Shortー2026秋減車編ー</span>
+                <p class="asset-row-meta">note / 2026.09.01 公開</p>
+              </div>
+              <span class="asset-row-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li class="asset-item">
+            <div class="asset-row asset-row--static">
+              <div class="asset-row-main">
+                <span class="asset-row-title">私家版 真岡鐵道ダイヤ全録 ー2026年春 陶器市臨時ダイヤ編ー</span>
+                <p class="asset-row-meta">BOOTH / 初版 2026.06.12 / 頒布終了</p>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-col-title">製品・ツール</p>
+          <ul class="footer-link-list">
+            <li><a href="/exdia/">ExDia 製品概要</a></li>
+            <li><a href="/exdia/pricing/">価格・エディション比較</a></li>
+            <li><a href="https://boxdia.sekitan.net/" target="_blank" rel="noopener noreferrer">BoxDia</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-col-title">真岡鐵道アーカイブ</p>
+          <ul class="footer-link-list">
+            <li><a href="/moka-railway/">情報ポータル</a></li>
+            <li><a href="/moka-railway/train-state/">列車走行位置・時刻表</a></li>
+            <li><a href="/moka-railway/database/unyou/">車両運用資料</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-col-title">規約・窓口</p>
+          <ul class="footer-link-list">
+            <li><a href="/terms/">利用規約・免責事項</a></li>
+            <li><a href="/contact/">お問い合わせ</a></li>
+            <li><a href="https://x.com/sekitan66325" target="_blank" rel="noopener noreferrer">X（@sekitan66325）</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 せきたん / sekitan.net</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/shared/nav.js?v=20261228c" defer></script>
+  <script src="/shared/analytics.js?v=20261228c" defer></script>
 </body>
 
 </html>

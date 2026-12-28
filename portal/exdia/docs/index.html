@@ -17,10 +17,10 @@
   <meta property="og:site_name" content="sekitan.net">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@sekitan66325">
-  <meta name="theme-color" content="#FFFFFF">
+  <meta name="theme-color" content="#ffffff">
 
-  <link rel="icon" href="../assets/brand/icon-web.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="../../moka-railway/assets/apple-touch-icon.png">
+  <link rel="icon" href="/exdia/assets/brand/icon-web.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/exdia/assets/brand/apple-touch-icon.png">
 
   <script type="application/ld+json">
 {
@@ -54,17 +54,17 @@
   "@context": "https://schema.org",
   "@type": "CollectionPage",
   "name": "ExDia 公式操作マニュアル",
-  "description": "鉄道ダイヤ作成ソフト ExDia（無料Web版・Windows版）の公式操作マニュアル。画面構成・スジ編集・時刻表・箱ダイヤ・駅時刻表・運転士スタフ・TID・運転曲線の仕様とショートカットを網羅。",
+  "description": "鉄道ダイヤ作成ソフト ExDia（無料Web版・Windows版）の公式操作マニュアル目次。各機能・ショートカット・トピック別解説をキーワードで絞り込み検索できます。",
   "url": "https://sekitan.net/exdia/docs/",
   "inLanguage": "ja",
   "image": "https://sekitan.net/exdia/assets/screenshots/diagram-preview.png",
-  "dateModified": "2026-12-26"
+  "dateModified": "2026-12-27"
 }
   </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
 
   <!-- Google tag (gtag.js) -->
   <script>
@@ -98,398 +98,275 @@
     }
   </script>
 
-  <link rel="stylesheet" href="../exdia.css?v=20261227a">
-  <link rel="stylesheet" href="../docs.css?v=20261227a">
+  <link rel="stylesheet" href="/shared/tokens.css?v=20261228c">
+  <link rel="stylesheet" href="/shared/base.css?v=20261228c">
 </head>
 
-<body class="docs-page">
-  <div class="scroll-rail" aria-hidden="true">
-    <div class="scroll-rail-fill" id="scroll-rail-fill"></div>
-  </div>
+<body class="theme-exdia">
+  <a href="#main-content" class="skip-link">本文へスキップ</a>
 
   <header class="site-header">
     <div class="container site-header-inner">
-      <div class="header-identity">
-        <a href="../../" class="header-back">sekitan.net</a>
-        <span class="header-sep" aria-hidden="true">/</span>
-        <a href="../" class="header-brand" aria-label="ExDia トップへ">
-          <img src="../assets/brand/logo-web.svg" alt="ExDia" class="header-brand-logo" height="24">
-        </a>
-        <span class="docs-header-badge">公式マニュアル</span>
-      </div>
+      <a href="/exdia/" class="brand-link">
+        <img src="/exdia/assets/brand/logo-web.svg" alt="ExDia" class="brand-logo-img" width="86" height="26">
+      </a>
 
-      <nav class="header-nav" aria-label="マニュアルナビゲーション">
-        <a href="../" class="header-nav-link">製品トップ</a>
-        <a href="../addons/" class="header-nav-link">拡張アドオン</a>
-        <a href="./" class="header-nav-link is-active">公式マニュアル</a>
-        <a href="../guides/" class="header-nav-link">活用ガイド</a>
-        <a href="../#editions" class="header-nav-link">価格比較</a>
+      <nav class="header-nav" aria-label="ExDia ナビゲーション">
+        <a href="/exdia/" class="header-nav-link">製品概要</a>
+        <a href="/exdia/pricing/" class="header-nav-link">価格・比較</a>
+        <a href="/exdia/addons/" class="header-nav-link">拡張アドオン</a>
+        <a href="/exdia/docs/" class="header-nav-link is-active" aria-current="page">マニュアル</a>
+        <a href="/exdia/news/" class="header-nav-link">ニュース</a>
       </nav>
 
       <div class="header-actions">
-        <a href="https://exdia.sekitan.net/?from=docs_header" class="btn btn--sm btn--ghost-border" data-ga-placement="docs_header" target="_blank" rel="noopener noreferrer">Web版を開く</a>
-        <a href="https://sekitan66325.booth.pm/items/9206447" class="btn btn--sm btn--dark" data-booth-url="default" data-ga-placement="docs_header" target="_blank" rel="noopener noreferrer">BOOTHで見る</a>
+        <a href="https://exdia.sekitan.net/?from=docs_header" class="btn btn--sm btn--primary" data-ga-placement="docs_header" target="_blank" rel="noopener noreferrer">無料Web版を開く</a>
+      </div>
+
+      <div class="header-mobile-controls">
+        <button type="button" class="menu-toggle-btn" data-drawer-open="mobile-drawer" aria-controls="mobile-drawer" aria-expanded="false" aria-label="メニューを開く">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
       </div>
     </div>
   </header>
 
-  <main id="top">
-    <section class="docs-hero">
+  <dialog class="mobile-drawer" id="mobile-drawer" aria-label="ExDia メニュー">
+    <div class="drawer-header">
+      <span class="drawer-title">ExDia</span>
+      <button type="button" class="drawer-close-btn" data-drawer-close="mobile-drawer" aria-label="メニューを閉じる">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <div class="drawer-body">
+      <nav class="drawer-nav" aria-label="モバイルナビゲーション">
+        <a href="/exdia/">製品概要</a>
+        <a href="/exdia/pricing/">価格・比較</a>
+        <a href="/exdia/addons/">拡張アドオン</a>
+        <a href="/exdia/docs/" aria-current="page">マニュアル</a>
+        <a href="/exdia/guides/">活用ガイド</a>
+        <a href="/exdia/updates/">更新履歴</a>
+        <a href="/exdia/news/">ニュース</a>
+      </nav>
+      <div class="drawer-cta">
+        <a href="https://exdia.sekitan.net/?from=docs_drawer" class="btn btn--primary" data-ga-placement="docs_drawer" target="_blank" rel="noopener noreferrer">無料Web版を開く</a>
+      </div>
+    </div>
+  </dialog>
+
+  <main id="main-content">
+
       <div class="container">
-        <nav class="docs-breadcrumb" aria-label="パンくずリスト">
-          <a href="../../">sekitan.net</a>
-          <span class="docs-breadcrumb-sep" aria-hidden="true">/</span>
-          <a href="../">ExDia</a>
-          
-          <span class="docs-breadcrumb-sep" aria-hidden="true">/</span>
-          <span class="docs-breadcrumb-current">公式マニュアル</span>
+        <nav class="breadcrumb" aria-label="パンくずリスト">
+          <ol class="breadcrumb-list">
+            <li><a href="/">sekitan.net</a><span aria-hidden="true">/</span></li><li><a href="/exdia/">ExDia</a><span aria-hidden="true">/</span></li><li><span class="breadcrumb-current">公式マニュアル</span></li>
+          </ol>
         </nav>
 
-        <div class="docs-hero-meta">
-          <span class="docs-chapter-tag">公式リファレンス目次</span>
-          <span class="docs-version-tag tabular">Desktop v27.9.0 / Web v1.9.7</span>
-          <span class="edition-pill edition-pill--web">Web / Plus / Pro / Ultra 対応</span>
-        </div>
-
-        <h1 class="docs-title">ExDia 公式操作マニュアル</h1>
-        <p class="docs-lead">ExDia の全画面・全設定・ショートカットキー・エディション別機能境界を体系的にまとめた文字ベースのリファレンスです。</p>
-      </div>
-    </section>
-
-    <section class="docs-layout-section">
-      <div class="container docs-shell">
-        <aside class="docs-sidebar" aria-label="マニュアル目次">
-          <div class="docs-sidebar-group">
-            <p class="docs-sidebar-heading">操作マニュアル一覧</p>
-            <ul class="docs-nav-list">
-              <li><a href="./" class="docs-nav-link is-current">総合目次・クイックスタート</a></li>
-<li><a href="./getting-started/" class="docs-nav-link">01. 基本構成・導入・路線設定</a></li>
-<li><a href="./diagram-timetable/" class="docs-nav-link">02. ダイヤグラム・時刻表編集</a></li>
-<li><a href="./operations-box/" class="docs-nav-link">03. 車両運用・箱ダイヤ・番線在線</a></li>
-<li><a href="./yard-tid-runcurve/" class="docs-nav-link">04. 構内配線・TID・物理運転曲線</a></li>
-<li><a href="./staff-export/" class="docs-nav-link">05. 駅時刻表・乗務スタフ・印刷出力</a></li>
-<li><a href="./workbook-files/" class="docs-nav-link">06. 複数路線ワークブック・ファイル入出力・FAQ</a></li>
-            </ul>
-          </div>
-          <div class="docs-sidebar-group">
-            <p class="docs-sidebar-heading">トピック別クイック解説</p>
-            <ul class="docs-nav-list">
-              <li><a href="./csv-oudia/" class="docs-nav-link">T1. CSV/TSV入出力・OuDia読込</a></li>
-<li><a href="./track-canvas-tid/" class="docs-nav-link">T2. 手書き配線キャンバス・TID</a></li>
-<li><a href="./through-outer-depot/" class="docs-nav-link">T3. 他路線直通・路線外発着・入出区表</a></li>
-<li><a href="./tracks-conflicts-direct-edit/" class="docs-nav-link">T4. 複々線・三複線・番線変更・競合</a></li>
-<li><a href="./speed-input-box-multiwindow/" class="docs-nav-link">T5. 時短入力・箱ダイヤ並替・別窓</a></li>
-<li><a href="./editions-addons-faq/" class="docs-nav-link">T6. 機能対応表・アドオン・逆引きFAQ</a></li>
-            </ul>
-          </div>
+        <section class="page-section--compact">
+          <h1>公式操作マニュアル</h1>
           
-        <div class="docs-sidebar-group">
-          <p class="docs-sidebar-heading">このページの目次</p>
-          <ul class="docs-toc-list">
-            <li><a href="#topic-guides" class="docs-toc-link">トピック別クイック解説（全 6 ガイド）</a></li>
-<li><a href="#chapters" class="docs-toc-link">マニュアル総合目次（全 6 章）</a></li>
-<li><a href="#quickstart" class="docs-toc-link">クイックスタート（3 ステップ）</a></li>
-<li><a href="#shortcuts" class="docs-toc-link">主要ショートカットキー早見表</a></li>
-          </ul>
-        </div>
-        </aside>
-
-        <div class="docs-main">
-          <details class="docs-mobile-toc" id="docs-mobile-toc">
-            <summary class="docs-mobile-toc-summary">
-              <span>目次・ページ切替を開く</span>
-              <svg class="docs-mobile-toc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-            </summary>
-            <div class="docs-mobile-toc-body">
-              <p class="docs-mobile-toc-subhead">マニュアル各章</p>
-              <ul class="docs-nav-list">
-                <li><a href="./" class="docs-nav-link is-current">総合目次・クイックスタート</a></li>
-<li><a href="./getting-started/" class="docs-nav-link">01. 基本構成・導入・路線設定</a></li>
-<li><a href="./diagram-timetable/" class="docs-nav-link">02. ダイヤグラム・時刻表編集</a></li>
-<li><a href="./operations-box/" class="docs-nav-link">03. 車両運用・箱ダイヤ・番線在線</a></li>
-<li><a href="./yard-tid-runcurve/" class="docs-nav-link">04. 構内配線・TID・物理運転曲線</a></li>
-<li><a href="./staff-export/" class="docs-nav-link">05. 駅時刻表・乗務スタフ・印刷出力</a></li>
-<li><a href="./workbook-files/" class="docs-nav-link">06. 複数路線ワークブック・ファイル入出力・FAQ</a></li>
-              </ul>
-              <p class="docs-mobile-toc-subhead">トピック別クイック解説</p>
-              <ul class="docs-nav-list">
-                <li><a href="./csv-oudia/" class="docs-nav-link">T1. CSV/TSV入出力・OuDia読込</a></li>
-<li><a href="./track-canvas-tid/" class="docs-nav-link">T2. 手書き配線キャンバス・TID</a></li>
-<li><a href="./through-outer-depot/" class="docs-nav-link">T3. 他路線直通・路線外発着・入出区表</a></li>
-<li><a href="./tracks-conflicts-direct-edit/" class="docs-nav-link">T4. 複々線・三複線・番線変更・競合</a></li>
-<li><a href="./speed-input-box-multiwindow/" class="docs-nav-link">T5. 時短入力・箱ダイヤ並替・別窓</a></li>
-<li><a href="./editions-addons-faq/" class="docs-nav-link">T6. 機能対応表・アドオン・逆引きFAQ</a></li>
-              </ul>
-              
-          <p class="docs-mobile-toc-subhead">このページの目次</p>
-          <ul class="docs-toc-list">
-            <li><a href="#topic-guides" class="docs-toc-link">トピック別クイック解説（全 6 ガイド）</a></li>
-<li><a href="#chapters" class="docs-toc-link">マニュアル総合目次（全 6 章）</a></li>
-<li><a href="#quickstart" class="docs-toc-link">クイックスタート（3 ステップ）</a></li>
-<li><a href="#shortcuts" class="docs-toc-link">主要ショートカットキー早見表</a></li>
-          </ul>
-            </div>
-          </details>
-
-          <article class="docs-article">
-            
-<section class="docs-edition-strip" aria-label="エディション別の機能境界">
-  <p class="docs-edition-strip-title">エディション別の機能境界（購入前のご確認用）</p>
-  <dl class="docs-edition-list">
-    <div class="docs-edition-row">
-      <dt class="docs-edition-term">Web（無料）</dt>
-      <dd class="docs-edition-desc">ダイヤグラム・時刻表・運用表・箱ダイヤ・番線在線表・別窓展開・<code>.oud</code> / <code>.oud2</code> 入出力・複数路線ワークブック・駅時刻表先頭2駅プレビュー</dd>
-    </div>
-    <div class="docs-edition-row">
-      <dt class="docs-edition-term">Plus（¥1,280 買い切り）</dt>
-      <dd class="docs-edition-desc">完全オフライン動作・安全な上書き保存・自動下書き復元・<strong>三複線（6線区間）</strong>・多階層フォルダ・印刷縦分割拡張・<strong>駅掲示時刻表（縦型ポスター）＆全駅一括 SVG</strong>・拡張アドオン（<code>.exdlc</code>）ローダー搭載（現行第1〜第3弾は Pro / Ultra 専用）</dd>
-    </div>
-    <div class="docs-edition-row">
-      <dt class="docs-edition-term">Pro（¥5,980 買い切り）</dt>
-      <dd class="docs-edition-desc">Plus 全機能 ＋ <strong>業務用「駅運転時刻表」＆全駅一括 SVG / CSV</strong>・全ダイヤ/全運用一括 SVG・<strong>20 世代自動バックアップ</strong>・クレジット非表示・編成管理・ダークモード</dd>
-    </div>
-    <div class="docs-edition-row">
-      <dt class="docs-edition-term">Ultra（¥9,980 買い切り）</dt>
-      <dd class="docs-edition-desc">Pro 全機能 ＋ 乗務員仕業＆運転士スタフ・TID 運行表示盤（25〜400%ズーム・6本線対応）・盤面手書き配線エディタ・遅延波及・物理運転曲線（ランカーブ）</dd>
-    </div>
-  </dl>
-  <p style="margin-top: 12px; font-size: 0.85rem; color: var(--ink-secondary);">Pro / Ultra 向けの追加機能モジュールは <a href="../addons/" style="color: var(--brand-pro); font-weight: 700; text-decoration: underline;">公式拡張アドオン（.exdlc）一覧</a>、各エディションの詳細比較とアドオン導入手順は <a href="./editions-addons-faq/" style="color: var(--brand-pro); font-weight: 700; text-decoration: underline;">T6. 機能対応表・アドオン・逆引きFAQ</a> をご覧ください。</p>
-</section>
-
-<h2 id="topic-guides">トピック別クイック解説（URL 1本で参照できる詳細ガイド） <a class="docs-heading-anchor" href="#topic-guides" aria-label="この見出しへのリンク">#</a></h2>
-<p>「CSV の列構成を知りたい」「手書き配線キャンバスの手順を見たい」「複数路線直通と路線外発着の違いを確認したい」など、目的別の手順と設定例を 6 つの個別ページに整理しています。各見出し右側の <code>#</code> リンクから該当箇所へ直接アクセスできます。</p>
-<ol class="docs-chapter-list">
-  <li class="docs-chapter-item">
-  <a href="./csv-oudia/" class="docs-chapter-link">
-    <div class="docs-chapter-meta">
-      <span class="docs-chapter-num tabular">T1</span>
-      <span class="edition-pill edition-pill--web">全エディション対応（三複線は Plus〜）</span>
-    </div>
-    <h3 class="docs-chapter-title">CSV / TSV 入出力 ＆ OuDia（.oud / .oud2）読込ガイド</h3>
-    <p class="docs-chapter-desc">駅設定の一括CSV取込13列仕様・記入サンプル、時刻表CSV/TSVインポート、Excel/スプレッドシートからのコピペ手順、.oud/.oud2着発再現と番線読込仕様を詳しく解説。</p>
-    <span class="docs-chapter-more">解説ページを開く →</span>
-  </a>
-</li><li class="docs-chapter-item">
-  <a href="./track-canvas-tid/" class="docs-chapter-link">
-    <div class="docs-chapter-meta">
-      <span class="docs-chapter-num tabular">T2</span>
-      <span class="edition-pill edition-pill--ultra">Ultra 限定機能（¥9,980）</span>
-    </div>
-    <h3 class="docs-chapter-title">構内配線・手書き配線キャンバス ＆ 運行シミュ（TID）完全ガイド</h3>
-    <p class="docs-chapter-desc">ExDia Ultraの自動配線プリセット13種と盤面手書きエディタ（下絵取込・渡り線・立体交差・支線ポート・進路抽出）、TID 25〜400%ズームと予測ダイヤ調節の操作仕様を解説。</p>
-    <span class="docs-chapter-more">解説ページを開く →</span>
-  </a>
-</li><li class="docs-chapter-item">
-  <a href="./through-outer-depot/" class="docs-chapter-link">
-    <div class="docs-chapter-meta">
-      <span class="docs-chapter-num tabular">T3</span>
-      <span class="edition-pill edition-pill--web">全エディション対応（編成併記は Pro〜）</span>
-    </div>
-    <h3 class="docs-chapter-title">複数路線直通・路線外発着・路線外車庫・入出区表ガイド</h3>
-    <p class="docs-chapter-desc">単一路線の路線外駅マスタと複数路線ワークブック直通リンクの違い、上り→下りの異方向直通・相手列車自動生成、路線外車庫・入出区表出力と夜間滞泊バランスチェックを解説します。</p>
-    <span class="docs-chapter-more">解説ページを開く →</span>
-  </a>
-</li><li class="docs-chapter-item">
-  <a href="./tracks-conflicts-direct-edit/" class="docs-chapter-link">
-    <div class="docs-chapter-meta">
-      <span class="docs-chapter-num tabular">T4</span>
-      <span class="edition-pill edition-pill--plus">Web〜全版（三複線は Plus〜 / TID 6本線は Ultra）</span>
-    </div>
-    <h3 class="docs-chapter-title">複々線・三複線・番線競合 ＆ ダイレクト番線変更ガイド</h3>
-    <p class="docs-chapter-desc">複々線・3線・三複線（6線区間・方向別/線路別・第1〜第3系統）の設定方法、ダイヤグラム・番線在線表からの直接番線変更、待避不可一般駅の追越競合検知と発着番線自動揃えを解説。</p>
-    <span class="docs-chapter-more">解説ページを開く →</span>
-  </a>
-</li><li class="docs-chapter-item">
-  <a href="./speed-input-box-multiwindow/" class="docs-chapter-link">
-    <div class="docs-chapter-meta">
-      <span class="docs-chapter-num tabular">T5</span>
-      <span class="edition-pill edition-pill--web">全エディション対応</span>
-    </div>
-    <h3 class="docs-chapter-title">時短入力・箱ダイヤ並び替え・マルチウィンドウ活用ガイド</h3>
-    <p class="docs-chapter-desc">基準運転時分抽出＆自動補完、/キー即時通過・号数カウントアップ複製・複数日一括設定、箱ダイヤの記号グループ順＆手動ドラッグ並替、全エディション対応マルチウィンドウ同期を解説。</p>
-    <span class="docs-chapter-more">解説ページを開く →</span>
-  </a>
-</li><li class="docs-chapter-item">
-  <a href="./editions-addons-faq/" class="docs-chapter-link">
-    <div class="docs-chapter-meta">
-      <span class="docs-chapter-num tabular">T6</span>
-      <span class="edition-pill edition-pill--pro">購入前確認・全エディション逆引き</span>
-    </div>
-    <h3 class="docs-chapter-title">エディション機能対応表・拡張アドオン（.exdlc）・困ったときは（逆引きFAQ）</h3>
-    <p class="docs-chapter-desc">無料Web版・Plus・Pro・Ultraの正確な機能対応表、専用拡張アドオン（.exdlc）の読み込み手順、多番線スクロール・.oud2着発切替・別窓保存・法人利用の逆引きFAQを解説。</p>
-    <span class="docs-chapter-more">解説ページを開く →</span>
-  </a>
-</li>
-</ol>
-
-<h2 id="chapters">マニュアル総合目次（全 6 章） <a class="docs-heading-anchor" href="#chapters" aria-label="この見出しへのリンク">#</a></h2>
-<p>知りたい操作・仕様のカテゴリを選んでお読みください。各ページ左側の目次（スマートフォンでは上部の折りたたみ目次）から目的の項目へすぐ移動できます。</p>
-<ol class="docs-chapter-list">
-  <li class="docs-chapter-item">
-  <a href="./getting-started/" class="docs-chapter-link">
-    <div class="docs-chapter-meta">
-      <span class="docs-chapter-num tabular">Chapter 01</span>
-      <span class="edition-pill edition-pill--web">Web〜全版基本（一部 Plus/Pro/Ultra）</span>
-    </div>
-    <h3 class="docs-chapter-title">導入・基本画面構成・駅と路線設定</h3>
-    <p class="docs-chapter-desc">登録不要・無料Webブラウザですぐ使えるExDiaの始め方とWindows版の導入手順を解説。収録サンプル路線の開き方から駅・番線・種別・カレンダー設定、.oud/.oud2読込まで初回操作を網羅しています。</p>
-    <span class="docs-chapter-more">この章を読む →</span>
-  </a>
-</li><li class="docs-chapter-item">
-  <a href="./diagram-timetable/" class="docs-chapter-link">
-    <div class="docs-chapter-meta">
-      <span class="docs-chapter-num tabular">Chapter 02</span>
-      <span class="edition-pill edition-pill--web">Web〜全版標準（多階層フォルダは Plus〜）</span>
-    </div>
-    <h3 class="docs-chapter-title">スジ引き・時刻表入力・ショートカット一覧</h3>
-    <p class="docs-chapter-desc">無料Web版・Windows版ExDiaのダイヤグラム作成（スジドラッグ・スジペン・秒ヒゲ・番線展開）と時刻表入力（短縮入力・一括シフト・自動付番）の操作手順とショートカット一覧を解説。</p>
-    <span class="docs-chapter-more">この章を読む →</span>
-  </a>
-</li><li class="docs-chapter-item">
-  <a href="./operations-box/" class="docs-chapter-link">
-    <div class="docs-chapter-meta">
-      <span class="docs-chapter-num tabular">Chapter 03</span>
-      <span class="edition-pill edition-pill--pro">Web〜全版（編成・両数収支は Pro〜）</span>
-    </div>
-    <h3 class="docs-chapter-title">車両運用・箱ダイヤ・番線在線・競合チェック</h3>
-    <p class="docs-chapter-desc">時刻表からの自動運用接続、発着番線自動揃え、箱ダイヤ（駅軸/時刻軸）操作仕様、番線在線表、車両編成マスタ＆基地両数収支（Pro〜）、ダイヤ競合チェック8種をリファレンス形式で解説。</p>
-    <span class="docs-chapter-more">この章を読む →</span>
-  </a>
-</li><li class="docs-chapter-item">
-  <a href="./yard-tid-runcurve/" class="docs-chapter-link">
-    <div class="docs-chapter-meta">
-      <span class="docs-chapter-num tabular">Chapter 04</span>
-      <span class="edition-pill edition-pill--ultra">Ultra 限定機能（¥9,980）</span>
-    </div>
-    <h3 class="docs-chapter-title">構内配線・TID運行表示・物理運転曲線（ランカーブ）</h3>
-    <p class="docs-chapter-desc">構内配線図・渡り線エディタ、列車走行シミュレーション（TID・遅延波及）、物理運転曲線（ランカーブ）の作成と確認手順を解説。Windows版ExDia Ultraで勾配・曲線制限から基準運転時分を自動算出できます。</p>
-    <span class="docs-chapter-more">この章を読む →</span>
-  </a>
-</li><li class="docs-chapter-item">
-  <a href="./staff-export/" class="docs-chapter-link">
-    <div class="docs-chapter-meta">
-      <span class="docs-chapter-num tabular">Chapter 05</span>
-      <span class="edition-pill edition-pill--pro">Plus（ポスター） / Pro（業務・一括） / Ultra（スタフ）</span>
-    </div>
-    <h3 class="docs-chapter-title">駅掲示時刻表・乗務員スタフ・印刷＆一括SVG出力</h3>
-    <p class="docs-chapter-desc">駅掲示用縦型時刻表ポスター＆全駅一括SVG（Plus ¥1,280〜）、業務用駅運転時刻表＆クレジット非表示（Pro ¥5,980〜）、乗務員仕業＆運転士スタフ（Ultra ¥9,980）の出力仕様。</p>
-    <span class="docs-chapter-more">この章を読む →</span>
-  </a>
-</li><li class="docs-chapter-item">
-  <a href="./workbook-files/" class="docs-chapter-link">
-    <div class="docs-chapter-meta">
-      <span class="docs-chapter-num tabular">Chapter 06</span>
-      <span class="edition-pill edition-pill--web">Web〜全版（20世代バックアップ・パッチは Pro〜）</span>
-    </div>
-    <h3 class="docs-chapter-title">複数路線ワークブック・OuDia入出力・バックアップ・FAQ</h3>
-    <p class="docs-chapter-desc">1ファイル複数路線ワークブックの操作、自動下書き復元、20世代自動バックアップ（Pro〜）、.exdia/.oud/.oud2の互換仕様と出力カスタマイズパッチ、主要FAQをまとめています。</p>
-    <span class="docs-chapter-more">この章を読む →</span>
-  </a>
-</li>
-</ol>
-
-<h2 id="quickstart">クイックスタート（初回利用の 3 ステップ）</h2>
-<ol class="docs-quick-list">
-  <li class="docs-quick-item">
-    <span class="docs-quick-step tabular">01</span>
-    <div class="docs-quick-body">
-      <h3 class="docs-quick-title">路線・サンプルを開く</h3>
-      <p class="docs-quick-desc">Web 版はサンプル路線「桜川電鉄 本線」で起動します。Windows 版は空プロジェクトで起動するため、<code>ファイル ▾</code> またはお手元の <code>.oud</code> / <code>.oud2</code> をドラッグ＆ドロップして開けます。</p>
-    </div>
-  </li>
-  <li class="docs-quick-item">
-    <span class="docs-quick-step tabular">02</span>
-    <div class="docs-quick-body">
-      <h3 class="docs-quick-title">ダイヤと時刻表を編集</h3>
-      <p class="docs-quick-desc"><kbd>F7</kbd>（時刻表）と <kbd>F8</kbd>（ダイヤグラム）で画面を切り替えながら、スジのドラッグ調整や時刻表の短縮入力（例：<code>830</code> → <code>8:30</code>）でダイヤを組みます。</p>
-    </div>
-  </li>
-  <li class="docs-quick-item">
-    <span class="docs-quick-step tabular">03</span>
-    <div class="docs-quick-body">
-      <h3 class="docs-quick-title">帳票・SVG / PDF 出力</h3>
-      <p class="docs-quick-desc">箱ダイヤ・番線在線表・駅掲示時刻表（Plus〜）・業務用時刻表（Pro〜）・運転士スタフ（Ultra）へ即座に連動し、SVG / PNG / PDF で出力できます。</p>
-    </div>
-  </li>
-</ol>
-
-<h2 id="shortcuts">主要ショートカットキー早見表</h2>
-<p>作業効率を高める共通ショートカットです。詳細は <a href="./diagram-timetable/">第 2 章：スジ引き・時刻表入力</a> も参照してください。</p>
-<div class="docs-table-wrap">
-  <table class="docs-table">
-    <thead>
-      <tr>
-        <th scope="col">ショートカット</th>
-        <th scope="col">対象画面</th>
-        <th scope="col">動作</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr><td><kbd>F7</kbd> / <kbd>F8</kbd></td><td>全画面</td><td>「時刻表」タブ（<kbd>F7</kbd>）／「ダイヤグラム」タブ（<kbd>F8</kbd>）へ切り替え</td></tr>
-      <tr><td><kbd>Ctrl</kbd> + <kbd>O</kbd> / <kbd>Ctrl</kbd> + <kbd>S</kbd></td><td>全画面</td><td>ファイルを開く（<code>.exdia</code> / <code>.oud</code> / <code>.oud2</code>）／上書き保存</td></tr>
-      <tr><td><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd></td><td>全画面</td><td>コマンドパレットを開く／閉じる（片方向表示切替・自動付番・テーマ切替も可）</td></tr>
-      <tr><td><kbd>Ctrl</kbd> + <kbd>Z</kbd> / <kbd>Ctrl</kbd> + <kbd>Y</kbd></td><td>全画面</td><td>元に戻す（最大 80 段階）／やり直す（※箱ダイヤパネルは専用ボタンで 50 段階）</td></tr>
-      <tr><td><kbd>P</kbd></td><td>ダイヤグラム</td><td>スジペン描画モード ON/OFF（途中駅を 1 分以上水平になぞると自動停車）</td></tr>
-      <tr><td>頂点ドラッグ + <kbd>Shift</kbd> / <kbd>Alt</kbd></td><td>ダイヤグラム</td><td><kbd>Shift</kbd>：掴んだ駅以降を連動移動 ／ <kbd>Alt</kbd>：全駅一括平行スライド</td></tr>
-      <tr><td>重なりスジを再クリック</td><td>ダイヤグラム</td><td>スジが交差・近接する箇所で背面の列車へ順番に選択を切り替え</td></tr>
-      <tr><td><kbd>Ctrl</kbd> + <kbd>Enter</kbd>（Mac: <kbd>Cmd</kbd> + <kbd>Enter</kbd>）</td><td>時刻表セル編集中</td><td>「以降も連動」（初期状態 ON・単独変更時は OFF に切替）が OFF のときでも、その 1 回だけ変更駅以降の時刻を連動シフトして確定（ON 時は通常 <kbd>Enter</kbd> でも自動連動）</td></tr>
-      <tr><td>着セルで <code>/</code> → <kbd>Enter</kbd></td><td>時刻表セル</td><td>通過確定と同時に同一駅の発時刻セルをスキップして次駅へ直接移動</td></tr>
-      <tr><td><kbd>Ctrl</kbd> + <kbd>D</kbd></td><td>時刻表</td><td>等間隔複製ダイアログ（複数列車選択時はまとめて複製）</td></tr>
-      <tr><td><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>T</kbd></td><td>時刻表</td><td>選択列車・指定区間の時刻一括シフト（全区間 / 選択駅以降 / 指定区間 / <code>±分+秒</code>）</td></tr>
-      <tr><td><kbd>Ctrl</kbd> + <kbd>:</kbd> / <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>:</kbd></td><td>時刻表・ダイヤ</td><td>選択駅以降を即時 <code>+1分</code> 繰下げ ／ <code>-1分</code> 繰上げ（<kbd>Alt</kbd> 併用で任意秒）</td></tr>
-      <tr><td><kbd>Space</kbd> / <kbd>1</kbd>〜<kbd>9</kbd></td><td>時刻表セル</td><td>停車形態循環（停車→通過→運転停車→||→クリア）／番線セルで番線直接変更</td></tr>
-    </tbody>
-  </table>
+<div style="margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px;">
+  <label for="docs-search-input" class="sr-only">目次をキーワードで絞り込む</label>
+  <input type="search" id="docs-search-input" class="search-input" placeholder="キーワードで目次を絞り込む（例：箱ダイヤ、OuDia、配線）">
+  <button type="button" id="docs-search-clear" class="btn btn--secondary btn--sm" hidden>クリア</button>
+  <span id="docs-search-count" class="tabular" style="font-size: var(--text-sm); color: var(--ink-muted);">全 12 ページ</span>
 </div>
 
-            
-<nav class="docs-pager" aria-label="章ナビゲーション">
-  <div></div>
-  <a href="./getting-started/" class="docs-pager-link docs-pager-link--next">
-    <span class="docs-pager-dir">最初の章へ →</span>
-    <span class="docs-pager-title">01. 導入・基本画面構成・駅と路線設定</span>
-  </a>
-</nav>
-          </article>
+<p id="docs-search-empty" hidden style="margin-top: 32px; color: var(--ink-muted);">一致する項目が見つかりませんでした。別のキーワードをお試しください。</p>
 
-          <div class="docs-support-box">
-            <div class="docs-support-text">
-              <h2 class="docs-support-title">操作手順を画面例・用途別ガイド・お問い合わせで確認する</h2>
-              <p class="docs-support-desc">
-                「箱ダイヤの作成」「OuDia 移行」「駅掲示時刻表（Plus〜）」「運転士スタフ」「物理運転曲線」は用途別ガイドでも手順を解説しています。質問がある場合は <a href="https://discord.gg/2MWfFE3Z2" target="_blank" rel="noopener noreferrer">公式 Discord</a> または <a href="../#ai-manual">公式 AI マニュアル</a> もご活用ください。なお、<strong>Discordをご利用でない方も、<a href="../../contact/">Webのお問い合わせフォーム</a>から機能要望（原則返信なし）や不具合報告をお送りいただけます。</strong>
-              </p>
-            </div>
-            <div class="docs-support-actions">
-              <a href="https://exdia.sekitan.net/?from=docs_bottom" class="btn btn--sm btn--web" data-ga-placement="docs_bottom" target="_blank" rel="noopener noreferrer">ブラウザで今すぐ試す（無料Web版）</a>
-              <a href="https://sekitan66325.booth.pm/items/9206447" class="btn btn--sm btn--dark" data-booth-url="default" data-ga-placement="docs_bottom" target="_blank" rel="noopener noreferrer">Windows デスクトップ版（BOOTH）を見る</a>
-              <a href="../addons/" class="btn btn--sm btn--ghost-border">公式拡張アドオン一覧</a>
-              <a href="../guides/" class="btn btn--sm btn--ghost-border">活用ガイド一覧へ</a>
-            </div>
-          </div>
-        </div>
+<section id="cat-basics" data-docs-group style="margin-top: 40px;">
+  <h2 style="font-size: var(--text-h3); margin-bottom: 12px;">導入・基本操作</h2>
+  <ul class="asset-list">
+    <li class="asset-item" data-docs-item data-docs-search="導入・基本操作 導入・基本画面構成・駅と路線設定 登録不要・無料Webブラウザですぐ使えるExDiaの始め方とWindows版の導入手順を解説。収録サンプル路線の開き方から駅・番線・種別・カレンダー設定、.oud/.oud2読込まで初回操作を網羅しています。 getting-started">
+  <a href="./getting-started/" class="asset-row">
+    <div class="asset-row-main">
+      <span class="asset-row-title">導入・基本画面構成・駅と路線設定</span>
+      <p class="asset-row-desc">登録不要・無料Webブラウザですぐ使えるExDiaの始め方とWindows版の導入手順を解説。収録サンプル路線の開き方から駅・番線・種別・カレンダー設定、.oud/.oud2読込まで初回操作を網羅しています。</p>
+    </div>
+    <span class="asset-row-arrow" aria-hidden="true">→</span>
+  </a>
+</li><li class="asset-item" data-docs-item data-docs-search="導入・基本操作 複数路線ワークブック・OuDia入出力・バックアップ・FAQ 1ファイル複数路線ワークブックの操作、自動下書き復元、20世代自動バックアップ（Pro〜）、.exdia/.oud/.oud2の互換仕様と出力カスタマイズパッチ、主要FAQをまとめています。 workbook-files">
+  <a href="./workbook-files/" class="asset-row">
+    <div class="asset-row-main">
+      <span class="asset-row-title">複数路線ワークブック・OuDia入出力・バックアップ・FAQ</span>
+      <p class="asset-row-desc">1ファイル複数路線ワークブックの操作、自動下書き復元、20世代自動バックアップ（Pro〜）、.exdia/.oud/.oud2の互換仕様と出力カスタマイズパッチ、主要FAQをまとめています。</p>
+    </div>
+    <span class="asset-row-arrow" aria-hidden="true">→</span>
+  </a>
+</li>
+  </ul>
+</section><section id="cat-diagram" data-docs-group style="margin-top: 40px;">
+  <h2 style="font-size: var(--text-h3); margin-bottom: 12px;">ダイヤ図・時刻表</h2>
+  <ul class="asset-list">
+    <li class="asset-item" data-docs-item data-docs-search="ダイヤ図・時刻表 スジ引き・時刻表入力・ショートカット一覧 無料Web版・Windows版ExDiaのダイヤグラム作成（スジドラッグ・スジペン・秒ヒゲ・番線展開）と時刻表入力（短縮入力・一括シフト・自動付番）の操作手順とショートカット一覧を解説。 diagram-timetable">
+  <a href="./diagram-timetable/" class="asset-row">
+    <div class="asset-row-main">
+      <span class="asset-row-title">スジ引き・時刻表入力・ショートカット一覧</span>
+      <p class="asset-row-desc">無料Web版・Windows版ExDiaのダイヤグラム作成（スジドラッグ・スジペン・秒ヒゲ・番線展開）と時刻表入力（短縮入力・一括シフト・自動付番）の操作手順とショートカット一覧を解説。</p>
+    </div>
+    <span class="asset-row-arrow" aria-hidden="true">→</span>
+  </a>
+</li><li class="asset-item" data-docs-item data-docs-search="ダイヤ図・時刻表 時短入力・箱ダイヤ並び替え・マルチウィンドウ活用ガイド 基準運転時分抽出＆自動補完、/キー即時通過・号数カウントアップ複製・複数日一括設定、箱ダイヤの記号グループ順＆手動ドラッグ並替、全エディション対応マルチウィンドウ同期を解説。 speed-input-box-multiwindow">
+  <a href="./speed-input-box-multiwindow/" class="asset-row">
+    <div class="asset-row-main">
+      <span class="asset-row-title">時短入力・箱ダイヤ並び替え・マルチウィンドウ活用ガイド</span>
+      <p class="asset-row-desc">基準運転時分抽出＆自動補完、/キー即時通過・号数カウントアップ複製・複数日一括設定、箱ダイヤの記号グループ順＆手動ドラッグ並替、全エディション対応マルチウィンドウ同期を解説。</p>
+    </div>
+    <span class="asset-row-arrow" aria-hidden="true">→</span>
+  </a>
+</li><li class="asset-item" data-docs-item data-docs-search="ダイヤ図・時刻表 複々線・三複線・番線競合 ＆ ダイレクト番線変更ガイド 複々線・3線・三複線（6線区間・方向別/線路別・第1〜第3系統）の設定方法、ダイヤグラム・番線在線表からの直接番線変更、待避不可一般駅の追越競合検知と発着番線自動揃えを解説。 tracks-conflicts-direct-edit">
+  <a href="./tracks-conflicts-direct-edit/" class="asset-row">
+    <div class="asset-row-main">
+      <span class="asset-row-title">複々線・三複線・番線競合 ＆ ダイレクト番線変更ガイド</span>
+      <p class="asset-row-desc">複々線・3線・三複線（6線区間・方向別/線路別・第1〜第3系統）の設定方法、ダイヤグラム・番線在線表からの直接番線変更、待避不可一般駅の追越競合検知と発着番線自動揃えを解説。</p>
+    </div>
+    <span class="asset-row-arrow" aria-hidden="true">→</span>
+  </a>
+</li>
+  </ul>
+</section><section id="cat-ops" data-docs-group style="margin-top: 40px;">
+  <h2 style="font-size: var(--text-h3); margin-bottom: 12px;">車両運用・箱ダイヤ</h2>
+  <ul class="asset-list">
+    <li class="asset-item" data-docs-item data-docs-search="車両運用・箱ダイヤ 車両運用・箱ダイヤ・番線在線・競合チェック 時刻表からの自動運用接続、発着番線自動揃え、箱ダイヤ（駅軸/時刻軸）操作仕様、番線在線表、車両編成マスタ＆基地両数収支（Pro〜）、ダイヤ競合チェック8種をリファレンス形式で解説。 operations-box">
+  <a href="./operations-box/" class="asset-row">
+    <div class="asset-row-main">
+      <span class="asset-row-title">車両運用・箱ダイヤ・番線在線・競合チェック</span>
+      <p class="asset-row-desc">時刻表からの自動運用接続、発着番線自動揃え、箱ダイヤ（駅軸/時刻軸）操作仕様、番線在線表、車両編成マスタ＆基地両数収支（Pro〜）、ダイヤ競合チェック8種をリファレンス形式で解説。</p>
+    </div>
+    <span class="asset-row-arrow" aria-hidden="true">→</span>
+  </a>
+</li><li class="asset-item" data-docs-item data-docs-search="車両運用・箱ダイヤ 複数路線直通・路線外発着・路線外車庫・入出区表ガイド 単一路線の路線外駅マスタと複数路線ワークブック直通リンクの違い、上り→下りの異方向直通・相手列車自動生成、路線外車庫・入出区表出力と夜間滞泊バランスチェックを解説します。 through-outer-depot">
+  <a href="./through-outer-depot/" class="asset-row">
+    <div class="asset-row-main">
+      <span class="asset-row-title">複数路線直通・路線外発着・路線外車庫・入出区表ガイド</span>
+      <p class="asset-row-desc">単一路線の路線外駅マスタと複数路線ワークブック直通リンクの違い、上り→下りの異方向直通・相手列車自動生成、路線外車庫・入出区表出力と夜間滞泊バランスチェックを解説します。</p>
+    </div>
+    <span class="asset-row-arrow" aria-hidden="true">→</span>
+  </a>
+</li>
+  </ul>
+</section><section id="cat-sim" data-docs-group style="margin-top: 40px;">
+  <h2 style="font-size: var(--text-h3); margin-bottom: 12px;">TID・運転曲線</h2>
+  <ul class="asset-list">
+    <li class="asset-item" data-docs-item data-docs-search="TID・運転曲線 構内配線・TID運行表示・物理運転曲線（ランカーブ） 構内配線図・渡り線エディタ、列車走行シミュレーション（TID・遅延波及）、物理運転曲線（ランカーブ）の作成と確認手順を解説。Windows版ExDia Ultraで勾配・曲線制限から基準運転時分を自動算出できます。 yard-tid-runcurve">
+  <a href="./yard-tid-runcurve/" class="asset-row">
+    <div class="asset-row-main">
+      <span class="asset-row-title">構内配線・TID運行表示・物理運転曲線（ランカーブ）</span>
+      <p class="asset-row-desc">構内配線図・渡り線エディタ、列車走行シミュレーション（TID・遅延波及）、物理運転曲線（ランカーブ）の作成と確認手順を解説。Windows版ExDia Ultraで勾配・曲線制限から基準運転時分を自動算出できます。</p>
+    </div>
+    <span class="asset-row-arrow" aria-hidden="true">→</span>
+  </a>
+</li><li class="asset-item" data-docs-item data-docs-search="TID・運転曲線 構内配線・手書き配線キャンバス ＆ 運行シミュ（TID）完全ガイド ExDia Ultraの自動配線プリセット13種と盤面手書きエディタ（下絵取込・渡り線・立体交差・支線ポート・進路抽出）、TID 25〜400%ズームと予測ダイヤ調節の操作仕様を解説。 track-canvas-tid">
+  <a href="./track-canvas-tid/" class="asset-row">
+    <div class="asset-row-main">
+      <span class="asset-row-title">構内配線・手書き配線キャンバス ＆ 運行シミュ（TID）完全ガイド</span>
+      <p class="asset-row-desc">ExDia Ultraの自動配線プリセット13種と盤面手書きエディタ（下絵取込・渡り線・立体交差・支線ポート・進路抽出）、TID 25〜400%ズームと予測ダイヤ調節の操作仕様を解説。</p>
+    </div>
+    <span class="asset-row-arrow" aria-hidden="true">→</span>
+  </a>
+</li>
+  </ul>
+</section><section id="cat-export" data-docs-group style="margin-top: 40px;">
+  <h2 style="font-size: var(--text-h3); margin-bottom: 12px;">印刷・入出力・アドオン</h2>
+  <ul class="asset-list">
+    <li class="asset-item" data-docs-item data-docs-search="印刷・入出力・アドオン 駅掲示時刻表・乗務員スタフ・印刷＆一括SVG出力 駅掲示用縦型時刻表ポスター＆全駅一括SVG（Plus ¥1,280〜）、業務用駅運転時刻表＆クレジット非表示（Pro ¥5,980〜）、乗務員仕業＆運転士スタフ（Ultra ¥9,980）の出力仕様。 staff-export">
+  <a href="./staff-export/" class="asset-row">
+    <div class="asset-row-main">
+      <span class="asset-row-title">駅掲示時刻表・乗務員スタフ・印刷＆一括SVG出力</span>
+      <p class="asset-row-desc">駅掲示用縦型時刻表ポスター＆全駅一括SVG（Plus ¥1,280〜）、業務用駅運転時刻表＆クレジット非表示（Pro ¥5,980〜）、乗務員仕業＆運転士スタフ（Ultra ¥9,980）の出力仕様。</p>
+    </div>
+    <span class="asset-row-arrow" aria-hidden="true">→</span>
+  </a>
+</li><li class="asset-item" data-docs-item data-docs-search="印刷・入出力・アドオン CSV / TSV 入出力 ＆ OuDia（.oud / .oud2）読込ガイド 駅設定の一括CSV取込13列仕様・記入サンプル、時刻表CSV/TSVインポート、Excel/スプレッドシートからのコピペ手順、.oud/.oud2着発再現と番線読込仕様を詳しく解説。 csv-oudia">
+  <a href="./csv-oudia/" class="asset-row">
+    <div class="asset-row-main">
+      <span class="asset-row-title">CSV / TSV 入出力 ＆ OuDia（.oud / .oud2）読込ガイド</span>
+      <p class="asset-row-desc">駅設定の一括CSV取込13列仕様・記入サンプル、時刻表CSV/TSVインポート、Excel/スプレッドシートからのコピペ手順、.oud/.oud2着発再現と番線読込仕様を詳しく解説。</p>
+    </div>
+    <span class="asset-row-arrow" aria-hidden="true">→</span>
+  </a>
+</li><li class="asset-item" data-docs-item data-docs-search="印刷・入出力・アドオン エディション機能対応表・拡張アドオン（.exdlc）・困ったときは（逆引きFAQ） 無料Web版・Plus・Pro・Ultraの正確な機能対応表、専用拡張アドオン（.exdlc）の読み込み手順、多番線スクロール・.oud2着発切替・別窓保存・法人利用の逆引きFAQを解説。 editions-addons-faq">
+  <a href="./editions-addons-faq/" class="asset-row">
+    <div class="asset-row-main">
+      <span class="asset-row-title">エディション機能対応表・拡張アドオン（.exdlc）・困ったときは（逆引きFAQ）</span>
+      <p class="asset-row-desc">無料Web版・Plus・Pro・Ultraの正確な機能対応表、専用拡張アドオン（.exdlc）の読み込み手順、多番線スクロール・.oud2着発切替・別窓保存・法人利用の逆引きFAQを解説。</p>
+    </div>
+    <span class="asset-row-arrow" aria-hidden="true">→</span>
+  </a>
+</li>
+  </ul>
+</section>
+
+<div class="docs-utility-row">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+  </svg>
+  <span>仕様を AI に質問（NotebookLM）：
+    <a href="https://notebook.google.com/notebook/3890a9de-d981-4eac-9604-ad3bdea0c52d" target="_blank" rel="noopener noreferrer">Web ↗</a> ／
+    <a href="https://notebook.google.com/notebook/50d172c7-eda3-49ea-93e5-ca23d5622a8d" target="_blank" rel="noopener noreferrer">Plus ↗</a> ／
+    <a href="https://notebook.google.com/notebook/5d17e789-22ef-4ecc-9308-ff533639d2d3" target="_blank" rel="noopener noreferrer">Pro ↗</a> ／
+    <a href="https://notebook.google.com/notebook/af0a236b-f452-4b83-8c05-4cdf5c3d44f2" target="_blank" rel="noopener noreferrer">Ultra ↗</a>
+  </span>
+</div>
+<p style="margin-top: 16px; font-size: var(--text-sm); color: var(--ink-muted);">
+  <a href="https://exdia.sekitan.net/?from=docs_index" data-ga-placement="docs_index" target="_blank" rel="noopener noreferrer">無料Web版を開く ↗</a> ／
+  <a href="https://sekitan66325.booth.pm/items/9206447" data-booth-url="default" data-ga-placement="docs_index" target="_blank" rel="noopener noreferrer">Windows版（BOOTH） ↗</a> ／
+  <a href="/exdia/guides/">実践ガイド一覧 →</a>
+</p>
+
+        </section>
       </div>
-    </section>
   </main>
 
+
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <nav class="footer-nav" aria-label="フッターリンク">
-        <a href="../../">sekitan.net トップ</a>
-        <a href="../">ExDia 製品トップ</a>
-        <a href="../addons/">拡張アドオン</a>
-        <a href="./">公式マニュアル</a>
-        <a href="../guides/">活用ガイド</a>
-        <a href="https://exdia.sekitan.net/?from=docs_footer" data-ga-placement="docs_footer" target="_blank" rel="noopener noreferrer">無料Web版</a>
-        <a href="https://sekitan66325.booth.pm/items/9206447" data-booth-url="default" data-ga-placement="docs_footer" target="_blank" rel="noopener noreferrer">BOOTH</a>
-        <a href="https://discord.gg/2MWfFE3Z2" target="_blank" rel="noopener noreferrer">Discord</a>
-        <a href="../../terms/">利用規約・免責事項</a>
-        <a href="../../contact/">お問い合わせ</a>
-      </nav>
-      <p class="footer-copy">© 2026 せきたん / sekitan.net</p>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-col-title">製品</p>
+          <ul class="footer-link-list">
+            <li><a href="/exdia/">製品概要</a></li>
+            <li><a href="/exdia/pricing/">価格・比較</a></li>
+            <li><a href="/exdia/addons/">拡張アドオン</a></li>
+            <li><a href="/exdia/updates/">更新履歴</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-col-title">サポート・資料</p>
+          <ul class="footer-link-list">
+            <li><a href="/exdia/docs/">公式マニュアル</a></li>
+            <li><a href="/exdia/guides/">活用ガイド</a></li>
+            <li><a href="/exdia/news/">ニュース</a></li>
+            <li><a href="https://discord.gg/2CuBw4AswU" target="_blank" rel="noopener noreferrer">ExDia 公式 Discord</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-col-title">規約・開発元</p>
+          <ul class="footer-link-list">
+            <li><a href="/terms/">利用規約・免責事項</a></li>
+            <li><a href="/contact/">お問い合わせ</a></li>
+            <li><a href="/">sekitan.net トップ</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 せきたん / sekitan.net</p>
+      </div>
     </div>
   </footer>
 
-  <script src="../docs.js?v=20261227a" defer></script>
+  <script src="/shared/nav.js?v=20261228c" defer></script>
+  <script src="/shared/analytics.js?v=20261228c" defer></script>
+  <script src="/exdia/docs.js?v=20261228c" defer></script>
 </body>
 
 </html>
