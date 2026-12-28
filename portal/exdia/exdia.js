@@ -402,12 +402,22 @@
 
   function matchPlatform(entry, filter) {
     if (filter === 'all') return true;
-    const text = `${entry.title || ''} ${entry.lead || ''} ${(entry.items || []).map((i) => `${i.label || ''} ${i.text || ''}`).join(' ')}`.toLowerCase();
+    const hasDesktop = Boolean(entry && entry.desktopVersion);
+    const hasWeb = Boolean(entry && entry.webVersion);
     if (filter === 'desktop') {
-      return Boolean(entry.desktopVersion) || text.includes('desktop') || text.includes('windows') || text.includes('pro') || text.includes('ultra');
+      if (hasWeb && !hasDesktop) return false;
+      if (hasDesktop) return true;
     }
     if (filter === 'web') {
-      return Boolean(entry.webVersion) || text.includes('web') || text.includes('全版');
+      if (hasDesktop && !hasWeb) return false;
+      if (hasWeb) return true;
+    }
+    const text = `${entry.title || ''} ${entry.lead || ''} ${(entry.items || []).map((i) => `${i.label || ''} ${i.text || ''}`).join(' ')}`.toLowerCase();
+    if (filter === 'desktop') {
+      return text.includes('desktop') || text.includes('windows') || text.includes('pro') || text.includes('ultra');
+    }
+    if (filter === 'web') {
+      return text.includes('web') || text.includes('全版');
     }
     return true;
   }

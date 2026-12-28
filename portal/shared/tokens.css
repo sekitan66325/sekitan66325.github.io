@@ -41,6 +41,14 @@
   --accent-exdia-tint: #e8f1f1;
   --accent-exdia-tint-subtle: #f4f9f9;
 
+  /* エディション識別色（公式アイコン4種準拠・全色 WCAG AA 4.5:1 以上） */
+  --edition-web-ink: #2c6266;
+  --edition-plus-ink: #821432;
+  --edition-pro-ink: #1d3984;
+  --edition-ultra-ink: #6e4d06;
+  --edition-ultra-bg: #faf6ec;
+  --edition-ultra-border: #dec996;
+
   /* ステータス補助色（比較表・一部対応表示用） */
   --status-amber: #8a5300;
   --status-amber-bg: #faf3e4;

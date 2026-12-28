@@ -50,6 +50,22 @@
       ]
     },
     {
+      id: 'web-v1-9-10',
+      desktopVersion: '',
+      webVersion: 'v1.9.10',
+      title: 'Web v1.9.10',
+      date: '2026-12-27',
+      datetimeAttr: '2026-12-27',
+      lead: 'Web版のキャッシュ更新とポータル連携の調整',
+      items: [
+        {
+          badge: 'improve',
+          label: '改善',
+          text: '無料Web版の配信キャッシュ構成と公式ポータル各ページへの案内リンクを更新しました。'
+        }
+      ]
+    },
+    {
       id: 'v27-9-2',
       desktopVersion: 'v27.9.2',
       webVersion: 'v1.9.9',
@@ -156,7 +172,7 @@
     {
       id: 'v27-8-5',
       desktopVersion: 'v27.8.5',
-      webVersion: 'v1.9.5',
+      webVersion: '',
       title: 'Desktop v27.8.5',
       date: '2026-12-24',
       datetimeAttr: '2026-12-24',
@@ -198,6 +214,22 @@
           badge: 'fix',
           label: '修正',
           text: '当日運休列車の路線外発着駅名・破線・ラベルを、スジ本体と同じ灰色・減光スタイルで統一描画するよう修正しました。'
+        }
+      ]
+    },
+    {
+      id: 'web-v1-9-3',
+      desktopVersion: '',
+      webVersion: 'v1.9.3',
+      title: 'Web v1.9.3',
+      date: '2026-12-22',
+      datetimeAttr: '2026-12-22',
+      lead: 'Web版の製品案内リンクと表示の調整',
+      items: [
+        {
+          badge: 'improve',
+          label: '改善',
+          text: '無料Web版から公式マニュアル・エディション比較への案内導線を整理しました。'
         }
       ]
     },
