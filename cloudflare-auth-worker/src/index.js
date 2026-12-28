@@ -27,7 +27,7 @@ export default {
           status: "ok",
           service: "moka-auth-worker",
           timestamp: new Date().toISOString(),
-          rpId: env.RP_ID || "sekitan66325.github.io"
+          rpId: getRpId(request, env)
         }, 200, corsHeaders);
       }
 
@@ -98,7 +98,7 @@ function getCorsHeaders(request, env) {
     "http://127.0.0.1:3000"
   ];
 
-  let allowOrigin = "https://sekitan66325.github.io";
+  let allowOrigin = "https://sekitan.net";
   if (allowed.includes(origin) || origin.startsWith("http://localhost:") || origin.startsWith("http://127.0.0.1:")) {
     allowOrigin = origin;
   }
@@ -107,7 +107,8 @@ function getCorsHeaders(request, env) {
     "Access-Control-Allow-Origin": allowOrigin,
     "Access-Control-Allow-Methods": "GET, POST, DELETE, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type, Authorization, X-Requested-With",
-    "Access-Control-Max-Age": "86400"
+    "Access-Control-Max-Age": "86400",
+    "Vary": "Origin"
   };
 }
 
@@ -161,11 +162,36 @@ async function kvDelete(env, key) {
 
 function getRpId(request, env) {
   const origin = request.headers.get("Origin") || "";
-  const host = request.headers.get("Host") || "";
-  if (origin.includes("localhost") || origin.includes("127.0.0.1") || host.includes("localhost") || host.includes("127.0.0.1")) {
+  if (origin) {
+    try {
+      const u = new URL(origin);
+      if (u.protocol === "https:" && (u.hostname === "sekitan.net" || u.hostname === "www.sekitan.net")) {
+        return "sekitan.net";
+      }
+      if (u.protocol === "https:" && u.hostname === "sekitan66325.github.io") {
+        return "sekitan66325.github.io";
+      }
+      if (u.protocol === "http:" && u.hostname === "localhost") {
+        return "localhost";
+      }
+    } catch (_) {}
+  }
+  const host = (request.headers.get("Host") || "").toLowerCase();
+  if (host === "localhost" || host.startsWith("localhost:")) {
     return "localhost";
   }
-  return env.RP_ID || "sekitan66325.github.io";
+  return env.RP_ID || "sekitan.net";
+}
+
+function timingSafeEqualBytes(a, b) {
+  if (!(a instanceof Uint8Array) || !(b instanceof Uint8Array) || a.length !== b.length) {
+    return false;
+  }
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) {
+    diff |= a[i] ^ b[i];
+  }
+  return diff === 0;
 }
 
 /**
@@ -173,24 +199,26 @@ function getRpId(request, env) {
  */
 async function handleRegisterOptions(request, env, corsHeaders) {
   const body = await request.json().catch(() => ({}));
-  const setupKey = body.setupKey || "";
+  const setupKey = String(body.setupKey || "").trim();
   const authHeader = request.headers.get("Authorization") || "";
+  const token = authHeader.replace(/^Bearer\s+/i, "");
 
   // Security Check:
-  // If registered credentials already exist, registering an additional passkey requires an active admin session JWT.
-  // If no credentials exist yet, registration requires ADMIN_SETUP_KEY (or allows initial dev setup).
+  // Allow registering a passkey if EITHER:
+  // - a valid Bearer JWT session is provided, OR
+  // - a non-empty env.ADMIN_SETUP_KEY is configured and matches body.setupKey, OR
+  // - no credentials exist yet AND ADMIN_SETUP_KEY is unset (initial dev setup).
+  // This prevents lockout when migrating domains (e.g. sekitan66325.github.io -> sekitan.net).
+  const verified = await verifyJwt(token, env);
+  const requiredSetupKey = (env.ADMIN_SETUP_KEY || "").trim();
+  const hasValidSetupKey = Boolean(requiredSetupKey) && setupKey === requiredSetupKey;
   const credsList = (await kvGet(env, "passkey:credentials_list", "json")) || [];
-  if (credsList.length > 0) {
-    const token = authHeader.replace(/^Bearer\s+/i, "");
-    const verified = await verifyJwt(token, env);
-    if (!verified) {
-      return jsonResponse({ error: "新しいパスキーの追加登録には、既存の管理者権限（ログイン済みセッション）が必要です。" }, 401, corsHeaders);
+
+  if (!verified && !hasValidSetupKey && !(credsList.length === 0 && !requiredSetupKey)) {
+    if (setupKey) {
+      return jsonResponse({ error: "初期マスター登録キー（ADMIN_SETUP_KEY）が一致しません。" }, 403, corsHeaders);
     }
-  } else {
-    const requiredSetupKey = (env.ADMIN_SETUP_KEY || "").trim();
-    if (requiredSetupKey && setupKey.trim() !== requiredSetupKey) {
-      return jsonResponse({ error: "初期マスターパスキーの登録キー（ADMIN_SETUP_KEY）が一致しません。" }, 403, corsHeaders);
-    }
+    return jsonResponse({ error: "パスキーの登録には、有効なパスキーログイン済みセッションまたは初期マスター登録キー（ADMIN_SETUP_KEY）が必要です。" }, 401, corsHeaders);
   }
 
   const rpId = getRpId(request, env);
@@ -263,6 +291,17 @@ async function handleRegisterVerify(request, env, corsHeaders) {
 
   // Parse authData:
   // [0..32]: rpIdHash, [32]: flags, [33..37]: signCount, [37..53]: aaguid, [53..55]: credIdLen
+  if (authData.length < 55) {
+    return jsonResponse({ error: "authData length is invalid" }, 400, corsHeaders);
+  }
+  const rpId = getRpId(request, env);
+  const expectedRpIdHash = new Uint8Array(
+    await crypto.subtle.digest("SHA-256", new TextEncoder().encode(rpId))
+  );
+  if (!timingSafeEqualBytes(authData.slice(0, 32), expectedRpIdHash)) {
+    return jsonResponse({ error: `RP ID ハッシュが一致しません（想定: ${rpId}）。` }, 400, corsHeaders);
+  }
+
   const flags = authData[32];
   const up = (flags & 0x01) !== 0; // User Present
   const at = (flags & 0x40) !== 0; // Attested Credential Data
@@ -300,6 +339,7 @@ async function handleRegisterVerify(request, env, corsHeaders) {
   // Store credential record
   const credRecord = {
     id: credentialId,
+    rpId,
     rawPubKeyHex,
     xHex: bufToHex(x),
     yHex: bufToHex(y),
@@ -323,6 +363,7 @@ async function handleRegisterVerify(request, env, corsHeaders) {
     sub: "admin",
     role: "superadmin",
     credId: credentialId,
+    rpId,
     deviceName: credRecord.deviceName
   }, env);
 
@@ -332,6 +373,7 @@ async function handleRegisterVerify(request, env, corsHeaders) {
     token,
     credential: {
       id: credentialId,
+      rpId,
       deviceName: credRecord.deviceName,
       createdAt: credRecord.createdAt
     }
@@ -349,10 +391,18 @@ async function handleLoginOptions(request, env, corsHeaders) {
   await kvPut(env, `challenge:auth:${challengeB64}`, "pending", { expirationTtl: 120 });
 
   const credsList = (await kvGet(env, "passkey:credentials_list", "json")) || [];
-  const allowCredentials = credsList.map(id => ({
-    type: "public-key",
-    id: id
-  }));
+  const allowCredentials = [];
+  for (const id of credsList) {
+    const rec = await kvGet(env, `passkey:cred:${id}`, "json");
+    if (!rec) continue;
+    const recRpId = rec.rpId || "sekitan66325.github.io";
+    if (recRpId === rpId) {
+      allowCredentials.push({
+        type: "public-key",
+        id: rec.id || id
+      });
+    }
+  }
 
   const options = {
     challenge: challengeB64,
@@ -399,6 +449,16 @@ async function handleLoginVerify(request, env, corsHeaders) {
 
   // Parse authenticatorData
   const authData = base64UrlDecode(response.authenticatorData);
+  if (authData.length < 37) {
+    return jsonResponse({ error: "Invalid authenticatorData length" }, 400, corsHeaders);
+  }
+  const rpId = getRpId(request, env);
+  const expectedRpIdHash = new Uint8Array(
+    await crypto.subtle.digest("SHA-256", new TextEncoder().encode(rpId))
+  );
+  if (!timingSafeEqualBytes(authData.slice(0, 32), expectedRpIdHash)) {
+    return jsonResponse({ error: "RP ID が一致しないパスキーです。" }, 401, corsHeaders);
+  }
   const flags = authData[32];
   const up = (flags & 0x01) !== 0; // User Present
   if (!up) {
@@ -494,6 +554,7 @@ async function handleListPasskeys(request, env, corsHeaders) {
     if (rec) {
       result.push({
         id: rec.id,
+        rpId: rec.rpId || "sekitan66325.github.io",
         deviceName: rec.deviceName,
         createdAt: rec.createdAt,
         lastUsedAt: rec.lastUsedAt
@@ -540,9 +601,21 @@ async function handleSaveFileToGitHub(request, env, corsHeaders) {
   }
 
   const body = await request.json().catch(() => ({}));
-  const { path, content, message } = body;
-  if (!path || content == null) {
+  const { path: rawPath, content, message } = body;
+  if (!rawPath || content == null) {
     return jsonResponse({ error: "Missing path or content" }, 400, corsHeaders);
+  }
+
+  let normalizedPath = String(rawPath).trim().replace(/^\/+/, "");
+  if (normalizedPath.includes("..") || normalizedPath.includes("\\")) {
+    return jsonResponse({ error: "Invalid file path" }, 403, corsHeaders);
+  }
+  if (normalizedPath.startsWith("train-state/data/")) {
+    normalizedPath = `moka-railway/${normalizedPath}`;
+  }
+  const ALLOWED_PATH_RE = /^moka-railway\/(?:train-state|database\/unyou)\/data\/[A-Za-z0-9_.-]+\.json$/;
+  if (!ALLOWED_PATH_RE.test(normalizedPath)) {
+    return jsonResponse({ error: `許可されていない保存先パスです: ${normalizedPath}` }, 403, corsHeaders);
   }
 
   const owner = env.GITHUB_OWNER || "sekitan66325";
@@ -550,7 +623,7 @@ async function handleSaveFileToGitHub(request, env, corsHeaders) {
   const branch = env.GITHUB_BRANCH || "main";
 
   // 1. Get current file SHA from GitHub
-  const getFileUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${path}?ref=${branch}`;
+  const getFileUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${normalizedPath}?ref=${branch}`;
   const getRes = await fetch(getFileUrl, {
     headers: {
       "Authorization": `Bearer ${pat}`,
@@ -569,12 +642,12 @@ async function handleSaveFileToGitHub(request, env, corsHeaders) {
   }
 
   // 2. Commit file via PUT
-  const commitUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${path}`;
+  const commitUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${normalizedPath}`;
   const utf8Bytes = new TextEncoder().encode(typeof content === "string" ? content : JSON.stringify(content, null, 2));
   const base64Content = uint8ArrayToBase64(utf8Bytes);
 
   const putBody = {
-    message: message || `Update ${path} via Admin Passkey`,
+    message: message || `Update ${normalizedPath} via Admin Passkey`,
     content: base64Content,
     branch: branch,
     committer: {
@@ -599,7 +672,8 @@ async function handleSaveFileToGitHub(request, env, corsHeaders) {
   if (putRes.status === 200 || putRes.status === 201) {
     return jsonResponse({
       status: "success",
-      message: `${path} のGitHub直接反映に成功しました。`,
+      path: normalizedPath,
+      message: `${normalizedPath} のGitHub直接反映に成功しました。`,
       commit: putResult.commit
     }, 200, corsHeaders);
   } else {

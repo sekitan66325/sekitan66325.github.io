@@ -1,18 +1,18 @@
 @charset "UTF-8";
 
 /* ==========================================================================
-   カスタムデートピッカー（3色フラット設計）
+   カスタムデートピッカー（無彩色スレート・14px以上・フラット設計）
    ========================================================================== */
 .custom-date-picker {
   position: absolute;
   z-index: 9500;
-  width: 268px;
-  background-color: var(--c-bg, #ffffff);
-  border: 1px solid var(--c-border-strong, rgba(24, 24, 27, 0.28));
-  border-radius: 3px;
+  width: 280px;
+  background-color: var(--bg-base, #ffffff);
+  border: 1px solid var(--border-strong, #c5cfd4);
+  border-radius: var(--radius-lg, 8px);
   padding: 12px;
   display: none;
-  color: var(--c-fg, #18181b);
+  color: var(--ink-primary, #111619);
 }
 
 .custom-date-picker.show {
@@ -25,31 +25,33 @@
   align-items: center;
   margin-bottom: 10px;
   padding-bottom: 6px;
-  border-bottom: 1px solid var(--c-border, rgba(24, 24, 27, 0.14));
+  border-bottom: 1px solid var(--border-subtle, #dfe5e8);
 }
 
 .cdp-header button {
-  background-color: var(--c-bg, #ffffff);
-  border: 1px solid var(--c-border, rgba(24, 24, 27, 0.14));
-  color: var(--c-fg, #18181b);
+  background-color: var(--bg-base, #ffffff);
+  border: 1px solid var(--border-subtle, #dfe5e8);
+  color: var(--ink-primary, #111619);
   font-size: 0.875rem;
   cursor: pointer;
-  width: 28px;
-  height: 28px;
-  border-radius: 2px;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-sm, 4px);
   display: inline-flex;
   align-items: center;
   justify-content: center;
 }
 
 .cdp-header button:hover {
-  background-color: var(--c-surface-hover, rgba(24, 24, 27, 0.055));
+  background-color: var(--bg-surface-1, #f6f8f9);
+  border-color: var(--border-strong, #c5cfd4);
 }
 
 .cdp-month {
   font-weight: 700;
-  font-size: 0.88rem;
+  font-size: 0.9375rem;
   font-variant-numeric: tabular-nums;
+  color: var(--ink-primary, #111619);
 }
 
 .cdp-days-header {
@@ -58,7 +60,7 @@
   text-align: center;
   font-size: 0.875rem;
   font-weight: 600;
-  color: var(--c-muted, rgba(24, 24, 27, 0.62));
+  color: var(--ink-muted, #5a656d);
   margin-bottom: 4px;
 }
 
@@ -75,9 +77,9 @@
 .cdp-day {
   background: transparent;
   border: 1px solid transparent;
-  color: var(--c-fg, #18181b);
-  height: 32px;
-  border-radius: 2px;
+  color: var(--ink-primary, #111619);
+  height: 34px;
+  border-radius: var(--radius-sm, 4px);
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -87,34 +89,34 @@
 }
 
 .cdp-day:not(.empty):hover {
-  background-color: var(--c-surface-hover, rgba(24, 24, 27, 0.055));
+  background-color: var(--bg-surface-1, #f6f8f9);
 }
 
 .cdp-day.today {
-  color: var(--c-accent, #1a4b8c);
-  border-color: var(--c-accent-border, rgba(26, 75, 140, 0.35));
+  color: #1e293b;
+  border-color: #1e293b;
   font-weight: 700;
 }
 
 .cdp-day.selected,
 .cdp-day.range-start,
 .cdp-day.range-end {
-  background-color: var(--c-accent, #1a4b8c) !important;
-  border-color: var(--c-accent, #1a4b8c) !important;
-  color: var(--c-bg, #ffffff) !important;
+  background-color: #1e293b !important;
+  border-color: #1e293b !important;
+  color: #ffffff !important;
   font-weight: 700;
 }
 
 .cdp-day.range-between {
-  background-color: var(--c-accent-soft, rgba(26, 75, 140, 0.08)) !important;
-  color: var(--c-fg, #18181b);
+  background-color: var(--bg-surface-2, #eef2f4) !important;
+  color: var(--ink-primary, #111619);
   border-radius: 0;
 }
 
 .cdp-footer {
   margin-top: 10px;
   padding-top: 8px;
-  border-top: 1px solid var(--c-border, rgba(24, 24, 27, 0.14));
+  border-top: 1px solid var(--border-subtle, #dfe5e8);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -123,24 +125,24 @@
 
 .cdp-range-hint {
   font-size: 0.875rem;
-  color: var(--c-muted, rgba(24, 24, 27, 0.62));
+  color: var(--ink-muted, #5a656d);
   flex: 1;
   text-align: left;
 }
 
 .cdp-today {
-  background-color: var(--c-bg, #ffffff);
-  border: 1px solid var(--c-border-strong, rgba(24, 24, 27, 0.28));
-  color: var(--c-fg, #18181b);
+  background-color: var(--bg-base, #ffffff);
+  border: 1px solid var(--border-strong, #c5cfd4);
+  color: var(--ink-primary, #111619);
   padding: 4px 12px;
-  border-radius: 2px;
+  border-radius: var(--radius-sm, 4px);
   cursor: pointer;
   font-size: 0.875rem;
   font-weight: 600;
 }
 
 .cdp-today:hover {
-  background-color: var(--c-surface-hover, rgba(24, 24, 27, 0.055));
+  background-color: var(--bg-surface-1, #f6f8f9);
 }
 
 .date-control:has([data-is-datepicker])::after,
@@ -152,7 +154,7 @@
   transform: translateY(-50%);
   width: 14px;
   height: 14px;
-  background-image: url('data:image/svg+xml;utf8,<svg fill="%23666666" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19,4H18V2H16V4H8V2H6V4H5A2,2 0 0,0 3,6V20A2,2 0 0,0 5,22H19A2,2 0 0,0 21,20V6A2,2 0 0,0 19,4M19,20H5V10H19V20M19,8H5V6H19V8M7,12H12V17H7V12Z"/></svg>');
+  background-image: url('data:image/svg+xml;utf8,<svg fill="%235a656d" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19,4H18V2H16V4H8V2H6V4H5A2,2 0 0,0 3,6V20A2,2 0 0,0 5,22H19A2,2 0 0,0 21,20V6A2,2 0 0,0 19,4M19,20H5V10H19V20M19,8H5V6H19V8M7,12H12V17H7V12Z"/></svg>');
   background-repeat: no-repeat;
   background-size: contain;
   pointer-events: none;
@@ -167,7 +169,7 @@
   transform: translateY(-50%);
   width: 14px;
   height: 14px;
-  background-image: url('data:image/svg+xml;utf8,<svg fill="%23666666" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4M12.5,7V12.25L17,14.92L16.25,16.15L11,13V7H12.5Z"/></svg>');
+  background-image: url('data:image/svg+xml;utf8,<svg fill="%235a656d" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4M12.5,7V12.25L17,14.92L16.25,16.15L11,13V7H12.5Z"/></svg>');
   background-repeat: no-repeat;
   background-size: contain;
   pointer-events: none;

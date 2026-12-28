@@ -28,6 +28,8 @@ window.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  renderLocalhostPasskeyNotice('passkey-origin-notice');
+
   const isLocalhost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
   if (isLocalhost && new URLSearchParams(window.location.search).get('dev') === '1') {
     if (!adminToken) {
@@ -168,6 +170,35 @@ function isPasskeySupported() {
             navigator.credentials.get);
 }
 
+function getLocalhostPasskeyUrl() {
+  const portPart = window.location.port ? `:${window.location.port}` : '';
+  return `http://localhost${portPart}${window.location.pathname}${window.location.search}${window.location.hash}`;
+}
+
+function renderLocalhostPasskeyNotice(elementId) {
+  const el = document.getElementById(elementId);
+  if (!el) return false;
+  if (window.location.hostname === '127.0.0.1') {
+    const targetUrl = getLocalhostPasskeyUrl();
+    el.innerHTML = `WebAuthn（パスキー）の仕様上、<code>127.0.0.1</code> では認証・登録できません。<a href="${escapeHTML(targetUrl)}">localhost に切り替える</a>`;
+    el.style.display = 'block';
+    return true;
+  }
+  el.style.display = 'none';
+  el.innerHTML = '';
+  return false;
+}
+
+function ensurePasskeyOriginAllowed(noticeElementId) {
+  if (window.location.hostname !== '127.0.0.1') return true;
+  renderLocalhostPasskeyNotice(noticeElementId);
+  const targetUrl = getLocalhostPasskeyUrl();
+  if (confirm(`WebAuthn（パスキー）の仕様上、127.0.0.1 では認証できません。\nlocalhost へ切り替えて続行しますか？\n\n移動先: ${targetUrl}`)) {
+    window.location.href = targetUrl;
+  }
+  return false;
+}
+
 function base64UrlToBuffer(base64url) {
   let base64 = base64url.replace(/-/g, '+').replace(/_/g, '/');
   while (base64.length % 4) base64 += '=';
@@ -195,6 +226,9 @@ async function startPasskeyLogin() {
   }
   if (!isPasskeySupported()) {
     alert('お使いの環境はパスキー（WebAuthn）に対応していません。パスワードをご利用ください。');
+    return;
+  }
+  if (!ensurePasskeyOriginAllowed('passkey-origin-notice')) {
     return;
   }
 
@@ -285,6 +319,7 @@ window.downloadTimetableFile = downloadTimetableFile;
 function openPasskeyModal() {
   const modal = document.getElementById('passkey-modal');
   if (modal) modal.style.display = 'flex';
+  renderLocalhostPasskeyNotice('passkey-modal-origin-notice');
   loadPasskeyList();
 }
 
@@ -295,6 +330,8 @@ function closePasskeyModal() {
 
 async function loadPasskeyList() {
   const container = document.getElementById('passkey-list-container');
+  const setupGroup = document.getElementById('passkey-setupkey-group');
+  const setupKeyInput = document.getElementById('passkey-setup-key');
   if (!container) return;
 
   if (!AUTH_WORKER_URL) {
@@ -306,39 +343,50 @@ async function loadPasskeyList() {
     const res = await fetch(`${AUTH_WORKER_URL}/api/admin/passkeys`, {
       headers: adminPasskeyJwt ? { 'Authorization': `Bearer ${adminPasskeyJwt}` } : {}
     });
-    if (!res.ok) {
-      const setupGroup = document.getElementById('passkey-setupkey-group');
+    if (res.status === 401) {
       if (setupGroup) setupGroup.style.display = 'block';
-      container.innerHTML = '<div class="empty-message">登録済みパスキーはありません。下のフォームから最初のマスターパスキーを登録してください。</div>';
+      if (setupKeyInput) setupKeyInput.required = true;
+      container.innerHTML = `<div class="passkey-auth-notice">パスワード認証でログイン中です。このドメイン（<strong>${escapeHTML(window.location.hostname)}</strong>）用のパスキーを新しく登録する場合は、端末識別名と初期マスター登録キー（ADMIN_SETUP_KEY）を入力して登録してください。</div>`;
+      return;
+    }
+    if (!res.ok) {
+      if (setupGroup) setupGroup.style.display = 'block';
+      if (setupKeyInput) setupKeyInput.required = true;
+      const errData = await res.json().catch(() => ({}));
+      container.innerHTML = `<div class="passkey-origin-notice">パスキー一覧を取得できませんでした（HTTP ${res.status}${errData.error ? ': ' + escapeHTML(errData.error) : ''}）。新規登録する場合は初期マスター登録キー（ADMIN_SETUP_KEY）を入力してください。</div>`;
       return;
     }
     const data = await res.json();
     const list = data.passkeys || [];
     if (list.length === 0) {
-      const setupGroup = document.getElementById('passkey-setupkey-group');
       if (setupGroup) setupGroup.style.display = 'block';
+      if (setupKeyInput) setupKeyInput.required = true;
       container.innerHTML = '<div class="empty-message">登録済みパスキーはありません。下のフォームから最初のマスターパスキーを登録してください。</div>';
     } else {
-      const setupGroup = document.getElementById('passkey-setupkey-group');
       if (setupGroup) setupGroup.style.display = 'none';
+      if (setupKeyInput) setupKeyInput.required = false;
       container.innerHTML = list.map(pk => `
         <div class="passkey-item-row">
           <div class="passkey-item-info">
-            <span class="passkey-item-name">${escapeHTML(pk.deviceName || '登録済み端末')}</span>
+            <span class="passkey-item-name">
+              <span>${escapeHTML(pk.deviceName || '登録済み端末')}</span>
+              <span class="passkey-rpid-badge">${escapeHTML(pk.rpId || 'sekitan66325.github.io')}</span>
+            </span>
             <span class="passkey-item-date">登録日: ${escapeHTML(pk.createdAt ? pk.createdAt.slice(0, 10) : '—')} / 最終使用: ${escapeHTML(pk.lastUsedAt ? pk.lastUsedAt.slice(0, 10) : '—')}</span>
           </div>
-          <button type="button" class="btn-admin btn-compact" onclick="deletePasskeyDevice('${pk.id}')" title="削除">削除</button>
+          <button type="button" class="btn-admin btn-compact" onclick="deletePasskeyDevice('${escapeHTML(pk.id)}')" title="削除">削除</button>
         </div>
       `).join('');
     }
   } catch (err) {
-    container.innerHTML = `<div class="empty-message" style="color:#b91c1c;">通信エラー: ${escapeHTML(err.message)}</div>`;
+    container.innerHTML = `<div class="empty-message" style="color: var(--red);">通信エラー: ${escapeHTML(err.message)}</div>`;
   }
 }
 
 async function startPasskeyRegistration(e) {
   e.preventDefault();
   const nameInput = document.getElementById('passkey-device-name');
+  const setupGroup = document.getElementById('passkey-setupkey-group');
   const setupKeyInput = document.getElementById('passkey-setup-key');
   const deviceName = (nameInput?.value || '').trim();
   const setupKey = (setupKeyInput?.value || '').trim();
@@ -350,6 +398,14 @@ async function startPasskeyRegistration(e) {
   }
   if (!isPasskeySupported()) {
     alert('この端末はパスキー（WebAuthn）に対応していません。');
+    return;
+  }
+  if (!ensurePasskeyOriginAllowed('passkey-modal-origin-notice')) {
+    return;
+  }
+  if (setupGroup && setupGroup.style.display !== 'none' && !setupKey) {
+    alert('初期マスター登録キー（ADMIN_SETUP_KEY）を入力してください。');
+    if (setupKeyInput) setupKeyInput.focus();
     return;
   }
 
@@ -578,7 +634,7 @@ function renderAdminPosts() {
   });
 
   if (filtered.length === 0) {
-    list.innerHTML = '<li style="text-align: center; color: var(--text-secondary); padding: 20px;">該当する投稿はありません。</li>';
+    list.innerHTML = '<li style="text-align: center; color: var(--text3); padding: 20px;">該当する投稿はありません。</li>';
     return;
   }
 
@@ -710,7 +766,7 @@ async function fetchAdminLogs() {
     const data = await res.json();
 
     if (data.length === 0) {
-      list.innerHTML = '<div style="text-align: center; color: var(--text-secondary); padding: 20px;">ログはありません。</div>';
+      list.innerHTML = '<div style="text-align: center; color: var(--text3); padding: 20px;">ログはありません。</div>';
       return;
     }
 
@@ -720,8 +776,8 @@ async function fetchAdminLogs() {
           <span><strong>${escapeHTML(l.action)}</strong> (${escapeHTML(l.actor)})</span>
           <span>${l.timestamp}</span>
         </div>
-        <div>対象ID: <span style="font-family: monospace;">${escapeHTML(l.post_id)}</span></div>
-        ${l.memo ? `<div style="color: var(--text-secondary); font-size: 0.75rem;">メモ: ${escapeHTML(l.memo)}</div>` : ''}
+        <div>対象ID: <span style="font-variant-numeric: tabular-nums;">${escapeHTML(l.post_id)}</span></div>
+        ${l.memo ? `<div style="color: var(--text2); font-size: 0.875rem;">メモ: ${escapeHTML(l.memo)}</div>` : ''}
         <div class="log-change"><strong>変更前:</strong> ${escapeHTML(l.before)}<br><strong>変更後:</strong> ${escapeHTML(l.after)}</div>
       </div>
     `).join('');
@@ -808,8 +864,8 @@ function toggleDestOverride(cb) {
     if (hint) hint.textContent = '※手動指定中（自動算出は無効）';
   } else {
     input.setAttribute('readonly', 'true');
-    input.style.backgroundColor = 'var(--c-surface-tint, #f1f5f9)';
-    input.style.color = 'var(--c-fg-muted, #64748b)';
+    input.style.backgroundColor = 'var(--surface3)';
+    input.style.color = 'var(--text3)';
     const autoDest = computeAutoDestination(collectStationsFromTable());
     input.value = autoDest || train.destination || '';
     if (hint) hint.textContent = `※停車駅から自動算出: ${autoDest || '未定'}`;
@@ -1176,13 +1232,13 @@ function editTrain(trainId) {
           <div class="form-group">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
               <label class="form-label" style="margin-bottom:0;">行先</label>
-              <label style="font-size:0.75rem; cursor:pointer; color:var(--c-accent, #006633); user-select:none;">
+              <label style="font-size:0.875rem; cursor:pointer; color:var(--text2); user-select:none;">
                 <input type="checkbox" id="edit-dest-override-check" onchange="toggleDestOverride(this)" ${t.destination_override ? 'checked' : ''}>
                 手動上書き
               </label>
             </div>
-            <input type="text" id="edit-dest" class="form-input" value="${escapeHTML(t.destination_override || t.destination || computeAutoDestination(t.stations))}" placeholder="停車駅から自動算出..." ${t.destination_override ? '' : 'readonly style="background-color:var(--c-surface-tint, #f1f5f9); color:var(--c-fg-muted, #64748b);"'}>
-            <div id="edit-dest-hint" class="form-field-hint" style="font-size:0.75rem; color:var(--c-fg-muted, #64748b); margin-top:2px;">
+            <input type="text" id="edit-dest" class="form-input" value="${escapeHTML(t.destination_override || t.destination || computeAutoDestination(t.stations))}" placeholder="停車駅から自動算出..." ${t.destination_override ? '' : 'readonly style="background-color:var(--surface3); color:var(--text3);"'}>
+            <div id="edit-dest-hint" class="form-field-hint" style="font-size:0.875rem; color:var(--text3); margin-top:4px;">
               ${t.destination_override ? '※手動指定中（自動算出は無効）' : `※停車駅から自動算出: ${escapeHTML(computeAutoDestination(t.stations) || '未定')}`}
             </div>
           </div>
@@ -1336,7 +1392,7 @@ function editTrain(trainId) {
               `).join('')}
             </tbody>
           </table>
-          <div style="padding: 8px 10px; border-top: 1px solid var(--c-border);">
+          <div style="padding: 8px 10px; border-top: 1px solid var(--border);">
             <button type="button" class="btn-admin btn-compact" onclick="addPCRow()">+ 区間運休を追加</button>
           </div>
         </div>
@@ -1839,7 +1895,7 @@ function renderOperationsView() {
 
   if (ops.size === 0) {
     opList.innerHTML = `
-      <div class="editor-empty-state" style="grid-column: 1 / -1; border: 1px solid var(--c-border);">
+      <div class="editor-empty-state" style="grid-column: 1 / -1; border: 1px solid var(--border);">
         運用データがありません。右上の「追加」から運用を作成してください。
       </div>
     `;
@@ -1872,7 +1928,7 @@ function renderOperationsView() {
       html += `
         <div class="op-day-row">
           <span class="op-day-label">${DAYS_LABELS[dayKey]}</span>
-          <input type="text" class="form-input op-edit-input" style="flex: 1; padding: 4px 8px; font-size: 0.82rem;"
+          <input type="text" class="form-input op-edit-input" style="flex: 1; padding: 5px 8px; font-size: 0.875rem; font-variant-numeric: tabular-nums;"
             data-op="${escapeHTML(op)}" data-day="${dayKey}" value="${escapeHTML(trainsAssigned.join(', '))}" placeholder="例: 103, 105">
         </div>
       `;
@@ -2219,8 +2275,8 @@ function runSimulation() {
     summary.innerHTML = `
       <div><strong>日付:</strong> ${escapeHTML(dateStr)} (${escapeHTML(dayLabel)})</div>
       <div><strong>全列車数:</strong> ${timetableData.length}本</div>
-      <div><strong style="color: #1b7a2e;">運転:</strong> ${operating.length}本</div>
-      <div><strong style="color: var(--c-red);">運休:</strong> ${suspended.length}本</div>
+      <div><strong style="color: var(--green);">運転:</strong> ${operating.length}本</div>
+      <div><strong style="color: var(--red);">運休:</strong> ${suspended.length}本</div>
     `;
   }
 
@@ -2228,7 +2284,7 @@ function runSimulation() {
   if (!tbody) return;
 
   if (operating.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="8" style="text-align: center; padding: 24px; color: var(--c-muted);">この日の運転列車はありません</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="8" style="text-align: center; padding: 24px; color: var(--text3);">この日の運転列車はありません</td></tr>`;
     return;
   }
 
@@ -2416,7 +2472,7 @@ function openDiffModal() {
 
   if (diffs.length === 0) {
     if (summaryText) summaryText.textContent = '変更はありません (GitHub最新データと同一です)。';
-    tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; padding: 24px; color: var(--c-muted);">変更はありません</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; padding: 24px; color: var(--text3);">変更はありません</td></tr>`;
   } else {
     if (summaryText) summaryText.textContent = `合計 ${diffs.length} 箇所の変更が検出されました。`;
     tbody.innerHTML = diffs.map(d => `
@@ -2424,8 +2480,8 @@ function openDiffModal() {
         <td style="font-weight: 700;">${escapeHTML(d.train)}</td>
         <td><span class="diff-tag ${d.tag}">${d.tag === 'mod' ? '変更' : (d.tag === 'add' ? '追加' : '削除')}</span></td>
         <td>${escapeHTML(d.field)}</td>
-        <td style="color: var(--c-muted); font-family: monospace;">${escapeHTML(d.before)}</td>
-        <td style="color: #1b7a2e; font-family: monospace; font-weight: 600;">${escapeHTML(d.after)}</td>
+        <td style="color: var(--text3); font-variant-numeric: tabular-nums;">${escapeHTML(d.before)}</td>
+        <td style="color: var(--green); font-variant-numeric: tabular-nums; font-weight: 600;">${escapeHTML(d.after)}</td>
       </tr>
     `).join('');
   }
@@ -2488,7 +2544,7 @@ async function exportTimetable() {
           'Authorization': `Bearer ${adminPasskeyJwt}`
         },
         body: JSON.stringify({
-          path: 'train-state/data/timetable.json',
+          path: 'moka-railway/train-state/data/timetable.json',
           content: timetableData,
           message: `Update timetable.json via Admin Passkey (${dirtyTrainIds.size ? `${dirtyTrainIds.size} trains modified` : 'sync'})`
         })
@@ -2606,13 +2662,13 @@ function renderStationAdminList() {
         </div>
         <div class="tli-route">
           <span>${escapeHTML(s.kana || '')}</span>
-          <span style="color:var(--c-muted); margin-left:4px;">${s.distance_km != null ? s.distance_km.toFixed(1) + 'km' : ''}</span>
+          <span style="color:var(--text3); margin-left:4px;">${s.distance_km != null ? s.distance_km.toFixed(1) + 'km' : ''}</span>
         </div>
         <div class="tli-meta">
           <span class="op-chip ${typeClass}">${typeLabel}</span>
           ${s.sl_stop ? '<span class="op-chip op-chip-sl" title="SL停車駅">SL</span>' : ''}
           ${s.can_exchange ? '<span class="op-chip op-chip-extra" title="交換可能">交</span>' : ''}
-          ${isDirty ? '<span class="op-chip" style="background:#fee2e2; color:#b91c1c; border-color:#fca5a5;" title="未反映の変更あり">未</span>' : ''}
+          ${isDirty ? '<span class="op-chip" style="background:var(--red-soft); color:var(--red); border-color:var(--red-border);" title="未反映の変更あり">未</span>' : ''}
         </div>
       </div>
     `;
@@ -2637,7 +2693,7 @@ function updateConnectionChipsPreview() {
   if (!container || !textarea) return;
   const lines = textarea.value.split('\n').map(l => l.trim()).filter(Boolean);
   if (lines.length === 0) {
-    container.innerHTML = '<span style="color:var(--c-muted); font-size:0.75rem;">（接続交通機関は登録されていません）</span>';
+    container.innerHTML = '<span style="color:var(--text3); font-size:0.875rem;">（接続交通機関は登録されていません）</span>';
     return;
   }
   container.innerHTML = lines.map(line => `<span class="conn-chip">${escapeHTML(line)}</span>`).join('');
@@ -2704,7 +2760,7 @@ function renderStationDetailPane(code) {
         <div class="train-editor-grid-4">
           <div class="form-group">
             <label class="form-label">駅コード (ナンバリング)</label>
-            <input type="text" id="st-edit-code" class="form-input" value="${escapeHTML(s.code)}" readonly style="background-color:var(--c-surface-tint, #f1f5f9); color:var(--c-fg-muted, #64748b); font-weight:700;">
+            <input type="text" id="st-edit-code" class="form-input" value="${escapeHTML(s.code)}" readonly style="background-color:var(--surface3); color:var(--text3); font-weight:700; font-variant-numeric:tabular-nums;">
           </div>
           <div class="form-group">
             <label class="form-label">駅名（漢字）</label>
@@ -3033,7 +3089,7 @@ async function exportStationsToGitHub() {
           'Authorization': `Bearer ${adminPasskeyJwt}`
         },
         body: JSON.stringify({
-          path: 'train-state/data/stations.json',
+          path: 'moka-railway/train-state/data/stations.json',
           content: stationsData,
           message: `Update stations.json via Admin Passkey (${dirtyStationCodes.size ? `${dirtyStationCodes.size} stations modified` : 'sync'})`
         })

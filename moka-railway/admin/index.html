@@ -6,10 +6,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>運行管理パネル - 真岡鐵道 情報ポータル</title>
   <meta name="robots" content="noindex, nofollow">
-  <link rel="stylesheet" href="../style.css?v=20261114_v2">
-  <link rel="stylesheet" href="admin.css?v=20261106_v5">
-  <link rel="stylesheet" href="datepicker.css?v=4">
-  <script defer src="datepicker.js?v=4"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="/shared/tokens.css?v=20261228s">
+  <link rel="stylesheet" href="/shared/base.css?v=20261228s">
+  <link rel="stylesheet" href="/moka-railway/assets/css/moka.css?v=20261228s">
+  <link rel="stylesheet" href="/moka-railway/admin/admin.css?v=20261228s">
+  <link rel="stylesheet" href="/moka-railway/admin/datepicker.css?v=20261228s">
+  <script defer src="datepicker.js?v=20261228s"></script>
   <script>
     // 管理画面キャッシュの自動パージ & Service Worker介入防止
     if ('caches' in window) {
@@ -41,19 +46,15 @@
 
 <body>
   <header class="site-header">
-    <div class="header-inner admin-shell">
-      <div class="header-brand-nav">
-        <h1 class="logo">真岡線 運行管理パネル</h1>
-        <nav class="global-nav">
-          <a href="../index.html" class="nav-link" target="_blank" rel="noopener">公開トップ ↗</a>
-          <a href="../train-state/index.html" class="nav-link" target="_blank" rel="noopener">走行位置 ↗</a>
-        </nav>
-      </div>
-      <div>
-        <button type="button" id="btn-passkey-manage" class="btn-admin" style="display: none; margin-right: 6px;"
-          onclick="openPasskeyModal()">パスキー管理</button>
-        <button type="button" id="logout-btn" class="btn-admin" style="display: none;"
-          onclick="handleLogout()">ログアウト</button>
+    <div class="container admin-shell site-header-inner">
+      <a class="brand-link" href="/moka-railway/admin/">真岡鐵道 運行管理パネル</a>
+      <nav aria-label="管理パネルリンク" class="header-nav admin-header-nav">
+        <a class="header-nav-link" href="/moka-railway/" target="_blank" rel="noopener">公開トップ ↗</a>
+        <a class="header-nav-link" href="/moka-railway/train-state/" target="_blank" rel="noopener">列車走行位置 ↗</a>
+      </nav>
+      <div class="header-actions admin-header-actions">
+        <button type="button" id="btn-passkey-manage" class="btn-admin" style="display: none;" onclick="openPasskeyModal()">パスキー管理</button>
+        <button type="button" id="logout-btn" class="btn-admin" style="display: none;" onclick="handleLogout()">ログアウト</button>
       </div>
     </div>
   </header>
@@ -64,16 +65,15 @@
         <h2 class="section-title">管理者ログイン</h2>
 
         <!-- パスキー認証 (AUTH_WORKER_URL 設定時のみ動的表示) -->
-        <div id="passkey-login-section" style="display: none; margin-bottom: 16px;">
-          <button type="button" id="passkey-login-btn" class="form-submit-btn" style="background-color: var(--c-accent); margin-bottom: 8px;" onclick="startPasskeyLogin()">
+        <div id="passkey-login-section" class="passkey-login-section" style="display: none;">
+          <button type="button" id="passkey-login-btn" class="form-submit-btn passkey-login-btn" onclick="startPasskeyLogin()">
             パスキーでログイン
           </button>
-          <div id="passkey-hint-text" style="font-size: 12px; color: var(--c-fg-muted); text-align: center; margin-bottom: 12px;">
+          <p id="passkey-hint-text" class="passkey-hint">
             Windows Hello、Touch ID、Face ID などで認証します
-          </div>
-          <div style="text-align: center; border-bottom: 1px solid var(--c-border); line-height: 0.1em; margin: 16px 0 20px;">
-            <span style="background: #fff; padding: 0 10px; font-size: 12px; color: var(--c-fg-muted);">または 従来のパスワード認証</span>
-          </div>
+          </p>
+          <div id="passkey-origin-notice" class="passkey-origin-notice" style="display: none;"></div>
+          <div class="login-divider"><span>または 従来のパスワード認証</span></div>
         </div>
 
         <form id="admin-login-form" onsubmit="handleLogin(event)">
@@ -271,9 +271,9 @@
           </aside>
 
           <!-- 右ペイン：駅情報エディタ -->
-          <main class="train-editor-pane" id="station-detail-pane">
+          <div class="train-editor-pane" id="station-detail-pane">
             <div class="empty-message">左のリストから駅を選択してください</div>
-          </main>
+          </div>
         </div>
       </div>
     </section>
@@ -383,8 +383,9 @@
         </div>
       </div>
 
-      <div class="passkey-add-box" style="margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--c-border);">
+      <div class="passkey-add-box">
         <h4 class="editor-block-title" style="margin-top: 0;">この端末をパスキー登録</h4>
+        <div id="passkey-modal-origin-notice" class="passkey-origin-notice" style="display: none;"></div>
         <form id="passkey-register-form" onsubmit="startPasskeyRegistration(event)">
           <div class="form-group">
             <label class="form-label" for="passkey-device-name">端末識別名</label>
@@ -418,8 +419,8 @@
     gtag('config', 'G-0GM4B0FTW9');
   </script>
 
-  <script src="../config.js"></script>
-  <script src="admin.js?v=20261106_v4"></script>
+  <script src="../config.js?v=20261228s"></script>
+  <script src="admin.js?v=20261228s"></script>
 </body>
 
 </html>

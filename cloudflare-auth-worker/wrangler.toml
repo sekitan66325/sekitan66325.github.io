@@ -3,7 +3,7 @@ main = "src/index.js"
 compatibility_date = "2024-11-01"
 
 [vars]
-RP_ID = "sekitan66325.github.io"
+RP_ID = "sekitan.net"
 RP_NAME = "真岡鐵道 運行管理パネル"
 GITHUB_OWNER = "sekitan66325"
 GITHUB_REPO = "sekitan66325.github.io"

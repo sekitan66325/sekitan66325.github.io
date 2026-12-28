@@ -1,58 +1,101 @@
 @charset "UTF-8";
 
 /* ==========================================================================
-   管理者パネル専用スタイル
-   UI Design Dictionary (https://ui-design-dictionary.pages.dev/) 準拠
-   自然で実務的・プロフェッショナルなデザインシステム
+   真岡鐵道 運行管理パネル 専用スタイル
+   sekitan.net デザイン7原則準拠：
+   - 最小フォントサイズ 14px (0.875rem) 厳守
+   - 無彩色スレート基調（主ボタン #1E293B / ホバー #0F172A）
+   - グラデーション 0件 / 重いドロップシャドウ 0件 / backdrop-filter なし
+   - border-radius 上限 12px（ピル形状なし）
+   - 非コード要素の等幅フォント禁止（数値・時刻・列番は tabular-nums）
    ========================================================================== */
 
 :root {
-  --bg: #f1f3f6;
+  --bg: #f3f6f7;
   --surface: #ffffff;
-  --surface2: #f8fafc;
-  --surface3: #edf2f7;
-  --border: #dbe2eb;
-  --border2: #c4d0df;
-  --text: #1e293b;
-  --text2: #475569;
-  --text3: #94a3b8;
-  --accent: #1e40af;
-  --accent-hover: #1d4ed8;
-  --accent-soft: rgba(30, 64, 175, 0.08);
-  --accent-border: rgba(30, 64, 175, 0.25);
-  
-  --green: #15803d;
+  --surface2: #f6f8f9;
+  --surface3: #eef2f4;
+  --border: #dfe5e8;
+  --border2: #c5cfd4;
+  --text: #111619;
+  --text2: #3e474d;
+  --text3: #5a656d;
+
+  /* 管理画面 主アクセント（チャコールスレート） */
+  --accent: #1e293b;
+  --accent-hover: #0f172a;
+  --accent-soft: #eef2f4;
+  --accent-border: #c5cfd4;
+
+  /* 控えめなセマンティック色（差分・同期ステータスのみ） */
+  --green: #166534;
   --green-soft: #f0fdf4;
   --green-border: #bbf7d0;
-  --orange: #b45309;
-  --orange-soft: #fffbeb;
-  --orange-border: #fde68a;
-  --red: #b91c1c;
+  --orange: #8a5300;
+  --orange-soft: #faf3e4;
+  --orange-border: #dfc58f;
+  --red: #991b1b;
   --red-soft: #fef2f2;
   --red-border: #fecaca;
 
-  --radius: 8px;
+  --radius: 10px;
   --radius-sm: 6px;
   --radius-xs: 4px;
-  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
-  --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
-  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
-  --shadow-lg: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-size: 0.9375rem;
+  line-height: 1.55;
 }
 
 .admin-shell {
-  max-width: 1240px;
+  max-width: 1280px;
 }
 
 main.admin-shell {
-  padding-top: 16px;
-  padding-bottom: 32px;
+  padding-top: 20px;
+  padding-bottom: 40px;
+}
+
+/* ===== ヘッダー調整（共通 .site-header 60px + 1px border = 61px） ===== */
+.site-header .admin-header-nav {
+  margin-right: auto;
+}
+
+.admin-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.site-header .admin-header-actions .btn-admin {
+  min-height: 36px;
+  padding: 6px 14px;
+}
+
+/* ===== 共通見出し・説明 ===== */
+.section-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.015em;
+  line-height: 1.35;
+}
+
+.section-desc {
+  font-size: 0.875rem;
+  color: var(--text2);
+  margin-top: 6px;
+  margin-bottom: 14px;
+  line-height: 1.6;
 }
 
 /* ===== ログイン画面 ===== */
 .login-box {
-  max-width: 400px;
-  margin: 60px auto;
+  max-width: 440px;
+  margin: 48px auto;
 }
 
 .login-card {
@@ -60,16 +103,14 @@ main.admin-shell {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background-color: var(--surface);
-  box-shadow: var(--shadow);
 }
 
 .login-card .section-title {
-  font-size: 1.18rem;
+  font-size: 1.375rem;
   font-weight: 700;
   color: var(--text);
   text-align: center;
-  margin-bottom: 22px;
-  letter-spacing: -0.01em;
+  margin-bottom: 24px;
 }
 
 .form-group {
@@ -78,104 +119,253 @@ main.admin-shell {
 
 .form-label {
   display: block;
-  font-size: 0.8rem;
-  font-weight: 600;
+  font-size: 0.875rem;
+  font-weight: 700;
   color: var(--text2);
   margin-bottom: 6px;
 }
 
+/* moka.css の max-width: 640px / min-height: 44px を管理画面向けに上書き */
 .form-input,
 .form-select,
 .form-textarea {
   width: 100%;
+  max-width: none;
+  min-height: 40px;
   padding: 8px 12px;
-  background-color: var(--surface2);
-  border: 1px solid var(--border);
+  background-color: var(--surface);
+  border: 1px solid var(--border2);
   border-radius: var(--radius-sm);
   color: var(--text);
-  font-size: 0.86rem;
+  font-size: 0.875rem;
   line-height: 1.5;
-  transition: all 0.15s ease;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
 }
 
-.form-input:focus,
-.form-select:focus,
-.form-textarea:focus {
+.login-card .form-input {
+  min-height: 44px;
+  font-size: 1rem;
+}
+
+.form-input:focus-visible,
+.form-select:focus-visible,
+.form-textarea:focus-visible {
   background-color: #ffffff;
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.1);
   outline: none;
+  box-shadow: 0 0 0 3px rgba(30, 41, 59, 0.16);
 }
 
 .form-input[readonly],
 .form-select:disabled,
 .form-textarea[readonly] {
   background-color: var(--surface3);
-  color: var(--text2);
+  color: var(--text3);
   border-color: var(--border);
   cursor: default;
 }
 
 .form-submit-btn {
   width: 100%;
-  padding: 9px 16px;
+  min-height: 44px;
+  padding: 10px 18px;
   background-color: var(--accent);
   color: #ffffff;
-  border: 1px solid transparent;
+  border: 1px solid var(--accent);
   border-radius: var(--radius-sm);
-  font-size: 0.88rem;
-  font-weight: 600;
+  font-size: 0.9375rem;
+  font-weight: 700;
   cursor: pointer;
-  box-shadow: var(--shadow-xs);
-  transition: all 0.15s ease;
+  transition: background-color 140ms ease, border-color 140ms ease, transform 100ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-.form-submit-btn:hover {
+.form-submit-btn:hover:not(:disabled) {
   background-color: var(--accent-hover);
-  box-shadow: var(--shadow);
+  border-color: var(--accent-hover);
 }
 
-.form-submit-btn:active {
+.form-submit-btn:active:not(:disabled) {
   transform: scale(0.99);
+}
+
+.form-submit-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
 }
 
 .empty-message {
   text-align: center;
   color: var(--text3);
-  padding: 28px 14px;
-  font-size: 0.84rem;
+  padding: 28px 16px;
+  font-size: 0.875rem;
   list-style: none;
+  background-color: transparent;
 }
 
-/* ===== ボタン & バッジ（UI Design Dictionary 準拠） ===== */
+/* ===== パスキー認証UI ===== */
+.passkey-login-section {
+  margin-bottom: 16px;
+}
+
+.passkey-login-btn {
+  margin-bottom: 8px;
+}
+
+.passkey-hint {
+  font-size: 0.875rem;
+  color: var(--text3);
+  text-align: center;
+  margin: 6px 0 0;
+  line-height: 1.5;
+}
+
+.passkey-origin-notice {
+  margin: 12px 0;
+  padding: 10px 12px;
+  background-color: var(--orange-soft);
+  border: 1px solid var(--orange-border);
+  border-radius: var(--radius-sm);
+  color: var(--orange);
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+.passkey-origin-notice a {
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.passkey-auth-notice {
+  padding: 12px 14px;
+  background-color: var(--surface2);
+  border: 1px solid var(--border2);
+  border-radius: var(--radius-sm);
+  color: var(--text2);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.passkey-auth-notice strong {
+  color: var(--text);
+}
+
+.passkey-add-box {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.login-divider {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  margin: 20px 0 16px;
+  color: var(--text3);
+  font-size: 0.875rem;
+}
+
+.login-divider::before,
+.login-divider::after {
+  content: "";
+  flex: 1;
+  border-bottom: 1px solid var(--border);
+}
+
+.login-divider span {
+  padding: 0 12px;
+  white-space: nowrap;
+}
+
+.passkey-items-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+.passkey-item-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  background-color: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.passkey-item-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.passkey-item-name {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.passkey-rpid-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 8px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border2);
+  background-color: var(--surface);
+  color: var(--text2);
+  font-size: 0.875rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.passkey-item-date {
+  font-size: 0.875rem;
+  color: var(--text3);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ===== ボタン & バッジ ===== */
 .btn-admin {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  padding: 6px 13px;
-  background-color: var(--surface2);
-  border: 1px solid var(--border);
+  min-height: 38px;
+  padding: 6px 14px;
+  background-color: var(--surface);
+  border: 1px solid var(--border2);
   border-radius: var(--radius-sm);
-  color: var(--text2);
-  font-size: 0.82rem;
+  color: var(--text);
+  font-size: 0.875rem;
   font-weight: 500;
-  line-height: 1.4;
+  line-height: 1.3;
   cursor: pointer;
-  position: relative;
-  box-shadow: var(--shadow-xs);
-  transition: all 0.15s ease;
+  white-space: nowrap;
   user-select: none;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
 }
 
 .btn-admin:hover:not(:disabled) {
   background-color: var(--surface3);
-  border-color: var(--border2);
-  color: var(--text);
+  border-color: var(--text3);
 }
 
 .btn-admin:active:not(:disabled) {
-  transform: scale(0.99);
+  transform: scale(0.98);
+}
+
+.btn-admin:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
 }
 
 .btn-admin.btn-accent,
@@ -183,15 +373,13 @@ main.admin-shell {
   background-color: var(--accent);
   border-color: var(--accent);
   color: #ffffff;
-  font-weight: 600;
-  box-shadow: 0 1px 2px rgba(30, 64, 175, 0.2);
+  font-weight: 700;
 }
 
 .btn-admin.btn-accent:hover:not(:disabled),
 .btn-admin.btn-success:hover:not(:disabled) {
   background-color: var(--accent-hover);
   border-color: var(--accent-hover);
-  opacity: 0.95;
 }
 
 .btn-admin.btn-danger {
@@ -207,12 +395,14 @@ main.admin-shell {
 }
 
 .btn-compact {
-  padding: 3px 9px;
-  font-size: 0.76rem;
+  min-height: 32px;
+  padding: 4px 10px;
+  font-size: 0.875rem;
   border-radius: var(--radius-xs);
 }
 
-.btn-admin.btn-loading {
+.btn-admin.btn-loading,
+.form-submit-btn.btn-loading {
   pointer-events: none;
   opacity: 0.65;
 }
@@ -220,9 +410,9 @@ main.admin-shell {
 .admin-badge {
   display: inline-flex;
   align-items: center;
-  font-size: 0.72rem;
+  font-size: 0.875rem;
   font-weight: 600;
-  padding: 2px 7px;
+  padding: 2px 8px;
   border-radius: var(--radius-xs);
   border: 1px solid var(--border);
 }
@@ -243,21 +433,20 @@ main.admin-shell {
   display: flex;
   gap: 8px;
   justify-content: flex-end;
-  margin-top: 8px;
+  margin-top: 10px;
 }
 
-/* ===== 同期ステータスバー & ナビタブ (Segmented Control) ===== */
+/* ===== 同期ステータスバー & ナビタブ ===== */
 .admin-status-bar {
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
   gap: 10px 16px;
-  padding: 10px 16px;
+  padding: 12px 16px;
   background-color: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  box-shadow: var(--shadow-xs);
   margin-bottom: 14px;
 }
 
@@ -271,20 +460,19 @@ main.admin-shell {
 .status-bar-actions {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   flex-wrap: wrap;
 }
 
 .sync-indicator {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
   padding: 3px 10px;
   border-radius: var(--radius-xs);
-  font-size: 0.76rem;
-  font-weight: 600;
+  font-size: 0.875rem;
+  font-weight: 700;
   border: 1px solid var(--border2);
-  letter-spacing: 0.01em;
 }
 
 .sync-indicator.sync-ok {
@@ -306,21 +494,23 @@ main.admin-shell {
 }
 
 .sync-memo {
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   color: var(--text3);
 }
 
-/* メインナビゲーション：UI Design Dictionary Segmented Control */
+/* メインナビゲーション（6タブ） */
 .admin-tabs {
-  display: inline-flex;
+  display: flex;
+  flex-wrap: nowrap;
   align-items: center;
   background-color: var(--surface3);
-  padding: 3px;
-  border-radius: var(--radius);
+  padding: 4px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--border);
-  gap: 2px;
+  gap: 4px;
   margin-bottom: 16px;
   overflow-x: auto;
+  width: fit-content;
   max-width: 100%;
 }
 
@@ -329,27 +519,27 @@ main.admin-shell {
   align-items: center;
   gap: 6px;
   background: transparent;
-  border: none;
-  border-radius: var(--radius-sm);
-  padding: 7px 15px;
-  font-size: 0.83rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-xs);
+  padding: 8px 14px;
+  font-size: 0.875rem;
   font-weight: 500;
   color: var(--text2);
   cursor: pointer;
   white-space: nowrap;
-  transition: all 0.15s ease;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
 }
 
 .admin-tab:hover {
   color: var(--text);
-  background: rgba(255, 255, 255, 0.5);
+  background-color: rgba(255, 255, 255, 0.7);
 }
 
 .admin-tab.active {
   background-color: var(--surface);
+  border-color: var(--border2);
   color: var(--text);
-  font-weight: 600;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+  font-weight: 700;
 }
 
 .view-panel {
@@ -360,63 +550,137 @@ main.admin-shell {
   display: block;
 }
 
-/* ===== 操作ログ ===== */
-.log-card {
-  border-bottom: 1px solid var(--border);
-  padding: 12px 6px;
-  font-size: 0.82rem;
+/* ===== 投稿管理 ===== */
+.search-box {
+  min-width: 240px;
 }
 
-.log-header {
-  display: flex;
-  justify-content: space-between;
-  color: var(--text2);
-  margin-bottom: 4px;
-}
-
-.log-change {
-  background-color: var(--surface2);
-  border: 1px solid var(--border);
-  padding: 9px 12px;
-  border-radius: var(--radius-xs);
-  margin-top: 6px;
-  white-space: pre-wrap;
-  font-size: 0.78rem;
+.search-input {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid var(--border2);
+  border-radius: var(--radius-sm);
+  background-color: var(--surface);
   color: var(--text);
+  font-size: 0.875rem;
 }
 
-/* ==========================================================================
-   運行データ管理：2ペイン独立スクロールワークスペース
-   ========================================================================== */
-.workspace-caption-row {
+#admin-post-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+#admin-post-list .board-post-card {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+#admin-post-list .board-post-card:last-child {
+  border-bottom: none;
+}
+
+.post-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
   gap: 8px;
   margin-bottom: 8px;
-  font-size: 0.78rem;
+}
+
+.post-author {
+  font-weight: 700;
+  color: var(--text);
+  font-size: 0.9375rem;
+}
+
+.post-time {
+  font-size: 0.875rem;
+  color: var(--text3);
+  font-variant-numeric: tabular-nums;
+}
+
+.post-body {
+  font-size: 0.9375rem;
+  color: var(--text2);
+  line-height: 1.6;
+}
+
+/* ===== 操作ログ ===== */
+#admin-log-list {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.log-card {
+  border-bottom: 1px solid var(--border);
+  padding: 14px 18px;
+  font-size: 0.875rem;
+}
+
+.log-card:last-child {
+  border-bottom: none;
+}
+
+.log-header {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: var(--text2);
+  margin-bottom: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.log-change {
+  background-color: var(--surface2);
+  border: 1px solid var(--border);
+  padding: 10px 12px;
+  border-radius: var(--radius-xs);
+  margin-top: 8px;
+  white-space: pre-wrap;
+  font-size: 0.875rem;
+  color: var(--text);
+}
+
+/* ==========================================================================
+   運行データ管理 / 駅情報管理：2ペイン独立スクロール
+   ========================================================================== */
+.workspace-caption-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-bottom: 10px;
+  font-size: 0.875rem;
   color: var(--text2);
 }
 
 .workspace-shortcut-hint {
   font-variant-numeric: tabular-nums;
-  padding: 2px 7px;
-  border: 1px solid var(--border);
+  padding: 3px 9px;
+  border: 1px solid var(--border2);
   border-radius: var(--radius-xs);
-  background-color: var(--surface2);
-  font-family: ui-monospace, SFMono-Regular, monospace;
+  background-color: var(--surface);
+  color: var(--text2);
+  font-size: 0.875rem;
 }
 
 .trains-workspace {
   display: grid;
-  grid-template-columns: 310px minmax(0, 1fr);
-  height: calc(100vh - 185px);
+  grid-template-columns: 340px minmax(0, 1fr);
+  height: calc(100vh - 210px);
   min-height: 560px;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background-color: var(--surface);
-  box-shadow: var(--shadow);
   overflow: hidden;
 }
 
@@ -431,7 +695,7 @@ main.admin-shell {
 }
 
 .train-sidebar-head {
-  padding: 10px 12px;
+  padding: 12px;
   background-color: var(--surface2);
   border-bottom: 1px solid var(--border);
   flex-shrink: 0;
@@ -439,19 +703,13 @@ main.admin-shell {
 
 .train-search-input {
   width: 100%;
+  min-height: 38px;
   padding: 7px 11px;
-  font-size: 0.82rem;
+  font-size: 0.875rem;
   background-color: #ffffff;
-  border: 1px solid var(--border);
+  border: 1px solid var(--border2);
   border-radius: var(--radius-sm);
   color: var(--text);
-  transition: all 0.15s ease;
-}
-
-.train-search-input:focus {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.1);
-  outline: none;
 }
 
 .train-filter-bar {
@@ -462,43 +720,43 @@ main.admin-shell {
 }
 
 .filter-chip {
-  flex: 1;
-  min-width: max-content;
+  flex: 1 0 auto;
+  min-height: 32px;
   padding: 4px 8px;
-  font-size: 0.74rem;
+  font-size: 0.875rem;
   font-weight: 500;
-  border: 1px solid var(--border);
+  border: 1px solid var(--border2);
   border-radius: var(--radius-xs);
   background-color: var(--surface);
   color: var(--text2);
   cursor: pointer;
   text-align: center;
-  transition: all 0.12s ease;
+  white-space: nowrap;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
 }
 
 .filter-chip:hover {
   color: var(--text);
-  border-color: var(--border2);
-  background-color: var(--surface2);
+  border-color: var(--text3);
+  background-color: var(--surface3);
 }
 
 .filter-chip.active {
   background-color: var(--accent);
   border-color: var(--accent);
   color: #ffffff;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .train-list-col-head {
   display: grid;
-  grid-template-columns: 78px 1fr 56px;
+  grid-template-columns: 88px 1fr 64px;
   gap: 6px;
-  padding: 7px 12px 6px;
-  font-size: 0.72rem;
+  padding: 8px 4px 2px;
+  margin-top: 6px;
+  font-size: 0.875rem;
   font-weight: 600;
   color: var(--text3);
-  background-color: var(--surface2);
-  border-bottom: 1px solid var(--border);
 }
 
 .train-list-col-head em {
@@ -511,7 +769,8 @@ main.admin-shell {
   text-align: right;
 }
 
-.train-list-scroll {
+.train-list-scroll,
+.train-list-container {
   flex: 1;
   overflow-y: auto;
   list-style: none;
@@ -521,16 +780,16 @@ main.admin-shell {
 
 .train-list-item {
   display: grid;
-  grid-template-columns: 78px 1fr auto;
+  grid-template-columns: 88px 1fr auto;
   align-items: center;
   gap: 8px;
-  padding: 8px 12px;
+  padding: 10px 12px;
   border-bottom: 1px solid var(--border);
   cursor: pointer;
-  font-size: 0.81rem;
+  font-size: 0.875rem;
   background-color: var(--surface);
   color: var(--text);
-  transition: background-color 0.1s ease;
+  transition: background-color 120ms ease;
 }
 
 .train-list-item:hover {
@@ -540,7 +799,7 @@ main.admin-shell {
 .train-list-item.selected {
   background-color: var(--surface3);
   color: var(--text);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .tli-no {
@@ -554,17 +813,17 @@ main.admin-shell {
 }
 
 .tli-tag {
-  font-size: 0.68rem;
+  font-size: 0.875rem;
   font-weight: 600;
-  padding: 1px 4px;
+  padding: 0 5px;
   border-radius: var(--radius-xs);
   background-color: var(--surface2);
-  border: 1px solid var(--accent-border);
-  color: var(--accent);
+  border: 1px solid var(--border2);
+  color: var(--text2);
 }
 
 .tli-route {
-  font-size: 0.76rem;
+  font-size: 0.875rem;
   color: var(--text2);
   white-space: nowrap;
   overflow: hidden;
@@ -576,18 +835,55 @@ main.admin-shell {
   align-items: center;
   justify-content: flex-end;
   gap: 5px;
-  font-size: 0.74rem;
+  font-size: 0.875rem;
   color: var(--text3);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
+.op-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border2);
+  background-color: var(--surface2);
+  color: var(--text2);
+}
+
+.op-chip-reg {
+  background-color: var(--surface2);
+  border-color: var(--border2);
+  color: var(--text);
+}
+
+.op-chip-dead {
+  background-color: var(--surface);
+  border-color: var(--border);
+  color: var(--text3);
+}
+
+.op-chip-sl {
+  background-color: var(--orange-soft);
+  border-color: var(--orange-border);
+  color: var(--orange);
+}
+
+.op-chip-extra {
+  background-color: var(--green-soft);
+  border-color: var(--green-border);
+  color: var(--green);
+}
+
 .dirty-dot {
   display: inline-block;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
   background-color: var(--orange);
+  flex-shrink: 0;
 }
 
 /* 右ペイン：列車エディタ / 駅エディタ */
@@ -604,7 +900,7 @@ main.admin-shell {
   padding: 48px 24px;
   text-align: center;
   color: var(--text3);
-  font-size: 0.88rem;
+  font-size: 0.9375rem;
 }
 
 .editor-sticky-bar {
@@ -613,7 +909,7 @@ main.admin-shell {
   z-index: 15;
   background-color: var(--surface);
   border-bottom: 1px solid var(--border);
-  padding: 14px 20px 10px;
+  padding: 14px 20px 12px;
 }
 
 .editor-header-top {
@@ -633,15 +929,15 @@ main.admin-shell {
 }
 
 .editor-train-title {
-  font-size: 1.08rem;
+  font-size: 1.125rem;
   font-weight: 700;
   color: var(--text);
   margin: 0;
-  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
 }
 
 .editor-train-id {
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   color: var(--text3);
   font-weight: 400;
 }
@@ -658,12 +954,12 @@ main.admin-shell {
 }
 
 .unapplied-hint {
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--accent);
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--orange);
 }
 
-/* サブタブ切り替え：UI Design Dictionary Segmented Pills */
+/* サブタブ切り替え */
 .editor-subtabs {
   display: inline-flex;
   align-items: center;
@@ -671,33 +967,34 @@ main.admin-shell {
   padding: 3px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border);
-  gap: 2px;
-  margin-top: 10px;
+  gap: 3px;
+  margin-top: 6px;
+  flex-wrap: wrap;
 }
 
 .editor-subtab {
   background: transparent;
-  border: none;
+  border: 1px solid transparent;
   border-radius: var(--radius-xs);
-  padding: 5px 13px;
-  font-size: 0.78rem;
+  padding: 6px 13px;
+  font-size: 0.875rem;
   font-weight: 500;
   color: var(--text2);
   cursor: pointer;
   white-space: nowrap;
-  transition: all 0.12s ease;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
 }
 
 .editor-subtab:hover {
   color: var(--text);
-  background: rgba(255, 255, 255, 0.6);
+  background-color: rgba(255, 255, 255, 0.7);
 }
 
 .editor-subtab.active {
   background-color: var(--surface);
+  border-color: var(--border2);
   color: var(--text);
-  font-weight: 600;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+  font-weight: 700;
 }
 
 .editor-body {
@@ -713,13 +1010,12 @@ main.admin-shell {
 }
 
 .editor-block-title {
-  font-size: 0.88rem;
+  font-size: 0.9375rem;
   font-weight: 700;
   color: var(--text);
   padding-bottom: 6px;
   margin: 20px 0 12px;
   border-bottom: 1px solid var(--border);
-  letter-spacing: -0.01em;
 }
 
 .editor-block-title:first-child {
@@ -738,30 +1034,36 @@ main.admin-shell {
   gap: 12px 16px;
 }
 
+#edit-train-no,
+#edit-op-id {
+  font-variant-numeric: tabular-nums;
+}
+
 .field-note {
-  font-size: 0.73rem;
-  color: var(--accent);
-  margin-bottom: 4px;
+  font-size: 0.875rem;
+  color: var(--text2);
+  margin-bottom: 8px;
 }
 
 /* 曜日トグル & プリセット */
 .day-pills-group {
   display: flex;
-  gap: 4px;
+  gap: 6px;
   flex-wrap: wrap;
 }
 
 .day-toggle-pill {
-  padding: 5px 11px;
+  min-height: 36px;
+  padding: 5px 12px;
   border-radius: var(--radius-xs);
   border: 1px solid var(--border2);
   background-color: var(--surface);
   color: var(--text2);
   cursor: pointer;
-  font-size: 0.82rem;
+  font-size: 0.875rem;
   font-weight: 600;
   user-select: none;
-  transition: all 0.12s ease;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
 }
 
 .day-toggle-pill:hover {
@@ -769,38 +1071,34 @@ main.admin-shell {
   color: var(--text);
 }
 
-.day-toggle-pill.active {
+.day-toggle-pill.active,
+.day-toggle-pill.holiday.active {
   background-color: var(--accent);
   border-color: var(--accent);
-  color: #ffffff;
-}
-
-.day-toggle-pill.holiday.active {
-  background-color: var(--text);
-  border-color: var(--text);
   color: #ffffff;
 }
 
 .preset-pills {
   display: flex;
   gap: 6px;
-  margin-top: 6px;
+  margin-top: 8px;
   flex-wrap: wrap;
 }
 
 .preset-pill {
-  padding: 3px 8px;
-  font-size: 0.72rem;
+  min-height: 32px;
+  padding: 4px 10px;
+  font-size: 0.875rem;
   border-radius: var(--radius-xs);
-  border: 1px solid var(--border);
+  border: 1px solid var(--border2);
   background-color: var(--surface2);
   color: var(--text2);
   cursor: pointer;
-  transition: all 0.12s ease;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
 }
 
 .preset-pill:hover {
-  border-color: var(--border2);
+  border-color: var(--text3);
   color: var(--text);
   background-color: var(--surface3);
 }
@@ -824,11 +1122,11 @@ main.admin-shell {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 3px 9px;
+  padding: 4px 10px;
   background-color: var(--surface2);
   border: 1px solid var(--border2);
   border-radius: var(--radius-xs);
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   font-variant-numeric: tabular-nums;
   color: var(--text);
 }
@@ -838,6 +1136,7 @@ main.admin-shell {
   border: none;
   color: var(--text3);
   font-weight: 700;
+  font-size: 0.9375rem;
   cursor: pointer;
   padding: 0 2px;
   line-height: 1;
@@ -861,7 +1160,7 @@ main.admin-shell {
   align-items: center;
   flex-wrap: wrap;
   gap: 8px;
-  padding: 8px 12px;
+  padding: 10px 12px;
   background-color: var(--surface2);
   border-bottom: 1px solid var(--border);
 }
@@ -869,21 +1168,22 @@ main.admin-shell {
 .editor-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.8rem;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .editor-table th {
-  padding: 7px 10px;
+  padding: 8px 10px;
   text-align: left;
-  font-size: 0.74rem;
-  font-weight: 600;
+  font-size: 0.875rem;
+  font-weight: 700;
   color: var(--text2);
   background-color: var(--surface2);
   border-bottom: 1px solid var(--border);
 }
 
 .editor-table td {
-  padding: 5px 10px;
+  padding: 6px 10px;
   border-bottom: 1px solid var(--border);
   vertical-align: middle;
 }
@@ -897,8 +1197,9 @@ main.admin-shell {
 }
 
 .editor-table .form-input {
-  padding: 4px 8px;
-  font-size: 0.8rem;
+  min-height: 36px;
+  padding: 5px 8px;
+  font-size: 0.875rem;
   font-variant-numeric: tabular-nums;
   background-color: #ffffff;
 }
@@ -921,7 +1222,7 @@ main.admin-shell {
 }
 
 .variant-scroll {
-  max-height: 260px;
+  max-height: 280px;
   overflow-y: auto;
   border: 1px solid var(--border);
   background-color: var(--surface);
@@ -932,25 +1233,27 @@ main.admin-shell {
 .inline-controls {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   flex-wrap: wrap;
 }
 
 .op-add-input,
 .sim-date-field {
-  width: 148px;
+  width: 168px;
+  min-height: 38px;
   padding: 6px 10px;
-  font-size: 0.82rem;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .sim-date-label {
-  font-size: 0.82rem;
+  font-size: 0.875rem;
   color: var(--text2);
 }
 
 .op-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: 14px;
 }
 
@@ -959,7 +1262,6 @@ main.admin-shell {
   border-radius: var(--radius-sm);
   padding: 16px;
   background-color: var(--surface);
-  box-shadow: var(--shadow-xs);
 }
 
 .op-card-head {
@@ -972,10 +1274,11 @@ main.admin-shell {
 }
 
 .op-card-head h3 {
-  font-size: 0.96rem;
+  font-size: 1rem;
   font-weight: 700;
   margin: 0;
   color: var(--text);
+  font-variant-numeric: tabular-nums;
 }
 
 .op-day-row {
@@ -986,8 +1289,8 @@ main.admin-shell {
 }
 
 .op-day-label {
-  width: 28px;
-  font-size: 0.78rem;
+  width: 30px;
+  font-size: 0.875rem;
   font-weight: 600;
   color: var(--text3);
 }
@@ -996,12 +1299,13 @@ main.admin-shell {
   display: flex;
   flex-wrap: wrap;
   gap: 18px;
-  padding: 10px 16px;
+  padding: 12px 16px;
   margin-bottom: 14px;
-  background-color: var(--surface2);
+  background-color: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  font-size: 0.84rem;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .table-wrap {
@@ -1009,24 +1313,23 @@ main.admin-shell {
   border-radius: var(--radius-sm);
   overflow-x: auto;
   background-color: var(--surface);
-  box-shadow: var(--shadow-xs);
 }
 
 .sim-table,
 .diff-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.82rem;
+  font-size: 0.875rem;
   font-variant-numeric: tabular-nums;
 }
 
 .sim-table th,
 .diff-table th {
   background-color: var(--surface2);
-  padding: 8px 12px;
+  padding: 9px 12px;
   color: var(--text2);
-  font-weight: 600;
-  font-size: 0.76rem;
+  font-weight: 700;
+  font-size: 0.875rem;
   text-align: left;
   border-bottom: 1px solid var(--border);
 }
@@ -1046,11 +1349,11 @@ main.admin-shell {
 .sim-badge,
 .diff-tag {
   display: inline-block;
-  padding: 2px 7px;
+  padding: 2px 8px;
   border-radius: var(--radius-xs);
-  font-size: 0.72rem;
+  font-size: 0.875rem;
   font-weight: 600;
-  border: 1px solid var(--border);
+  border: 1px solid var(--border2);
   background-color: var(--surface2);
   color: var(--text);
 }
@@ -1059,7 +1362,7 @@ main.admin-shell {
   color: var(--red);
   background-color: var(--red-soft);
   text-decoration: line-through;
-  padding: 1px 5px;
+  padding: 1px 6px;
   border-radius: var(--radius-xs);
 }
 
@@ -1067,14 +1370,14 @@ main.admin-shell {
   color: var(--green);
   background-color: var(--green-soft);
   font-weight: 600;
-  padding: 1px 5px;
+  padding: 1px 6px;
   border-radius: var(--radius-xs);
 }
 
 .sim-badge.regular {
-  border-color: var(--accent-border);
-  background-color: var(--accent-soft);
-  color: var(--accent);
+  border-color: var(--border2);
+  background-color: var(--surface3);
+  color: var(--text);
 }
 
 .sim-badge.sl,
@@ -1091,9 +1394,9 @@ main.admin-shell {
 }
 
 .diff-tag.mod {
-  border-color: var(--accent-border);
-  background-color: var(--accent-soft);
-  color: var(--accent);
+  border-color: var(--orange-border);
+  background-color: var(--orange-soft);
+  color: var(--orange);
 }
 
 .diff-tag.add {
@@ -1102,15 +1405,14 @@ main.admin-shell {
   color: var(--green);
 }
 
-/* モーダル：UI Design Dictionary Modal */
+/* ===== モーダル（backdrop-filter / 重いシャドウなし） ===== */
 .modal-overlay {
   position: fixed;
   top: 0;
   left: 0;
   width: 100vw;
   height: 100vh;
-  background: rgba(15, 23, 42, 0.45);
-  backdrop-filter: blur(4px);
+  background: rgba(17, 22, 25, 0.45);
   z-index: 1000;
   display: flex;
   align-items: center;
@@ -1120,16 +1422,17 @@ main.admin-shell {
 
 .modal-content {
   background-color: var(--surface);
-  border: 1px solid var(--border);
+  border: 1px solid var(--border2);
   border-radius: var(--radius);
-  box-shadow: var(--shadow-lg);
-  max-width: 540px;
+  max-width: 560px;
   width: 100%;
-  padding: 22px 24px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 24px;
 }
 
 .diff-modal-content {
-  max-width: 820px;
+  max-width: 860px;
   max-height: 84vh;
   display: flex;
   flex-direction: column;
@@ -1139,20 +1442,20 @@ main.admin-shell {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
   padding-bottom: 12px;
   margin-bottom: 12px;
   border-bottom: 1px solid var(--border);
 }
 
 .diff-modal-title {
-  font-size: 1.02rem;
+  font-size: 1.125rem;
   font-weight: 700;
   color: var(--text);
-  letter-spacing: -0.01em;
 }
 
 .diff-summary-text {
-  font-size: 0.82rem;
+  font-size: 0.875rem;
   color: var(--text2);
   margin-bottom: 10px;
 }
@@ -1164,11 +1467,12 @@ main.admin-shell {
   border-radius: var(--radius-xs);
 }
 
-.diff-modal-foot {
+.diff-modal-foot,
+.modal-actions {
   display: flex;
   justify-content: flex-end;
   gap: 8px;
-  margin-top: 14px;
+  margin-top: 16px;
   padding-top: 12px;
   border-top: 1px solid var(--border);
 }
@@ -1177,17 +1481,16 @@ main.admin-shell {
   position: fixed;
   bottom: 24px;
   right: 24px;
-  background-color: var(--text);
+  background-color: var(--accent);
   color: #ffffff;
-  border: 1px solid var(--text);
+  border: 1px solid var(--accent-hover);
   padding: 10px 18px;
   border-radius: var(--radius-sm);
-  font-size: 0.82rem;
-  font-weight: 500;
+  font-size: 0.875rem;
+  font-weight: 600;
   z-index: 9999;
   display: none;
   pointer-events: none;
-  box-shadow: var(--shadow-md);
 }
 
 .admin-toast.show {
@@ -1196,7 +1499,7 @@ main.admin-shell {
 
 /* --- 駅情報エディタ固有スタイル --- */
 .train-list-item.station-item {
-  grid-template-columns: 118px 1fr auto;
+  grid-template-columns: 128px 1fr auto;
   gap: 8px;
 }
 
@@ -1218,7 +1521,7 @@ main.admin-shell {
 }
 
 .station-item .tli-route {
-  font-size: 0.74rem;
+  font-size: 0.875rem;
   color: var(--text3);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1229,16 +1532,15 @@ main.admin-shell {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 2px 7px;
+  padding: 1px 7px;
   background-color: var(--surface3);
   border: 1px solid var(--border2);
   color: var(--text);
-  font-size: 0.75rem;
-  font-weight: 600;
+  font-size: 0.875rem;
+  font-weight: 700;
   border-radius: var(--radius-xs);
-  font-family: ui-monospace, SFMono-Regular, monospace;
   font-variant-numeric: tabular-nums;
-  margin-right: 6px;
+  margin-right: 4px;
 }
 
 .st-card-grid-4 {
@@ -1251,13 +1553,13 @@ main.admin-shell {
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  padding: 11px 13px;
+  padding: 12px 14px;
   background-color: var(--surface2);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   cursor: pointer;
-  transition: all 0.15s ease;
   user-select: none;
+  transition: background-color 140ms ease, border-color 140ms ease;
 }
 
 .st-toggle-card:hover {
@@ -1266,7 +1568,7 @@ main.admin-shell {
 }
 
 .st-toggle-card input[type="checkbox"] {
-  margin-top: 2px;
+  margin-top: 4px;
   cursor: pointer;
   accent-color: var(--accent);
 }
@@ -1274,25 +1576,24 @@ main.admin-shell {
 .st-toggle-card:has(input[type="checkbox"]:checked) {
   background-color: var(--surface);
   border-color: var(--accent);
-  box-shadow: 0 0 0 1px var(--accent-border);
 }
 
 .st-toggle-body {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 3px;
 }
 
 .st-toggle-title {
-  font-size: 0.82rem;
+  font-size: 0.875rem;
   font-weight: 700;
   color: var(--text);
 }
 
 .st-toggle-desc {
-  font-size: 0.72rem;
+  font-size: 0.875rem;
   color: var(--text3);
-  line-height: 1.35;
+  line-height: 1.45;
 }
 
 .conn-chips-preview-box {
@@ -1304,7 +1605,7 @@ main.admin-shell {
 }
 
 .conn-chips-title {
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   font-weight: 700;
   color: var(--text2);
   margin-bottom: 8px;
@@ -1320,8 +1621,8 @@ main.admin-shell {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 3px 8px;
-  font-size: 0.78rem;
+  padding: 3px 9px;
+  font-size: 0.875rem;
   font-weight: 600;
   background-color: var(--surface);
   border: 1px solid var(--border2);
@@ -1347,25 +1648,25 @@ main.admin-shell {
 }
 
 .st-preview-name {
-  font-size: 1.15rem;
+  font-size: 1.25rem;
   font-weight: 700;
   color: var(--text);
 }
 
 .st-preview-kana {
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   color: var(--text3);
 }
 
 .st-preview-features {
-  font-size: 0.84rem;
+  font-size: 0.9375rem;
   line-height: 1.6;
   color: var(--text2);
   margin: 0 0 12px;
 }
 
 .st-preview-highlights {
-  font-size: 0.82rem;
+  font-size: 0.875rem;
   line-height: 1.6;
   background-color: var(--surface);
   border: 1px solid var(--border);
@@ -1375,7 +1676,7 @@ main.admin-shell {
 
 .st-preview-highlights strong {
   display: block;
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   color: var(--text);
   margin-bottom: 4px;
 }
@@ -1385,78 +1686,12 @@ main.admin-shell {
   color: var(--text2);
 }
 
-/* --- パスキー認証UI --- */
-.passkey-login-box {
-  margin-bottom: 8px;
-}
+@media (max-width: 900px) {
+  /* 管理画面の右操作ボタンはモバイル幅でも表示を維持 */
+  .site-header .admin-header-actions {
+    display: flex;
+  }
 
-.passkey-hint {
-  font-size: 0.74rem;
-  color: var(--text3);
-  text-align: center;
-  margin-top: 6px;
-  line-height: 1.4;
-}
-
-.login-divider {
-  display: flex;
-  align-items: center;
-  text-align: center;
-  margin: 20px 0;
-  color: var(--text3);
-  font-size: 0.75rem;
-}
-
-.login-divider::before,
-.login-divider::after {
-  content: '';
-  flex: 1;
-  border-bottom: 1px solid var(--border);
-}
-
-.login-divider span {
-  padding: 0 12px;
-}
-
-.passkey-items-list {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  max-height: 220px;
-  overflow-y: auto;
-}
-
-.passkey-item-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 9px 13px;
-  background-color: var(--surface2);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-xs);
-}
-
-.passkey-item-info {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.passkey-item-name {
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: var(--text);
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.passkey-item-date {
-  font-size: 0.72rem;
-  color: var(--text3);
-}
-
-@media (max-width: 880px) {
   .st-card-grid-4 {
     grid-template-columns: 1fr;
   }
@@ -1469,7 +1704,7 @@ main.admin-shell {
   }
 
   .train-list-sidebar {
-    max-height: 240px;
+    max-height: 280px;
     border-right: none;
     border-bottom: 1px solid var(--border);
   }
