@@ -96,8 +96,8 @@
   --space-16: 64px;
   --space-24: 96px;
 
-  --section-gap-desktop: 96px;
-  --section-gap-mobile: 64px;
+  --section-gap-desktop: 68px;
+  --section-gap-mobile: 48px;
   --container-max: 1120px;
   --prose-max: 672px;
   --header-height: 64px;

@@ -7,10 +7,10 @@
 // 車両アイコン解決ヘルパー
 function getVehicleIconSrc(vehicleId) {
   if (vehicleId.includes("14-1") || vehicleId.includes("14-2")) {
-    return "../../assets/moka14b.png"; // 赤帯
+    return "../../assets/moka14.png";  // 前期形（中央集中ライト）
   }
   if (vehicleId.includes("モオカ14")) {
-    return "../../assets/moka14.png";  // 緑帯
+    return "../../assets/moka14b.png"; // 後期形（左右2灯ライト）
   }
   if (vehicleId.includes("C12")) {
     return "../../assets/c12mk.png";   // SL

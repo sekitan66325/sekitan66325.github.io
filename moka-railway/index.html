@@ -37,9 +37,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="/shared/tokens.css?v=20261228d">
-  <link rel="stylesheet" href="/shared/base.css?v=20261228d">
-  <link rel="stylesheet" href="/moka-railway/assets/css/moka.css?v=20261228d">
+  <link rel="stylesheet" href="/shared/tokens.css?v=20261228e">
+  <link rel="stylesheet" href="/shared/base.css?v=20261228e">
+  <link rel="stylesheet" href="/moka-railway/assets/css/moka.css?v=20261228e">
 </head>
 
 <body>
@@ -101,24 +101,22 @@
     </div>
 
     <!-- Top Portal Cards (White Surface) -->
-    <section class="page-section" style="padding-top: 24px;">
+    <section class="page-section" style="padding-block: 20px 48px;">
       <div class="container">
         <h1>真岡鐵道 情報ポータル</h1>
-        <p class="section-lead">
+        <p class="section-lead" style="margin-top: 8px; max-width: 780px;">
           下館〜真岡〜茂木間の列車走行位置・ダイヤ、現地目撃情報、車両運用記録をまとめた非公式情報サイトです。真岡鐵道株式会社様への問い合わせはお控えください。
         </p>
 
         <div class="moka-portal-grid">
           <a href="/moka-railway/train-state/" class="moka-portal-card">
-            <span class="moka-portal-icon" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="6" cy="6" r="2.5"></circle>
-                <circle cx="18" cy="18" r="2.5"></circle>
-                <path d="M8.5 6h4a3.5 3.5 0 0 1 0 7h-1a3.5 3.5 0 0 0 0 7h4"></path>
-              </svg>
-            </span>
             <h2 class="moka-portal-title">列車走行位置・時刻表</h2>
-            <p class="moka-portal-desc">現行ダイヤに基づく列車の推定現在位置、ダイヤグラム（運行図表）、各駅の時刻表を確認できます。</p>
+            <p class="moka-portal-desc">現行ダイヤに基づく列車の運行状況をブラウザから確認できます。</p>
+            <ul class="moka-portal-points">
+              <li>下館〜茂木 推定走行位置マップ</li>
+              <li>横スクロール対応ダイヤグラム</li>
+              <li>路線時刻表・各駅発車時刻表</li>
+            </ul>
             <span class="moka-portal-cta">
               <span>走行位置を確認する</span>
               <span class="moka-portal-arrow" aria-hidden="true">→</span>
@@ -126,15 +124,13 @@
           </a>
 
           <a href="/moka-railway/operation-board/" class="moka-portal-card">
-            <span class="moka-portal-icon" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-                <line x1="8" y1="9" x2="16" y2="9"></line>
-                <line x1="8" y1="13" x2="13" y2="13"></line>
-              </svg>
-            </span>
             <h2 class="moka-portal-title">目撃情報掲示板</h2>
-            <p class="moka-portal-desc">モオカ14形やSLもおか（C12 66・DE10）の現地目撃情報の共有、編成確認、過去ログ検索を行えます。</p>
+            <p class="moka-portal-desc">沿線・各駅での車両目撃情報を共有する掲示板です。</p>
+            <ul class="moka-portal-points">
+              <li>モオカ14形・SL編成の目撃投稿</li>
+              <li>当日の充当編成・運休確認</li>
+              <li>過去ログのキーワード検索</li>
+            </ul>
             <span class="moka-portal-cta">
               <span>掲示板を開く</span>
               <span class="moka-portal-arrow" aria-hidden="true">→</span>
@@ -142,16 +138,13 @@
           </a>
 
           <a href="/moka-railway/database/unyou/" class="moka-portal-card">
-            <span class="moka-portal-icon" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                <polyline points="14 2 14 8 20 8"></polyline>
-                <line x1="8" y1="13" x2="16" y2="13"></line>
-                <line x1="8" y1="17" x2="16" y2="17"></line>
-              </svg>
-            </span>
             <h2 class="moka-portal-title">車両運用資料・月別報告書</h2>
-            <p class="moka-portal-desc">日別の車両運用充当状況、定期行路表 PDF、年別・月別の運用報告書アーカイブ（PDF）を閲覧できます。</p>
+            <p class="moka-portal-desc">調査記録に基づく運用データとPDF資料をまとめています。</p>
+            <ul class="moka-portal-points">
+              <li>日別の充当車両・車庫／検査状況</li>
+              <li>2023年改正 定期行路表 PDF</li>
+              <li>年別・月別の運用報告書 PDF</li>
+            </ul>
             <span class="moka-portal-cta">
               <span>運用資料を見る</span>
               <span class="moka-portal-arrow" aria-hidden="true">→</span>
@@ -162,11 +155,11 @@
     </section>
 
     <!-- Notification Server (Tinted Band #F3F6F7) -->
-    <section class="page-section page-section--tinted" id="notification" aria-labelledby="notify-heading">
+    <section class="page-section page-section--tinted page-section--compact" id="notification" aria-labelledby="notify-heading">
       <div class="container">
-        <div class="surface-panel">
-          <h2 id="notify-heading" style="font-size: var(--text-h2);">運行・新着情報 自動通知サーバー（Discord）</h2>
-          <p class="section-lead" style="margin-top: 12px; max-width: 780px;">
+        <div class="surface-panel surface-panel--compact">
+          <h2 id="notify-heading" style="font-size: var(--text-h3);">運行・新着情報 自動通知サーバー（Discord）</h2>
+          <p class="section-lead" style="margin-top: 8px; max-width: 820px;">
             真岡鐵道公式Webサイトの運行情報および新着発表を自動巡回して配信する非公式の Discord 通知サーバーを運用しています。現在、新しい招待リンクを準備中のため、参加を希望される方は X（@sekitan66325）または <a href="/contact/">お問い合わせ窓口</a> をご確認ください。
           </p>
         </div>
@@ -273,7 +266,7 @@
     gtag('config', 'G-0GM4B0FTW9');
   </script>
 
-  <script src="/shared/nav.js?v=20261228d" defer></script>
+  <script src="/shared/nav.js?v=20261228e" defer></script>
 </body>
 
 </html>

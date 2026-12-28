@@ -7,6 +7,15 @@
    ========================================================================== */
 
 :root {
+  /* 旧変数エイリアス（/shared/tokens.css に接続） */
+  --c-bg: var(--bg-base, #ffffff);
+  --c-surface: var(--bg-surface-1, #f6f8f9);
+  --c-fg: var(--ink-primary, #111619);
+  --c-muted: var(--ink-muted, #5a656d);
+  --c-border: var(--border-subtle, #dfe5e8);
+  --c-border-strong: var(--border-strong, #c5cfd4);
+  --c-accent: var(--ink-primary, #111619);
+
   --rail-color: #64748b;
   --rail-color-soft: rgba(100, 116, 139, 0.18);
   /* 列車種別カラー（従来様式） */
@@ -31,7 +40,7 @@
 .header-inner,
 
 .footer-inner {
-  max-width: 1080px;
+  max-width: var(--container-max, 1120px);
 }
 
 main.container {
@@ -307,7 +316,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
   background-color: var(--surface, #ffffff);
   color: var(--text, #1e293b);
   font-weight: 600;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+  border: 1px solid var(--border-subtle, #dfe5e8);
 }
 
 .view-panel {
@@ -405,20 +414,21 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 
 .seg-group {
   display: inline-flex;
-  border: 1px solid var(--c-border-strong);
-  border-radius: 5px;
+  border: 1px solid var(--border-strong, #c5cfd4);
+  border-radius: var(--radius-md, 6px);
   overflow: hidden;
-  background-color: var(--c-bg);
+  background-color: var(--bg-base, #ffffff);
 }
 
 .seg-btn {
-  background-color: var(--c-bg);
+  background-color: var(--bg-base, #ffffff);
   border: none;
-  border-right: 1px solid var(--c-border);
-  padding: 5px 13px;
-  font-size: 0.875rem;
+  border-right: 1px solid var(--border-subtle, #dfe5e8);
+  min-height: 38px;
+  padding: 6px 14px;
+  font-size: var(--text-sm, 0.875rem);
   font-weight: 600;
-  color: var(--c-muted);
+  color: var(--ink-secondary, #3e474d);
   cursor: pointer;
 }
 
@@ -426,14 +436,16 @@ input[type="time"]::-webkit-calendar-picker-indicator {
   border-right: none;
 }
 
-.seg-btn:hover {
-  color: var(--c-fg);
-  background-color: var(--c-surface);
+@media (hover: hover) and (pointer: fine) {
+  .seg-btn:not(.active):hover {
+    color: var(--ink-primary, #111619);
+    background-color: var(--bg-surface-1, #f6f8f9);
+  }
 }
 
 .seg-btn.active {
-  background-color: var(--c-accent);
-  color: #ffffff;
+  background-color: var(--ink-primary, #111619);
+  color: var(--bg-base, #ffffff);
 }
 
 /* ==========================================================================
@@ -760,6 +772,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 #diagram-axis {
   display: block;
   flex-shrink: 0;
+  max-width: none;
   background-color: #f8fafc;
   border-right: 1px solid var(--c-border-strong);
   z-index: 2;
@@ -786,6 +799,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 
 #diagram-svg {
   display: block;
+  max-width: none;
   background-color: #ffffff;
 }
 

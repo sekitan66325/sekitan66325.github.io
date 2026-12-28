@@ -76,8 +76,8 @@
     }
   </script>
 
-  <link rel="stylesheet" href="/shared/tokens.css?v=20261228d">
-  <link rel="stylesheet" href="/shared/base.css?v=20261228d">
+  <link rel="stylesheet" href="/shared/tokens.css?v=20261228e">
+  <link rel="stylesheet" href="/shared/base.css?v=20261228e">
 </head>
 
 <body>
@@ -128,34 +128,32 @@
   </dialog>
 
   <main id="main-content">
-    <!-- Top Section: Developer Header + ExDia Flagship Showcase Panel (White Surface) -->
-    <section class="portfolio-header" aria-labelledby="hero-heading">
+    <!-- Top Section: Compact 1-Row Profile Bar + ExDia Flagship Showcase (White Surface) -->
+    <section class="portfolio-top" aria-labelledby="hero-heading">
       <div class="container">
-        <div class="portfolio-header-top">
-          <div>
-            <h1 id="hero-heading">sekitan.net</h1>
-            <p class="hero-lead" style="margin-top: 12px;">
-              鉄道ダイヤ・車両運用ソフトウェア開発と、真岡鐵道の運用資料・私家版ダイヤ誌の公開窓口です。
-            </p>
+        <div class="portfolio-profile-bar">
+          <div class="profile-identity">
+            <span class="profile-name">せきたん</span>
+            <span class="profile-bio">鉄道ダイヤ・車両運用ソフトウェア開発／真岡鐵道 運用資料・私家版ダイヤ誌</span>
           </div>
-          <ul class="inline-link-list" aria-label="公式アカウント・外部窓口">
-            <li><a href="https://x.com/sekitan66325" target="_blank" rel="noopener noreferrer">X</a></li>
-            <li><a href="https://github.com/sekitan66325" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-            <li><a href="https://sekitan66325.booth.pm/" target="_blank" rel="noopener noreferrer">BOOTH</a></li>
-            <li><a href="https://note.com/sekitan66325" target="_blank" rel="noopener noreferrer">note</a></li>
-            <li><a href="https://discord.gg/2CuBw4AswU" target="_blank" rel="noopener noreferrer">ExDia 公式 Discord</a></li>
+          <ul class="profile-links" aria-label="公式アカウント・外部窓口">
+            <li><a href="https://x.com/sekitan66325" class="profile-link-btn" target="_blank" rel="noopener noreferrer">X</a></li>
+            <li><a href="https://github.com/sekitan66325" class="profile-link-btn" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://sekitan66325.booth.pm/" class="profile-link-btn" target="_blank" rel="noopener noreferrer">BOOTH</a></li>
+            <li><a href="https://note.com/sekitan66325" class="profile-link-btn" target="_blank" rel="noopener noreferrer">note</a></li>
+            <li><a href="https://discord.gg/2CuBw4AswU" class="profile-link-btn" target="_blank" rel="noopener noreferrer">Discord</a></li>
           </ul>
         </div>
 
-        <div class="portfolio-flagship" style="margin-top: 32px;">
+        <div class="portfolio-flagship">
           <div class="portfolio-flagship-head">
             <div>
               <div class="portfolio-flagship-brand">
-                <img src="/exdia/assets/brand/logo-web.svg" alt="ExDia" width="96" height="28" style="height: 28px; width: auto;">
+                <img src="/exdia/assets/brand/logo-web.svg" alt="ExDia" width="88" height="26" style="height: 26px; width: auto;">
               </div>
-              <h2 class="portfolio-flagship-title">鉄道ダイヤ・<wbr>車両運用の統合環境 ExDia</h2>
+              <h1 id="hero-heading" class="portfolio-flagship-title">鉄道ダイヤ・<wbr>車両運用の統合環境 ExDia</h1>
               <p class="portfolio-flagship-lead">
-                スジ引き編集・時刻表・箱ダイヤ・番線在線・物理運転曲線・TID 運行シミュレーションをひとつの環境で連動編集できます。登録不要の無料 Web 版と、完全オフラインの Windows デスクトップ版を提供しています。
+                スジ引き編集・時刻表・箱ダイヤ・番線在線・物理運転曲線・TID 運行シミュレーションをひとつの環境で連動編集。無料 Web 版と完全オフラインの Windows 版を提供しています。
               </p>
             </div>
             <div class="btn-group">
@@ -166,19 +164,9 @@
 
           <div class="app-stage" style="background-color: #d6e2e3;">
             <div class="app-window">
-              <div class="app-window-bar">
-                <div class="app-window-bar-left">
-                  <span class="app-window-dots" aria-hidden="true">
-                    <span class="app-window-dot"></span>
-                    <span class="app-window-dot"></span>
-                    <span class="app-window-dot"></span>
-                  </span>
-                  <span class="app-window-title">ExDia — ダイヤ・時刻表・番線在線 リアルタイム連動</span>
-                </div>
-                <button type="button" class="app-window-control" data-video-toggle="portal-hero-video" aria-pressed="true">一時停止</button>
-              </div>
               <div class="app-window-media">
                 <video id="portal-hero-video" src="/exdia/assets/video/06_core_realtime_sync.mp4" poster="/exdia/assets/video/06_core_realtime_sync.webp" autoplay muted loop playsinline preload="metadata" data-autoplay-visible aria-label="ExDia のリアルタイム連動デモ動画"></video>
+                <button type="button" class="app-video-toggle" data-video-toggle="portal-hero-video" aria-pressed="true">一時停止</button>
               </div>
             </div>
           </div>
@@ -201,12 +189,6 @@
           <article class="project-visual-card">
             <div class="app-stage app-stage--compact">
               <div class="app-window">
-                <div class="app-window-bar">
-                  <div class="app-window-bar-left">
-                    <span class="app-window-dots" aria-hidden="true"><span class="app-window-dot"></span><span class="app-window-dot"></span><span class="app-window-dot"></span></span>
-                    <span class="app-window-title">BoxDia — 箱ダイヤ描画システム</span>
-                  </div>
-                </div>
                 <div class="app-window-media">
                   <img src="/assets/boxdia-preview.webp" alt="BoxDia 箱ダイヤ・車両運用図作成ツールの画面" width="1280" height="720" loading="lazy">
                 </div>
@@ -234,12 +216,6 @@
           <article class="project-visual-card" id="moka-archive">
             <div class="app-stage app-stage--compact">
               <div class="app-window">
-                <div class="app-window-bar">
-                  <div class="app-window-bar-left">
-                    <span class="app-window-dots" aria-hidden="true"><span class="app-window-dot"></span><span class="app-window-dot"></span><span class="app-window-dot"></span></span>
-                    <span class="app-window-title">真岡鐵道 情報ポータル — 列車走行位置</span>
-                  </div>
-                </div>
                 <div class="app-window-media">
                   <img src="/assets/moka-preview.webp" alt="真岡鐵道 列車走行位置・時刻表の画面" width="1280" height="720" loading="lazy">
                 </div>
@@ -277,9 +253,9 @@
     <!-- Lower Section: Notification Server & Publications Index (White Surface) -->
     <section class="page-section" id="publications" aria-labelledby="publications-heading">
       <div class="container">
-        <div class="surface-panel" style="margin-bottom: 48px;">
+        <div class="surface-panel surface-panel--compact" style="margin-bottom: 40px;">
           <h2 style="font-size: var(--text-h3);">真岡鐵道 運行・新着情報 自動通知サーバー（Discord）</h2>
-          <p class="section-lead" style="margin-top: 8px; max-width: 780px;">
+          <p class="section-lead" style="margin-top: 6px; max-width: 780px;">
             真岡鐵道公式Webサイトの運行情報・新着発表を自動巡回して配信する非公式の通知サーバーです。現在、新しい招待リンクを準備中のため、参加希望の方は X（@sekitan66325）または <a href="/contact/">お問い合わせ窓口</a> をご確認ください。
           </p>
         </div>
@@ -379,8 +355,8 @@
     </div>
   </footer>
 
-  <script src="/shared/nav.js?v=20261228d" defer></script>
-  <script src="/shared/analytics.js?v=20261228d" defer></script>
+  <script src="/shared/nav.js?v=20261228e" defer></script>
+  <script src="/shared/analytics.js?v=20261228e" defer></script>
 </body>
 
 </html>

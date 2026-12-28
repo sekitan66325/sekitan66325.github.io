@@ -186,8 +186,8 @@
     }
   </script>
 
-  <link rel="stylesheet" href="/shared/tokens.css?v=20261228d">
-  <link rel="stylesheet" href="/shared/base.css?v=20261228d">
+  <link rel="stylesheet" href="/shared/tokens.css?v=20261228e">
+  <link rel="stylesheet" href="/shared/base.css?v=20261228e">
 </head>
 
 <body class="theme-exdia">
@@ -250,50 +250,35 @@
   </dialog>
 
   <main id="main-content">
-    <div class="container">
-      <nav class="breadcrumb" aria-label="パンくずリスト">
-        <ol class="breadcrumb-list">
-          <li><a href="/">sekitan.net</a><span aria-hidden="true">/</span></li>
-          <li><span class="breadcrumb-current">ExDia</span></li>
-        </ol>
-      </nav>
-    </div>
-
-    <!-- Hero (White Surface + Full-width Video Stage) -->
-    <section class="hero-section" style="padding-top: 24px;" aria-labelledby="exdia-hero-title">
+    <!-- Hero (White Surface + 2-Col Compact Header + Tight Video Stage) -->
+    <section class="exdia-hero" aria-labelledby="exdia-hero-title">
       <div class="container">
-        <div class="hero-wide-header">
-          <h1 id="exdia-hero-title">スジ引きから<wbr>車両運用・指令盤まで、<wbr>ひとつの環境で</h1>
-          <p class="hero-lead">
-            ExDia はダイヤグラム、時刻表、箱ダイヤ、番線在線、駅時刻表、運転士スタフ、TID 運行シミュレーション、物理運転曲線（ランカーブ）を連動編集できる鉄道ダイヤ作成ソフトです。OuDia（<code>.oud</code> / <code>.oud2</code>）形式の読み書きにも対応します。
-          </p>
-          <div class="btn-group hero-cta-row">
-            <a href="https://exdia.sekitan.net/?from=exdia_hero" class="btn btn--primary" data-ga-placement="exdia_hero" target="_blank" rel="noopener noreferrer">無料Web版を開く</a>
-            <a href="#pricing" class="btn btn--secondary">価格・エディション比較</a>
+        <div class="exdia-hero-top">
+          <div>
+            <h1 id="exdia-hero-title" class="exdia-hero-title">スジ引きから<wbr>車両運用・指令盤まで、<wbr>ひとつの環境で</h1>
+            <p class="exdia-hero-lead">
+              ExDia はダイヤグラム・時刻表・箱ダイヤ・番線在線・駅時刻表・運転士スタフ・TID 運行シミュレーション・物理運転曲線を連動編集できる鉄道ダイヤ作成ソフトです。OuDia（.oud / .oud2）形式の読み書きにも対応します。
+            </p>
           </div>
-          <p class="hero-meta-line" id="hero-version-bar">
+          <div class="exdia-hero-actions">
+            <div class="btn-group">
+              <a href="https://exdia.sekitan.net/?from=exdia_hero" class="btn btn--primary" data-ga-placement="exdia_hero" target="_blank" rel="noopener noreferrer">無料Web版を開く</a>
+              <a href="#pricing" class="btn btn--secondary">価格・比較を見る</a>
+            </div>
+            <p class="hero-meta-line" id="hero-version-bar">
 <!-- EXDIA:VERSION_BAR_START -->
               <span class="tabular">Desktop v27.9.3 / Web v1.9.11（最終更新 2026-12-27）</span>　<a href="#updates">更新履歴を見る</a>
 <!-- EXDIA:VERSION_BAR_END -->
-          </p>
+            </p>
+          </div>
         </div>
 
-        <div class="hero-wide-stage">
+        <div class="exdia-hero-stage">
           <div class="app-stage">
             <div class="app-window">
-              <div class="app-window-bar">
-                <div class="app-window-bar-left">
-                  <span class="app-window-dots" aria-hidden="true">
-                    <span class="app-window-dot"></span>
-                    <span class="app-window-dot"></span>
-                    <span class="app-window-dot"></span>
-                  </span>
-                  <span class="app-window-title">ExDia — ダイヤ・時刻表・番線在線 リアルタイム連動デモ</span>
-                </div>
-                <button type="button" class="app-window-control" data-video-toggle="hero-demo-video" aria-pressed="true">一時停止</button>
-              </div>
               <div class="app-window-media">
                 <video id="hero-demo-video" src="/exdia/assets/video/06_core_realtime_sync.mp4" poster="/exdia/assets/video/06_core_realtime_sync.webp" autoplay muted loop playsinline preload="metadata" data-autoplay-visible aria-label="ExDia のダイヤグラム・時刻表・番線在線がリアルタイムに連動する実機デモ動画"></video>
+                <button type="button" class="app-video-toggle" data-video-toggle="hero-demo-video" aria-pressed="true">一時停止</button>
               </div>
             </div>
           </div>
@@ -331,15 +316,9 @@
           </p>
           <div class="app-stage">
             <div class="app-window">
-              <div class="app-window-bar">
-                <div class="app-window-bar-left">
-                  <span class="app-window-dots" aria-hidden="true"><span class="app-window-dot"></span><span class="app-window-dot"></span><span class="app-window-dot"></span></span>
-                  <span class="app-window-title">ダイヤ・時刻表・番線在線 同時編集</span>
-                </div>
-                <button type="button" class="app-window-control" data-video-toggle="showcase-video-sync" aria-pressed="false">再生</button>
-              </div>
               <div class="app-window-media">
                 <video id="showcase-video-sync" src="/exdia/assets/video/06_core_realtime_sync.mp4" poster="/exdia/assets/video/06_core_realtime_sync.webp" muted loop playsinline preload="none" data-autoplay-visible aria-label="ダイヤ・時刻表・在線のリアルタイム連動デモ"></video>
+                <button type="button" class="app-video-toggle" data-video-toggle="showcase-video-sync" aria-pressed="false">再生</button>
               </div>
             </div>
           </div>
@@ -370,15 +349,9 @@
           </p>
           <div class="app-stage">
             <div class="app-window">
-              <div class="app-window-bar">
-                <div class="app-window-bar-left">
-                  <span class="app-window-dots" aria-hidden="true"><span class="app-window-dot"></span><span class="app-window-dot"></span><span class="app-window-dot"></span></span>
-                  <span class="app-window-title">ExDia Ultra — TID 運行表示盤・予測ダイヤ</span>
-                </div>
-                <button type="button" class="app-window-control" data-video-toggle="showcase-video-tid" aria-pressed="false">再生</button>
-              </div>
               <div class="app-window-media">
                 <video id="showcase-video-tid" src="/exdia/assets/video/07_core_tid_simulation.mp4" poster="/exdia/assets/video/07_core_tid_simulation.webp" muted loop playsinline preload="none" data-autoplay-visible aria-label="ExDia Ultra TID 運行シミュレーターの実機動画"></video>
+                <button type="button" class="app-video-toggle" data-video-toggle="showcase-video-tid" aria-pressed="false">再生</button>
               </div>
             </div>
           </div>
@@ -409,12 +382,6 @@
           </p>
           <div class="app-stage">
             <div class="app-window">
-              <div class="app-window-bar">
-                <div class="app-window-bar-left">
-                  <span class="app-window-dots" aria-hidden="true"><span class="app-window-dot"></span><span class="app-window-dot"></span><span class="app-window-dot"></span></span>
-                  <span class="app-window-title">箱ダイヤ・車両運用連動画面</span>
-                </div>
-              </div>
               <div class="app-window-media">
                 <img src="/exdia/assets/screenshots/box-diagram-preview.png" alt="ExDia 箱ダイヤ・車両運用連動画面" width="1280" height="720" loading="lazy">
               </div>
@@ -447,15 +414,9 @@
           </p>
           <div class="app-stage">
             <div class="app-window">
-              <div class="app-window-bar">
-                <div class="app-window-bar-left">
-                  <span class="app-window-dots" aria-hidden="true"><span class="app-window-dot"></span><span class="app-window-dot"></span><span class="app-window-dot"></span></span>
-                  <span class="app-window-title">ExDia Ultra — 物理運転曲線（ランカーブ）・検証表</span>
-                </div>
-                <button type="button" class="app-window-control" data-video-toggle="showcase-video-curve" aria-pressed="false">再生</button>
-              </div>
               <div class="app-window-media">
                 <video id="showcase-video-curve" src="/exdia/assets/video/08_core_run_curve.mp4" poster="/exdia/assets/video/08_core_run_curve.webp" muted loop playsinline preload="none" data-autoplay-visible aria-label="ExDia Ultra 物理運転曲線（ランカーブ）の実機動画"></video>
+                <button type="button" class="app-video-toggle" data-video-toggle="showcase-video-curve" aria-pressed="false">再生</button>
               </div>
             </div>
           </div>
@@ -489,12 +450,6 @@
           </p>
           <div class="app-stage">
             <div class="app-window">
-              <div class="app-window-bar">
-                <div class="app-window-bar-left">
-                  <span class="app-window-dots" aria-hidden="true"><span class="app-window-dot"></span><span class="app-window-dot"></span><span class="app-window-dot"></span></span>
-                  <span class="app-window-title">駅掲示 縦型発車時刻表・業務用駅運転時刻表</span>
-                </div>
-              </div>
               <div class="app-window-media">
                 <img src="/exdia/assets/screenshots/station-poster-preview.png" alt="ExDia 駅掲示 縦型発車時刻表プレビュー" width="1280" height="720" loading="lazy">
               </div>
@@ -527,12 +482,6 @@
           </p>
           <div class="app-stage">
             <div class="app-window">
-              <div class="app-window-bar">
-                <div class="app-window-bar-left">
-                  <span class="app-window-dots" aria-hidden="true"><span class="app-window-dot"></span><span class="app-window-dot"></span><span class="app-window-dot"></span></span>
-                  <span class="app-window-title">ExDia Ultra — 乗務員仕業・運転士スタフ出力</span>
-                </div>
-              </div>
               <div class="app-window-media">
                 <img src="/exdia/assets/screenshots/driver-staff-preview.png" alt="ExDia Ultra 乗務員仕業・運転士スタフ出力画面" width="1280" height="720" loading="lazy">
               </div>
@@ -828,6 +777,17 @@
         </div>
       </div>
     </section>
+
+    <div class="page-footer-breadcrumb">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="パンくずリスト">
+          <ol class="breadcrumb-list">
+            <li><a href="/">sekitan.net</a><span aria-hidden="true">/</span></li>
+            <li><span class="breadcrumb-current">ExDia</span></li>
+          </ol>
+        </nav>
+      </div>
+    </div>
   </main>
 
   <footer class="site-footer">
@@ -866,10 +826,10 @@
     </div>
   </footer>
 
-  <script src="/exdia/updates-data.js?v=20261228d" defer></script>
-  <script src="/exdia/exdia.js?v=20261228d" defer></script>
-  <script src="/shared/nav.js?v=20261228d" defer></script>
-  <script src="/shared/analytics.js?v=20261228d" defer></script>
+  <script src="/exdia/updates-data.js?v=20261228e" defer></script>
+  <script src="/exdia/exdia.js?v=20261228e" defer></script>
+  <script src="/shared/nav.js?v=20261228e" defer></script>
+  <script src="/shared/analytics.js?v=20261228e" defer></script>
 </body>
 
 </html>

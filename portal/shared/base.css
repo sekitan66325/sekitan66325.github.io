@@ -254,7 +254,7 @@ textarea {
   align-items: baseline;
   justify-content: space-between;
   gap: var(--space-4);
-  margin-bottom: var(--space-8);
+  margin-bottom: var(--space-6);
   flex-wrap: wrap;
 }
 
@@ -677,11 +677,20 @@ html.is-x-webview .drawer-header {
   gap: var(--space-4);
   align-items: center;
   min-height: 52px;
-  padding: var(--space-5) var(--space-3);
+  padding: var(--space-4) var(--space-3);
+  margin-inline: calc(var(--space-3) * -1);
+  border-radius: var(--radius-md);
   color: var(--ink-primary);
   text-decoration: none;
   background-color: transparent;
   transition: background-color var(--dur-hover) ease;
+}
+
+@media (max-width: 640px) {
+  .asset-row {
+    margin-inline: 0;
+    padding-inline: 0;
+  }
 }
 
 .asset-row:visited {
@@ -753,7 +762,7 @@ html.is-x-webview .drawer-header {
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
-  padding: var(--space-2) var(--space-3) var(--space-4) var(--space-6);
+  padding: var(--space-1) 0 var(--space-4) var(--space-4);
   font-size: var(--text-sm);
   color: var(--link-default);
   text-decoration: underline;
@@ -1718,98 +1727,56 @@ html.is-x-webview .drawer-header {
 }
 
 /* ============================================================================
- * App Stage Frame (白基調の実画面・動画と背景をくっきり分離)
+ * App Stage Frame (極薄サーフェス縁＋偽タイトルバー廃止・右下小ボタン)
  * ========================================================================== */
 
 .app-stage {
   background-color: var(--bg-stage);
-  border-radius: var(--radius-stage);
-  padding: var(--space-5);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-panel);
+  padding: 8px;
 }
 
 .app-stage--compact {
-  padding: var(--space-3);
-}
-
-@media (max-width: 640px) {
-  .app-stage {
-    padding: var(--space-3);
-  }
+  padding: 6px;
 }
 
 .app-window {
+  position: relative;
   background-color: var(--bg-base);
   border: 1px solid var(--border-strong);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-md);
   overflow: hidden;
 }
 
-.app-window-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-  padding: 8px 14px;
-  background-color: var(--bg-surface-band);
-  border-bottom: 1px solid var(--border-subtle);
-}
-
-.app-window-bar-left {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-3);
-  min-width: 0;
-}
-
-.app-window-dots {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  flex-shrink: 0;
-}
-
-.app-window-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background-color: var(--border-strong);
-  display: inline-block;
-}
-
-.app-window-title {
-  font-size: var(--text-sm);
-  font-weight: 500;
-  color: var(--ink-muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.app-window-control {
+.app-video-toggle {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 2;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 32px;
+  min-height: 34px;
   padding: 4px 12px;
   font-size: var(--text-sm);
-  font-weight: 500;
+  font-weight: 700;
   color: var(--ink-primary);
-  background-color: var(--bg-base);
+  background-color: rgba(255, 255, 255, 0.92);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
   cursor: pointer;
   white-space: nowrap;
-  flex-shrink: 0;
   transition: background-color var(--dur-hover) ease, transform var(--dur-press) var(--ease-press);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .app-window-control:hover {
-    background-color: var(--bg-surface-1);
+  .app-video-toggle:hover {
+    background-color: var(--bg-base);
   }
 }
 
-.app-window-control:active {
+.app-video-toggle:active {
   transform: scale(0.97);
 }
 
@@ -1829,21 +1796,83 @@ html.is-x-webview .drawer-header {
 }
 
 /* ============================================================================
- * ExDia Wide Hero Stage
+ * ExDia Compact First-Fold Hero (2-col top + tight video stage)
  * ========================================================================== */
 
-.hero-wide-header {
-  max-width: 820px;
-}
-
-.hero-wide-stage {
-  margin-top: var(--space-10);
+.exdia-hero {
+  padding-block: 36px 56px;
 }
 
 @media (max-width: 768px) {
-  .hero-wide-stage {
-    margin-top: var(--space-8);
+  .exdia-hero {
+    padding-block: 24px 40px;
   }
+}
+
+.exdia-hero-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) auto;
+  gap: 16px 32px;
+  align-items: end;
+}
+
+@media (max-width: 900px) {
+  .exdia-hero-top {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.exdia-hero-title {
+  font-size: clamp(1.75rem, 3.1vw, 2.5rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.exdia-hero-lead {
+  margin-top: 12px;
+  font-size: var(--text-base);
+  line-height: 1.65;
+  color: var(--ink-secondary);
+  max-width: 680px;
+}
+
+.exdia-hero-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+@media (max-width: 900px) {
+  .exdia-hero-actions {
+    align-items: flex-start;
+  }
+}
+
+.exdia-hero-actions .hero-meta-line {
+  margin-top: 0;
+  text-align: right;
+}
+
+@media (max-width: 900px) {
+  .exdia-hero-actions .hero-meta-line {
+    text-align: left;
+  }
+}
+
+.exdia-hero-stage {
+  margin-top: 22px;
+}
+
+.page-footer-breadcrumb {
+  padding-block: 16px;
+  border-top: 1px solid var(--border-subtle);
+  background-color: var(--bg-base);
+}
+
+.page-footer-breadcrumb .breadcrumb {
+  padding-block: 0;
 }
 
 /* ============================================================================
@@ -1907,8 +1936,8 @@ html.is-x-webview .drawer-header {
 .showcase-stage-panel {
   background-color: var(--bg-base);
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-stage);
-  padding: var(--space-6);
+  border-radius: var(--radius-panel);
+  padding: var(--space-5);
 }
 
 @media (max-width: 640px) {
@@ -1960,10 +1989,10 @@ html.is-x-webview .drawer-header {
 }
 
 .showcase-specs-grid {
-  margin-top: var(--space-5);
+  margin-top: var(--space-4);
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-4);
+  gap: var(--space-3);
 }
 
 @media (max-width: 820px) {
@@ -1976,7 +2005,7 @@ html.is-x-webview .drawer-header {
 .showcase-spec-tile {
   background-color: var(--bg-surface-band);
   border-radius: var(--radius-lg);
-  padding: var(--space-4) var(--space-5);
+  padding: var(--space-4);
 }
 
 .showcase-spec-tile h4 {
@@ -2031,10 +2060,10 @@ html.is-x-webview .drawer-header {
   background-color: var(--bg-panel);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-panel);
-  padding: var(--space-6);
+  padding: var(--space-5);
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: var(--space-2);
 }
 
 .page-section--tinted .bento-tile {
@@ -2102,8 +2131,8 @@ html.is-x-webview .drawer-header {
 .edition-card {
   background-color: var(--bg-panel-alt);
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-stage);
-  padding: var(--space-6);
+  border-radius: var(--radius-panel);
+  padding: var(--space-5);
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
@@ -2123,7 +2152,7 @@ html.is-x-webview .drawer-header {
 .edition-card--ultra {
   background-color: var(--accent-exdia-tint);
   border: 2px solid var(--accent-exdia);
-  border-radius: var(--radius-stage);
+  border-radius: var(--radius-panel);
   padding: 0;
   overflow: hidden;
   display: flex;
@@ -2145,7 +2174,7 @@ html.is-x-webview .drawer-header {
 }
 
 .edition-card--ultra .edition-card-body {
-  padding: var(--space-6);
+  padding: var(--space-5);
 }
 
 .edition-price--ultra {
@@ -2219,25 +2248,25 @@ html.is-x-webview .drawer-header {
 
 .addon-catalog {
   display: grid;
-  gap: var(--space-8);
+  gap: var(--space-6);
 }
 
 .addon-panel {
   background-color: var(--bg-panel);
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-stage);
-  padding: var(--space-8);
+  border-radius: var(--radius-panel);
+  padding: var(--space-6);
   display: grid;
-  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
-  gap: var(--space-8);
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: var(--space-6);
   align-items: center;
 }
 
 @media (max-width: 960px) {
   .addon-panel {
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-6);
-    padding: var(--space-5);
+    gap: var(--space-5);
+    padding: var(--space-4);
   }
 }
 
@@ -2353,41 +2382,102 @@ html.is-x-webview .drawer-header {
 }
 
 /* ============================================================================
- * Portfolio Home: Flagship ExDia Panel & 2-Col Visual Project Panels
+ * Portfolio Home: Compact 1-Row Profile Bar + Flagship ExDia + 2-Col Projects
  * ========================================================================== */
 
-.portfolio-header {
-  padding-block: var(--space-12) var(--space-8);
+.portfolio-top {
+  padding-bottom: 48px;
 }
 
-.portfolio-header-top {
+.portfolio-profile-bar {
+  padding-block: 20px;
+  border-bottom: 1px solid var(--border-subtle);
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  align-items: flex-end;
-  gap: var(--space-5) var(--space-8);
+  align-items: center;
+  gap: 12px 24px;
+}
+
+.profile-identity {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  min-width: 0;
+}
+
+.profile-name {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--ink-primary);
+  white-space: nowrap;
+}
+
+.profile-bio {
+  font-size: var(--text-sm);
+  color: var(--ink-secondary);
+  line-height: 1.5;
+}
+
+.profile-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.profile-link-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 4px 12px;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--ink-primary);
+  background-color: var(--bg-surface-band);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color var(--dur-hover) ease;
+}
+
+.profile-link-btn:visited {
+  color: var(--ink-primary);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .profile-link-btn:hover {
+    background-color: #e6ecef;
+    text-decoration: none;
+    color: var(--ink-primary);
+  }
 }
 
 .portfolio-flagship {
   background-color: var(--accent-exdia-tint);
   border: 1px solid var(--border-strong);
-  border-radius: var(--radius-stage);
-  padding: var(--space-8);
-  margin-bottom: var(--space-12);
+  border-radius: var(--radius-panel);
+  padding: var(--space-6);
+  margin-top: var(--space-6);
+  margin-bottom: 0;
 }
 
 @media (max-width: 640px) {
   .portfolio-flagship {
-    padding: var(--space-5);
+    padding: var(--space-4);
   }
 }
 
 .portfolio-flagship-head {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) auto;
-  gap: var(--space-6);
+  grid-template-columns: minmax(0, 1.3fr) auto;
+  gap: var(--space-4) var(--space-6);
   align-items: end;
-  margin-bottom: var(--space-6);
+  margin-bottom: 18px;
 }
 
 @media (max-width: 860px) {
@@ -2401,28 +2491,28 @@ html.is-x-webview .drawer-header {
   display: inline-flex;
   align-items: center;
   gap: var(--space-3);
-  margin-bottom: var(--space-3);
+  margin-bottom: 8px;
 }
 
 .portfolio-flagship-title {
-  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
   font-weight: 700;
   color: var(--ink-primary);
-  line-height: 1.3;
+  line-height: 1.25;
 }
 
 .portfolio-flagship-lead {
-  margin-top: var(--space-3);
+  margin-top: 8px;
   font-size: var(--text-base);
   color: var(--ink-secondary);
   max-width: 680px;
-  line-height: 1.7;
+  line-height: 1.65;
 }
 
 .project-visual-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-6);
+  gap: var(--space-5);
 }
 
 @media (max-width: 900px) {
@@ -2434,11 +2524,11 @@ html.is-x-webview .drawer-header {
 .project-visual-card {
   background-color: var(--bg-base);
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-stage);
-  padding: var(--space-6);
+  border-radius: var(--radius-panel);
+  padding: var(--space-5);
   display: flex;
   flex-direction: column;
-  gap: var(--space-5);
+  gap: var(--space-4);
 }
 
 .project-visual-body {
