@@ -429,7 +429,15 @@ const state = {
   viewMode: "ops" // "ops" | "vehs"
 };
 
-// UIレンダリング
+// UIレンダリング（レスポンシブ車両グリッド）
+function buildVehicleThumb(vehicleId) {
+  const iconSrc = getVehicleIconSrc(vehicleId);
+  if (!iconSrc) {
+    return `<div class="v-thumb" aria-hidden="true"></div>`;
+  }
+  return `<div class="v-thumb"><img src="${iconSrc}" class="v-icon" alt="" aria-hidden="true"></div>`;
+}
+
 function renderDailyOperation() {
   const container = document.getElementById("daily-op-content");
   const notesContainer = document.getElementById("daily-op-notes");
@@ -446,142 +454,110 @@ function renderDailyOperation() {
   let html = "";
 
   if (state.viewMode === "ops") {
-    // 1. 運用行路別ビュー
+    // 1. 運用行路別ビュー（本線稼働＋基地・検査）
     html += `
-      <div class="op-table-wrap">
-        <div class="op-table-title">本線稼働 運用充当一覧 (${snap.operations.length}行路)</div>
-        <table class="op-table">
-          <thead>
-            <tr>
-              <th class="col-opcode">運用</th>
-              <th class="col-vehicle">充当車両</th>
-              <th class="col-detail">備考・交代状況</th>
-            </tr>
-          </thead>
-          <tbody>
+      <div class="op-group-block">
+        <div class="op-group-header">
+          <h3 class="op-group-title">本線稼働 運用充当一覧</h3>
+          <span class="op-group-count">${snap.operations.length} 行路</span>
+        </div>
     `;
 
     if (snap.operations.length === 0) {
-      html += `<tr><td colspan="3" class="col-detail" style="text-align: center; color: var(--c-muted); padding: 18px;">稼働列車のデータがありません</td></tr>`;
+      html += `<div class="empty-message">稼働列車のデータがありません</div>`;
     } else {
+      html += `<div class="op-status-grid">`;
       snap.operations.forEach(op => {
-        op.assignments.forEach((asg, idx) => {
-          const iconSrc = getVehicleIconSrc(asg.vehicleId);
-          const iconHTML = iconSrc ? `<img src="${iconSrc}" class="v-icon" alt="" aria-hidden="true">` : "";
+        op.assignments.forEach(asg => {
           const tagPred = asg.isPredicted ? `<span class="v-tag-pred">予測</span>` : "";
           const tagMod = asg.isModified ? `<span class="v-tag-mod">変更</span>` : "";
 
           html += `
-            <tr>
-              <td class="col-opcode">
-                ${idx === 0 ? `<span class="op-badge op-badge-local">${op.opCode}</span>` : ""}
-              </td>
-              <td class="col-vehicle">
-                <span class="v-item">${iconHTML}${asg.vehicleId}${tagPred}${tagMod}</span>
-              </td>
-              <td class="col-detail">
-                <span class="v-note-sub">${asg.note || "終日充当"}</span>
-              </td>
-            </tr>
+            <div class="op-status-card">
+              ${buildVehicleThumb(asg.vehicleId)}
+              <div class="v-body">
+                <div class="v-name-row">
+                  <span class="v-name">${asg.vehicleId}</span>
+                  ${tagPred}${tagMod}
+                </div>
+                <span class="op-badge op-badge-local">${op.opCode}</span>
+                <span class="v-sub">${asg.note || "終日充当"}</span>
+              </div>
+            </div>
           `;
         });
       });
+      html += `</div>`;
     }
+    html += `</div>`;
 
+    // 留置・車庫・検査状況グリッド
     html += `
-          </tbody>
-        </table>
-      </div>
-    `;
-
-    // 留置・車庫・検査状況テーブル
-    html += `
-      <div class="op-table-wrap">
-        <div class="op-table-title">基地・車庫・検査状況 (${snap.depotVehicles.length}両)</div>
-        <table class="op-table">
-          <thead>
-            <tr>
-              <th class="col-vehicle">車両番号</th>
-              <th class="col-status">状態・場所</th>
-              <th class="col-category">分類</th>
-            </tr>
-          </thead>
-          <tbody>
+      <div class="op-group-block">
+        <div class="op-group-header">
+          <h3 class="op-group-title">基地・車庫・検査状況</h3>
+          <span class="op-group-count">${snap.depotVehicles.length} 両</span>
+        </div>
     `;
 
     if (snap.depotVehicles.length === 0) {
-      html += `<tr><td colspan="3" class="col-detail" style="text-align: center; color: var(--c-muted); padding: 18px;">留置・検査車両はありません</td></tr>`;
+      html += `<div class="empty-message">留置・検査車両はありません</div>`;
     } else {
+      html += `<div class="op-status-grid">`;
       snap.depotVehicles.forEach(d => {
-        const iconSrc = getVehicleIconSrc(d.vehicleId);
-        const iconHTML = iconSrc ? `<img src="${iconSrc}" class="v-icon" alt="" aria-hidden="true">` : "";
         let badgeClass = "op-badge-depot";
         if (d.categoryLabel === "検査・入場") badgeClass = "op-badge-insp";
         if (d.categoryLabel === "臨時・訓練・行事") badgeClass = "op-badge-event";
 
         html += `
-          <tr>
-            <td class="col-vehicle">
-              <span class="v-item">${iconHTML}${d.vehicleId}</span>
-            </td>
-            <td class="col-status">
+          <div class="op-status-card">
+            ${buildVehicleThumb(d.vehicleId)}
+            <div class="v-body">
+              <div class="v-name-row">
+                <span class="v-name">${d.vehicleId}</span>
+              </div>
               <span class="op-badge ${badgeClass}">${d.statusText}</span>
-            </td>
-            <td class="col-category" style="color: var(--ink-muted); font-size: 0.875rem;">
-              ${d.categoryLabel}
-            </td>
-          </tr>
+              <span class="v-sub">${d.categoryLabel}</span>
+            </div>
+          </div>
         `;
       });
+      html += `</div>`;
     }
-
-    html += `
-          </tbody>
-        </table>
-      </div>
-    `;
+    html += `</div>`;
   } else {
-    // 2. 全車両ステータス一覧ビュー
+    // 2. 全所属車両ステータス一覧グリッド
     html += `
-      <div class="op-table-wrap">
-        <div class="op-table-title">全所属車両 現況ステータス一覧 (${snap.allVehicles.length}両)</div>
-        <table class="op-table">
-          <thead>
-            <tr>
-              <th class="col-vehicle">車両番号</th>
-              <th class="col-status">現況・充当行路</th>
-              <th class="col-category">区分</th>
-            </tr>
-          </thead>
-          <tbody>
+      <div class="op-group-block">
+        <div class="op-group-header">
+          <h3 class="op-group-title">全所属車両 現況ステータス一覧</h3>
+          <span class="op-group-count">${snap.allVehicles.length} 両</span>
+        </div>
+        <div class="op-status-grid">
     `;
 
     snap.allVehicles.forEach(v => {
-      const iconSrc = getVehicleIconSrc(v.vehicleId);
-      const iconHTML = iconSrc ? `<img src="${iconSrc}" class="v-icon" alt="" aria-hidden="true">` : "";
       let badgeClass = "op-badge-depot";
       if (v.category === "operation") badgeClass = "op-badge-local";
       if (v.category === "inspection") badgeClass = "op-badge-insp";
       if (v.category === "event") badgeClass = "op-badge-event";
 
       html += `
-        <tr>
-          <td class="col-vehicle">
-            <span class="v-item">${iconHTML}${v.vehicleId}</span>
-          </td>
-          <td class="col-status">
+        <div class="op-status-card">
+          ${buildVehicleThumb(v.vehicleId)}
+          <div class="v-body">
+            <div class="v-name-row">
+              <span class="v-name">${v.vehicleId}</span>
+            </div>
             <span class="op-badge ${badgeClass}">${v.statusText}</span>
-          </td>
-          <td class="col-category" style="color: var(--ink-muted); font-size: 0.875rem;">
-            ${v.statusCategoryLabel}
-          </td>
-        </tr>
+            <span class="v-sub">${v.statusCategoryLabel}</span>
+          </div>
+        </div>
       `;
     });
 
     html += `
-          </tbody>
-        </table>
+        </div>
       </div>
     `;
   }

@@ -186,8 +186,8 @@
     }
   </script>
 
-  <link rel="stylesheet" href="/shared/tokens.css?v=20261228c">
-  <link rel="stylesheet" href="/shared/base.css?v=20261228c">
+  <link rel="stylesheet" href="/shared/tokens.css?v=20261228d">
+  <link rel="stylesheet" href="/shared/base.css?v=20261228d">
 </head>
 
 <body class="theme-exdia">
@@ -259,180 +259,433 @@
       </nav>
     </div>
 
-    <section class="hero-section" style="padding-top: 32px;" aria-labelledby="exdia-hero-title">
+    <!-- Hero (White Surface + Full-width Video Stage) -->
+    <section class="hero-section" style="padding-top: 24px;" aria-labelledby="exdia-hero-title">
       <div class="container">
-        <div class="hero-grid">
-          <div>
-            <h1 id="exdia-hero-title">スジ引きから<wbr>車両運用・指令盤まで、<wbr>ひとつの環境で</h1>
-            <p class="hero-lead">
-              ExDia はダイヤグラム、時刻表、箱ダイヤ、番線在線、駅時刻表、運転士スタフ、TID 運行シミュレーション、物理運転曲線（ランカーブ）を連動編集できる鉄道ダイヤ作成ソフトです。OuDia（<code>.oud</code> / <code>.oud2</code>）形式の読み書きにも対応します。
-            </p>
-            <div class="btn-group hero-cta-row">
-              <a href="https://exdia.sekitan.net/?from=exdia_hero" class="btn btn--primary" data-ga-placement="exdia_hero" target="_blank" rel="noopener noreferrer">無料Web版を開く</a>
-              <a href="/exdia/pricing/" class="btn btn--secondary">価格・エディション比較</a>
-            </div>
-            <p class="hero-meta-line" id="hero-version-bar">
+        <div class="hero-wide-header">
+          <h1 id="exdia-hero-title">スジ引きから<wbr>車両運用・指令盤まで、<wbr>ひとつの環境で</h1>
+          <p class="hero-lead">
+            ExDia はダイヤグラム、時刻表、箱ダイヤ、番線在線、駅時刻表、運転士スタフ、TID 運行シミュレーション、物理運転曲線（ランカーブ）を連動編集できる鉄道ダイヤ作成ソフトです。OuDia（<code>.oud</code> / <code>.oud2</code>）形式の読み書きにも対応します。
+          </p>
+          <div class="btn-group hero-cta-row">
+            <a href="https://exdia.sekitan.net/?from=exdia_hero" class="btn btn--primary" data-ga-placement="exdia_hero" target="_blank" rel="noopener noreferrer">無料Web版を開く</a>
+            <a href="#pricing" class="btn btn--secondary">価格・エディション比較</a>
+          </div>
+          <p class="hero-meta-line" id="hero-version-bar">
 <!-- EXDIA:VERSION_BAR_START -->
               <span class="tabular">Desktop v27.9.3 / Web v1.9.11（最終更新 2026-12-27）</span>　<a href="#updates">更新履歴を見る</a>
 <!-- EXDIA:VERSION_BAR_END -->
-            </p>
-          </div>
+          </p>
+        </div>
 
-          <div>
-            <figure class="media-frame">
-              <img src="/exdia/assets/screenshots/diagram-preview.png" alt="ExDia ダイヤグラム・時刻表編集画面" width="1280" height="800" loading="eager">
-            </figure>
+        <div class="hero-wide-stage">
+          <div class="app-stage">
+            <div class="app-window">
+              <div class="app-window-bar">
+                <div class="app-window-bar-left">
+                  <span class="app-window-dots" aria-hidden="true">
+                    <span class="app-window-dot"></span>
+                    <span class="app-window-dot"></span>
+                    <span class="app-window-dot"></span>
+                  </span>
+                  <span class="app-window-title">ExDia — ダイヤ・時刻表・番線在線 リアルタイム連動デモ</span>
+                </div>
+                <button type="button" class="app-window-control" data-video-toggle="hero-demo-video" aria-pressed="true">一時停止</button>
+              </div>
+              <div class="app-window-media">
+                <video id="hero-demo-video" src="/exdia/assets/video/06_core_realtime_sync.mp4" poster="/exdia/assets/video/06_core_realtime_sync.webp" autoplay muted loop playsinline preload="metadata" data-autoplay-visible aria-label="ExDia のダイヤグラム・時刻表・番線在線がリアルタイムに連動する実機デモ動画"></video>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="page-section" id="features" aria-labelledby="features-heading">
+    <!-- Interactive Feature Showcase (Tinted Band #F3F6F7) -->
+    <section class="page-section page-section--tinted" id="features" aria-labelledby="features-heading">
       <div class="container">
         <div class="section-header">
           <div>
-            <h2 id="features-heading">主要機能</h2>
-            <p class="section-lead">すべての図表と時刻表が同じデータからリアルタイムに更新されます。</p>
+            <h2 id="features-heading">主要機能ショーケース</h2>
+            <p class="section-lead">タブを切り替えて、実機動画と高精細プレビューで ExDia の連動ワークフローを確認できます。</p>
           </div>
         </div>
 
-        <div class="feature-row">
-          <div class="feature-body">
-            <h3>ダイヤグラム・時刻表編集</h3>
-            <p>
-              スジのドラッグ移動やスジペン描画、秒単位の時刻調整、番線競合の自動検出に対応。基準運転時分の抽出・自動補完、列車番号の自動付番、複数路線ワークブックの直通リンクも備えます。
-            </p>
-            <p class="feature-meta">対応：無料Web版 / Plus / Pro / Ultra</p>
-          </div>
-          <figure class="media-frame feature-media">
-            <img src="/exdia/assets/screenshots/showcase-diagram.png" alt="ExDia ダイヤグラム編集画面" width="1280" height="800" loading="lazy">
-          </figure>
+        <div class="showcase-tabs" role="tablist" id="showcase-tablist" aria-label="主要機能の切替">
+          <button type="button" class="showcase-tab" role="tab" id="tab-realtime" aria-selected="true" aria-controls="panel-realtime">ダイヤ・時刻表連動</button>
+          <button type="button" class="showcase-tab" role="tab" id="tab-tid" aria-selected="false" aria-controls="panel-tid" tabindex="-1">TID 運行シミュレーター</button>
+          <button type="button" class="showcase-tab" role="tab" id="tab-boxdia" aria-selected="false" aria-controls="panel-boxdia" tabindex="-1">箱ダイヤ・在線</button>
+          <button type="button" class="showcase-tab" role="tab" id="tab-runcurve" aria-selected="false" aria-controls="panel-runcurve" tabindex="-1">物理運転曲線</button>
+          <button type="button" class="showcase-tab" role="tab" id="tab-station" aria-selected="false" aria-controls="panel-station" tabindex="-1">駅掲示・運転時刻表</button>
+          <button type="button" class="showcase-tab" role="tab" id="tab-staff" aria-selected="false" aria-controls="panel-staff" tabindex="-1">運転士スタフ</button>
         </div>
 
-        <div class="feature-row feature-row--reverse">
-          <div class="feature-body">
-            <h3>車両運用表・箱ダイヤ・番線在線</h3>
-            <p>
-              時刻表と運用番号・駅作業から車両運用を自動接続し、駅軸・時刻軸の箱ダイヤ（棒ダイヤ）と番線在線表を即座に生成。発着番線の自動揃えや、入出区表の出力にも対応します。
-            </p>
-            <p class="feature-meta">対応：無料Web版 / Plus / Pro（編成管理・両数収支付）/ Ultra</p>
+        <!-- Panel 1: Realtime Sync -->
+        <div class="showcase-stage-panel" role="tabpanel" id="panel-realtime" aria-labelledby="tab-realtime" data-showcase-panel>
+          <div class="showcase-panel-head">
+            <h3 class="showcase-panel-title">ダイヤグラム・時刻表リアルタイム連動</h3>
+            <span class="showcase-edition-tag">無料Web版 / Plus / Pro / Ultra</span>
           </div>
-          <figure class="media-frame feature-media">
-            <img src="/exdia/assets/screenshots/box-diagram-preview.png" alt="ExDia 箱ダイヤ・車両運用連動画面" width="1280" height="800" loading="lazy">
-          </figure>
+          <p class="showcase-panel-lead">
+            スジをドラッグして動かした瞬間に、時刻表・箱ダイヤ・番線在線表・競合警告がすべて同期更新されます。秒単位の調整から大量列車の編集まで、単一データで破綻なく扱えます。
+          </p>
+          <div class="app-stage">
+            <div class="app-window">
+              <div class="app-window-bar">
+                <div class="app-window-bar-left">
+                  <span class="app-window-dots" aria-hidden="true"><span class="app-window-dot"></span><span class="app-window-dot"></span><span class="app-window-dot"></span></span>
+                  <span class="app-window-title">ダイヤ・時刻表・番線在線 同時編集</span>
+                </div>
+                <button type="button" class="app-window-control" data-video-toggle="showcase-video-sync" aria-pressed="false">再生</button>
+              </div>
+              <div class="app-window-media">
+                <video id="showcase-video-sync" src="/exdia/assets/video/06_core_realtime_sync.mp4" poster="/exdia/assets/video/06_core_realtime_sync.webp" muted loop playsinline preload="none" data-autoplay-visible aria-label="ダイヤ・時刻表・在線のリアルタイム連動デモ"></video>
+              </div>
+            </div>
+          </div>
+          <div class="showcase-specs-grid">
+            <div class="showcase-spec-tile">
+              <h4>スジ直接編集・スナップ</h4>
+              <p>ドラッグ移動・スジペン描画と 1〜60 秒スナップに対応。単線交換や退避の微調整を視覚的に行えます。</p>
+            </div>
+            <div class="showcase-spec-tile">
+              <h4>番線競合の自動検出</h4>
+              <p>発着番線の重なりや折返し異常をリアルタイムに表示し、該当列車へ即座にジャンプできます。</p>
+            </div>
+            <div class="showcase-spec-tile">
+              <h4>基準時分・列車番号補助</h4>
+              <p>基準運転時分の抽出・自動補完や列車番号の自動付番、複数路線の直通リンクに対応します。</p>
+            </div>
+          </div>
         </div>
 
-        <div class="feature-row">
-          <div class="feature-body">
-            <h3>駅掲示時刻表・業務用駅運転時刻表</h3>
-            <p>
-              駅掲示用の縦型発車時刻表ポスターを全駅一括でベクター SVG 出力（Plus 以上）。さらに Pro 以上では通過列車・運転停車・番線を含む業務用「駅運転時刻表」およびクレジット非表示・一括フォルダ書き出しに対応します。
-            </p>
-            <p class="feature-meta">対応：縦型ポスターは Plus 以上（Web版は先頭2駅プレビュー）／業務用は Pro 以上</p>
+        <!-- Panel 2: TID Simulation -->
+        <div class="showcase-stage-panel" role="tabpanel" id="panel-tid" aria-labelledby="tab-tid" data-showcase-panel hidden>
+          <div class="showcase-panel-head">
+            <h3 class="showcase-panel-title">TID 運行シミュレーター・構内配線</h3>
+            <span class="showcase-edition-tag showcase-edition-tag--ultra">Ultra 専用</span>
           </div>
-          <figure class="media-frame feature-media">
-            <img src="/exdia/assets/screenshots/station-poster-preview.png" alt="ExDia 駅掲示 縦型発車時刻表プレビュー" width="1280" height="800" loading="lazy">
-          </figure>
+          <p class="showcase-panel-lead">
+            駅構内配線エディタ・盤面手書き配線と連動する指令盤 TID を搭載。遅延を与えた際の折返し・接続・待避への波及をリアルタイムに予測ダイヤへ反映できます。
+          </p>
+          <div class="app-stage">
+            <div class="app-window">
+              <div class="app-window-bar">
+                <div class="app-window-bar-left">
+                  <span class="app-window-dots" aria-hidden="true"><span class="app-window-dot"></span><span class="app-window-dot"></span><span class="app-window-dot"></span></span>
+                  <span class="app-window-title">ExDia Ultra — TID 運行表示盤・予測ダイヤ</span>
+                </div>
+                <button type="button" class="app-window-control" data-video-toggle="showcase-video-tid" aria-pressed="false">再生</button>
+              </div>
+              <div class="app-window-media">
+                <video id="showcase-video-tid" src="/exdia/assets/video/07_core_tid_simulation.mp4" poster="/exdia/assets/video/07_core_tid_simulation.webp" muted loop playsinline preload="none" data-autoplay-visible aria-label="ExDia Ultra TID 運行シミュレーターの実機動画"></video>
+              </div>
+            </div>
+          </div>
+          <div class="showcase-specs-grid">
+            <div class="showcase-spec-tile">
+              <h4>25〜400%ズーム・6本線対応</h4>
+              <p>キロ比例配置や三複線（6本線）・線路別複々線に対応した見やすい広域指令盤を描画します。</p>
+            </div>
+            <div class="showcase-spec-tile">
+              <h4>手書き配線エディタ</h4>
+              <p>駅構内プリセットに加え、立体交差・支線ポートを含む自由な配線を盤面上で直接編集できます。</p>
+            </div>
+            <div class="showcase-spec-tile">
+              <h4>遅延波及シミュレーション</h4>
+              <p>外乱（遅延・抑止）を投入すると後続列車・折返し運用への影響を即時計算し、予測スジで比較できます。</p>
+            </div>
+          </div>
         </div>
 
-        <div class="feature-row feature-row--reverse">
-          <div class="feature-body">
-            <h3>構内配線エディタ・TID 運行シミュレーション</h3>
-            <p>
-              駅構内の配線プリセットおよび盤面手書き配線エディタ（立体交差・支線ポート対応）と、25〜400%ズーム・キロ比例対応の遅延波及指令盤 TID が連動します。
-            </p>
-            <p class="feature-meta">対応：Ultra</p>
+        <!-- Panel 3: Box Diagram -->
+        <div class="showcase-stage-panel" role="tabpanel" id="panel-boxdia" aria-labelledby="tab-boxdia" data-showcase-panel hidden>
+          <div class="showcase-panel-head">
+            <h3 class="showcase-panel-title">車両運用表・箱ダイヤ・番線在線</h3>
+            <span class="showcase-edition-tag">無料Web版 / Plus / Pro / Ultra</span>
           </div>
-          <figure class="media-frame feature-media">
-            <img src="/exdia/assets/screenshots/tid-track-preview.png" alt="ExDia Ultra TID運行表示盤・構内配線画面" width="1280" height="800" loading="lazy">
-          </figure>
+          <p class="showcase-panel-lead">
+            時刻表の運用番号と駅作業から車両運用を自動接続。駅軸・時刻軸の箱ダイヤ（棒ダイヤ）、番線在線表、入出区表を手作業なしで生成します。
+          </p>
+          <div class="app-stage">
+            <div class="app-window">
+              <div class="app-window-bar">
+                <div class="app-window-bar-left">
+                  <span class="app-window-dots" aria-hidden="true"><span class="app-window-dot"></span><span class="app-window-dot"></span><span class="app-window-dot"></span></span>
+                  <span class="app-window-title">箱ダイヤ・車両運用連動画面</span>
+                </div>
+              </div>
+              <div class="app-window-media">
+                <img src="/exdia/assets/screenshots/box-diagram-preview.png" alt="ExDia 箱ダイヤ・車両運用連動画面" width="1280" height="720" loading="lazy">
+              </div>
+            </div>
+          </div>
+          <div class="showcase-specs-grid">
+            <div class="showcase-spec-tile">
+              <h4>駅軸・時刻軸の自動生成</h4>
+              <p>入出区や増解結を含む車両の流れをそのまま箱ダイヤへ反映。SVG / PDF / PNG 出力に対応します。</p>
+            </div>
+            <div class="showcase-spec-tile">
+              <h4>番線在線・自動揃え</h4>
+              <p>各駅の番線占有バーと折返し関係を可視化し、発着番線の一括揃えや競合解消を効率化します。</p>
+            </div>
+            <div class="showcase-spec-tile">
+              <h4>編成マスタ・両数収支（Pro以上）</h4>
+              <p>日別充当カレンダーや基地別の入出庫両数収支を管理し、車庫ごとの滞泊バランスを検証できます。</p>
+            </div>
+          </div>
         </div>
 
-        <div class="feature-row">
-          <div class="feature-body">
-            <h3>物理運転曲線（ランカーブ）</h3>
-            <p>
-              車両性能・勾配・曲線制限から速度曲線・走行時間を算出し、基準運転時分へ反映できます。
-            </p>
-            <p class="feature-meta">対応：Ultra</p>
-            <p class="feature-note">
-              ※運転曲線の消費電力量（kWh）は力行時の固定駆動効率（86%）を用いた概算指標です（回生ブレーキ・補機電力は非考慮、運転パターン比較の目安）。
-            </p>
+        <!-- Panel 4: Run Curve -->
+        <div class="showcase-stage-panel" role="tabpanel" id="panel-runcurve" aria-labelledby="tab-runcurve" data-showcase-panel hidden>
+          <div class="showcase-panel-head">
+            <h3 class="showcase-panel-title">物理運転曲線（ランカーブ）</h3>
+            <span class="showcase-edition-tag showcase-edition-tag--ultra">Ultra 専用</span>
           </div>
-          <figure class="media-frame feature-media">
-            <img src="/exdia/assets/screenshots/run-curve-preview.png" alt="ExDia Ultra 物理運転曲線（ランカーブ）画面" width="1280" height="800" loading="lazy">
-          </figure>
+          <p class="showcase-panel-lead">
+            車両性能・勾配・曲線制限から速度曲線（V-S）と走行時間を計算し、ダイヤの基準運転時分へワンクリックで反映できます。
+          </p>
+          <div class="app-stage">
+            <div class="app-window">
+              <div class="app-window-bar">
+                <div class="app-window-bar-left">
+                  <span class="app-window-dots" aria-hidden="true"><span class="app-window-dot"></span><span class="app-window-dot"></span><span class="app-window-dot"></span></span>
+                  <span class="app-window-title">ExDia Ultra — 物理運転曲線（ランカーブ）・検証表</span>
+                </div>
+                <button type="button" class="app-window-control" data-video-toggle="showcase-video-curve" aria-pressed="false">再生</button>
+              </div>
+              <div class="app-window-media">
+                <video id="showcase-video-curve" src="/exdia/assets/video/08_core_run_curve.mp4" poster="/exdia/assets/video/08_core_run_curve.webp" muted loop playsinline preload="none" data-autoplay-visible aria-label="ExDia Ultra 物理運転曲線（ランカーブ）の実機動画"></video>
+              </div>
+            </div>
+          </div>
+          <div class="showcase-specs-grid">
+            <div class="showcase-spec-tile">
+              <h4>勾配・曲線制限を反映</h4>
+              <p>区間ごとの勾配（‰）や速度制限を登録し、力行・惰行・ブレーキの走行軌跡を物理計算します。</p>
+            </div>
+            <div class="showcase-spec-tile">
+              <h4>基準時分の検証・差表示</h4>
+              <p>現行ダイヤとの差（余裕時分）を検証表で確認し、5秒 / 15秒丸めで対象列車や基準時分へ反映できます。</p>
+            </div>
+            <div class="showcase-spec-tile">
+              <h4>A4 横ベクター出力</h4>
+              <p>勾配帯・制限帯・キロ程を含む運転曲線図を印刷や資料向けにクリーンに書き出せます。</p>
+            </div>
+          </div>
+          <p class="showcase-panel-note">
+            ※運転曲線の消費電力量（kWh）は力行時の固定駆動効率（86%）を用いた概算指標です（回生ブレーキ・補機電力は非考慮、運転パターン比較の目安）。
+          </p>
         </div>
 
-        <div class="feature-row feature-row--reverse">
-          <div class="feature-body">
-            <h3>乗務員仕業・運転士スタフ</h3>
-            <p>
-              仕業（行路）の組み立て・箱ダイヤ表示と、運転士用携帯時刻表（スタフ）の SVG / PDF 出力に対応。ダイヤグラム上での割当区間可視化や列車番号検索も備えます。
-            </p>
-            <p class="feature-meta">対応：Ultra</p>
+        <!-- Panel 5: Station Timetable -->
+        <div class="showcase-stage-panel" role="tabpanel" id="panel-station" aria-labelledby="tab-station" data-showcase-panel hidden>
+          <div class="showcase-panel-head">
+            <h3 class="showcase-panel-title">駅掲示時刻表・業務用駅運転時刻表</h3>
+            <span class="showcase-edition-tag">縦型ポスター Plus以上 / 業務用 Pro以上</span>
           </div>
-          <figure class="media-frame feature-media">
-            <img src="/exdia/assets/screenshots/driver-staff-preview.png" alt="ExDia Ultra 乗務員仕業・運転士スタフ出力画面" width="1280" height="800" loading="lazy">
-          </figure>
+          <p class="showcase-panel-lead">
+            旅客案内用の縦型発車時刻表ポスターから、通過列車・運転停車・発着番線まで網羅した業務用の「駅運転時刻表」まで、ダイヤデータから一括でベクター生成します。
+          </p>
+          <div class="app-stage">
+            <div class="app-window">
+              <div class="app-window-bar">
+                <div class="app-window-bar-left">
+                  <span class="app-window-dots" aria-hidden="true"><span class="app-window-dot"></span><span class="app-window-dot"></span><span class="app-window-dot"></span></span>
+                  <span class="app-window-title">駅掲示 縦型発車時刻表・業務用駅運転時刻表</span>
+                </div>
+              </div>
+              <div class="app-window-media">
+                <img src="/exdia/assets/screenshots/station-poster-preview.png" alt="ExDia 駅掲示 縦型発車時刻表プレビュー" width="1280" height="720" loading="lazy">
+              </div>
+            </div>
+          </div>
+          <div class="showcase-specs-grid">
+            <div class="showcase-spec-tile">
+              <h4>全駅一括 SVG 生成</h4>
+              <p>Plus 以上では縦型ポスターを全駅分まとめて出力可能（無料 Web 版は先頭 2 駅のプレビューに対応）。</p>
+            </div>
+            <div class="showcase-spec-tile">
+              <h4>業務用「駅運転時刻表」</h4>
+              <p>Pro 以上では通過・運転停車・番線を含む業務用フォーマットの SVG / CSV 一括出力を利用できます。</p>
+            </div>
+            <div class="showcase-spec-tile">
+              <h4>クレジット表記制御</h4>
+              <p>Pro 以上では印刷・SVG のクレジット非表示およびカスタム出力パッチの適用が可能です。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 6: Driver Staff -->
+        <div class="showcase-stage-panel" role="tabpanel" id="panel-staff" aria-labelledby="tab-staff" data-showcase-panel hidden>
+          <div class="showcase-panel-head">
+            <h3 class="showcase-panel-title">乗務員仕業・運転士スタフ</h3>
+            <span class="showcase-edition-tag showcase-edition-tag--ultra">Ultra 専用</span>
+          </div>
+          <p class="showcase-panel-lead">
+            運転士・車掌の仕業（行路）を車両運用から組み立て、乗務員箱ダイヤと携帯時刻表（運転士スタフ）を SVG / PDF / PNG で出力できます。
+          </p>
+          <div class="app-stage">
+            <div class="app-window">
+              <div class="app-window-bar">
+                <div class="app-window-bar-left">
+                  <span class="app-window-dots" aria-hidden="true"><span class="app-window-dot"></span><span class="app-window-dot"></span><span class="app-window-dot"></span></span>
+                  <span class="app-window-title">ExDia Ultra — 乗務員仕業・運転士スタフ出力</span>
+                </div>
+              </div>
+              <div class="app-window-media">
+                <img src="/exdia/assets/screenshots/driver-staff-preview.png" alt="ExDia Ultra 乗務員仕業・運転士スタフ出力画面" width="1280" height="720" loading="lazy">
+              </div>
+            </div>
+          </div>
+          <div class="showcase-specs-grid">
+            <div class="showcase-spec-tile">
+              <h4>仕業の組立て・可視化</h4>
+              <p>ダイヤグラム上で割当区間を色分け確認し、折返しや乗務交替の重複・抜け漏れを防止します。</p>
+            </div>
+            <div class="showcase-spec-tile">
+              <h4>運転士スタフ自動組版</h4>
+              <p>列車番号や行路データからスタフ（携帯時刻表）を自動生成し、実務に耐える解像度で書き出します。</p>
+            </div>
+            <div class="showcase-spec-tile">
+              <h4>横長行路表アドオン対応</h4>
+              <p>別売の拡張アドオンを組み合わせると、B5 横・A4 横の詳細な箱ダイヤ式行路表も作成できます。</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="page-section" id="pricing" aria-labelledby="pricing-heading">
+    <!-- Bento Foundation Grid (White Surface) -->
+    <section class="page-section" id="foundation" aria-labelledby="foundation-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 id="foundation-heading">実務を支える基盤設計</h2>
+            <p class="section-lead">長期間のダイヤ制作や大規模路線データでも安心して使い続けられる基本性能です。</p>
+          </div>
+        </div>
+
+        <div class="bento-grid">
+          <div class="bento-tile">
+            <span class="bento-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15l2 2 4-4"/></svg>
+            </span>
+            <h3>OuDia 資産の読込・書出</h3>
+            <p><code>.oud</code> / <code>.oud2</code> ファイルをドラッグ＆ドロップで読込（UTF-8 / Shift_JIS 自動判定）。双方向の書き出しにも対応し、既存資産をそのまま活かせます。</p>
+          </div>
+
+          <div class="bento-tile">
+            <span class="bento-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </span>
+            <h3>完全オフライン＆20世代バックアップ</h3>
+            <p>Windows 版は通信不要で単独動作。Pro / Ultra では保存時に最大 20 世代の自動バックアップを作成し、編集ミスや破損リスクからデータを守ります。</p>
+          </div>
+
+          <div class="bento-tile">
+            <span class="bento-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="9" height="7" rx="1"/><rect x="13" y="4" width="9" height="7" rx="1"/><rect x="2" y="13" width="20" height="7" rx="1"/></svg>
+            </span>
+            <h3>マルチウィンドウ指令卓展開</h3>
+            <p>ダイヤ・時刻表・箱ダイヤ・TID を別ウィンドウへ切り出してマルチモニターに展開可能。片方で編集すると全ウィンドウがリアルタイムに同期します。</p>
+          </div>
+
+          <div class="bento-tile">
+            <span class="bento-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            </span>
+            <h3>高精細 SVG・PDF 一括出力</h3>
+            <p>同人誌・掲示物・社内資料向けに、拡大しても滲まないベクター SVG や縦分割印刷 PDF を出力。Pro 以上では全ダイヤ・全運用の一括書き出しも可能です。</p>
+          </div>
+
+          <div class="bento-tile">
+            <span class="bento-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 17.5h7M17.5 14v7"/></svg>
+            </span>
+            <h3>公式拡張アドオン対応</h3>
+            <p>箱ダイヤ式横長行路表、多複線・縦列留置線、保安方式チェッカー、秒ヒゲ記号など、必要な専門機能だけを買い切りで追加できます。</p>
+          </div>
+
+          <div class="bento-tile">
+            <span class="bento-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+            </span>
+            <h3>無料 Web 版からシームレス移行</h3>
+            <p><code>.exdia</code> 形式は全エディション共通。登録不要の無料 Web 版で作成したプロジェクトファイルをそのままデスクトップ版で開いて続きを編集できます。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing & Comparison (Tinted Band #F3F6F7) -->
+    <section class="page-section page-section--tinted" id="pricing" aria-labelledby="pricing-heading">
       <div class="container" id="editions">
         <div class="section-header">
           <div>
             <h2 id="pricing-heading">エディション・価格</h2>
-            <p class="section-lead">Windows デスクトップ版は買い切り（税込）。まずは登録不要の無料 Web 版でお試しいただけます。</p>
+            <p class="section-lead">Windows デスクトップ版はすべて買い切り（税込）。まずは登録不要の無料 Web 版でお試しいただけます。</p>
           </div>
           <a href="/exdia/pricing/" class="section-more-link">全機能の詳細比較ページを見る →</a>
         </div>
 
-        <div class="edition-grid">
-          <div class="edition-col">
-            <h3 class="edition-name">無料 Web 版</h3>
-            <p class="edition-price">無料</p>
-            <p class="edition-price-note">ブラウザ / PWA</p>
-            <p class="edition-desc">基本のダイヤグラム・時刻表・箱ダイヤ・番線在線表・<code>.oud</code>/<code>.oud2</code> 入出力。</p>
-            <div class="edition-action">
-              <a href="https://exdia.sekitan.net/?from=exdia_pricing_web" class="btn btn--secondary btn--sm" data-ga-placement="exdia_pricing_web" target="_blank" rel="noopener noreferrer">Web版を開く</a>
+        <div class="edition-grid--cards">
+          <div class="edition-card">
+            <div class="edition-card-body">
+              <h3 class="edition-name">無料 Web 版</h3>
+              <p class="edition-price">無料</p>
+              <p class="edition-price-note">ブラウザ / PWA</p>
+              <p class="edition-desc">基本のダイヤグラム・時刻表・箱ダイヤ・番線在線表・<code>.oud</code>/<code>.oud2</code> 入出力。</p>
+              <div class="edition-card-spacer"></div>
+              <div class="edition-action">
+                <a href="https://exdia.sekitan.net/?from=exdia_pricing_web" class="btn btn--secondary btn--sm" data-ga-placement="exdia_pricing_web" target="_blank" rel="noopener noreferrer">Web版を開く</a>
+              </div>
             </div>
           </div>
 
-          <div class="edition-col">
-            <h3 class="edition-name">Plus</h3>
-            <p class="edition-price">¥1,280</p>
-            <p class="edition-price-note">Windows・買い切り税込</p>
-            <p class="edition-desc">オフライン動作、三複線（6線区間）、縦型駅掲示時刻表の全駅一括 SVG、印刷縦分割。</p>
-            <div class="edition-action">
-              <a href="https://sekitan66325.booth.pm/items/9206447" class="btn btn--secondary btn--sm" data-booth-url="plus" data-ga-placement="exdia_pricing_plus" target="_blank" rel="noopener noreferrer">BOOTHで見る</a>
+          <div class="edition-card">
+            <div class="edition-card-body">
+              <h3 class="edition-name">Plus</h3>
+              <p class="edition-price">¥1,280</p>
+              <p class="edition-price-note">Windows・買い切り税込</p>
+              <p class="edition-desc">オフライン動作、三複線（6線区間）、縦型駅掲示時刻表の全駅一括 SVG、印刷縦分割。</p>
+              <div class="edition-card-spacer"></div>
+              <div class="edition-action">
+                <a href="https://sekitan66325.booth.pm/items/9206447" class="btn btn--secondary btn--sm" data-booth-url="plus" data-ga-placement="exdia_pricing_plus" target="_blank" rel="noopener noreferrer">BOOTHで見る</a>
+              </div>
             </div>
           </div>
 
-          <div class="edition-col">
-            <h3 class="edition-name">Pro</h3>
-            <p class="edition-price">¥5,980</p>
-            <p class="edition-price-note">Windows・買い切り税込</p>
-            <p class="edition-desc">業務用駅運転時刻表、一括 SVG、20世代バックアップ、編成管理、クレジット非表示、ダークモード。</p>
-            <div class="edition-action">
-              <a href="https://sekitan66325.booth.pm/items/9206447" class="btn btn--secondary btn--sm" data-booth-url="pro" data-ga-placement="exdia_pricing_pro" target="_blank" rel="noopener noreferrer">BOOTHで見る</a>
+          <div class="edition-card">
+            <div class="edition-card-body">
+              <h3 class="edition-name">Pro</h3>
+              <p class="edition-price">¥5,980</p>
+              <p class="edition-price-note">Windows・買い切り税込</p>
+              <p class="edition-desc">業務用駅運転時刻表、一括 SVG、20世代バックアップ、編成管理、クレジット非表示、ダークモード。</p>
+              <div class="edition-card-spacer"></div>
+              <div class="edition-action">
+                <a href="https://sekitan66325.booth.pm/items/9206447" class="btn btn--secondary btn--sm" data-booth-url="pro" data-ga-placement="exdia_pricing_pro" target="_blank" rel="noopener noreferrer">BOOTHで見る</a>
+              </div>
             </div>
           </div>
 
-          <div class="edition-col edition-col--accent">
-            <h3 class="edition-name">Ultra</h3>
-            <p class="edition-price">¥9,980</p>
-            <p class="edition-price-note">Windows・買い切り税込</p>
-            <p class="edition-desc">TID 運行シミュレーション、構内配線・手書き配線エディタ、物理運転曲線、乗務員仕業・スタフ。</p>
-            <div class="edition-action">
-              <a href="https://sekitan66325.booth.pm/items/9206447" class="btn btn--primary btn--sm" data-booth-url="ultra" data-ga-placement="exdia_pricing_ultra" target="_blank" rel="noopener noreferrer">BOOTHで購入</a>
+          <div class="edition-card--ultra">
+            <div class="edition-flagship-bar">全機能搭載フラッグシップ</div>
+            <div class="edition-card-body">
+              <h3 class="edition-name">Ultra</h3>
+              <p class="edition-price--ultra">¥9,980</p>
+              <p class="edition-price-note">Windows・買い切り税込</p>
+              <p class="edition-desc">TID 運行シミュレーション、構内配線・手書き配線エディタ、物理運転曲線、乗務員仕業・スタフ。</p>
+              <div class="edition-card-spacer"></div>
+              <div class="edition-action">
+                <a href="https://sekitan66325.booth.pm/items/9206447" class="btn btn--primary" data-booth-url="ultra" data-ga-placement="exdia_pricing_ultra" target="_blank" rel="noopener noreferrer">BOOTHで購入</a>
+              </div>
             </div>
           </div>
         </div>
 
         <div class="table-scroll" style="margin-top: 48px;">
-          <table class="compare-table" id="compare-table">
+          <table class="compare-table compare-table--enhanced" id="compare-table">
             <thead>
               <tr>
                 <th scope="col">機能・仕様項目</th>
@@ -444,94 +697,113 @@
             </thead>
             <tbody>
               <tr class="compare-group-row"><th colspan="5" scope="colgroup">動作環境・ファイル安全</th></tr>
-              <tr><td>ブラウザ / PWA 動作（Windows / Mac / タブレット）</td><td>○</td><td>—</td><td>—</td><td>—</td></tr>
-              <tr><td>Windows 10/11（64bit）完全オフライン単独動作</td><td>—</td><td>○</td><td>○</td><td>○</td></tr>
-              <tr><td>保存時の自動世代バックアップ（最大20世代）</td><td>—</td><td>—</td><td>○</td><td>○</td></tr>
-              <tr><td>.exdia / .exdia.json / .oud / .oud2 読込・書出</td><td>○</td><td>○</td><td>○</td><td>○</td></tr>
-              <tr><td>専用拡張アドオン（.exdlc）読み込み</td><td>—</td><td>○<span class="cell-note">現行品はPro/Ultra用</span></td><td>○</td><td>○</td></tr>
-              <tr><td>マルチウィンドウ展開（別窓・同期）</td><td>○</td><td>○</td><td>○</td><td>○</td></tr>
-              <tr><td>ダークモードテーマ（印刷時は白紙保護）</td><td>—</td><td>—</td><td>○</td><td>○</td></tr>
+              <tr><td>ブラウザ / PWA 動作（Windows / Mac / タブレット）</td><td><span class="cmp-cell"><svg class="cmp-icon cmp-icon--yes" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8 14.5 16 6"/></svg>対応</span></td><td><span class="cmp-no">—</span></td><td><span class="cmp-no">—</span></td><td><span class="cmp-no">—</span></td></tr>
+              <tr><td>Windows 10/11（64bit）完全オフライン単独動作</td><td><span class="cmp-no">—</span></td><td><span class="cmp-cell"><svg class="cmp-icon cmp-icon--yes" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8 14.5 16 6"/></svg>対応</span></td><td><span class="cmp-cell"><svg class="cmp-icon cmp-icon--yes" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8 14.5 16 6"/></svg>対応</span></td><td><span class="cmp-cell"><svg class="cmp-icon cmp-icon--yes" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8 14.5 16 6"/></svg>対応</span></td></tr>
+              <tr><td>保存時の自動世代バックアップ（最大20世代）</td><td><span class="cmp-no">—</span></td><td><span class="cmp-no">—</span></td><td><span class="cmp-cell"><svg class="cmp-icon cmp-icon--yes" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8 14.5 16 6"/></svg>対応</span></td><td><span class="cmp-cell"><svg class="cmp-icon cmp-icon--yes" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8 14.5 16 6"/></svg>対応</span></td></tr>
+              <tr><td>.exdia / .exdia.json / .oud / .oud2 読込・書出</td><td><span class="cmp-cell"><svg class="cmp-icon cmp-icon--yes" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8 14.5 16 6"/></svg>対応</span></td><td><span class="cmp-cell"><svg class="cmp-icon cmp-icon--yes" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8 14.5 16 6"/></svg>対応</span></td><td><span class="cmp-cell"><svg class="cmp-icon cmp-icon--yes" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8 14.5 16 6"/></svg>対応</span></td><td><span class="cmp-cell"><svg class="cmp-icon cmp-icon--yes" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8 14.5 16 6"/></svg>対応</span></td></tr>
+              <tr><td>専用拡張アドオン（.exdlc）読み込み</td><td><span class="cmp-no">—</span></td><td><span class="cmp-cell cmp-cell--part"><svg class="cmp-icon cmp-icon--part" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><polygon points="10 3.5 17 16 3 16"/></svg>一部</span><span class="cell-note">現行品はPro/Ultra用</span></td><td><span class="cmp-cell"><svg class="cmp-icon cmp-icon--yes" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8 14.5 16 6"/></svg>対応</span></td><td><span class="cmp-cell"><svg class="cmp-icon cmp-icon--yes" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8 14.5 16 6"/></svg>対応</span></td></tr>
+              <tr><td>マルチウィンドウ展開（別窓・同期）</td><td><span class="cmp-cell"><svg class="cmp-icon cmp-icon--yes" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8 14.5 16 6"/></svg>対応</span></td><td><span class="cmp-cell"><svg class="cmp-icon cmp-icon--yes" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8 14.5 16 6"/></svg>対応</span></td><td><span class="cmp-cell"><svg class="cmp-icon cmp-icon--yes" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8 14.5 16 6"/></svg>対応</span></td><td><span class="cmp-cell"><svg class="cmp-icon cmp-icon--yes" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8 14.5 16 6"/></svg>対応</span></td></tr>
+              <tr><td>ダークモードテーマ（印刷時は白紙保護）</td><td><span class="cmp-no">—</span></td><td><span class="cmp-no">—</span></td><td><span class="cmp-cell"><svg class="cmp-icon cmp-icon--yes" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8 14.5 16 6"/></svg>対応</span></td><td><span class="cmp-cell"><svg class="cmp-icon cmp-icon--yes" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8 14.5 16 6"/></svg>対応</span></td></tr>
 
               <tr class="compare-group-row"><th colspan="5" scope="colgroup">路線規模・帳票・出力</th></tr>
-              <tr><td>三複線（6線区間：方向別／線路別）</td><td>—</td><td>○</td><td>○</td><td>○<span class="cell-note">TID 6本線対応</span></td></tr>
-              <tr><td>ダイヤグラム印刷拡張（縦拡大分割）</td><td>—</td><td>○</td><td>○</td><td>○</td></tr>
-              <tr><td>列車フォルダ整理・一括時刻シフト / 運休</td><td>△<span class="cell-note">1階層のみ</span></td><td>○</td><td>○</td><td>○</td></tr>
-              <tr><td>駅掲示時刻表（縦型ポスター）＆ 全駅一括SVG</td><td>△<span class="cell-note">先頭2駅</span></td><td>○</td><td>○</td><td>○</td></tr>
-              <tr><td>業務用「駅運転時刻表」＆ 全駅一括SVG / CSV</td><td>—</td><td>—</td><td>○</td><td>○</td></tr>
-              <tr><td>印刷・SVG クレジット表記制御</td><td>△<span class="cell-note">標準固定</span></td><td>△<span class="cell-note">標準固定</span></td><td>○</td><td>○</td></tr>
-              <tr><td>全ダイヤ / 全運用の一括SVGフォルダ書き出し</td><td>—</td><td>—</td><td>○</td><td>○</td></tr>
-              <tr><td>出力カスタマイズパッチ（.exdia-patch.json）</td><td>—</td><td>—</td><td>○</td><td>○</td></tr>
+              <tr><td>三複線（6線区間：方向別／線路別）</td><td><span class="cmp-no">—</span></td><td><span class="cmp-cell"><svg class="cmp-icon cmp-icon--yes" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8 14.5 16 6"/></svg>対応</span></td><td><span class="cmp-cell"><svg class="cmp-icon cmp-icon--yes" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8 14.5 16 6"/></svg>対応</span></td><td><span class="cmp-cell"><svg class="cmp-icon cmp-icon--yes" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8 14.5 16 6"/></svg>対応</span><span class="cell-note">TID 6本線対応</span></td></tr>
+              <tr><td>ダイヤグラム印刷拡張（縦拡大分割）</td><td><span class="cmp-no">—</span></td><td><span class="cmp-cell"><svg class="cmp-icon cmp-icon--yes" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8 14.5 16 6"/></svg>対応</span></td><td><span class="cmp-cell"><svg class="cmp-icon cmp-icon--yes" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8 14.5 16 6"/></svg>対応</span></td><td><span class="cmp-cell"><svg class="cmp-icon cmp-icon--yes" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8 14.5 16 6"/></svg>対応</span></td></tr>
+              <tr><td>列車フォルダ整理・一括時刻シフト / 運休</td><td><span class="cmp-cell cmp-cell--part"><svg class="cmp-icon cmp-icon--part" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><polygon points="10 3.5 17 16 3 16"/></svg>一部</span><span class="cell-note">1階層のみ</span></td><td><span class="cmp-cell"><svg class="cmp-icon cmp-icon--yes" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8 14.5 16 6"/></svg>対応</span></td><td><span class="cmp-cell"><svg class="cmp-icon cmp-icon--yes" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8 14.5 16 6"/></svg>対応</span></td><td><span class="cmp-cell"><svg class="cmp-icon cmp-icon--yes" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8 14.5 16 6"/></svg>対応</span></td></tr>
+              <tr><td>駅掲示時刻表（縦型ポスター）＆ 全駅一括SVG</td><td><span class="cmp-cell cmp-cell--part"><svg class="cmp-icon cmp-icon--part" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><polygon points="10 3.5 17 16 3 16"/></svg>一部</span><span class="cell-note">先頭2駅</span></td><td><span class="cmp-cell"><svg class="cmp-icon cmp-icon--yes" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8 14.5 16 6"/></svg>対応</span></td><td><span class="cmp-cell"><svg class="cmp-icon cmp-icon--yes" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8 14.5 16 6"/></svg>対応</span></td><td><span class="cmp-cell"><svg class="cmp-icon cmp-icon--yes" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8 14.5 16 6"/></svg>対応</span></td></tr>
+              <tr><td>業務用「駅運転時刻表」＆ 全駅一括SVG / CSV</td><td><span class="cmp-no">—</span></td><td><span class="cmp-no">—</span></td><td><span class="cmp-cell"><svg class="cmp-icon cmp-icon--yes" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8 14.5 16 6"/></svg>対応</span></td><td><span class="cmp-cell"><svg class="cmp-icon cmp-icon--yes" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8 14.5 16 6"/></svg>対応</span></td></tr>
+              <tr><td>印刷・SVG クレジット表記制御</td><td><span class="cmp-cell cmp-cell--part"><svg class="cmp-icon cmp-icon--part" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><polygon points="10 3.5 17 16 3 16"/></svg>一部</span><span class="cell-note">標準固定</span></td><td><span class="cmp-cell cmp-cell--part"><svg class="cmp-icon cmp-icon--part" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><polygon points="10 3.5 17 16 3 16"/></svg>一部</span><span class="cell-note">標準固定</span></td><td><span class="cmp-cell"><svg class="cmp-icon cmp-icon--yes" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8 14.5 16 6"/></svg>対応</span></td><td><span class="cmp-cell"><svg class="cmp-icon cmp-icon--yes" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8 14.5 16 6"/></svg>対応</span></td></tr>
+              <tr><td>全ダイヤ / 全運用の一括SVGフォルダ書き出し</td><td><span class="cmp-no">—</span></td><td><span class="cmp-no">—</span></td><td><span class="cmp-cell"><svg class="cmp-icon cmp-icon--yes" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8 14.5 16 6"/></svg>対応</span></td><td><span class="cmp-cell"><svg class="cmp-icon cmp-icon--yes" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8 14.5 16 6"/></svg>対応</span></td></tr>
+              <tr><td>出力カスタマイズパッチ（.exdia-patch.json）</td><td><span class="cmp-no">—</span></td><td><span class="cmp-no">—</span></td><td><span class="cmp-cell"><svg class="cmp-icon cmp-icon--yes" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8 14.5 16 6"/></svg>対応</span></td><td><span class="cmp-cell"><svg class="cmp-icon cmp-icon--yes" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8 14.5 16 6"/></svg>対応</span></td></tr>
 
               <tr class="compare-group-row"><th colspan="5" scope="colgroup">車両編成・運用・指令・乗務</th></tr>
-              <tr><td>車両編成マスタ管理 ＆ 日別運用充当</td><td>—</td><td>—</td><td>○</td><td>○</td></tr>
-              <tr><td>マルチトラックTID（25〜400%ズーム・キロ比例）</td><td>—</td><td>—</td><td>—</td><td>○</td></tr>
-              <tr><td>構内配線エディタ ＆ 盤面手書き配線</td><td>—</td><td>—</td><td>—</td><td>○</td></tr>
-              <tr><td>物理運転曲線（ランカーブ）＆ 時分反映</td><td>—</td><td>—</td><td>—</td><td>○</td></tr>
-              <tr><td>乗務員仕業（行路）作成 ＆ 運転士スタフ</td><td>—</td><td>—</td><td>—</td><td>○</td></tr>
+              <tr><td>車両編成マスタ管理 ＆ 日別運用充当</td><td><span class="cmp-no">—</span></td><td><span class="cmp-no">—</span></td><td><span class="cmp-cell"><svg class="cmp-icon cmp-icon--yes" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8 14.5 16 6"/></svg>対応</span></td><td><span class="cmp-cell"><svg class="cmp-icon cmp-icon--yes" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8 14.5 16 6"/></svg>対応</span></td></tr>
+              <tr><td>マルチトラックTID（25〜400%ズーム・キロ比例）</td><td><span class="cmp-no">—</span></td><td><span class="cmp-no">—</span></td><td><span class="cmp-no">—</span></td><td><span class="cmp-cell"><svg class="cmp-icon cmp-icon--yes" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8 14.5 16 6"/></svg>対応</span></td></tr>
+              <tr><td>構内配線エディタ ＆ 盤面手書き配線</td><td><span class="cmp-no">—</span></td><td><span class="cmp-no">—</span></td><td><span class="cmp-no">—</span></td><td><span class="cmp-cell"><svg class="cmp-icon cmp-icon--yes" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8 14.5 16 6"/></svg>対応</span></td></tr>
+              <tr><td>物理運転曲線（ランカーブ）＆ 時分反映</td><td><span class="cmp-no">—</span></td><td><span class="cmp-no">—</span></td><td><span class="cmp-no">—</span></td><td><span class="cmp-cell"><svg class="cmp-icon cmp-icon--yes" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8 14.5 16 6"/></svg>対応</span></td></tr>
+              <tr><td>乗務員仕業（行路）作成 ＆ 運転士スタフ</td><td><span class="cmp-no">—</span></td><td><span class="cmp-no">—</span></td><td><span class="cmp-no">—</span></td><td><span class="cmp-cell"><svg class="cmp-icon cmp-icon--yes" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8 14.5 16 6"/></svg>対応</span></td></tr>
             </tbody>
           </table>
         </div>
       </div>
     </section>
 
+    <!-- Requirements & Support (White Surface) -->
     <section class="page-section" id="requirements" aria-labelledby="req-heading">
-      <div class="container prose">
-        <h2 id="req-heading">動作環境・サポート窓口</h2>
-        <p style="margin-top: 16px;">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 id="req-heading">動作環境・サポート窓口</h2>
+            <p class="section-lead">
 <!-- EXDIA:SPEC_VERSION_START -->
                 無料 Web 版：<strong>v1.9.11</strong>（公開中）／ Windows デスクトップ版（Plus / Pro / Ultra）：<strong>v27.9.3</strong>（最終更新 2026-12-27・BOOTH 1ページ内バリエーション出品）
 <!-- EXDIA:SPEC_VERSION_END -->
-        </p>
-        <ul style="margin-top: 16px; display: grid; gap: 8px;">
-          <li>無料 Web 版：モダンブラウザ（Chrome / Edge / Safari / Firefox、PWA 対応）</li>
-          <li>Windows デスクトップ版：Windows 10 / 11（64bit、完全オフライン動作）</li>
-          <li>公式拡張アドオン（<code>.exdlc</code>）：<a href="/exdia/addons/">販売中 5 製品の一覧</a></li>
-          <li>個別相談・法人利用：<a href="/terms/">利用規約</a> をご確認のうえ、<a href="https://forms.gle/CaTR8ShCaVNaA6f56" target="_blank" rel="noopener noreferrer">個別相談フォーム</a> または <a href="/contact/">お問い合わせ窓口</a> からご連絡ください。</li>
-        </ul>
-        <p style="margin-top: 16px;">
-          <span>※ Discordをご利用でない方も、<a href="/contact/">Webのお問い合わせフォーム</a>から機能要望（原則返信なし）や不具合報告をお送りいただけます。</span>
-        </p>
-      </div>
-    </section>
+            </p>
+          </div>
+        </div>
 
-    <section class="page-section" id="faq" aria-labelledby="faq-heading">
-      <div class="container prose">
-        <h2 id="faq-heading">よくある質問</h2>
-        <div class="faq-list" style="margin-top: 24px;">
-          <details class="faq-item">
-            <summary class="faq-summary"><span>OuDia（.oud / .oud2）のファイルは読み込めますか？</span></summary>
-            <div class="faq-answer">
-              <p>はい、無料 Web 版・Windows デスクトップ版ともに .oud および .oud2 ファイルのドラッグ＆ドロップ読み込みに対応しています。文字コードは UTF-8 と Shift_JIS を自動判定し、書き出しにも対応しています。</p>
-            </div>
-          </details>
-          <details class="faq-item">
-            <summary class="faq-summary"><span>箱ダイヤや車両運用表、運転士スタフは自動で作れますか？</span></summary>
-            <div class="faq-answer">
-              <p>箱ダイヤと車両運用表は無料 Web 版を含む全エディションで、時刻表やダイヤグラムの運用番号・駅作業からリアルタイムに自動生成されます。運転士スタフ（携帯時刻表）と乗務員仕業の作成・出力は Windows 版 Ultra（¥9,980）で利用できます。</p>
-            </div>
-          </details>
-          <details class="faq-item">
-            <summary class="faq-summary"><span>無料 Web 版で作ったデータはデスクトップ版へ引き継げますか？</span></summary>
-            <div class="faq-answer">
-              <p>はい、.exdia / .exdia.json / .oud / .oud2 ファイルは全エディション共通形式のため、無料 Web 版で保存したファイルをそのまま Plus・Pro・Ultra で開いて続きを編集できます。</p>
-            </div>
-          </details>
-          <details class="faq-item">
-            <summary class="faq-summary"><span>Windows SmartScreen や Smart App Control で警告が出た場合は？</span></summary>
-            <div class="faq-answer">
-              <p>個人開発によるコード署名なしの実行ファイルのため、初回起動時に SmartScreen の警告画面が表示されることがあります。公式 BOOTH から入手したファイルであることを確認し、「詳細情報」→「実行」から起動してください。</p>
-            </div>
-          </details>
-          <details class="faq-item">
-            <summary class="faq-summary"><span>公式拡張アドオン（.exdlc）とは何ですか？どのエディションで使えますか？</span></summary>
-            <div class="faq-answer">
-              <p>Windows デスクトップ版に専門機能を追加できる買い切り型の拡張ファイルです。現在公開中の 5 製品は Pro または Ultra（一部 Ultra 専用）に対応しており、無料 Web 版・Plus では利用できません。</p>
-            </div>
-          </details>
+        <div class="bento-grid bento-grid--2">
+          <div class="bento-tile">
+            <h3>動作環境</h3>
+            <ul>
+              <li>無料 Web 版：モダンブラウザ（Chrome / Edge / Safari / Firefox、PWA 対応）</li>
+              <li>Windows デスクトップ版：Windows 10 / 11（64bit、完全オフライン動作）</li>
+              <li>公式拡張アドオン（<code>.exdlc</code>）：<a href="/exdia/addons/">販売中 5 製品の一覧</a></li>
+            </ul>
+          </div>
+
+          <div class="bento-tile">
+            <h3>サポート・法人利用</h3>
+            <ul>
+              <li>個別相談・法人利用：<a href="/terms/">利用規約</a> をご確認のうえ、<a href="https://forms.gle/CaTR8ShCaVNaA6f56" target="_blank" rel="noopener noreferrer">個別相談フォーム</a> または <a href="/contact/">お問い合わせ窓口</a> からご連絡ください。</li>
+              <li>Discordをご利用でない方も、<a href="/contact/">Webのお問い合わせフォーム</a>から機能要望（原則返信なし）や不具合報告をお送りいただけます。</li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
 
+    <!-- FAQ (Tinted Band #F3F6F7) -->
+    <section class="page-section page-section--tinted" id="faq" aria-labelledby="faq-heading">
+      <div class="container prose">
+        <h2 id="faq-heading">よくある質問</h2>
+        <div class="surface-panel" style="margin-top: 24px; padding-block: 8px;">
+          <div class="faq-list" style="border-top: 0;">
+            <details class="faq-item">
+              <summary class="faq-summary"><span>OuDia（.oud / .oud2）のファイルは読み込めますか？</span></summary>
+              <div class="faq-answer">
+                <p>はい、無料 Web 版・Windows デスクトップ版ともに .oud および .oud2 ファイルのドラッグ＆ドロップ読み込みに対応しています。文字コードは UTF-8 と Shift_JIS を自動判定し、書き出しにも対応しています。</p>
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary class="faq-summary"><span>箱ダイヤや車両運用表、運転士スタフは自動で作れますか？</span></summary>
+              <div class="faq-answer">
+                <p>箱ダイヤと車両運用表は無料 Web 版を含む全エディションで、時刻表やダイヤグラムの運用番号・駅作業からリアルタイムに自動生成されます。運転士スタフ（携帯時刻表）と乗務員仕業の作成・出力は Windows 版 Ultra（¥9,980）で利用できます。</p>
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary class="faq-summary"><span>無料 Web 版で作ったデータはデスクトップ版へ引き継げますか？</span></summary>
+              <div class="faq-answer">
+                <p>はい、.exdia / .exdia.json / .oud / .oud2 ファイルは全エディション共通形式のため、無料 Web 版で保存したファイルをそのまま Plus・Pro・Ultra で開いて続きを編集できます。</p>
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary class="faq-summary"><span>Windows SmartScreen や Smart App Control で警告が出た場合は？</span></summary>
+              <div class="faq-answer">
+                <p>個人開発によるコード署名なしの実行ファイルのため、初回起動時に SmartScreen の警告画面が表示されることがあります。公式 BOOTH から入手したファイルであることを確認し、「詳細情報」→「実行」から起動してください。</p>
+              </div>
+            </details>
+            <details class="faq-item" style="border-bottom: 0;">
+              <summary class="faq-summary"><span>公式拡張アドオン（.exdlc）とは何ですか？どのエディションで使えますか？</span></summary>
+              <div class="faq-answer">
+                <p>Windows デスクトップ版に専門機能を追加できる買い切り型の拡張ファイルです。現在公開中の 5 製品は Pro または Ultra（一部 Ultra 専用）に対応しており、無料 Web 版・Plus では利用できません。</p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Updates (White Surface) -->
     <section class="page-section" id="updates" aria-labelledby="updates-heading">
       <div class="container">
         <div class="section-header">
@@ -594,10 +866,10 @@
     </div>
   </footer>
 
-  <script src="/exdia/updates-data.js?v=20261228c" defer></script>
-  <script src="/exdia/exdia.js?v=20261228c" defer></script>
-  <script src="/shared/nav.js?v=20261228c" defer></script>
-  <script src="/shared/analytics.js?v=20261228c" defer></script>
+  <script src="/exdia/updates-data.js?v=20261228d" defer></script>
+  <script src="/exdia/exdia.js?v=20261228d" defer></script>
+  <script src="/shared/nav.js?v=20261228d" defer></script>
+  <script src="/shared/analytics.js?v=20261228d" defer></script>
 </body>
 
 </html>

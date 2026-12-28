@@ -37,9 +37,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="/shared/tokens.css?v=20261228c">
-  <link rel="stylesheet" href="/shared/base.css?v=20261228c">
-  <link rel="stylesheet" href="/moka-railway/assets/css/moka.css?v=20261228c">
+  <link rel="stylesheet" href="/shared/tokens.css?v=20261228d">
+  <link rel="stylesheet" href="/shared/base.css?v=20261228d">
+  <link rel="stylesheet" href="/moka-railway/assets/css/moka.css?v=20261228d">
 </head>
 
 <body>
@@ -98,54 +98,84 @@
           <li><span class="breadcrumb-current">真岡鐵道 情報ポータル</span></li>
         </ol>
       </nav>
+    </div>
 
-      <section class="page-section--compact">
+    <!-- Top Portal Cards (White Surface) -->
+    <section class="page-section" style="padding-top: 24px;">
+      <div class="container">
         <h1>真岡鐵道 情報ポータル</h1>
         <p class="section-lead">
           下館〜真岡〜茂木間の列車走行位置・ダイヤ、現地目撃情報、車両運用記録をまとめた非公式情報サイトです。真岡鐵道株式会社様への問い合わせはお控えください。
         </p>
 
-        <ul class="asset-list" style="margin-top: 40px;">
-          <li class="asset-item">
-            <a href="/moka-railway/train-state/" class="asset-row">
-              <div class="asset-row-main">
-                <span class="asset-row-title">列車走行位置・時刻表</span>
-                <p class="asset-row-desc">現行ダイヤに基づく列車の推定現在位置、ダイヤグラム（運行図表）、各駅の時刻表を確認できます。</p>
-              </div>
-              <span class="asset-row-arrow" aria-hidden="true">→</span>
-            </a>
-          </li>
-          <li class="asset-item">
-            <a href="/moka-railway/operation-board/" class="asset-row">
-              <div class="asset-row-main">
-                <span class="asset-row-title">目撃情報掲示板</span>
-                <p class="asset-row-desc">モオカ14形やSLもおか（C12 66・DE10）の現地目撃情報の共有、編成確認、過去ログ検索を行えます。</p>
-              </div>
-              <span class="asset-row-arrow" aria-hidden="true">→</span>
-            </a>
-          </li>
-          <li class="asset-item">
-            <a href="/moka-railway/database/unyou/" class="asset-row">
-              <div class="asset-row-main">
-                <span class="asset-row-title">車両運用資料・月別報告書</span>
-                <p class="asset-row-desc">日別の車両運用充当状況、定期行路表 PDF、年別・月別の運用報告書アーカイブ（PDF）を閲覧できます。</p>
-              </div>
-              <span class="asset-row-arrow" aria-hidden="true">→</span>
-            </a>
-          </li>
-        </ul>
-      </section>
+        <div class="moka-portal-grid">
+          <a href="/moka-railway/train-state/" class="moka-portal-card">
+            <span class="moka-portal-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="6" cy="6" r="2.5"></circle>
+                <circle cx="18" cy="18" r="2.5"></circle>
+                <path d="M8.5 6h4a3.5 3.5 0 0 1 0 7h-1a3.5 3.5 0 0 0 0 7h4"></path>
+              </svg>
+            </span>
+            <h2 class="moka-portal-title">列車走行位置・時刻表</h2>
+            <p class="moka-portal-desc">現行ダイヤに基づく列車の推定現在位置、ダイヤグラム（運行図表）、各駅の時刻表を確認できます。</p>
+            <span class="moka-portal-cta">
+              <span>走行位置を確認する</span>
+              <span class="moka-portal-arrow" aria-hidden="true">→</span>
+            </span>
+          </a>
 
-      <section class="page-section" id="notification" aria-labelledby="notify-heading">
-        <div class="prose">
-          <h2 id="notify-heading">運行・新着情報 自動通知サーバー（Discord）</h2>
-          <p style="margin-top: 12px;">
+          <a href="/moka-railway/operation-board/" class="moka-portal-card">
+            <span class="moka-portal-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                <line x1="8" y1="9" x2="16" y2="9"></line>
+                <line x1="8" y1="13" x2="13" y2="13"></line>
+              </svg>
+            </span>
+            <h2 class="moka-portal-title">目撃情報掲示板</h2>
+            <p class="moka-portal-desc">モオカ14形やSLもおか（C12 66・DE10）の現地目撃情報の共有、編成確認、過去ログ検索を行えます。</p>
+            <span class="moka-portal-cta">
+              <span>掲示板を開く</span>
+              <span class="moka-portal-arrow" aria-hidden="true">→</span>
+            </span>
+          </a>
+
+          <a href="/moka-railway/database/unyou/" class="moka-portal-card">
+            <span class="moka-portal-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="8" y1="13" x2="16" y2="13"></line>
+                <line x1="8" y1="17" x2="16" y2="17"></line>
+              </svg>
+            </span>
+            <h2 class="moka-portal-title">車両運用資料・月別報告書</h2>
+            <p class="moka-portal-desc">日別の車両運用充当状況、定期行路表 PDF、年別・月別の運用報告書アーカイブ（PDF）を閲覧できます。</p>
+            <span class="moka-portal-cta">
+              <span>運用資料を見る</span>
+              <span class="moka-portal-arrow" aria-hidden="true">→</span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Notification Server (Tinted Band #F3F6F7) -->
+    <section class="page-section page-section--tinted" id="notification" aria-labelledby="notify-heading">
+      <div class="container">
+        <div class="surface-panel">
+          <h2 id="notify-heading" style="font-size: var(--text-h2);">運行・新着情報 自動通知サーバー（Discord）</h2>
+          <p class="section-lead" style="margin-top: 12px; max-width: 780px;">
             真岡鐵道公式Webサイトの運行情報および新着発表を自動巡回して配信する非公式の Discord 通知サーバーを運用しています。現在、新しい招待リンクを準備中のため、参加を希望される方は X（@sekitan66325）または <a href="/contact/">お問い合わせ窓口</a> をご確認ください。
           </p>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section class="page-section" id="publications" aria-labelledby="moka-pub-heading">
+    <!-- Publications (White Surface) -->
+    <section class="page-section" id="publications" aria-labelledby="moka-pub-heading">
+      <div class="container">
         <div class="section-header">
           <div>
             <h2 id="moka-pub-heading">関連刊行物（『真岡鐵道ダイヤ全録』）</h2>
@@ -195,8 +225,8 @@
             </a>
           </li>
         </ul>
-      </section>
-    </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -243,7 +273,7 @@
     gtag('config', 'G-0GM4B0FTW9');
   </script>
 
-  <script src="/shared/nav.js?v=20261228c" defer></script>
+  <script src="/shared/nav.js?v=20261228d" defer></script>
 </body>
 
 </html>

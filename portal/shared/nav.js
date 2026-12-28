@@ -79,4 +79,102 @@
     document.querySelectorAll('[data-drawer-close="docs-toc-drawer"]')
   );
   setupDialog(tocDrawer, tocOpenBtns, tocCloseBtns);
+
+  // スマート動画再生制御（可視領域のみ再生・reduced-motion尊重・再生/停止トグル）
+  function initSmartVideos() {
+    const videos = Array.prototype.slice.call(document.querySelectorAll('video[data-autoplay-visible]'));
+    const prefersReduced =
+      window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const visibilityMap = new WeakMap();
+
+    function isInHiddenPanel(video) {
+      return Boolean(video.closest('[hidden]'));
+    }
+
+    function updateToggleForVideo(video) {
+      if (!video.id) return;
+      const btns = document.querySelectorAll(`[data-video-toggle="${video.id}"]`);
+      const paused = video.paused;
+      btns.forEach((btn) => {
+        btn.setAttribute('aria-pressed', paused ? 'false' : 'true');
+        btn.textContent = paused ? '再生' : '一時停止';
+      });
+    }
+
+    function syncVideoPlayback(video) {
+      const userPaused = video.getAttribute('data-user-paused') === '1';
+      const inView = visibilityMap.get(video) !== false;
+      const hidden = isInHiddenPanel(video);
+
+      if (hidden || !inView || userPaused || prefersReduced) {
+        if (!video.paused) {
+          video.pause();
+        }
+        updateToggleForVideo(video);
+        return;
+      }
+
+      if (video.preload === 'none') {
+        video.preload = 'metadata';
+      }
+      const playPromise = video.play();
+      if (playPromise && typeof playPromise.then === 'function') {
+        playPromise.then(() => updateToggleForVideo(video)).catch(() => updateToggleForVideo(video));
+      } else {
+        updateToggleForVideo(video);
+      }
+    }
+
+    videos.forEach((video) => {
+      visibilityMap.set(video, false);
+      video.addEventListener('play', () => updateToggleForVideo(video));
+      video.addEventListener('pause', () => updateToggleForVideo(video));
+      updateToggleForVideo(video);
+    });
+
+    if ('IntersectionObserver' in window && videos.length > 0) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            const v = entry.target;
+            visibilityMap.set(v, entry.isIntersecting);
+            syncVideoPlayback(v);
+          });
+        },
+        { threshold: 0.2 }
+      );
+      videos.forEach((v) => io.observe(v));
+    } else {
+      videos.forEach((v) => {
+        visibilityMap.set(v, true);
+        syncVideoPlayback(v);
+      });
+    }
+
+    document.querySelectorAll('[data-video-toggle]').forEach((btn) => {
+      const targetId = btn.getAttribute('data-video-toggle');
+      const video = targetId ? document.getElementById(targetId) : null;
+      if (!video) return;
+      btn.addEventListener('click', () => {
+        if (video.paused) {
+          video.removeAttribute('data-user-paused');
+          if (video.preload === 'none') video.preload = 'metadata';
+          const p = video.play();
+          if (p && typeof p.catch === 'function') {
+            p.catch(() => updateToggleForVideo(video));
+          }
+        } else {
+          video.setAttribute('data-user-paused', '1');
+          video.pause();
+        }
+        updateToggleForVideo(video);
+      });
+    });
+
+    window.sekitanSyncVideos = () => {
+      videos.forEach((v) => syncVideoPlayback(v));
+    };
+  }
+
+  initSmartVideos();
 })();

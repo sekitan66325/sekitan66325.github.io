@@ -76,8 +76,8 @@
     }
   </script>
 
-  <link rel="stylesheet" href="/shared/tokens.css?v=20261228c">
-  <link rel="stylesheet" href="/shared/base.css?v=20261228c">
+  <link rel="stylesheet" href="/shared/tokens.css?v=20261228d">
+  <link rel="stylesheet" href="/shared/base.css?v=20261228d">
 </head>
 
 <body>
@@ -128,31 +128,16 @@
   </dialog>
 
   <main id="main-content">
-    <section class="hero-section" aria-labelledby="hero-heading">
+    <!-- Top Section: Developer Header + ExDia Flagship Showcase Panel (White Surface) -->
+    <section class="portfolio-header" aria-labelledby="hero-heading">
       <div class="container">
-        <div class="hero-grid">
+        <div class="portfolio-header-top">
           <div>
-            <h1 id="hero-heading">鉄道ダイヤ・<wbr>車両運用の<wbr>統合環境 ExDia</h1>
-            <p class="hero-lead">
-              スジ引き編集・時刻表・箱ダイヤ・運転曲線・TID運行シミュレーションをひとつの環境で扱うソフトウェアです。登録不要の無料Web版と、オフライン動作のWindowsデスクトップ版を提供しています。
+            <h1 id="hero-heading">sekitan.net</h1>
+            <p class="hero-lead" style="margin-top: 12px;">
+              鉄道ダイヤ・車両運用ソフトウェア開発と、真岡鐵道の運用資料・私家版ダイヤ誌の公開窓口です。
             </p>
-            <div class="btn-group hero-cta-row">
-              <a href="https://exdia.sekitan.net/?from=portal_hero" class="btn btn--primary" data-ga-placement="portal_hero" target="_blank" rel="noopener noreferrer">無料Web版を開く</a>
-              <a href="/exdia/" class="btn btn--secondary">製品詳細・価格を見る</a>
-            </div>
           </div>
-
-          <div>
-            <figure class="media-frame">
-              <img src="/exdia/assets/screenshots/exdia-hero-portal.webp" alt="ExDia ダイヤグラム・時刻表編集画面のスクリーンショット" width="1280" height="800" loading="eager">
-            </figure>
-          </div>
-        </div>
-
-        <div class="developer-strip">
-          <p class="developer-bio">
-            開発・運営：せきたん。鉄道ダイヤ・車両運用に関するソフトウェア開発と、真岡鐵道の運用資料・私家版ダイヤ誌の制作を行っています。
-          </p>
           <ul class="inline-link-list" aria-label="公式アカウント・外部窓口">
             <li><a href="https://x.com/sekitan66325" target="_blank" rel="noopener noreferrer">X</a></li>
             <li><a href="https://github.com/sekitan66325" target="_blank" rel="noopener noreferrer">GitHub</a></li>
@@ -161,97 +146,144 @@
             <li><a href="https://discord.gg/2CuBw4AswU" target="_blank" rel="noopener noreferrer">ExDia 公式 Discord</a></li>
           </ul>
         </div>
-      </div>
-    </section>
 
-    <section class="page-section" id="projects" aria-labelledby="projects-heading">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <h2 id="projects-heading">関連プロジェクト</h2>
-            <p class="section-lead">ExDia 以外に公開・運用しているWebツールおよび自動通知サーバーです。</p>
-          </div>
-        </div>
-
-        <ul class="asset-list">
-          <li class="asset-item">
-            <a href="https://boxdia.sekitan.net/" class="asset-row" target="_blank" rel="noopener noreferrer">
-              <div class="asset-row-main">
-                <span class="asset-row-title">BoxDia</span>
-                <p class="asset-row-desc">ブラウザ上で動作する箱ダイヤ・車両運用図作成ツール。</p>
+        <div class="portfolio-flagship" style="margin-top: 32px;">
+          <div class="portfolio-flagship-head">
+            <div>
+              <div class="portfolio-flagship-brand">
+                <img src="/exdia/assets/brand/logo-web.svg" alt="ExDia" width="96" height="28" style="height: 28px; width: auto;">
               </div>
-              <span class="asset-row-arrow" aria-hidden="true">↗</span>
-            </a>
-            <a href="https://github.com/sekitan66325/box-diagram/blob/main/MANUAL.md" class="asset-sublink" target="_blank" rel="noopener noreferrer">
-              <span>取扱説明書（GitHub）</span>
-              <span aria-hidden="true">↗</span>
-            </a>
-          </li>
+              <h2 class="portfolio-flagship-title">鉄道ダイヤ・<wbr>車両運用の統合環境 ExDia</h2>
+              <p class="portfolio-flagship-lead">
+                スジ引き編集・時刻表・箱ダイヤ・番線在線・物理運転曲線・TID 運行シミュレーションをひとつの環境で連動編集できます。登録不要の無料 Web 版と、完全オフラインの Windows デスクトップ版を提供しています。
+              </p>
+            </div>
+            <div class="btn-group">
+              <a href="https://exdia.sekitan.net/?from=portal_hero" class="btn btn--primary" data-ga-placement="portal_hero" target="_blank" rel="noopener noreferrer">無料Web版を開く</a>
+              <a href="/exdia/" class="btn btn--secondary">製品詳細・価格を見る</a>
+            </div>
+          </div>
 
-          <li class="asset-item">
-            <div class="asset-row asset-row--static">
-              <div class="asset-row-main">
-                <span class="asset-row-title">真岡鐵道 運行・新着情報 自動通知サーバー（Discord）</span>
-                <p class="asset-row-desc">真岡鐵道公式Webサイトの運行情報・新着発表を自動巡回して配信する非公式の通知サーバーです。現在、新しい招待リンクを準備中のため、参加希望の方は X（@sekitan66325）またはお問い合わせ窓口をご確認ください。</p>
+          <div class="app-stage" style="background-color: #d6e2e3;">
+            <div class="app-window">
+              <div class="app-window-bar">
+                <div class="app-window-bar-left">
+                  <span class="app-window-dots" aria-hidden="true">
+                    <span class="app-window-dot"></span>
+                    <span class="app-window-dot"></span>
+                    <span class="app-window-dot"></span>
+                  </span>
+                  <span class="app-window-title">ExDia — ダイヤ・時刻表・番線在線 リアルタイム連動</span>
+                </div>
+                <button type="button" class="app-window-control" data-video-toggle="portal-hero-video" aria-pressed="true">一時停止</button>
+              </div>
+              <div class="app-window-media">
+                <video id="portal-hero-video" src="/exdia/assets/video/06_core_realtime_sync.mp4" poster="/exdia/assets/video/06_core_realtime_sync.webp" autoplay muted loop playsinline preload="metadata" data-autoplay-visible aria-label="ExDia のリアルタイム連動デモ動画"></video>
               </div>
             </div>
-          </li>
-        </ul>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="page-section" id="moka-archive" aria-labelledby="moka-heading">
+    <!-- Middle Section: 2-Column Visual Project Panels (Tinted Band #F3F6F7) -->
+    <section class="page-section page-section--tinted" id="projects" aria-labelledby="projects-heading">
       <div class="container">
         <div class="section-header">
           <div>
-            <h2 id="moka-heading">真岡鐵道 情報アーカイブ</h2>
-            <p class="section-lead">下館〜真岡〜茂木間の列車走行位置、車両運用資料、目撃情報掲示板をまとめた非公式アーカイブです。</p>
+            <h2 id="projects-heading">主要制作物・Webツール</h2>
+            <p class="section-lead">ブラウザからそのまま使える車両運用図作成ツールと、真岡鐵道の非公式情報ポータルです。</p>
           </div>
         </div>
 
-        <ul class="asset-list">
-          <li class="asset-item">
-            <a href="/moka-railway/" class="asset-row">
-              <div class="asset-row-main">
-                <span class="asset-row-title">真岡鐵道 情報ポータル</span>
-                <p class="asset-row-desc">各資料・ツールへの総合案内と関連刊行物の一覧。</p>
+        <div class="project-visual-grid">
+          <!-- BoxDia Visual Panel -->
+          <article class="project-visual-card">
+            <div class="app-stage app-stage--compact">
+              <div class="app-window">
+                <div class="app-window-bar">
+                  <div class="app-window-bar-left">
+                    <span class="app-window-dots" aria-hidden="true"><span class="app-window-dot"></span><span class="app-window-dot"></span><span class="app-window-dot"></span></span>
+                    <span class="app-window-title">BoxDia — 箱ダイヤ描画システム</span>
+                  </div>
+                </div>
+                <div class="app-window-media">
+                  <img src="/assets/boxdia-preview.webp" alt="BoxDia 箱ダイヤ・車両運用図作成ツールの画面" width="1280" height="720" loading="lazy">
+                </div>
               </div>
-              <span class="asset-row-arrow" aria-hidden="true">→</span>
-            </a>
-          </li>
-          <li class="asset-item">
-            <a href="/moka-railway/train-state/" class="asset-row">
-              <div class="asset-row-main">
-                <span class="asset-row-title">列車走行位置・時刻表</span>
-                <p class="asset-row-desc">現行ダイヤに基づく推定走行位置、ダイヤグラム、駅別時刻表。</p>
+            </div>
+            <div class="project-visual-body">
+              <h3 class="project-visual-title">BoxDia</h3>
+              <p class="project-visual-desc">
+                ブラウザ上で動作する箱ダイヤ・車両運用図作成ツール。駅軸・時刻軸の切替、OuDia ファイルの読込、PDF / SVG / PNG 出力に対応しています。
+              </p>
+              <div class="moka-quick-links">
+                <a href="https://boxdia.sekitan.net/" class="quick-link-tile" target="_blank" rel="noopener noreferrer">
+                  <span>BoxDia を開く</span>
+                  <span class="arrow" aria-hidden="true">↗</span>
+                </a>
+                <a href="https://github.com/sekitan66325/box-diagram/blob/main/MANUAL.md" class="quick-link-tile" target="_blank" rel="noopener noreferrer">
+                  <span>取扱説明書（GitHub）</span>
+                  <span class="arrow" aria-hidden="true">↗</span>
+                </a>
               </div>
-              <span class="asset-row-arrow" aria-hidden="true">→</span>
-            </a>
-          </li>
-          <li class="asset-item">
-            <a href="/moka-railway/database/unyou/" class="asset-row">
-              <div class="asset-row-main">
-                <span class="asset-row-title">車両運用資料・月別報告書</span>
-                <p class="asset-row-desc">モオカ14形・SLもおか・DE10 の定期行路表と月別運用報告書 PDF。</p>
+            </div>
+          </article>
+
+          <!-- Moka Railway Visual Panel -->
+          <article class="project-visual-card" id="moka-archive">
+            <div class="app-stage app-stage--compact">
+              <div class="app-window">
+                <div class="app-window-bar">
+                  <div class="app-window-bar-left">
+                    <span class="app-window-dots" aria-hidden="true"><span class="app-window-dot"></span><span class="app-window-dot"></span><span class="app-window-dot"></span></span>
+                    <span class="app-window-title">真岡鐵道 情報ポータル — 列車走行位置</span>
+                  </div>
+                </div>
+                <div class="app-window-media">
+                  <img src="/assets/moka-preview.webp" alt="真岡鐵道 列車走行位置・時刻表の画面" width="1280" height="720" loading="lazy">
+                </div>
               </div>
-              <span class="asset-row-arrow" aria-hidden="true">→</span>
-            </a>
-          </li>
-          <li class="asset-item">
-            <a href="/moka-railway/operation-board/" class="asset-row">
-              <div class="asset-row-main">
-                <span class="asset-row-title">目撃情報掲示板</span>
-                <p class="asset-row-desc">現地目撃情報の投稿・確認と過去ログ検索。</p>
+            </div>
+            <div class="project-visual-body">
+              <h3 class="project-visual-title">真岡鐵道 情報ポータル</h3>
+              <p class="project-visual-desc">
+                下館〜真岡〜茂木間の推定走行位置、ダイヤグラム、現地目撃情報掲示板、モオカ14形・SLもおかの車両運用資料をまとめた非公式アーカイブです。
+              </p>
+              <div class="moka-quick-links">
+                <a href="/moka-railway/" class="quick-link-tile">
+                  <span>ポータルトップ</span>
+                  <span class="arrow" aria-hidden="true">→</span>
+                </a>
+                <a href="/moka-railway/train-state/" class="quick-link-tile">
+                  <span>走行位置・時刻表</span>
+                  <span class="arrow" aria-hidden="true">→</span>
+                </a>
+                <a href="/moka-railway/operation-board/" class="quick-link-tile">
+                  <span>目撃情報掲示板</span>
+                  <span class="arrow" aria-hidden="true">→</span>
+                </a>
+                <a href="/moka-railway/database/unyou/" class="quick-link-tile">
+                  <span>車両運用資料</span>
+                  <span class="arrow" aria-hidden="true">→</span>
+                </a>
               </div>
-              <span class="asset-row-arrow" aria-hidden="true">→</span>
-            </a>
-          </li>
-        </ul>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
+    <!-- Lower Section: Notification Server & Publications Index (White Surface) -->
     <section class="page-section" id="publications" aria-labelledby="publications-heading">
       <div class="container">
+        <div class="surface-panel" style="margin-bottom: 48px;">
+          <h2 style="font-size: var(--text-h3);">真岡鐵道 運行・新着情報 自動通知サーバー（Discord）</h2>
+          <p class="section-lead" style="margin-top: 8px; max-width: 780px;">
+            真岡鐵道公式Webサイトの運行情報・新着発表を自動巡回して配信する非公式の通知サーバーです。現在、新しい招待リンクを準備中のため、参加希望の方は X（@sekitan66325）または <a href="/contact/">お問い合わせ窓口</a> をご確認ください。
+          </p>
+        </div>
+
         <div class="section-header">
           <div>
             <h2 id="publications-heading">刊行物・同人誌</h2>
@@ -347,8 +379,8 @@
     </div>
   </footer>
 
-  <script src="/shared/nav.js?v=20261228c" defer></script>
-  <script src="/shared/analytics.js?v=20261228c" defer></script>
+  <script src="/shared/nav.js?v=20261228d" defer></script>
+  <script src="/shared/analytics.js?v=20261228d" defer></script>
 </body>
 
 </html>

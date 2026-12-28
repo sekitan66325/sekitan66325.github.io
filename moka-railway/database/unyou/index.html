@@ -38,10 +38,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="/shared/tokens.css?v=20261228c">
-  <link rel="stylesheet" href="/shared/base.css?v=20261228c">
-  <link rel="stylesheet" href="/moka-railway/assets/css/moka.css?v=20261228c">
-  <link rel="stylesheet" href="/moka-railway/admin/datepicker.css?v=20261228c">
+  <link rel="stylesheet" href="/shared/tokens.css?v=20261228d">
+  <link rel="stylesheet" href="/shared/base.css?v=20261228d">
+  <link rel="stylesheet" href="/moka-railway/assets/css/moka.css?v=20261228d">
+  <link rel="stylesheet" href="/moka-railway/admin/datepicker.css?v=20261228d">
   <script defer src="../../admin/datepicker.js?v=20261101d"></script>
 </head>
 
@@ -102,74 +102,80 @@
           <li><span class="breadcrumb-current">車両運用資料</span></li>
         </ol>
       </nav>
+    </div>
 
-      <section class="page-section--compact">
+    <!-- Header & Monthly Reports Matrix (White Surface) -->
+    <section class="page-section" style="padding-top: 24px;" id="monthly-reports" aria-labelledby="reports-heading">
+      <div class="container">
         <h1>車両運用資料・月別報告書</h1>
         <p class="section-lead">
           本資料は有志の目撃情報および独自調査を基に作成した非公式データです。真岡鐵道株式会社様への問い合わせはお控えください。
         </p>
-      </section>
 
-      <section class="page-section" id="monthly-reports" aria-labelledby="reports-heading">
-        <div class="section-header">
-          <div>
-            <h2 id="reports-heading">月別 運用報告書アーカイブ（PDF）</h2>
-            <p class="section-lead">当月分の報告書は毎日未明に前日までの記録を反映して自動更新されます。</p>
+        <div class="surface-panel report-matrix-panel" style="margin-top: 36px;">
+          <div class="section-header" style="margin-bottom: 20px;">
+            <div>
+              <h2 id="reports-heading">月別 運用報告書アーカイブ（PDF）</h2>
+              <p class="section-lead">当月分の報告書は毎日未明に前日までの記録を反映して自動更新されます。</p>
+            </div>
           </div>
-        </div>
 
-        <div id="reports-matrix-container">
-          <!-- 静的フォールバック（JS 有効時は最新データから自動再描画） -->
-          <div class="report-matrix-desktop table-scroll">
-            <table class="report-matrix-table">
-              <thead>
-                <tr>
-                  <th scope="col">年</th>
-                  <th scope="col">1月</th><th scope="col">2月</th><th scope="col">3月</th><th scope="col">4月</th>
-                  <th scope="col">5月</th><th scope="col">6月</th><th scope="col">7月</th><th scope="col">8月</th>
-                  <th scope="col">9月</th><th scope="col">10月</th><th scope="col">11月</th><th scope="col">12月</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row">2026年</th>
-                  <td><a class="report-month-link" href="202601.pdf" target="_blank" rel="noopener" aria-label="2026年1月 車両運用報告書（PDF、18 KB）">1月</a></td>
-                  <td><a class="report-month-link" href="202602.pdf" target="_blank" rel="noopener" aria-label="2026年2月 車両運用報告書（PDF、21 KB）">2月</a></td>
-                  <td><a class="report-month-link" href="202603.pdf" target="_blank" rel="noopener" aria-label="2026年3月 車両運用報告書（PDF、31 KB）">3月</a></td>
-                  <td><a class="report-month-link" href="202604.pdf" target="_blank" rel="noopener" aria-label="2026年4月 車両運用報告書（PDF、20 KB）">4月</a></td>
-                  <td><a class="report-month-link" href="202605.pdf" target="_blank" rel="noopener" aria-label="2026年5月 車両運用報告書（PDF、20 KB）">5月</a></td>
-                  <td><a class="report-month-link" href="202606.pdf" target="_blank" rel="noopener" aria-label="2026年6月 車両運用報告書（PDF、40 KB）">6月</a></td>
-                  <td><a class="report-month-link" href="202607.pdf" target="_blank" rel="noopener" aria-label="2026年7月 車両運用報告書（PDF、23 KB）">7月</a></td>
-                  <td><a class="report-month-link" href="202608.pdf" target="_blank" rel="noopener" aria-label="2026年8月 車両運用報告書（PDF、47 KB）">8月</a></td>
-                  <td><a class="report-month-link" href="202609.pdf" target="_blank" rel="noopener" aria-label="2026年9月 車両運用報告書（PDF、61 KB）">9月</a></td>
-                  <td><a class="report-month-link" href="202610.pdf" target="_blank" rel="noopener" aria-label="2026年10月 車両運用報告書（PDF、56 KB）">10月</a></td>
-                  <td><a class="report-month-link" href="202611.pdf" target="_blank" rel="noopener" aria-label="2026年11月 車両運用報告書（PDF、44 KB）">11月</a></td>
-                  <td><span class="report-month-empty" aria-label="2026年12月 未発行">—</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">2025年</th>
-                  <td><span class="report-month-empty" aria-label="2025年1月 未発行">—</span></td>
-                  <td><span class="report-month-empty" aria-label="2025年2月 未発行">—</span></td>
-                  <td><span class="report-month-empty" aria-label="2025年3月 未発行">—</span></td>
-                  <td><span class="report-month-empty" aria-label="2025年4月 未発行">—</span></td>
-                  <td><span class="report-month-empty" aria-label="2025年5月 未発行">—</span></td>
-                  <td><span class="report-month-empty" aria-label="2025年6月 未発行">—</span></td>
-                  <td><span class="report-month-empty" aria-label="2025年7月 未発行">—</span></td>
-                  <td><span class="report-month-empty" aria-label="2025年8月 未発行">—</span></td>
-                  <td><span class="report-month-empty" aria-label="2025年9月 未発行">—</span></td>
-                  <td><span class="report-month-empty" aria-label="2025年10月 未発行">—</span></td>
-                  <td><span class="report-month-empty" aria-label="2025年11月 未発行">—</span></td>
-                  <td><a class="report-month-link" href="202512.pdf" target="_blank" rel="noopener" aria-label="2025年12月 車両運用報告書（PDF、18 KB）">12月</a></td>
-                </tr>
-              </tbody>
-            </table>
+          <div id="reports-matrix-container">
+            <!-- 静的フォールバック（JS 有効時は最新データから自動再描画） -->
+            <div class="report-matrix-desktop table-scroll">
+              <table class="report-matrix-table">
+                <thead>
+                  <tr>
+                    <th scope="col">年</th>
+                    <th scope="col">1月</th><th scope="col">2月</th><th scope="col">3月</th><th scope="col">4月</th>
+                    <th scope="col">5月</th><th scope="col">6月</th><th scope="col">7月</th><th scope="col">8月</th>
+                    <th scope="col">9月</th><th scope="col">10月</th><th scope="col">11月</th><th scope="col">12月</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">2026年</th>
+                    <td><a class="report-month-link" href="202601.pdf" target="_blank" rel="noopener" aria-label="2026年1月 車両運用報告書（PDF、18 KB）">1月</a></td>
+                    <td><a class="report-month-link" href="202602.pdf" target="_blank" rel="noopener" aria-label="2026年2月 車両運用報告書（PDF、21 KB）">2月</a></td>
+                    <td><a class="report-month-link" href="202603.pdf" target="_blank" rel="noopener" aria-label="2026年3月 車両運用報告書（PDF、31 KB）">3月</a></td>
+                    <td><a class="report-month-link" href="202604.pdf" target="_blank" rel="noopener" aria-label="2026年4月 車両運用報告書（PDF、20 KB）">4月</a></td>
+                    <td><a class="report-month-link" href="202605.pdf" target="_blank" rel="noopener" aria-label="2026年5月 車両運用報告書（PDF、20 KB）">5月</a></td>
+                    <td><a class="report-month-link" href="202606.pdf" target="_blank" rel="noopener" aria-label="2026年6月 車両運用報告書（PDF、40 KB）">6月</a></td>
+                    <td><a class="report-month-link" href="202607.pdf" target="_blank" rel="noopener" aria-label="2026年7月 車両運用報告書（PDF、23 KB）">7月</a></td>
+                    <td><a class="report-month-link" href="202608.pdf" target="_blank" rel="noopener" aria-label="2026年8月 車両運用報告書（PDF、47 KB）">8月</a></td>
+                    <td><a class="report-month-link" href="202609.pdf" target="_blank" rel="noopener" aria-label="2026年9月 車両運用報告書（PDF、61 KB）">9月</a></td>
+                    <td><a class="report-month-link" href="202610.pdf" target="_blank" rel="noopener" aria-label="2026年10月 車両運用報告書（PDF、56 KB）">10月</a></td>
+                    <td><a class="report-month-link" href="202611.pdf" target="_blank" rel="noopener" aria-label="2026年11月 車両運用報告書（PDF、44 KB）">11月</a></td>
+                    <td><span class="report-month-empty" aria-label="2026年12月 未発行">—</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">2025年</th>
+                    <td><span class="report-month-empty" aria-label="2025年1月 未発行">—</span></td>
+                    <td><span class="report-month-empty" aria-label="2025年2月 未発行">—</span></td>
+                    <td><span class="report-month-empty" aria-label="2025年3月 未発行">—</span></td>
+                    <td><span class="report-month-empty" aria-label="2025年4月 未発行">—</span></td>
+                    <td><span class="report-month-empty" aria-label="2025年5月 未発行">—</span></td>
+                    <td><span class="report-month-empty" aria-label="2025年6月 未発行">—</span></td>
+                    <td><span class="report-month-empty" aria-label="2025年7月 未発行">—</span></td>
+                    <td><span class="report-month-empty" aria-label="2025年8月 未発行">—</span></td>
+                    <td><span class="report-month-empty" aria-label="2025年9月 未発行">—</span></td>
+                    <td><span class="report-month-empty" aria-label="2025年10月 未発行">—</span></td>
+                    <td><span class="report-month-empty" aria-label="2025年11月 未発行">—</span></td>
+                    <td><a class="report-month-link" href="202512.pdf" target="_blank" rel="noopener" aria-label="2025年12月 車両運用報告書（PDF、18 KB）">12月</a></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="report-matrix-mobile"></div>
           </div>
-          <div class="report-matrix-mobile"></div>
+          <p id="reports-updated-note" style="margin-top: 12px; font-size: var(--text-sm); color: var(--ink-muted); font-variant-numeric: tabular-nums;"></p>
         </div>
-        <p id="reports-updated-note" style="margin-top: 12px; font-size: var(--text-sm); color: var(--ink-muted); font-variant-numeric: tabular-nums;"></p>
-      </section>
+      </div>
+    </section>
 
-      <section class="page-section" id="regular-diagrams" aria-labelledby="regular-heading">
+    <!-- Regular Diagram PDFs (Tinted Band #F3F6F7) -->
+    <section class="page-section page-section--tinted" id="regular-diagrams" aria-labelledby="regular-heading">
+      <div class="container">
         <div class="section-header">
           <div>
             <h2 id="regular-heading">現行ダイヤ運用表（2023年3月18日改正）</h2>
@@ -177,49 +183,51 @@
           </div>
         </div>
 
-        <ul class="asset-list">
-          <li class="asset-item">
-            <a href="202303/moka14.pdf" class="asset-row" target="_blank" rel="noopener">
-              <div class="asset-row-main">
-                <div class="train-icon-row">
-                  <img src="../../assets/moka14.png" alt="モオカ14形 気動車" class="train-icon" width="36" height="24">
-                  <img src="../../assets/moka14b.png" alt="モオカ14形 赤帯" class="train-icon" width="36" height="24">
-                </div>
-                <span class="asset-row-title">モオカ14形 運用表（PDF）</span>
-                <p class="asset-row-desc">定期列車・普通列車の行路表。</p>
-              </div>
-              <span class="asset-row-arrow" aria-hidden="true">↗</span>
-            </a>
-          </li>
-          <li class="asset-item">
-            <a href="202303/sl-pc.pdf" class="asset-row" target="_blank" rel="noopener">
-              <div class="asset-row-main">
-                <div class="train-icon-row">
-                  <img src="../../assets/c12mk.png" alt="C12 66 蒸気機関車" class="train-icon" width="40" height="24">
-                  <img src="../../assets/moka50.png" alt="50系客車" class="train-icon" width="36" height="24">
-                </div>
-                <span class="asset-row-title">C12 66・50系客車 運用表（PDF）</span>
-                <p class="asset-row-desc">特定日運行・SLもおかの行路表。</p>
-              </div>
-              <span class="asset-row-arrow" aria-hidden="true">↗</span>
-            </a>
-          </li>
-          <li class="asset-item">
-            <a href="202303/dl.pdf" class="asset-row" target="_blank" rel="noopener">
-              <div class="asset-row-main">
-                <div class="train-icon-row">
-                  <img src="../../assets/de10j1.png" alt="DE10 1535 ディーゼル機関車" class="train-icon" width="40" height="24">
-                </div>
-                <span class="asset-row-title">DE10 1535 運用表（PDF）</span>
-                <p class="asset-row-desc">特定日運行・回送・補機の行路表。</p>
-              </div>
-              <span class="asset-row-arrow" aria-hidden="true">↗</span>
-            </a>
-          </li>
-        </ul>
-      </section>
+        <div class="moka-pdf-grid">
+          <a href="202303/moka14.pdf" class="moka-pdf-card" target="_blank" rel="noopener">
+            <div class="train-icon-row">
+              <img src="../../assets/moka14.png" alt="モオカ14形 気動車" class="train-icon" width="34" height="40">
+              <img src="../../assets/moka14b.png" alt="モオカ14形 赤帯" class="train-icon" width="34" height="40">
+            </div>
+            <span class="moka-pdf-title">モオカ14形 運用表</span>
+            <p class="moka-pdf-desc">定期列車・普通列車の行路表（PDF）。</p>
+            <span class="moka-pdf-cta">
+              <span>PDFを開く</span>
+              <span aria-hidden="true">↗</span>
+            </span>
+          </a>
 
-      <section class="page-section" id="daily-operation-section" aria-labelledby="daily-op-heading">
+          <a href="202303/sl-pc.pdf" class="moka-pdf-card" target="_blank" rel="noopener">
+            <div class="train-icon-row">
+              <img src="../../assets/c12mk.png" alt="C12 66 蒸気機関車" class="train-icon" width="34" height="40">
+              <img src="../../assets/moka50.png" alt="50系客車" class="train-icon" width="34" height="40">
+            </div>
+            <span class="moka-pdf-title">C12 66・50系客車 運用表</span>
+            <p class="moka-pdf-desc">特定日運行・SLもおかの行路表（PDF）。</p>
+            <span class="moka-pdf-cta">
+              <span>PDFを開く</span>
+              <span aria-hidden="true">↗</span>
+            </span>
+          </a>
+
+          <a href="202303/dl.pdf" class="moka-pdf-card" target="_blank" rel="noopener">
+            <div class="train-icon-row">
+              <img src="../../assets/de10j1.png" alt="DE10 1535 ディーゼル機関車" class="train-icon" width="34" height="40">
+            </div>
+            <span class="moka-pdf-title">DE10 1535 運用表</span>
+            <p class="moka-pdf-desc">特定日運行・回送・補機の行路表（PDF）。</p>
+            <span class="moka-pdf-cta">
+              <span>PDFを開く</span>
+              <span aria-hidden="true">↗</span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Daily Operation Status Grid (White Surface) -->
+    <section class="page-section" id="daily-operation-section" aria-labelledby="daily-op-heading">
+      <div class="container">
         <div class="operation-section-header">
           <h2 id="daily-op-heading">車両運用充当・現況ステータス</h2>
           <p class="section-lead">指定日における各運用行路への充当車両および車庫・検査状況の一覧です。</p>
@@ -246,15 +254,18 @@
         </div>
 
         <div id="daily-op-notes" class="daily-op-notes" style="display: none;"></div>
-      </section>
+      </div>
+    </section>
 
-      <section class="page-section">
+    <!-- Notice (Tinted Band #F3F6F7) -->
+    <section class="page-section page-section--tinted page-section--compact">
+      <div class="container">
         <div class="moka-notice">
           <strong>運用情報の収集と御礼</strong>
           <p>目撃情報掲示板や SNS 上の投稿等を参考に運用調査へ反映しております。日頃より情報を提供いただいている皆様に厚く御礼申し上げます。</p>
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -301,9 +312,9 @@
     gtag('config', 'G-0GM4B0FTW9');
   </script>
 
-  <script src="/shared/nav.js?v=20261228c" defer></script>
+  <script src="/shared/nav.js?v=20261228d" defer></script>
   <script src="../../config.js?v=20261105"></script>
-  <script src="script.js?v=20261228c"></script>
+  <script src="script.js?v=20261228d"></script>
 </body>
 
 </html>

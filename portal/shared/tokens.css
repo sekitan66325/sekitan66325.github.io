@@ -22,6 +22,10 @@
   --bg-base: #ffffff;
   --bg-surface-1: #f6f8f9;
   --bg-surface-2: #eef2f4;
+  --bg-surface-band: #f3f6f7;
+  --bg-panel: #f4f7f7;
+  --bg-panel-alt: #f5f7f8;
+  --bg-stage: #e3eaeb;
 
   --ink-primary: #111619;
   --ink-secondary: #3e474d;
@@ -34,6 +38,12 @@
   --accent-exdia: #2c6266;
   --accent-exdia-hover: #214c4f;
   --accent-exdia-ink: #ffffff;
+  --accent-exdia-tint: #e8f1f1;
+  --accent-exdia-tint-subtle: #f4f9f9;
+
+  /* ステータス補助色（比較表・一部対応表示用） */
+  --status-amber: #8a5300;
+  --status-amber-bg: #faf3e4;
 
   /* リンク識別（DADS 準拠: 下線併用・既読区別） */
   --link-default: #1a4b84;
@@ -58,6 +68,7 @@
   --text-h2: clamp(1.5rem, 2.2vw, 1.75rem);      /* 24px - 28px */
   --text-h1: clamp(1.875rem, 4vw, 2.875rem);     /* 30px - 46px */
   --text-price: clamp(1.875rem, 3vw, 2.25rem);   /* 30px - 36px */
+  --text-price-lg: clamp(2.25rem, 3.2vw, 2.5rem); /* 36px - 40px */
 
   /* Line Heights */
   --leading-tight: 1.25;
@@ -69,6 +80,8 @@
   --radius-sm: 4px;
   --radius-md: 6px;
   --radius-lg: 8px;
+  --radius-panel: 10px;
+  --radius-stage: 12px;
 
   /* Spacing & Layout */
   --space-1: 4px;

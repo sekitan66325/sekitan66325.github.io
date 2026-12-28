@@ -65,7 +65,7 @@
           "position": 1,
           "item": {
             "@type": "Product",
-            "name": "箱ダイヤ式・横長行路表パック（.exdlc）",
+            "name": "箱ダイヤ式・横長行路表パック",
             "offers": { "@type": "Offer", "price": "3480", "priceCurrency": "JPY", "availability": "https://schema.org/InStock", "url": "https://sekitan66325.booth.pm/items/9520529" }
           }
         },
@@ -74,7 +74,7 @@
           "position": 2,
           "item": {
             "@type": "Product",
-            "name": "多複線・可変線路＆縦列留置線パック（.exdlc）",
+            "name": "多複線・可変線路＆縦列留置線パック",
             "offers": { "@type": "Offer", "price": "2980", "priceCurrency": "JPY", "availability": "https://schema.org/InStock", "url": "https://sekitan66325.booth.pm/items/9365693" }
           }
         },
@@ -83,7 +83,7 @@
           "position": 3,
           "item": {
             "@type": "Product",
-            "name": "高度運用ローテーション＆区間別列車番号附番パック（.exdlc）",
+            "name": "高度運用ローテーション＆区間別列車番号附番パック",
             "offers": { "@type": "Offer", "price": "1980", "priceCurrency": "JPY", "availability": "https://schema.org/InStock", "url": "https://sekitan66325.booth.pm/items/9365726" }
           }
         },
@@ -92,7 +92,7 @@
           "position": 4,
           "item": {
             "@type": "Product",
-            "name": "保安方式・運転時隔チェッカー パック（.exdlc）",
+            "name": "保安方式・運転時隔チェッカー パック",
             "offers": { "@type": "Offer", "price": "2980", "priceCurrency": "JPY", "availability": "https://schema.org/InStock", "url": "https://sekitan66325.booth.pm/items/9345458" }
           }
         },
@@ -101,7 +101,7 @@
           "position": 5,
           "item": {
             "@type": "Product",
-            "name": "秒ヒゲ記号・ずらし描画プリセットパック（.exdlc）",
+            "name": "秒ヒゲ記号・ずらし描画プリセットパック",
             "offers": { "@type": "Offer", "price": "1480", "priceCurrency": "JPY", "availability": "https://schema.org/InStock", "url": "https://sekitan66325.booth.pm/items/9345488" }
           }
         }
@@ -183,8 +183,8 @@
     }
   </script>
 
-  <link rel="stylesheet" href="/shared/tokens.css?v=20261228c">
-  <link rel="stylesheet" href="/shared/base.css?v=20261228c">
+  <link rel="stylesheet" href="/shared/tokens.css?v=20261228d">
+  <link rel="stylesheet" href="/shared/base.css?v=20261228d">
 </head>
 
 <body class="theme-exdia">
@@ -255,128 +255,279 @@
           <li><span class="breadcrumb-current">拡張アドオン</span></li>
         </ol>
       </nav>
+    </div>
 
-      <section class="page-section--compact">
+    <!-- Header & Catalog (White Surface) -->
+    <section class="page-section" style="padding-top: 24px;">
+      <div class="container">
         <h1>公式拡張アドオン一覧</h1>
         <p class="section-lead">
-          ExDia Windows デスクトップ版に必要な専門機能だけを追加できる、買い切り型の拡張ファイル（<code>.exdlc</code>）です。現在販売中の 5 製品はすべてオフライン動作に対応します。単体では動作しないため、対応エディションの本体が必要です。
+          ExDia Windows デスクトップ版に必要な専門機能だけを追加できる、買い切り型の拡張アドオンです。現在販売中の 5 製品はすべて認証通信不要のオフライン動作に対応します。単体では動作しないため、対応エディションの本体が必要です。
         </p>
 
-        <div style="margin-top: 40px;">
-          <article class="addon-entry" id="pack-box-duty-sheet">
-            <div>
-              <h2 class="addon-title">箱ダイヤ式・横長行路表パック</h2>
-              <p class="addon-compat">対応：Windows デスクトップ版 Ultra（v27.9.0 以降） ／ ファイル：<code>dlc-box-duty-sheet-pack.exdlc</code></p>
-              <p class="addon-desc">
-                乗務員仕業データから B5 横・A4 横の詳細版「箱ダイヤ行路表」を自動組版・直接編集できる拡張です。勤怠サマリー自動集計付きの「簡易行路表」へワンクリックで切り替えられます。
-              </p>
-              <ul class="addon-specs">
-                <li>車両運用連動の 3 辺コの字折返し・動的幅の列車旗・最大 15 列接続小表</li>
-                <li>注記 4 種それぞれに全 6 書体（ペン字書体オフライン同梱）を適用</li>
-                <li>単体・全仕業一括の印刷 / PDF / SVG / PNG（ZIP）クリーン出力</li>
-              </ul>
-              <div class="addon-gallery">
+        <div class="addon-catalog" style="margin-top: 48px;">
+          <!-- 1. Box Duty Sheet -->
+          <article class="addon-panel" id="pack-box-duty-sheet">
+            <div class="addon-panel-media">
+              <div class="app-stage app-stage--compact">
+                <div class="app-window">
+                  <div class="app-window-bar">
+                    <div class="app-window-bar-left">
+                      <span class="app-window-dots" aria-hidden="true"><span class="app-window-dot"></span><span class="app-window-dot"></span><span class="app-window-dot"></span></span>
+                      <span class="app-window-title">箱ダイヤ式・横長行路表 実機デモ</span>
+                    </div>
+                    <button type="button" class="app-window-control" data-video-toggle="addon-video-bds" aria-pressed="false">再生</button>
+                  </div>
+                  <div class="app-window-media">
+                    <video id="addon-video-bds" src="/exdia/assets/video/01_dlc_box_duty_sheet.mp4" poster="/exdia/assets/video/01_dlc_box_duty_sheet.webp" muted loop playsinline preload="none" data-autoplay-visible aria-label="箱ダイヤ式・横長行路表パックの実機デモ動画"></video>
+                  </div>
+                </div>
+              </div>
+              <div class="addon-subgallery">
                 <figure class="media-frame">
-                  <img src="/exdia/assets/addons/bds-02-detail.webp" alt="詳細版 箱ダイヤ行路表の出力イメージ" width="1280" height="800" loading="lazy">
+                  <img src="/exdia/assets/addons/bds-02-detail.webp" alt="詳細版 箱ダイヤ行路表の出力イメージ" width="1280" height="720" loading="lazy">
                 </figure>
                 <figure class="media-frame">
-                  <img src="/exdia/assets/addons/bds-03-simple.webp" alt="簡易行路表モードの画面イメージ" width="1280" height="800" loading="lazy">
+                  <img src="/exdia/assets/addons/bds-03-simple.webp" alt="簡易行路表モードの画面イメージ" width="1280" height="720" loading="lazy">
                 </figure>
               </div>
             </div>
-            <div class="addon-buy">
-              <p class="addon-price">¥3,480</p>
-              <p style="font-size: var(--text-sm); color: var(--ink-muted);">税込・買い切り / Ultra 専用</p>
-              <a href="https://sekitan66325.booth.pm/items/9520529" class="btn btn--primary" data-booth-item-id="9520529" data-ga-placement="addon_bds" target="_blank" rel="noopener noreferrer">BOOTHで購入</a>
+
+            <div class="addon-panel-body">
+              <span class="addon-edition-badge addon-edition-badge--ultra">Ultra 専用（v27.9.0 以降）</span>
+              <h2 class="addon-panel-title">箱ダイヤ式・横長行路表パック</h2>
+              <p class="addon-panel-desc">
+                乗務員仕業データから B5 横・A4 横の詳細版「箱ダイヤ行路表」を自動組版・直接編集できる拡張です。勤怠サマリー自動集計付きの「簡易行路表」へワンクリックで切り替えられます。
+              </p>
+              <ul class="addon-panel-points">
+                <li>
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8 14.5 16 6"/></svg>
+                  <span>車両運用連動の 3 辺コの字折返し・動的幅の列車旗・最大 15 列接続小表</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8 14.5 16 6"/></svg>
+                  <span>注記 4 種それぞれに全 6 書体（ペン字書体オフライン同梱）を適用</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8 14.5 16 6"/></svg>
+                  <span>単体・全仕業一括の印刷 / PDF / SVG / PNG（ZIP）クリーン出力</span>
+                </li>
+              </ul>
+              <div class="addon-panel-footer">
+                <div class="addon-panel-price-block">
+                  <p class="addon-panel-price">¥3,480</p>
+                  <p class="addon-panel-tax">税込・買い切り</p>
+                </div>
+                <a href="https://sekitan66325.booth.pm/items/9520529" class="btn btn--primary" data-booth-item-id="9520529" data-ga-placement="addon_bds" target="_blank" rel="noopener noreferrer">BOOTHで購入</a>
+              </div>
             </div>
           </article>
 
-          <article class="addon-entry" id="pack-multi-track">
-            <div>
-              <h2 class="addon-title">多複線・可変線路＆縦列留置線パック</h2>
-              <p class="addon-compat">対応：Windows デスクトップ版 Ultra（v27.6.0 以降） ／ ファイル：<code>dlc-multi-track-tandem-pack.exdlc</code></p>
-              <p class="addon-desc">
+          <!-- 2. Multi-Track Tandem -->
+          <article class="addon-panel" id="pack-multi-track">
+            <div class="addon-panel-media">
+              <div class="app-stage app-stage--compact">
+                <div class="app-window">
+                  <div class="app-window-bar">
+                    <div class="app-window-bar-left">
+                      <span class="app-window-dots" aria-hidden="true"><span class="app-window-dot"></span><span class="app-window-dot"></span><span class="app-window-dot"></span></span>
+                      <span class="app-window-title">多複線・縦列留置線 実機デモ</span>
+                    </div>
+                    <button type="button" class="app-window-control" data-video-toggle="addon-video-multi" aria-pressed="false">再生</button>
+                  </div>
+                  <div class="app-window-media">
+                    <video id="addon-video-multi" src="/exdia/assets/video/05_dlc_multi_track_tandem.mp4" poster="/exdia/assets/video/05_dlc_multi_track_tandem.webp" muted loop playsinline preload="none" data-autoplay-visible aria-label="多複線・可変線路＆縦列留置線パックの実機デモ動画"></video>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="addon-panel-body">
+              <span class="addon-edition-badge addon-edition-badge--ultra">Ultra 専用（v27.6.0 以降）</span>
+              <h2 class="addon-panel-title">多複線・可変線路＆縦列留置線パック</h2>
+              <p class="addon-panel-desc">
                 本体標準の定型設定（単線〜三複線）を超える三線区間・上下非対称本数・4 複線（8 線）以上の可変線路定義と、引き上げ線・留置線の縦列配置を追加します。
               </p>
-              <ul class="addon-specs">
-                <li>1 線ごとの名称・略称・方向属性・用途属性の個別定義と TID 反映</li>
-                <li>引き上げ線・留置線の縦列配置（手前・奥の直列接続）の視覚描画</li>
-                <li>手前在線中の奥側入出庫を検出する「縦列留置線の進路支障」チェック</li>
+              <ul class="addon-panel-points">
+                <li>
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8 14.5 16 6"/></svg>
+                  <span>1 線ごとの名称・略称・方向属性・用途属性の個別定義と TID 反映</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8 14.5 16 6"/></svg>
+                  <span>引き上げ線・留置線の縦列配置（手前・奥の直列接続）の視覚描画</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8 14.5 16 6"/></svg>
+                  <span>手前在線中の奥側入出庫を検出する「縦列留置線の進路支障」チェック</span>
+                </li>
               </ul>
-            </div>
-            <div class="addon-buy">
-              <p class="addon-price">¥2,980</p>
-              <p style="font-size: var(--text-sm); color: var(--ink-muted);">税込・買い切り / Ultra 専用</p>
-              <a href="https://sekitan66325.booth.pm/items/9365693" class="btn btn--primary" data-booth-item-id="9365693" data-ga-placement="addon_multi_track" target="_blank" rel="noopener noreferrer">BOOTHで購入</a>
+              <div class="addon-panel-footer">
+                <div class="addon-panel-price-block">
+                  <p class="addon-panel-price">¥2,980</p>
+                  <p class="addon-panel-tax">税込・買い切り</p>
+                </div>
+                <a href="https://sekitan66325.booth.pm/items/9365693" class="btn btn--primary" data-booth-item-id="9365693" data-ga-placement="addon_multi_track" target="_blank" rel="noopener noreferrer">BOOTHで購入</a>
+              </div>
             </div>
           </article>
 
-          <article class="addon-entry" id="pack-ops-numbering">
-            <div>
-              <h2 class="addon-title">高度運用ローテーション＆区間別列車番号附番パック</h2>
-              <p class="addon-compat">対応：Windows デスクトップ版 Pro / Ultra（v27.6.0 以降） ／ ファイル：<code>dlc-advanced-ops-numbering-pack.exdlc</code></p>
-              <p class="addon-desc">
+          <!-- 3. Advanced Ops Numbering -->
+          <article class="addon-panel" id="pack-ops-numbering">
+            <div class="addon-panel-media">
+              <div class="app-stage app-stage--compact">
+                <div class="app-window">
+                  <div class="app-window-bar">
+                    <div class="app-window-bar-left">
+                      <span class="app-window-dots" aria-hidden="true"><span class="app-window-dot"></span><span class="app-window-dot"></span><span class="app-window-dot"></span></span>
+                      <span class="app-window-title">高度運用・列車番号附番 実機デモ</span>
+                    </div>
+                    <button type="button" class="app-window-control" data-video-toggle="addon-video-ops" aria-pressed="false">再生</button>
+                  </div>
+                  <div class="app-window-media">
+                    <video id="addon-video-ops" src="/exdia/assets/video/04_dlc_advanced_ops_numbering.mp4" poster="/exdia/assets/video/04_dlc_advanced_ops_numbering.webp" muted loop playsinline preload="none" data-autoplay-visible aria-label="高度運用ローテーション＆区間別列車番号附番パックの実機デモ動画"></video>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="addon-panel-body">
+              <span class="addon-edition-badge">Pro・Ultra 対応（v27.6.0 以降）</span>
+              <h2 class="addon-panel-title">高度運用ローテーション＆区間別列車番号附番パック</h2>
+              <p class="addon-panel-desc">
                 運用番号基準・走行区間別の複数法則による列車番号の一括附番と、複数運用グループの翌日循環ローテーション・例外固定管理を追加します。
               </p>
-              <ul class="addon-specs">
-                <li>方向・種別・区間・運用記号ごとの複数附番法則と適用前プレビュー</li>
-                <li>両数・種別系統ごとの翌日循環ループおよび他グループ跨ぎ制御</li>
-                <li>曜日・特定日別の例外固定ルール（検査入場・固定運用等）</li>
+              <ul class="addon-panel-points">
+                <li>
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8 14.5 16 6"/></svg>
+                  <span>方向・種別・区間・運用記号ごとの複数附番法則と適用前プレビュー</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8 14.5 16 6"/></svg>
+                  <span>両数・種別系統ごとの翌日循環ループおよび他グループ跨ぎ制御</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8 14.5 16 6"/></svg>
+                  <span>曜日・特定日別の例外固定ルール（検査入場・固定運用等）</span>
+                </li>
               </ul>
-            </div>
-            <div class="addon-buy">
-              <p class="addon-price">¥1,980</p>
-              <p style="font-size: var(--text-sm); color: var(--ink-muted);">税込・買い切り / Pro・Ultra</p>
-              <a href="https://sekitan66325.booth.pm/items/9365726" class="btn btn--primary" data-booth-item-id="9365726" data-ga-placement="addon_ops_numbering" target="_blank" rel="noopener noreferrer">BOOTHで購入</a>
+              <div class="addon-panel-footer">
+                <div class="addon-panel-price-block">
+                  <p class="addon-panel-price">¥1,980</p>
+                  <p class="addon-panel-tax">税込・買い切り</p>
+                </div>
+                <a href="https://sekitan66325.booth.pm/items/9365726" class="btn btn--primary" data-booth-item-id="9365726" data-ga-placement="addon_ops_numbering" target="_blank" rel="noopener noreferrer">BOOTHで購入</a>
+              </div>
             </div>
           </article>
 
-          <article class="addon-entry" id="pack-signaling">
-            <div>
-              <h2 class="addon-title">保安方式・運転時隔チェッカー パック</h2>
-              <p class="addon-compat">対応：Windows デスクトップ版 Pro / Ultra（v27.4.0 以降） ／ ファイル：<code>dlc-signaling-checker-pack.exdlc</code></p>
-              <p class="addon-desc">
+          <!-- 4. Signaling Checker -->
+          <article class="addon-panel" id="pack-signaling">
+            <div class="addon-panel-media">
+              <div class="app-stage app-stage--compact">
+                <div class="app-window">
+                  <div class="app-window-bar">
+                    <div class="app-window-bar-left">
+                      <span class="app-window-dots" aria-hidden="true"><span class="app-window-dot"></span><span class="app-window-dot"></span><span class="app-window-dot"></span></span>
+                      <span class="app-window-title">保安方式チェッカー 実機デモ</span>
+                    </div>
+                    <button type="button" class="app-window-control" data-video-toggle="addon-video-sig" aria-pressed="false">再生</button>
+                  </div>
+                  <div class="app-window-media">
+                    <video id="addon-video-sig" src="/exdia/assets/video/02_dlc_signaling_checker.mp4" poster="/exdia/assets/video/02_dlc_signaling_checker.webp" muted loop playsinline preload="none" data-autoplay-visible aria-label="保安方式・運転時隔チェッカー パックの実機デモ動画"></video>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="addon-panel-body">
+              <span class="addon-edition-badge">Pro・Ultra 対応（v27.4.0 以降）</span>
+              <h2 class="addon-panel-title">保安方式・運転時隔チェッカー パック</h2>
+              <p class="addon-panel-desc">
                 複線・単線の主要保安方式全 7 プリセット（路線全体／区間別）で、閉そく重複・交換時隔・続行時隔・待避追抜余裕を自動検証します。
               </p>
-              <ul class="addon-specs">
-                <li>複線自動閉そく 2 種・単線自動 / 特殊自動 / 電子 / 通票閉そくの計 7 プリセット</li>
-                <li>単線閉そく重複・対向同時進入・終端折返し時分（0〜7200 秒）の検証</li>
-                <li>3 段階フィルタ（エラー／警告／参考）からのワンクリック該当ジャンプ</li>
+              <ul class="addon-panel-points">
+                <li>
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8 14.5 16 6"/></svg>
+                  <span>複線自動閉そく 2 種・単線自動 / 特殊自動 / 電子 / 通票閉そくの計 7 プリセット</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8 14.5 16 6"/></svg>
+                  <span>単線閉そく重複・対向同時進入・終端折返し時分（0〜7200 秒）の検証</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8 14.5 16 6"/></svg>
+                  <span>3 段階フィルタ（エラー／警告／参考）からのワンクリック該当ジャンプ</span>
+                </li>
               </ul>
-            </div>
-            <div class="addon-buy">
-              <p class="addon-price">¥2,980</p>
-              <p style="font-size: var(--text-sm); color: var(--ink-muted);">税込・買い切り / Pro・Ultra</p>
-              <a href="https://sekitan66325.booth.pm/items/9345458" class="btn btn--primary" data-booth-item-id="9345458" data-ga-placement="addon_signaling" target="_blank" rel="noopener noreferrer">BOOTHで購入</a>
+              <div class="addon-panel-footer">
+                <div class="addon-panel-price-block">
+                  <p class="addon-panel-price">¥2,980</p>
+                  <p class="addon-panel-tax">税込・買い切り</p>
+                </div>
+                <a href="https://sekitan66325.booth.pm/items/9345458" class="btn btn--primary" data-booth-item-id="9345458" data-ga-placement="addon_signaling" target="_blank" rel="noopener noreferrer">BOOTHで購入</a>
+              </div>
             </div>
           </article>
 
-          <article class="addon-entry" id="pack-seconds-beard" style="border-bottom: 1px solid var(--border-subtle);">
-            <div>
-              <h2 class="addon-title">秒ヒゲ記号・ずらし描画プリセットパック</h2>
-              <p class="addon-compat">対応：Windows デスクトップ版 Pro / Ultra（v27.4.0 以降） ／ ファイル：<code>dlc-seconds-beard-pack.exdlc</code></p>
-              <p class="addon-desc">
+          <!-- 5. Seconds Beard -->
+          <article class="addon-panel" id="pack-seconds-beard">
+            <div class="addon-panel-media">
+              <div class="app-stage app-stage--compact">
+                <div class="app-window">
+                  <div class="app-window-bar">
+                    <div class="app-window-bar-left">
+                      <span class="app-window-dots" aria-hidden="true"><span class="app-window-dot"></span><span class="app-window-dot"></span><span class="app-window-dot"></span></span>
+                      <span class="app-window-title">秒ヒゲ記号・ずらし描画 実機デモ</span>
+                    </div>
+                    <button type="button" class="app-window-control" data-video-toggle="addon-video-beard" aria-pressed="false">再生</button>
+                  </div>
+                  <div class="app-window-media">
+                    <video id="addon-video-beard" src="/exdia/assets/video/03_dlc_seconds_beard.mp4" poster="/exdia/assets/video/03_dlc_seconds_beard.webp" muted loop playsinline preload="none" data-autoplay-visible aria-label="秒ヒゲ記号・ずらし描画プリセットパックの実機デモ動画"></video>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="addon-panel-body">
+              <span class="addon-edition-badge">Pro・Ultra 対応（v27.4.0 以降）</span>
+              <h2 class="addon-panel-title">秒ヒゲ記号・ずらし描画プリセットパック</h2>
+              <p class="addon-panel-desc">
                 実時刻データを変更せず描画頂点を 0 秒・30 秒位置へ集約し、業務用列車運行図表に準拠した 4 種類のベクター秒ヒゲ記号を付与します。
               </p>
-              <ul class="addon-specs">
-                <li>0 秒・30 秒へずらし（集約）描画モードと実時間位置描画の即時切替</li>
-                <li>国鉄・一般ずらし型 / E電・列車兼用型 / 地下鉄B型 / 民鉄A型の 4 プリセット</li>
-                <li>下り／上り・縦反転・印刷・SVG 出力に対応</li>
+              <ul class="addon-panel-points">
+                <li>
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8 14.5 16 6"/></svg>
+                  <span>0 秒・30 秒へずらし（集約）描画モードと実時間位置描画の即時切替</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8 14.5 16 6"/></svg>
+                  <span>国鉄・一般ずらし型 / E電・列車兼用型 / 地下鉄B型 / 民鉄A型の 4 プリセット</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8 14.5 16 6"/></svg>
+                  <span>下り／上り・縦反転・印刷・SVG 出力に対応</span>
+                </li>
               </ul>
-            </div>
-            <div class="addon-buy">
-              <p class="addon-price">¥1,480</p>
-              <p style="font-size: var(--text-sm); color: var(--ink-muted);">税込・買い切り / Pro・Ultra</p>
-              <a href="https://sekitan66325.booth.pm/items/9345488" class="btn btn--primary" data-booth-item-id="9345488" data-ga-placement="addon_seconds_beard" target="_blank" rel="noopener noreferrer">BOOTHで購入</a>
+              <div class="addon-panel-footer">
+                <div class="addon-panel-price-block">
+                  <p class="addon-panel-price">¥1,480</p>
+                  <p class="addon-panel-tax">税込・買い切り</p>
+                </div>
+                <a href="https://sekitan66325.booth.pm/items/9345488" class="btn btn--primary" data-booth-item-id="9345488" data-ga-placement="addon_seconds_beard" target="_blank" rel="noopener noreferrer">BOOTHで購入</a>
+              </div>
             </div>
           </article>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section class="page-section" id="addon-faq" aria-labelledby="addon-faq-heading">
-        <div class="prose">
-          <h2 id="addon-faq-heading">拡張アドオンに関するよくある質問</h2>
-          <div class="faq-list" style="margin-top: 24px;">
+    <!-- FAQ (Tinted Band #F3F6F7) -->
+    <section class="page-section page-section--tinted" id="addon-faq" aria-labelledby="addon-faq-heading">
+      <div class="container prose">
+        <h2 id="addon-faq-heading">拡張アドオンに関するよくある質問</h2>
+        <div class="surface-panel" style="margin-top: 24px; padding-block: 8px;">
+          <div class="faq-list" style="border-top: 0;">
             <details class="faq-item">
               <summary class="faq-summary"><span>導入手順は難しいですか？オフライン環境でも動きますか？</span></summary>
               <div class="faq-answer">
@@ -395,7 +546,7 @@
                 <p>いいえ。一般的な運用例に基づく標準モデル目安値によるダイヤ設計支援チェックであり、実在路線の信号設備シミュレーションや安全基準適合を保証するものではありません。</p>
               </div>
             </details>
-            <details class="faq-item">
+            <details class="faq-item" style="border-bottom: 0;">
               <summary class="faq-summary"><span>本体標準の三複線設定はアドオンなしでも使えますか？</span></summary>
               <div class="faq-answer">
                 <p>はい。ExDia 本体に標準搭載されている定型の方向別三複線・線路別三複線は、アドオン未導入のまま継続して利用できます。</p>
@@ -403,8 +554,8 @@
             </details>
           </div>
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -443,8 +594,8 @@
     </div>
   </footer>
 
-  <script src="/shared/nav.js?v=20261228c" defer></script>
-  <script src="/shared/analytics.js?v=20261228c" defer></script>
+  <script src="/shared/nav.js?v=20261228d" defer></script>
+  <script src="/shared/analytics.js?v=20261228d" defer></script>
 </body>
 
 </html>

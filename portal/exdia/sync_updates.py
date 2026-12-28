@@ -337,9 +337,15 @@ def sync_staging_files() -> list[Path]:
                 rel_targets.append(Path("exdia") / "releases" / release_file.name)
     assets_dir = PORTAL_DIR / "exdia" / "assets"
     if assets_dir.is_dir():
-        allowed_asset_exts = {".webp", ".png", ".svg", ".jpg", ".jpeg", ".ico"}
+        allowed_asset_exts = {".webp", ".png", ".svg", ".jpg", ".jpeg", ".ico", ".mp4"}
         for asset_file in sorted(assets_dir.rglob("*")):
             if asset_file.is_file() and asset_file.suffix.lower() in allowed_asset_exts:
+                rel_targets.append(asset_file.relative_to(PORTAL_DIR))
+    top_assets_dir = PORTAL_DIR / "assets"
+    if top_assets_dir.is_dir():
+        allowed_top_exts = {".webp", ".png", ".svg", ".jpg", ".jpeg"}
+        for asset_file in sorted(top_assets_dir.rglob("*")):
+            if asset_file.is_file() and asset_file.suffix.lower() in allowed_top_exts:
                 rel_targets.append(asset_file.relative_to(PORTAL_DIR))
     for rel in rel_targets:
         src = PORTAL_DIR / rel

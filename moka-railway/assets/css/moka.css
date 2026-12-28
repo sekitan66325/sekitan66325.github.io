@@ -7,9 +7,105 @@
  * - 14px未満 / グラデーション / ピル / 非コード等幅 / border-left 禁止
  * ========================================================================== */
 
+/* ============================================================================
+ * 真岡鐵道ポータル トップ 3列サーフェスパネル
+ * ========================================================================== */
+.moka-portal-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-6);
+  margin-top: var(--space-10);
+}
+
+@media (max-width: 900px) {
+  .moka-portal-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+    margin-top: var(--space-8);
+  }
+}
+
+.moka-portal-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-8) var(--space-6);
+  background-color: var(--bg-surface-band);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-stage);
+  color: var(--ink-primary);
+  text-decoration: none;
+  transition: background-color var(--dur-hover) ease, border-color var(--dur-hover) ease;
+}
+
+.moka-portal-card:visited {
+  color: var(--ink-primary);
+}
+
+.moka-portal-icon {
+  width: 48px;
+  height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-base);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  color: var(--ink-primary);
+  flex-shrink: 0;
+}
+
+.moka-portal-title {
+  font-size: var(--text-h3);
+  font-weight: 700;
+  color: var(--ink-primary);
+  line-height: 1.35;
+}
+
+.moka-portal-desc {
+  font-size: var(--text-sm);
+  color: var(--ink-secondary);
+  line-height: 1.65;
+  flex: 1 0 auto;
+}
+
+.moka-portal-cta {
+  margin-top: var(--space-2);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.moka-portal-arrow {
+  transition: transform var(--dur-hover) ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .moka-portal-card:hover {
+    background-color: #e9eef0;
+    border-color: var(--border-strong);
+    text-decoration: none;
+    color: var(--ink-primary);
+  }
+  .moka-portal-card:hover .moka-portal-arrow {
+    transform: translateX(3px);
+  }
+}
+
 /* 運用報告書アーカイブ 年 × 12ヶ月 マトリクス */
+.report-matrix-panel {
+  background-color: var(--bg-panel);
+}
+
 .report-matrix-desktop {
   display: block;
+  background-color: var(--bg-base);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
 }
 
 .report-matrix-mobile {
@@ -125,18 +221,88 @@
   background-color: var(--bg-surface-1);
 }
 
-/* 車両アイコン付き定期運用リスト */
+/* 車両アイコン付き定期運用PDF 3列パネル */
+.moka-pdf-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+@media (max-width: 900px) {
+  .moka-pdf-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+}
+
+.moka-pdf-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-6);
+  background-color: var(--bg-base);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-panel);
+  color: var(--ink-primary);
+  text-decoration: none;
+  transition: background-color var(--dur-hover) ease, border-color var(--dur-hover) ease;
+}
+
+.moka-pdf-card:visited {
+  color: var(--ink-primary);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .moka-pdf-card:hover {
+    background-color: var(--bg-surface-1);
+    border-color: var(--border-strong);
+    text-decoration: none;
+    color: var(--ink-primary);
+  }
+}
+
 .train-icon-row {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  margin-bottom: var(--space-2);
+  gap: 8px;
+  min-height: 52px;
+  padding: 6px 12px;
+  background-color: var(--bg-surface-band);
+  border-radius: var(--radius-md);
+  align-self: flex-start;
 }
 
 .train-icon {
-  height: 24px;
+  height: 40px;
   width: auto;
   display: inline-block;
+  image-rendering: pixelated;
+  object-fit: contain;
+}
+
+.moka-pdf-title {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--ink-primary);
+  line-height: 1.35;
+}
+
+.moka-pdf-desc {
+  font-size: var(--text-sm);
+  color: var(--ink-secondary);
+  line-height: 1.6;
+  flex: 1 0 auto;
+}
+
+.moka-pdf-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--link-default);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* 運用充当・現況ステータス */
@@ -244,66 +410,221 @@
 }
 
 .daily-op-container {
-  border-top: 1px solid var(--border-subtle);
-  padding-top: var(--space-4);
+  padding-top: var(--space-2);
 }
 
-.daily-op-grid,
-.op-grid {
+/* 車両運用充当・現況ステータス レスポンシブグリッド */
+.op-group-block + .op-group-block {
+  margin-top: var(--space-8);
+}
+
+.op-group-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-4);
+  margin-bottom: var(--space-4);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.op-group-title {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.op-group-count {
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.op-status-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--space-4);
 }
 
-.op-card,
-.veh-card {
-  border-top: 1px solid var(--border-strong);
-  padding-block: var(--space-3);
+@media (max-width: 1080px) {
+  .op-status-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
-.op-card-header,
-.op-code {
+@media (max-width: 780px) {
+  .op-status-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+}
+
+@media (max-width: 500px) {
+  .op-status-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.op-status-card {
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-panel);
+  padding: 14px 16px;
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+}
+
+.v-thumb {
+  width: 52px;
+  height: 60px;
+  background-color: var(--bg-base);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  flex-shrink: 0;
+}
+
+.v-icon {
+  height: 48px;
+  width: auto;
+  max-width: 44px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  display: block;
+}
+
+.v-body {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: flex-start;
+}
+
+.v-name-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.v-name {
   font-size: var(--text-base);
   font-weight: 700;
   color: var(--ink-primary);
   font-variant-numeric: tabular-nums;
+  line-height: 1.3;
 }
 
-.op-assignment,
-.veh-status {
-  font-size: var(--text-sm);
-  color: var(--ink-secondary);
-  margin-top: var(--space-1);
-  display: flex;
+.v-tag-pred,
+.v-tag-mod {
+  display: inline-flex;
   align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
+  padding: 1px 6px;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  line-height: 1.3;
 }
 
-.op-veh-icon {
-  height: 20px;
-  width: auto;
+.v-tag-pred {
+  background-color: #eef2f6;
+  color: #3e474d;
+  border: 1px solid #c5cfd4;
+}
+
+.v-tag-mod {
+  background-color: #faf3e4;
+  color: #8a5300;
+  border: 1px solid #dfc58f;
+}
+
+.op-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-base);
+  color: var(--ink-primary);
+}
+
+.op-badge-local {
+  background-color: #e9f0f7;
+  border-color: #b5cbe0;
+  color: #1a4b84;
+}
+
+.op-badge-depot {
+  background-color: #eef2f4;
+  border-color: #c5cfd4;
+  color: #3e474d;
+}
+
+.op-badge-insp {
+  background-color: #faf3e4;
+  border-color: #dfc58f;
+  color: #8a5300;
+}
+
+.op-badge-event {
+  background-color: #f0ebf5;
+  border-color: #cbbad9;
+  color: #5e3a78;
+}
+
+.v-sub {
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+  line-height: 1.35;
 }
 
 .daily-op-notes {
-  margin-top: var(--space-4);
-  padding: var(--space-4);
-  background-color: var(--bg-surface-1);
+  margin-top: var(--space-6);
+  padding: var(--space-5) var(--space-6);
+  background-color: var(--bg-surface-band);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-panel);
   font-size: var(--text-sm);
   color: var(--ink-secondary);
 }
 
+.daily-op-notes strong {
+  display: block;
+  color: var(--ink-primary);
+  margin-bottom: var(--space-2);
+}
+
+.daily-op-notes ul {
+  padding-left: 1.25em;
+  display: grid;
+  gap: 4px;
+}
+
 .empty-message {
-  padding-block: var(--space-6);
+  padding: var(--space-6);
+  background-color: var(--bg-surface-band);
+  border-radius: var(--radius-panel);
   color: var(--ink-muted);
   font-size: var(--text-sm);
 }
 
 .moka-notice {
-  background-color: var(--bg-surface-1);
-  border-top: 1px solid var(--border-subtle);
-  border-bottom: 1px solid var(--border-subtle);
-  padding: var(--space-4) var(--space-5);
+  background-color: var(--bg-base);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-panel);
+  padding: var(--space-5) var(--space-6);
   font-size: var(--text-sm);
   color: var(--ink-secondary);
 }
