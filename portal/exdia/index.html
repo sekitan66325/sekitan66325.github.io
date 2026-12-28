@@ -178,8 +178,8 @@
       }
     }
   </script>
-<link rel="stylesheet" href="/shared/tokens.css?v=20261228n">
-<link rel="stylesheet" href="/shared/base.css?v=20261228n">
+<link rel="stylesheet" href="/shared/tokens.css?v=20261228r">
+<link rel="stylesheet" href="/shared/base.css?v=20261228r">
 </head>
 <body class="theme-exdia">
 <a class="skip-link" href="#main-content">本文へスキップ</a>
@@ -267,6 +267,18 @@
 </div>
 </div>
 </div>
+<aside aria-label="スマートフォンからの購入・保存案内" class="mobile-purchase-bar">
+<p class="mobile-purchase-title">スマートフォンのままBOOTHで購入・<span class="u-keep">「スキ！」</span>保存できます</p>
+<p class="mobile-purchase-desc">購入済みのファイルは、あとでWindows PCからBOOTHライブラリを開いていつでもダウンロードできます（無料Web版の編集操作はPCブラウザ推奨）。</p>
+<div class="mobile-purchase-actions">
+<a class="btn btn--primary btn--sm" data-booth-url="ultra" data-ga-placement="exdia_top_mobile_bar" href="https://sekitan66325.booth.pm/items/9206447" rel="noopener noreferrer" target="_blank">BOOTHで見る / スキ！で保存 ↗</a>
+<div class="mobile-purchase-subactions">
+<button class="btn btn--secondary btn--sm" data-ga-placement="exdia_top_mobile_copy" data-mobile-copy-url="" type="button">PC用にURLをコピー</button>
+<button class="btn btn--secondary btn--sm" data-ga-placement="exdia_top_mobile_share" data-mobile-share-url="" type="button">自分に送る / 共有</button>
+</div>
+<span aria-live="polite" class="mobile-copy-feedback"></span>
+</div>
+</aside>
 </div>
 </section>
 <!-- Interactive Feature Showcase (Tinted Band #F3F6F7) -->
@@ -326,6 +338,10 @@
 <p>基準運転時分の抽出・自動補完や列車番号の自動付番、複数路線の直通リンクに対応します。</p>
 </div>
 </div>
+<div class="showcase-action-bar">
+<a class="btn btn--secondary btn--sm" href="#pricing">Windows版（買い切り）の価格を見る →</a>
+<a class="btn btn--primary btn--sm" data-ga-placement="showcase_realtime" href="https://exdia.sekitan.net/?from=showcase_realtime" rel="noopener noreferrer" target="_blank">無料Web版で試す ↗</a>
+</div>
 </div>
 <!-- Panel 2: TID Simulation -->
 <div aria-labelledby="tab-tid" class="showcase-stage-panel" data-showcase-panel="" hidden="" id="panel-tid" role="tabpanel">
@@ -357,6 +373,10 @@
 <p>外乱（遅延・抑止）を投入すると後続列車・折返し運用への影響を即時計算し、予測スジで比較できます。</p>
 </div>
 </div>
+<div class="showcase-action-bar">
+<a class="btn btn--secondary btn--sm" href="/exdia/docs/track-canvas-tid/">活用ガイドを読む →</a>
+<a class="btn btn--primary btn--sm" data-booth-url="ultra" data-ga-placement="showcase_tid" href="https://sekitan66325.booth.pm/items/9206447" rel="noopener noreferrer" target="_blank">Ultra（¥9,980）をBOOTHで見る ↗</a>
+</div>
 </div>
 <!-- Panel 3: Box Diagram -->
 <div aria-labelledby="tab-boxdia" class="showcase-stage-panel" data-showcase-panel="" hidden="" id="panel-boxdia" role="tabpanel">
@@ -386,6 +406,10 @@
 <h4>編成マスタ・両数収支（Pro以上）</h4>
 <p>日別充当カレンダーや基地別の入出庫両数収支を管理し、車庫ごとの滞泊バランスを検証できます。</p>
 </div>
+</div>
+<div class="showcase-action-bar">
+<a class="btn btn--secondary btn--sm" href="#pricing">Windows版（買い切り）の価格を見る →</a>
+<a class="btn btn--primary btn--sm" data-ga-placement="showcase_boxdia" href="https://exdia.sekitan.net/?from=showcase_boxdia" rel="noopener noreferrer" target="_blank">無料Web版で試す ↗</a>
 </div>
 </div>
 <!-- Panel 4: Run Curve -->
@@ -421,6 +445,10 @@
 <p class="showcase-panel-note">
             ※運転曲線の消費電力量（kWh）は力行時の固定駆動効率（86%）を用いた概算指標です（回生ブレーキ・補機電力は非考慮、運転パターン比較の目安）。
           </p>
+<div class="showcase-action-bar">
+<a class="btn btn--secondary btn--sm" href="/exdia/guides/run-curve/">活用ガイドを読む →</a>
+<a class="btn btn--primary btn--sm" data-booth-url="ultra" data-ga-placement="showcase_runcurve" href="https://sekitan66325.booth.pm/items/9206447" rel="noopener noreferrer" target="_blank">Ultra（¥9,980）をBOOTHで見る ↗</a>
+</div>
 </div>
 <!-- Panel 5: Station Timetable -->
 <div aria-labelledby="tab-station" class="showcase-stage-panel" data-showcase-panel="" hidden="" id="panel-station" role="tabpanel">
@@ -451,6 +479,10 @@
 <h4>クレジット表記制御</h4>
 <p>Pro 以上では印刷・SVG のクレジット非表示およびカスタム出力パッチの適用が可能です。</p>
 </div>
+</div>
+<div class="showcase-action-bar">
+<a class="btn btn--secondary btn--sm" href="/exdia/guides/station-timetable/">駅時刻表ガイドを読む →</a>
+<a class="btn btn--primary btn--sm" href="/exdia/pricing/">価格・エディション比較を見る（Plus ¥1,280〜）</a>
 </div>
 </div>
 <!-- Panel 6: Driver Staff -->
@@ -491,6 +523,11 @@
 <h4>横長行路表アドオン対応</h4>
 <p>別売の拡張アドオンを組み合わせると、B5 横・A4 横の詳細な箱ダイヤ式行路表も作成できます。</p>
 </div>
+</div>
+<div class="showcase-action-bar">
+<a class="showcase-action-extra" href="/exdia/addons/#pack-box-duty-sheet">横長行路表アドオン（¥3,480）を見る →</a>
+<a class="btn btn--secondary btn--sm" href="/exdia/guides/driver-staff/">活用ガイドを読む →</a>
+<a class="btn btn--primary btn--sm" data-booth-url="ultra" data-ga-placement="showcase_staff" href="https://sekitan66325.booth.pm/items/9206447" rel="noopener noreferrer" target="_blank">Ultra（¥9,980）をBOOTHで見る ↗</a>
 </div>
 </div>
 </div>
@@ -556,7 +593,7 @@
 <div class="section-header">
 <div>
 <h2 id="pricing-heading">エディション・価格</h2>
-<p class="section-lead">Windows デスクトップ版はすべて買い切り（税込）。まずは登録不要の無料 Web 版でお試しいただけます。</p>
+<p class="section-lead">Windowsデスクトップ版（Plus / Pro / Ultra）はすべて<strong>税込・買い切り（追加の月額費用 ¥0）</strong>です。BOOTHの仕様上、購入後の差額アップグレードはできないため（例：Pro ¥5,980 購入後に Ultra へ買い直すと計 ¥15,960）、迷った場合は Pro との差額 +¥4,000 で全機能・全拡張アドオンに対応する <strong>Ultra（¥9,980）</strong> を基準にご検討ください。</p>
 </div>
 <a class="section-more-link" href="/exdia/pricing/">全機能の詳細比較ページを見る →</a>
 </div>
@@ -577,6 +614,7 @@
 <li>番線在線・運用表の自動生成</li>
 <li>OuDia（.oud / .oud2）入出力</li>
 <li>駅掲示時刻表（先頭2駅試用）</li>
+<li>.exdia 形式で上位版へ引継可</li>
 </ul>
 <div class="edition-action">
 <a class="btn btn--secondary" data-ga-placement="exdia_pricing_web" href="https://exdia.sekitan.net/?from=exdia_pricing_web" rel="noopener noreferrer" target="_blank">Web版を開く</a>
@@ -598,9 +636,10 @@
 <li>三複線（6線区間）に対応</li>
 <li>縦型駅掲示の全駅一括SVG</li>
 <li>ダイヤグラム印刷の縦分割</li>
+<li>多階層フォルダ・一括シフト</li>
 </ul>
 <div class="edition-action">
-<a class="btn btn--secondary" data-booth-url="plus" data-ga-placement="exdia_pricing_plus" href="https://sekitan66325.booth.pm/items/9206447" rel="noopener noreferrer" target="_blank">BOOTHで見る</a>
+<a class="btn btn--secondary" data-booth-url="plus" data-ga-placement="exdia_pricing_plus" href="https://sekitan66325.booth.pm/items/9206447" rel="noopener noreferrer" target="_blank">BOOTHで Plus を選ぶ</a>
 </div>
 </div>
 <div class="edition-card">
@@ -619,9 +658,10 @@
 <li>全ダイヤ・全運用の一括SVG</li>
 <li>20世代自動バックアップ</li>
 <li>編成管理・ダークモード</li>
+<li>Pro対応の拡張アドオン3種</li>
 </ul>
 <div class="edition-action">
-<a class="btn btn--secondary" data-booth-url="pro" data-ga-placement="exdia_pricing_pro" href="https://sekitan66325.booth.pm/items/9206447" rel="noopener noreferrer" target="_blank">BOOTHで見る</a>
+<a class="btn btn--secondary" data-booth-url="pro" data-ga-placement="exdia_pricing_pro" href="https://sekitan66325.booth.pm/items/9206447" rel="noopener noreferrer" target="_blank">BOOTHで Pro を選ぶ</a>
 </div>
 </div>
 <div class="edition-card--ultra">
@@ -640,12 +680,14 @@
 <li>構内配線・手書き配線編集</li>
 <li>物理運転曲線（ランカーブ）</li>
 <li>乗務員仕業・運転士スタフ</li>
+<li>公式拡張アドオン全5種に対応</li>
 </ul>
 <div class="edition-action">
-<a class="btn btn--primary" data-booth-url="ultra" data-ga-placement="exdia_pricing_ultra" href="https://sekitan66325.booth.pm/items/9206447" rel="noopener noreferrer" target="_blank">BOOTHで購入</a>
+<a class="btn btn--primary" data-booth-url="ultra" data-ga-placement="exdia_pricing_ultra" href="https://sekitan66325.booth.pm/items/9206447" rel="noopener noreferrer" target="_blank">BOOTHで Ultra を選ぶ</a>
 </div>
 </div>
 </div>
+<p class="edition-variation-note">※ Plus / Pro / Ultra は同一のBOOTH商品ページで販売しています。遷移先の「バリエーション」欄でご希望のエディションを選択してください。</p>
 <div class="table-scroll table-scroll--enhanced" style="margin-top: 48px;">
 <table class="compare-table" id="compare-table">
 <thead>
@@ -682,12 +724,86 @@
 <tr><td>物理運転曲線（ランカーブ）＆ 時分反映</td><td><span class="cmp-no">—</span></td><td><span class="cmp-no">—</span></td><td><span class="cmp-no">—</span></td><td><span class="cmp-cell"><span class="sr-only">○</span><svg aria-hidden="true" class="cmp-icon cmp-icon--yes" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" viewbox="0 0 20 20"><polyline points="4 10.5 8 14.5 16 6"></polyline></svg>対応</span></td></tr>
 <tr><td>乗務員仕業（行路）作成 ＆ 運転士スタフ</td><td><span class="cmp-no">—</span></td><td><span class="cmp-no">—</span></td><td><span class="cmp-no">—</span></td><td><span class="cmp-cell"><span class="sr-only">○</span><svg aria-hidden="true" class="cmp-icon cmp-icon--yes" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" viewbox="0 0 20 20"><polyline points="4 10.5 8 14.5 16 6"></polyline></svg>対応</span></td></tr>
 </tbody>
+<tfoot>
+<tr>
+<th scope="row">選択・購入</th>
+<td><a class="btn btn--secondary btn--sm compare-tfoot-btn" data-ga-placement="exdia_cmp_tfoot_web" href="https://exdia.sekitan.net/?from=exdia_cmp_tfoot_web" rel="noopener noreferrer" target="_blank">Web版を開く</a></td>
+<td><a class="btn btn--secondary btn--sm compare-tfoot-btn" data-booth-url="plus" data-ga-placement="exdia_cmp_tfoot_plus" href="https://sekitan66325.booth.pm/items/9206447" rel="noopener noreferrer" target="_blank">Plus（¥1,280）</a></td>
+<td><a class="btn btn--secondary btn--sm compare-tfoot-btn" data-booth-url="pro" data-ga-placement="exdia_cmp_tfoot_pro" href="https://sekitan66325.booth.pm/items/9206447" rel="noopener noreferrer" target="_blank">Pro（¥5,980）</a></td>
+<td><a class="btn btn--primary btn--sm compare-tfoot-btn" data-booth-url="ultra" data-ga-placement="exdia_cmp_tfoot_ultra" href="https://sekitan66325.booth.pm/items/9206447" rel="noopener noreferrer" target="_blank">Ultra（¥9,980）</a></td>
+</tr>
+</tfoot>
 </table>
+</div>
+<div class="compare-mobile-cta">
+<a class="btn btn--primary" data-booth-url="ultra" data-ga-placement="exdia_cmp_mobile_ultra" href="https://sekitan66325.booth.pm/items/9206447" rel="noopener noreferrer" target="_blank">Windows版 Ultra（¥9,980・買い切り）をBOOTHで見る ↗</a>
 </div>
 </div>
 </section>
-<!-- Requirements & Support (White Surface) -->
-<section aria-labelledby="req-heading" class="page-section" id="requirements">
+<!-- Addon Pickup (White Surface) -->
+<section aria-labelledby="addons-pickup-heading" class="page-section" id="addons-pickup">
+<div class="container">
+<div class="section-header">
+<div>
+<h2 id="addons-pickup-heading">公式拡張アドオン（.exdlc）ピックアップ</h2>
+<p class="section-lead">ExDia本体だけでも標準機能はすべて完結します。専門的な行路表・大規模配線・閉そく時隔検証が必要な方向けに、買い切り拡張全5種を用意しています。</p>
+</div>
+<a class="section-more-link" href="/exdia/addons/">拡張アドオン一覧・実機動画を見る（全5種） →</a>
+</div>
+<div class="addon-pickup-grid">
+<article class="addon-pickup-card">
+<div class="addon-pickup-media">
+<img alt="箱ダイヤ式・横長行路表パックの実機編集画面" height="1800" loading="lazy" src="/exdia/assets/screenshots/box-duty-sheet-ultra.webp" width="2880"/>
+</div>
+<div class="addon-pickup-body">
+<div class="addon-pickup-meta">
+<span class="addon-edition-badge addon-edition-badge--ultra">Ultra 専用</span>
+<span style="font-size: var(--text-sm); font-weight: 700; color: var(--accent-exdia);">最新</span>
+</div>
+<h3 class="addon-pickup-title">箱ダイヤ式・横長行路表パック</h3>
+<p class="addon-pickup-desc">乗務員仕業データからB5横・A4横の詳細版「箱ダイヤ行路表」と勤怠サマリー付き「簡易行路表」を自動組版・直接編集・一括出力します。</p>
+<div class="addon-pickup-footer">
+<p class="addon-pickup-price">¥3,480<span style="font-size: var(--text-sm); font-weight: 400; color: var(--ink-muted);">（税込・買い切り）</span></p>
+<div class="btn-group">
+<a class="btn btn--secondary btn--sm" href="/exdia/addons/#pack-box-duty-sheet">詳細</a>
+<a class="btn btn--primary btn--sm" data-booth-item-id="9520529" data-ga-placement="top_addon_bds" href="https://sekitan66325.booth.pm/items/9520529" rel="noopener noreferrer" target="_blank">BOOTH ↗</a>
+</div>
+</div>
+</div>
+</article>
+<article class="addon-pickup-card">
+<div class="addon-pickup-media">
+<img alt="多複線・可変線路＆縦列留置線パックの実機画面" height="720" loading="lazy" src="/exdia/assets/video/05_dlc_multi_track_tandem.webp" width="1280"/>
+</div>
+<div class="addon-pickup-body">
+<div class="addon-pickup-meta">
+<span class="addon-edition-badge addon-edition-badge--ultra">Ultra 専用</span>
+<span style="font-size: var(--text-sm); font-weight: 500; color: var(--ink-muted);">人気</span>
+</div>
+<h3 class="addon-pickup-title">多複線・可変線路＆縦列留置線パック</h3>
+<p class="addon-pickup-desc">三線・上下非対称本数・4複線（8線）以上の可変線路定義と、引き上げ線・留置線の縦列配置・進路支障チェックを追加します。</p>
+<div class="addon-pickup-footer">
+<p class="addon-pickup-price">¥2,980<span style="font-size: var(--text-sm); font-weight: 400; color: var(--ink-muted);">（税込・買い切り）</span></p>
+<div class="btn-group">
+<a class="btn btn--secondary btn--sm" href="/exdia/addons/#pack-multi-track">詳細</a>
+<a class="btn btn--primary btn--sm" data-booth-item-id="9365693" data-ga-placement="top_addon_multi" href="https://sekitan66325.booth.pm/items/9365693" rel="noopener noreferrer" target="_blank">BOOTH ↗</a>
+</div>
+</div>
+</div>
+</article>
+</div>
+<div class="addon-pickup-sublist">
+<ul class="addon-pickup-subitems">
+<li><a href="/exdia/addons/#pack-ops-numbering">高度運用＆附番パック（Pro・Ultra / ¥1,980）</a></li>
+<li><a href="/exdia/addons/#pack-signaling">保安方式チェッカー（Pro・Ultra / ¥2,980）</a></li>
+<li><a href="/exdia/addons/#pack-seconds-beard">秒ヒゲ記号パック（Pro・Ultra / ¥1,480）</a></li>
+</ul>
+<a class="btn btn--secondary btn--sm" href="/exdia/addons/">全5種を見る →</a>
+</div>
+</div>
+</section>
+<!-- Requirements & Support (Tinted Band #F3F6F7) -->
+<section aria-labelledby="req-heading" class="page-section page-section--tinted" id="requirements">
 <div class="container">
 <div class="section-header">
 <div>
@@ -718,9 +834,9 @@
 </div>
 </div>
 </section>
-<!-- FAQ (Tinted Band #F3F6F7) -->
-<section aria-labelledby="faq-heading" class="page-section page-section--tinted" id="faq">
-<div class="container prose">
+<!-- FAQ (White Surface) -->
+<section aria-labelledby="faq-heading" class="page-section" id="faq">
+<div class="container">
 <h2 id="faq-heading">よくある質問</h2>
 <div class="surface-panel" style="margin-top: 24px; padding-block: 8px;">
 <div class="faq-list" style="border-top: 0;">
@@ -758,8 +874,8 @@
 </div>
 </div>
 </section>
-<!-- Updates (White Surface) -->
-<section aria-labelledby="updates-heading" class="page-section" id="updates">
+<!-- Updates (Tinted Band #F3F6F7) -->
+<section aria-labelledby="updates-heading" class="page-section page-section--tinted" id="updates">
 <div class="container">
 <div class="section-header">
 <div>
@@ -832,9 +948,9 @@
 </div>
 </div>
 </footer>
-<script defer="" src="/exdia/updates-data.js?v=20261228n"></script>
-<script defer="" src="/exdia/exdia.js?v=20261228n"></script>
-<script defer="" src="/shared/nav.js?v=20261228n"></script>
-<script defer="" src="/shared/analytics.js?v=20261228n"></script>
+<script defer="" src="/exdia/updates-data.js?v=20261228r"></script>
+<script defer="" src="/exdia/exdia.js?v=20261228r"></script>
+<script defer="" src="/shared/nav.js?v=20261228r"></script>
+<script defer="" src="/shared/analytics.js?v=20261228r"></script>
 </body>
 </html>

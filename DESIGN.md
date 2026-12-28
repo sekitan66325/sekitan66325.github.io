@@ -19,8 +19,8 @@ sekitan.net 全体（トップポートフォリオ・ExDia 製品サイト・�
      - `#2C6266` vs `#F6F8F9` = **6.47:1**
      - ホバー色 `#214C4F` vs `#FFFFFF` = **9.50:1**（WCAG AAA）
    - アクセントカラーは ExDia の主要 CTA および ExDia ブランド要素に限定し、真岡鐵道セクション・副次プロジェクト・一般リンクのホバーには適用しない。
-   - テキストリンクは下線を併用し、`:visited` 色（`#5e3a78`）で既読を識別可能にする。
-   - キーボード操作の `:focus-visible` は DADS 準拠の 2 層リング（外側 `#ffd43d` ＋ 内側 `#111619`）を全対話要素に適用する。
+   - テキストリンクは落ち着いたスレート系（ExDia 領域はティール系）で統一し、ブラウザ初期値の青/紫 `:visited` は露出させない。本文インラインリンクの下線は `text-decoration-skip-ink: none; text-underline-offset: 4px;` を指定し、ナビ・パンくず・フッター・テーブル・カードリンクは常時下線を引かない。
+   - キーボード操作の `:focus-visible` はマウスクリック時には表示せず、落ち着いた単色リング＋淡いハロー（ExDia: `#2c6266` / 共通・真岡鐵道: `#334155`）を全対話要素に適用する。
 5. **飾りの連番をなくす**
    - 実際の手順（`<ol>`）以外で `01` `02` のような番号や、`FEATURED PRODUCT` などの英語装飾ラベルを置かない。
 6. **入れ子多重枠をなくし、フラット面とステージで階層を作る**
@@ -43,8 +43,8 @@ sekitan.net 全体（トップポートフォリオ・ExDia 製品サイト・�
 | 文字 | `--ink-primary` / `--ink-secondary` / `--ink-muted` | `#111619` / `#3e474d` / `#5a656d` |
 | 境界線 | `--border-subtle` / `--border-strong` | `#dfe5e8` / `#c5cfd4` |
 | ExDia ブランド | `--accent-exdia` / `--accent-exdia-hover` | `#2c6266` / `#214c4f` |
-| リンク | `--link-default` / `--link-visited` | `#1a4b84` / `#5e3a78` |
-| フォーカス | `--focus-ring-outer` / `--focus-ring-inner` | `#ffd43d` / `#111619` |
+| リンク | `--link-default` / `--link-visited` | `#1e3a5f` / `#1e3a5f`（ExDia: `#2c6266`） |
+| フォーカス | `--focus-ring-color` / `--focus-ring-halo` | `#334155` / `rgba(51, 65, 85, 0.16)`（ExDia: `#2c6266` / `rgba(44, 98, 102, 0.16)`） |
 | 角丸 | `--radius-sm` / `--radius-md` / `--radius-lg` | `4px` / `6px` / `8px`（上限 `12px`） |
 | 余白 | `--section-gap-desktop` / `--section-gap-mobile` | `96px` / `64px` |
 | 幅 | `--container-max` / `--prose-max` | `1120px` / `672px` |

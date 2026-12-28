@@ -106,8 +106,8 @@
       }
     }
   </script>
-<link rel="stylesheet" href="/shared/tokens.css?v=20261228n">
-<link rel="stylesheet" href="/shared/base.css?v=20261228n">
+<link rel="stylesheet" href="/shared/tokens.css?v=20261228r">
+<link rel="stylesheet" href="/shared/base.css?v=20261228r">
 </head>
 <body class="theme-exdia">
 <a class="skip-link" href="#main-content">本文へスキップ</a>
@@ -206,6 +206,11 @@
 <h1>駅掲示時刻表・乗務員スタフ・印刷＆一括SVG出力</h1>
 <p style="margin-top: 12px;">駅掲示用の縦型発車時刻表（Plus〜）、通過・番線を含む業務用駅運転時刻表およびクレジット設定・一括 SVG 出力（Pro〜）、乗務員仕業管理・運転士スタフ（Ultra）と各画面の印刷仕様をまとめています。</p>
 <p style="margin-top: 12px; font-size: var(--text-sm); color: var(--ink-muted); font-variant-numeric: tabular-nums;">Desktop v27.9.3 / Web v1.9.11 ／ 更新 2026-12-27</p>
+<div class="btn-group" style="margin-top: 16px;">
+<a class="btn btn--primary btn--sm" data-booth-url="ultra" data-ga-placement="docs_staff_hero" href="https://sekitan66325.booth.pm/items/9206447" rel="noopener noreferrer" target="_blank">ExDia Ultra（¥9,980・買い切り）をBOOTHで見る</a>
+<a class="btn btn--secondary btn--sm" data-ga-placement="docs_staff_hero_web" href="https://exdia.sekitan.net/?from=docs_staff_hero" rel="noopener noreferrer" target="_blank">先に無料Web版で路線データを作る</a>
+</div>
+<p class="cta-ultra-note">※スタフ・TID・運転曲線は Windows版 Ultra 専用です。</p>
 </header>
 <aside class="docs-callout docs-callout--important"><span class="docs-callout-label">駅時刻表・出力機能の対応エディション整理（重要）</span><p><strong>駅掲示時刻表（縦型ポスター）は無料 Web 版で先頭 2 駅のサンプルプレビューに対応、全駅選択 ＆ 全駅一括 SVG 出力は Plus（¥1,280）から利用可能です（Ultra 不要）。</strong></p><p>通過列車・運転停車・番線を含む <strong>業務用「駅運転時刻表」</strong>、<strong>全ダイヤ / 全運用の一括 SVG 出力</strong>、および <strong>フッタークレジット非表示・カスタム印字</strong> は <strong>Pro（¥5,980）以上</strong> で利用できます。<strong>乗務員仕業管理・運転士スタフ（携帯時刻表）</strong> は <strong>Ultra（¥9,980）限定</strong> です。</p></aside><h2 id="1-4-印刷・pdf・一括フォルダ出力・フッタークレジット設定">1.4 印刷・PDF・一括フォルダ出力・フッタークレジット設定 <a class="docs-heading-anchor" aria-label="この見出しへのリンク" href="#1-4-印刷・pdf・一括フォルダ出力・フッタークレジット設定">#</a></h2>
 <h3 id="各画面の印刷・画像書き出し仕様">各画面の印刷・画像書き出し仕様<a class="docs-heading-anchor" aria-label="この見出しへのリンク" href="#各画面の印刷・画像書き出し仕様">#</a></h3>
@@ -236,13 +241,28 @@
 <p><code>乗務・スタフ</code> タブの右ペイン（選択仕業または単体列車）、またはダイヤグラムのプロパティ・時刻表 <code>出力 ▾ → 運転士スタフ（携帯時刻表）...</code> から、単体列車や選択仕業のスタフを編集・出力できます。</p>
 <ul><li><strong>内蔵様式プリセット（3 種類）</strong>：<ol><li><code>標準実務様式</code>（A5 縦 1 列・行間運転時分・<code>レ</code> 通過・同一「時」省略）</li><li><code>高密度ワイド様式</code>（A4 縦 2 列・コンパクト表示）</li><li><code>シンプル種別カラー様式</code>（帯見出し・通過時刻<code>(時分)</code> 表示）</li></ol></li><li><strong>様式データの共有</strong>：作成したカスタム様式は <strong>様式 JSON ファイル（<code>.exdia-staff-style.json</code>）</strong> として書き出し・読み込みでき、プロジェクト自体にも保存されます。</li><li><strong>6 つの詳細カスタマイズ項目</strong>：<ol><li><strong>用紙・配置</strong>：<code>A5</code> / <code>B5</code> / <code>A4</code> / カスタムサイズ（80〜600mm × 100〜900mm）、段組（<code>1 列</code> / <code>2 列</code> / <code>1 列車 1 ページ</code>）、上下左右余白（2〜40mm）、行高。</li><li><strong>ヘッダー・列車見出し</strong>：枠スタイル（<code>時計 / メモ</code> 枠付の標準枠・ミニマル、カラー帯）、路線名・ダイヤ名・仕業名・乗務時間集計の表示有無、区切り線、フッタークレジット設定（標準／非表示／カスタム文字）。</li><li><strong>列（カラム）構成（全 9 列）</strong>：<code>停車場名</code>、<code>運転時分</code>、<code>着</code>、<code>発</code>、<code>着発</code>、<code>番線</code>、<code>停車</code>、<code>キロ程</code>、<code>記事</code> の表示 ON/OFF・見出し文字・幅比率・文字揃え・並び順を自由に変更可能。</li><li><strong>時刻・運転時分・通過記号</strong>：運転時分の配置（駅間の境界線上に半行ずらし／駅行内）、時刻表記（空白＋上付き秒・ドット＋上付き秒・コロン区切り・時分のみ）、0 埋め時・同一「時」省略・00 秒非表示、通過記号（<code>レ</code> / <code>通過</code> / <code>(通過時刻)</code>）、終着空欄記号、通過駅の表示範囲（全駅／主要駅のみ／停車駅のみ）。</li><li><strong>罫線・書体・配色</strong>：外枠・二重線・罫線太さ、フォント種別・サイズ、モノクロ／種別アクセント／カスタム配色・ゼブラ縞。</li></ol></li><li><strong>記事自動生成と分岐重複解消・自動改ページ</strong>：開始駅に <code>前 {列番}</code> / <code>休憩後</code> / <code>便乗後</code>、終了駅に <code>継 {列番}</code> / <code>折返し {次列番}</code>、運転停車駅に <code>運転停車</code> を自動記載します。分岐基幹駅（<code>brunchCoreEkiIndex</code>）を含む路線では重複行・またがり行（着時刻／発時刻）を自動で 1 行に統合し、見やすいスタフを生成します（環状線起点駅は始発・終着を別行維持）。1 ページに収まりきらない長距離列車は途中駅で自動分割し、次段・次ページへ <code>(続)</code> として継続描画します。</li><li><strong>出力</strong>：ズーム（40%〜200%・フィット、<code>Ctrl + ホイール</code> ズーム対応）、出力カスタマイズパッチ（<code>.exdia-patch.json</code>）対応、印刷 / PDF、現在ページ SVG、PNG（2 倍解像度）、および <code>乗務・スタフ</code> ツールバーからの <strong><code>全スタフ SVG 一括保存</code></strong> に対応しています。</li></ul>
 <nav aria-label="前後の章" class="docs-pager"><a class="docs-pager-link" href="../yard-tid-runcurve/"><span class="docs-pager-dir">← 前の章</span><span class="docs-pager-title">04. 構内配線・TID運行表示・物理運転曲線（ランカーブ）</span></a><a class="docs-pager-link docs-pager-link--next" href="../workbook-files/"><span class="docs-pager-dir">次の章へ →</span><span class="docs-pager-title">06. 複数路線ワークブック・OuDia入出力・バックアップ・FAQ</span></a></nav>
+<aside aria-label="関連する公式拡張アドオン" class="addon-callout-panel">
+<div class="addon-callout-thumb">
+<img alt="箱ダイヤ式・横長行路表パックの実機画面" height="1800" src="/exdia/assets/screenshots/box-duty-sheet-ultra.webp" width="2880"/>
+</div>
+<div class="addon-callout-body">
+<p class="addon-callout-label">関連拡張アドオン（Ultra専用・税込 ¥3,480・買い切り）</p>
+<h3 class="addon-callout-title">箱ダイヤ式・横長行路表パック</h3>
+<p class="addon-callout-desc">縦型スタフに加えて、B5横・A4横の詳細版「箱ダイヤ行路表」と勤怠サマリー付き「簡易行路表」を自動組版・直接編集・一括出力できます。</p>
+<div class="addon-callout-actions">
+<a class="btn btn--secondary btn--sm" href="/exdia/addons/#pack-box-duty-sheet">アドオン詳細を見る</a>
+<a class="btn btn--primary btn--sm" data-booth-item-id="9520529" data-ga-placement="docs_staff_addon_bds" href="https://sekitan66325.booth.pm/items/9520529" rel="noopener noreferrer" target="_blank">BOOTHで見る ↗</a>
+</div>
+</div>
+</aside>
 <div class="docs-cta-strip">
 <p style="font-size: var(--text-sm); color: var(--ink-secondary); margin-bottom: 12px;">
                   操作でお困りの場合は <a href="https://discord.gg/2CuBw4AswU" rel="noopener noreferrer" target="_blank">ExDia 公式 Discord</a> または <a href="/contact/">お問い合わせ窓口</a> からご連絡ください。</p>
 <div class="btn-group">
-<a class="btn btn--primary btn--sm" data-ga-placement="docs_article_bottom" href="https://exdia.sekitan.net/?from=docs_article_bottom" rel="noopener noreferrer" target="_blank">無料Web版を開く</a>
-<a class="btn btn--secondary btn--sm" data-booth-url="default" data-ga-placement="docs_article_bottom" href="https://sekitan66325.booth.pm/items/9206447" rel="noopener noreferrer" target="_blank">Windows版（BOOTH）を見る</a>
+<a class="btn btn--primary btn--sm" data-booth-url="ultra" data-ga-placement="docs_staff_bottom" href="https://sekitan66325.booth.pm/items/9206447" rel="noopener noreferrer" target="_blank">ExDia Ultra（¥9,980・買い切り）をBOOTHで見る</a>
+<a class="btn btn--secondary btn--sm" data-ga-placement="docs_staff_bottom_web" href="https://exdia.sekitan.net/?from=docs_staff_bottom" rel="noopener noreferrer" target="_blank">先に無料Web版で路線データを作る</a>
 </div>
+<p class="cta-ultra-note">※スタフ・TID・運転曲線は Windows版 Ultra 専用です。</p>
 </div>
 </article>
 </div>
@@ -300,8 +320,8 @@
 <span>© 2026 せきたん</span>
 </div>
 </footer>
-<script defer="" src="/shared/nav.js?v=20261228n"></script>
-<script defer="" src="/shared/analytics.js?v=20261228n"></script>
-<script defer="" src="/exdia/docs.js?v=20261228n"></script>
+<script defer="" src="/shared/nav.js?v=20261228r"></script>
+<script defer="" src="/shared/analytics.js?v=20261228r"></script>
+<script defer="" src="/exdia/docs.js?v=20261228r"></script>
 </body>
 </html>

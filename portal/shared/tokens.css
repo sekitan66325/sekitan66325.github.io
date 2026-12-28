@@ -45,14 +45,15 @@
   --status-amber: #8a5300;
   --status-amber-bg: #faf3e4;
 
-  /* リンク識別（DADS 準拠: 下線併用・既読区別） */
-  --link-default: #1a4b84;
-  --link-visited: #5e3a78;
-  --link-hover: #113259;
+  /* リンク識別（デフォルト青/紫を排除し、落ち着いたスレート系で統一） */
+  --link-default: #1e3a5f;
+  --link-visited: #1e3a5f;
+  --link-hover: #0f2540;
+  --link-underline: rgba(30, 58, 95, 0.38);
 
-  /* フォーカスリング（DADS 2層リング） */
-  --focus-ring-outer: #ffd43d;
-  --focus-ring-inner: #111619;
+  /* フォーカスリング（:focus-visible 専用・スレート系） */
+  --focus-ring-color: #334155;
+  --focus-ring-halo: rgba(51, 65, 85, 0.16);
 
   /* Fonts */
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
@@ -100,10 +101,20 @@
   --section-gap-mobile: 48px;
   --container-max: 1120px;
   --prose-max: 672px;
-  --header-height: 64px;
+  --header-height: 60px;
 
   /* Motion */
   --ease-press: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-accordion: cubic-bezier(0.22, 1, 0.36, 1);
   --dur-hover: 140ms;
   --dur-press: 100ms;
+}
+
+body.theme-exdia {
+  --link-default: #2c6266;
+  --link-visited: #2c6266;
+  --link-hover: #1f484b;
+  --link-underline: rgba(44, 98, 102, 0.42);
+  --focus-ring-color: #2c6266;
+  --focus-ring-halo: rgba(44, 98, 102, 0.16);
 }

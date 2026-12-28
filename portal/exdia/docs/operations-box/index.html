@@ -106,8 +106,8 @@
       }
     }
   </script>
-<link rel="stylesheet" href="/shared/tokens.css?v=20261228n">
-<link rel="stylesheet" href="/shared/base.css?v=20261228n">
+<link rel="stylesheet" href="/shared/tokens.css?v=20261228r">
+<link rel="stylesheet" href="/shared/base.css?v=20261228r">
 </head>
 <body class="theme-exdia">
 <a class="skip-link" href="#main-content">本文へスキップ</a>
@@ -238,6 +238,20 @@
 <div class="docs-table-wrap"><table class="docs-table"><thead><tr><th scope="col">#</th><th scope="col">競合種別</th><th scope="col">区分</th><th scope="col">検出条件と除外条件</th></tr></thead><tbody><tr><td><strong>1</strong></td><td><strong>時刻逆転</strong>（発着／駅間）</td><td>エラー</td><td>同一駅で発＜着、または次駅着＜前駅発（起点時刻 12h 超跨ぎの順方向補正や運行なし挟みは除外）。</td></tr><tr><td><strong>2</strong></td><td><strong>交換不可駅での行き違い</strong></td><td>エラー</td><td>交換不可かつ前後単線の駅で上下列車の在線が重複（折返し接続は除外）。</td></tr><tr><td><strong>3</strong></td><td><strong>同一番線在線重複</strong></td><td>エラー</td><td>同駅・同番線で別列車の在線が <strong>30 秒以上</strong> 重複（30 秒未満・折返し接続は除外）。</td></tr><tr><td><strong>4</strong></td><td><strong>駅別交差支障ルール違反</strong></td><td>エラー</td><td>交差支障ルールの動作・番線・時隔範囲内に他列車が入る場合（同一運用・折返し接続は除外）。</td></tr><tr><td><strong>5</strong></td><td><strong>単線区間対向正面衝突</strong></td><td>エラー</td><td>単線駅間で上下列車の走行時間帯が重複（境界ぴったり交換は除外）。</td></tr><tr><td><strong>6</strong></td><td><strong>駅間追い越し</strong></td><td>警告</td><td>先発列車を後続が追い抜き。待避不可一般駅での追越競合も正確に検知します。複々線・3 線・三複線の多線区間では線路本数以内の並走・追い越しは正常扱い。</td></tr><tr><td><strong>7</strong></td><td><strong>最小続行時隔違反</strong></td><td>警告</td><td>競合パネルの <strong>「最小続行間隔違反も検査する」が ON 時のみ</strong>、続行間隔が基準未満の場合に警告。</td></tr><tr><td><strong>8</strong></td><td><strong>運用接続破綻</strong></td><td>エラー</td><td>同一運用内で前着＞後発の逆転、または明示テーブルの駅不一致（未割当・番線違い・0 秒折返しは正常）。</td></tr></tbody></table></div>
 <p>許容したい項目は各行の <strong><code>無視</code></strong> ボタンで非表示にでき、上部の <strong><code>すべて再表示</code></strong> で復元できます。なお、専用拡張アドオン <strong>「保安方式・運転時隔チェッカー（<code>.exdlc</code>）」</strong> を導入すると、路線全体または駅間単位での保安方式オーバーライド（自動閉そく・特殊自動閉そく・電子閉そく15駅上限・単線通票閉そく等）、閉そく境界駅自動判定、単複線構成ミスマッチ検出を追加検証できます。</p>
 <nav aria-label="前後の章" class="docs-pager"><a class="docs-pager-link" href="../diagram-timetable/"><span class="docs-pager-dir">← 前の章</span><span class="docs-pager-title">02. スジ引き・時刻表入力・ショートカット一覧</span></a><a class="docs-pager-link docs-pager-link--next" href="../yard-tid-runcurve/"><span class="docs-pager-dir">次の章へ →</span><span class="docs-pager-title">04. 構内配線・TID運行表示・物理運転曲線（ランカーブ）</span></a></nav>
+<aside aria-label="関連する公式拡張アドオン" class="addon-callout-panel">
+<div class="addon-callout-thumb">
+<img alt="箱ダイヤ式・横長行路表パックの実機画面" height="1800" src="/exdia/assets/screenshots/box-duty-sheet-ultra.webp" width="2880"/>
+</div>
+<div class="addon-callout-body">
+<p class="addon-callout-label">関連拡張アドオン（Ultra専用・税込 ¥3,480・買い切り）</p>
+<h3 class="addon-callout-title">箱ダイヤ式・横長行路表パック</h3>
+<p class="addon-callout-desc">乗務員仕業データから、B5横・A4横の詳細版「箱ダイヤ行路表」と勤怠サマリー付き「簡易行路表」を自動組版・直接編集・一括出力できます。</p>
+<div class="addon-callout-actions">
+<a class="btn btn--secondary btn--sm" href="/exdia/addons/#pack-box-duty-sheet">アドオン詳細を見る</a>
+<a class="btn btn--primary btn--sm" data-booth-item-id="9520529" data-ga-placement="docs_ops_addon_bds" href="https://sekitan66325.booth.pm/items/9520529" rel="noopener noreferrer" target="_blank">BOOTHで見る ↗</a>
+</div>
+</div>
+</aside>
 <div class="docs-cta-strip">
 <p style="font-size: var(--text-sm); color: var(--ink-secondary); margin-bottom: 12px;">
                   操作でお困りの場合は <a href="https://discord.gg/2CuBw4AswU" rel="noopener noreferrer" target="_blank">ExDia 公式 Discord</a> または <a href="/contact/">お問い合わせ窓口</a> からご連絡ください。</p>
@@ -302,8 +316,8 @@
 <span>© 2026 せきたん</span>
 </div>
 </footer>
-<script defer="" src="/shared/nav.js?v=20261228n"></script>
-<script defer="" src="/shared/analytics.js?v=20261228n"></script>
-<script defer="" src="/exdia/docs.js?v=20261228n"></script>
+<script defer="" src="/shared/nav.js?v=20261228r"></script>
+<script defer="" src="/shared/analytics.js?v=20261228r"></script>
+<script defer="" src="/exdia/docs.js?v=20261228r"></script>
 </body>
 </html>

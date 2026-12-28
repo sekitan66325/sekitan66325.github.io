@@ -30,11 +30,11 @@
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
-<link href="/shared/tokens.css?v=20261228e" rel="stylesheet"/>
-<link href="/shared/base.css?v=20261228e" rel="stylesheet"/>
-<link href="/moka-railway/assets/css/moka.css?v=20261228e" rel="stylesheet"/>
-<link href="style.css?v=20261228e" rel="stylesheet"/>
-<link href="../admin/datepicker.css?v=20261228e" rel="stylesheet"/>
+<link href="/shared/tokens.css?v=20261228r" rel="stylesheet"/>
+<link href="/shared/base.css?v=20261228r" rel="stylesheet"/>
+<link href="/moka-railway/assets/css/moka.css?v=20261228r" rel="stylesheet"/>
+<link href="style.css?v=20261228r" rel="stylesheet"/>
+<link href="../admin/datepicker.css?v=20261228r" rel="stylesheet"/>
 <link href="../manifest.json" rel="manifest"/>
 <link href="/moka-railway/assets/favicon.png" rel="icon" type="image/png"/>
 <link href="/moka-railway/assets/apple-touch-icon.png" rel="apple-touch-icon"/>
@@ -52,10 +52,6 @@
 <a class="header-nav-link" href="/moka-railway/database/unyou/">車両運用資料</a>
 <a class="header-nav-link" href="/">sekitan.net</a>
 </nav>
-<div class="header-clock">
-<span id="service-date-label">----年--月--日</span>
-<strong id="clock">--:--:--</strong>
-</div>
 <div class="header-mobile-controls">
 <button aria-controls="mobile-drawer" aria-expanded="false" aria-label="メニューを開く" class="menu-toggle-btn" data-drawer-open="mobile-drawer" type="button">
 <svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24" width="22">
@@ -99,7 +95,13 @@
 <li><span class="breadcrumb-current">列車走行位置</span></li>
 </ol>
 </nav>
-<h1 style="font-size: var(--text-h2); margin-bottom: 16px;">列車走行位置・時刻表</h1>
+<div class="ts-page-head">
+<h1 class="ts-page-title">列車走行位置・時刻表</h1>
+<div aria-label="現在時刻" class="ts-live-clock">
+<span id="service-date-label">----年--月--日</span>
+<strong id="clock">--:--:--</strong>
+</div>
+</div>
 <section class="notice-bar status-normal" id="notice">
 <div class="notice-left">
 <span aria-hidden="true" class="notice-icon" id="notice-icon">•</span>
@@ -246,6 +248,12 @@
 </div>
 </article>
 </div>
+<aside aria-label="制作ツールについて" class="moka-colophon">
+<div class="container moka-colophon-inner">
+<p>本ポータルのダイヤグラム・車両運用整理には、管理人が開発している鉄道ダイヤ作成ソフト『ExDia』（ブラウザで試せる無料Web版あり）を使用しています。</p>
+<a href="/exdia/?from=moka_colophon">ExDia 製品概要を見る →</a>
+</div>
+</aside>
 <footer class="site-footer">
 <div class="container">
 <div class="footer-grid">
@@ -271,6 +279,7 @@
 <ul class="footer-link-list">
 <li><a href="/terms/">利用規約・免責事項</a></li>
 <li><a href="/contact/">お問い合わせ</a></li>
+<li><a href="https://discord.gg/S2eWF6ujZZ" rel="noopener noreferrer" target="_blank">運行通知 Discord</a></li>
 <li><a href="https://x.com/sekitan66325" rel="noopener noreferrer" target="_blank">X（@sekitan66325）</a></li>
 </ul>
 </div>
@@ -288,8 +297,8 @@
     gtag('js', new Date());
     gtag('config', 'G-0GM4B0FTW9');
   </script>
-<script defer="" src="/shared/nav.js?v=20261228e"></script>
+<script defer="" src="/shared/nav.js?v=20261228r"></script>
 <script src="../config.js?v=20261105e"></script>
-<script src="script.js?v=20261105e"></script>
+<script src="script.js?v=20261228r"></script>
 </body>
 </html>

@@ -106,8 +106,8 @@
       }
     }
   </script>
-<link rel="stylesheet" href="/shared/tokens.css?v=20261228n">
-<link rel="stylesheet" href="/shared/base.css?v=20261228n">
+<link rel="stylesheet" href="/shared/tokens.css?v=20261228r">
+<link rel="stylesheet" href="/shared/base.css?v=20261228r">
 </head>
 <body class="theme-exdia">
 <a class="skip-link" href="#main-content">本文へスキップ</a>
@@ -206,6 +206,11 @@
 <h1>構内配線・TID運行表示・物理運転曲線（ランカーブ）</h1>
 <p style="margin-top: 12px;">駅構内の渡り線や引き上げ線・車両基地を設計する構内配線カスタムエディタ、外乱注入による TID 遅延波及シミュレーション、および車両性能・勾配・曲線制限から基準運転時分を算出する物理運転曲線（ランカーブ）の操作仕様です。</p>
 <p style="margin-top: 12px; font-size: var(--text-sm); color: var(--ink-muted); font-variant-numeric: tabular-nums;">Desktop v27.9.3 / Web v1.9.11 ／ 更新 2026-12-27</p>
+<div class="btn-group" style="margin-top: 16px;">
+<a class="btn btn--primary btn--sm" data-booth-url="ultra" data-ga-placement="docs_yard_hero" href="https://sekitan66325.booth.pm/items/9206447" rel="noopener noreferrer" target="_blank">ExDia Ultra（¥9,980・買い切り）をBOOTHで見る</a>
+<a class="btn btn--secondary btn--sm" data-ga-placement="docs_yard_hero_web" href="https://exdia.sekitan.net/?from=docs_yard_hero" rel="noopener noreferrer" target="_blank">先に無料Web版で路線データを作る</a>
+</div>
+<p class="cta-ultra-note">※スタフ・TID・運転曲線は Windows版 Ultra 専用です。</p>
 </header>
 <aside class="docs-callout docs-callout--tip"><span class="docs-callout-label">この章で扱う機能と関連ページ案内</span><p>このページでは <strong>ExDia Ultra（¥9,980）</strong> 搭載の「構内配線カスタムエディタ」「独立車両基地」「TID 運行シミュレーション」「物理運転曲線（ランカーブ）」の作成と確認方法を解説します。</p><p>駅ごとの発着番線重複を確認する <strong>番線在線表</strong> は <a href="../operations-box/">第 3 章：車両運用・箱ダイヤ・番線在線</a>、<strong>駅掲示時刻表・業務用駅時刻表</strong> は <a href="../staff-export/">第 5 章：駅時刻表・乗務スタフ・印刷出力</a>、実践手順は <a href="../../guides/run-curve/">物理運転曲線（ランカーブ）ガイド</a> もあわせてご覧ください。</p></aside><h2 id="4-2-運行シミュレーション-構内配線・渡り線カスタムエディタ">4.2 運行シミュレーション ＆ 構内配線・渡り線カスタムエディタ <a class="docs-heading-anchor" aria-label="この見出しへのリンク" href="#4-2-運行シミュレーション-構内配線・渡り線カスタムエディタ">#</a></h2>
 <p><code>運行シミュ</code> タブでは、特定の列車に遅延や抑止を与えたときのダイヤ全体への波及をリアルタイムで計算し、上段の <strong>マルチトラック TID（運行表示盤）</strong> と下段の <strong>予測ダイヤグラム</strong> で視覚的に検証できます。</p>
@@ -232,13 +237,22 @@
 <h3 id="2-技術帳票の印刷プレビュー・カスタマイズとダイヤへの反映">2. 技術帳票の印刷プレビュー・カスタマイズとダイヤへの反映 <a class="docs-heading-anchor" aria-label="この見出しへのリンク" href="#2-技術帳票の印刷プレビュー・カスタマイズとダイヤへの反映">#</a></h3>
 <ul><li><strong>上部アクションバー</strong>：<ul><li><strong>丸め単位</strong>：<code>実秒</code> / <code>5秒丸め</code> / <code>15秒丸め</code>（安全側の切り上げ）を切り替えます。</li><li><strong><code>対象列車時刻へ反映</code></strong>：試算した運転時分と停車時間を、現在選択しているダイヤ上の列車の着発時刻へ直接反映します。</li><li><strong><code>基準運転時分へ反映</code></strong>：試算した駅間運転時分を路線全体の「基準運転時分」として一括登録します。ダイヤグラムの駅間隔計算や新規列車追加・区間延長時の標準所要時間として即座に活用されます。</li><li><strong><code>印刷プレビュー・設定...</code></strong>（および即時 <code>SVG保存</code> / <code>PNG保存</code> / <code>PDF/印刷</code>）：カスタマイズ済みの帳票設定をそのまま反映して出力します。</li></ul></li><li><strong>左右 2 ペインの印刷プレビュー・帳票設定モーダル</strong>：<ul><li><strong>用紙サイズ・向き・余白</strong>：<code>A4</code> / <code>A3</code> / <code>B4</code> / <code>B5</code> / 任意サイズ指定（<code>120〜1500mm</code>）、<code>横向き（標準）</code> / <code>縦向き</code>、上下左右余白（<code>0〜40mm</code>）を自由に変更し、右側の余白ガイド付きリアルタイム用紙プレビュー（20〜200%・全体フィット、<code>Ctrl + ホイール</code> ズーム対応）で確認できます。</li><li><strong>表示項目の切り替え</strong>：<code>時間-距離曲線 (T-S)</code>、制限速度線、消費電力量・惰行率、下部駅間検証表の表示を個別に ON/OFF できます。</li><li><strong>配色テーマ・書体・標題・クレジット、パッチ</strong>：<code>鉄道標準カラー</code> / <code>技術帳票モノクロ</code> / <code>カスタム</code>（主線色・強調色指定）、書体選択、ヘッダー標題カスタム、フッタークレジット設定、および適用済みカスタマイズパッチ（<code>.exdia-patch.json</code>）の内容が帳票へ即座に反映されます。</li></ul></li><li><strong>多駅路線対応のスマート組版</strong>：<ul><li>上部の停車場名・キロ程帯は駅数や駅間距離に応じて 2 段千鳥や縦向き回転配置へ自動で切り替わり、駅名同士の重なりや右端切れを防ぎます。</li><li>帳票下部の「駅間基準運転時分 検証表」は、駅数や用紙幅に合わせて <strong>複数段へ自動折り返し</strong> して全駅を省略なしで収録します（メイン画面下部の詳細明細表でも全駅一覧を確認できます）。</li></ul></li></ul><aside class="docs-callout docs-callout--note"><span class="docs-callout-label">消費電力量（kWh）の計算前提について</span><p>運転曲線画面および帳票に表示される消費電力量（kWh）は、力行時の有効質量（編成質量×回転質量係数）・加速度・走行/勾配/曲線抵抗と固定駆動効率（86%）から積算する概算指標です（回生ブレーキによる電力回収や空調等の補機電力は含みません）。実車消費電力の厳密値ではなく、同一条件における運転パターン間（最速運転と省エネ惰行など）の相対比較の目安としてご利用ください。</p></aside>
 <nav aria-label="前後の章" class="docs-pager"><a class="docs-pager-link" href="../operations-box/"><span class="docs-pager-dir">← 前の章</span><span class="docs-pager-title">03. 車両運用・箱ダイヤ・番線在線・競合チェック</span></a><a class="docs-pager-link docs-pager-link--next" href="../staff-export/"><span class="docs-pager-dir">次の章へ →</span><span class="docs-pager-title">05. 駅掲示時刻表・乗務員スタフ・印刷＆一括SVG出力</span></a></nav>
+<aside aria-label="関連する公式拡張アドオン" class="addon-callout-compact">
+<span><strong>関連拡張アドオン：</strong>多複線・可変線路＆縦列留置線パック（Ultra専用・¥2,980）／ 保安方式・運転時隔チェッカーパック（Pro・Ultra対応・¥2,980）</span>
+<span class="addon-callout-compact-links">
+<a href="/exdia/addons/#pack-multi-track">多複線パック詳細 →</a>
+<a data-booth-item-id="9365693" data-ga-placement="docs_yard_addon_multi" href="https://sekitan66325.booth.pm/items/9365693" rel="noopener noreferrer" target="_blank">BOOTH ↗</a>
+<a href="/exdia/addons/#pack-signaling">保安方式詳細 →</a>
+</span>
+</aside>
 <div class="docs-cta-strip">
 <p style="font-size: var(--text-sm); color: var(--ink-secondary); margin-bottom: 12px;">
                   操作でお困りの場合は <a href="https://discord.gg/2CuBw4AswU" rel="noopener noreferrer" target="_blank">ExDia 公式 Discord</a> または <a href="/contact/">お問い合わせ窓口</a> からご連絡ください。</p>
 <div class="btn-group">
-<a class="btn btn--primary btn--sm" data-ga-placement="docs_article_bottom" href="https://exdia.sekitan.net/?from=docs_article_bottom" rel="noopener noreferrer" target="_blank">無料Web版を開く</a>
-<a class="btn btn--secondary btn--sm" data-booth-url="default" data-ga-placement="docs_article_bottom" href="https://sekitan66325.booth.pm/items/9206447" rel="noopener noreferrer" target="_blank">Windows版（BOOTH）を見る</a>
+<a class="btn btn--primary btn--sm" data-booth-url="ultra" data-ga-placement="docs_yard_bottom" href="https://sekitan66325.booth.pm/items/9206447" rel="noopener noreferrer" target="_blank">ExDia Ultra（¥9,980・買い切り）をBOOTHで見る</a>
+<a class="btn btn--secondary btn--sm" data-ga-placement="docs_yard_bottom_web" href="https://exdia.sekitan.net/?from=docs_yard_bottom" rel="noopener noreferrer" target="_blank">先に無料Web版で路線データを作る</a>
 </div>
+<p class="cta-ultra-note">※スタフ・TID・運転曲線は Windows版 Ultra 専用です。</p>
 </div>
 </article>
 </div>
@@ -296,8 +310,8 @@
 <span>© 2026 せきたん</span>
 </div>
 </footer>
-<script defer="" src="/shared/nav.js?v=20261228n"></script>
-<script defer="" src="/shared/analytics.js?v=20261228n"></script>
-<script defer="" src="/exdia/docs.js?v=20261228n"></script>
+<script defer="" src="/shared/nav.js?v=20261228r"></script>
+<script defer="" src="/shared/analytics.js?v=20261228r"></script>
+<script defer="" src="/exdia/docs.js?v=20261228r"></script>
 </body>
 </html>

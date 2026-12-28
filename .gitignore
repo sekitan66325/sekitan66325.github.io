@@ -19,3 +19,6 @@ Thumbs.db
 # Cloudflare Worker local cache
 cloudflare-auth-worker/.wrangler/
 
+# QA Screenshots & Artifacts
+.qa-artifacts/
+

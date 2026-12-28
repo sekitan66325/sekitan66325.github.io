@@ -316,16 +316,26 @@ class DailyOperationParser {
   parseCell(vehicleId, vehicleType, rawText) {
     const clean = rawText.trim();
 
-    // 1. 車庫・留置系 (下2, 下二, 下五 等を含む)
-    const depotKeywords = ["真岡", "新庫", "SL庫", "下2", "下二", "下五", "休車", "留置"];
+    // 1. 車庫・留置系 (真岡駅構内留置番線 貨一・下二・下五 等を含む)
+    const depotKeywords = [
+      "真岡", "新庫", "SL庫",
+      "貨一", "貨1", "貨物",
+      "下一", "下二", "下三", "下四", "下五",
+      "下1", "下2", "下3", "下4", "下5",
+      "上一", "上1", "側線",
+      "休車", "留置"
+    ];
     for (const kw of depotKeywords) {
       if (clean.includes(kw)) {
+        const statusCategoryLabel = (clean.includes("貨一") || clean.includes("貨1"))
+          ? "真岡駅貨物一番線・留置"
+          : "車庫・留置";
         return {
           vehicleId,
           vehicleType,
           rawText,
           category: "depot",
-          statusCategoryLabel: "車庫・留置",
+          statusCategoryLabel,
           statusText: clean
         };
       }
@@ -420,13 +430,29 @@ function getOpOrder(opCode) {
   return 300;
 }
 
+function findLatestRecordedDay(monthData) {
+  let latest = 1;
+  if (!monthData || !Array.isArray(monthData.vehicles)) return latest;
+  for (const v of monthData.vehicles) {
+    if (!v || !v.records) continue;
+    for (const [dStr, val] of Object.entries(v.records)) {
+      if (val && String(val).trim()) {
+        const dNum = parseInt(dStr, 10);
+        if (dNum > latest) latest = dNum;
+      }
+    }
+  }
+  return Math.min(latest, monthData.daysInMonth || 31);
+}
+
 // 状態管理
 const state = {
   parser: null,
   currentYear: 2026,
   currentMonth: 11,
   currentDay: 4,
-  viewMode: "ops" // "ops" | "vehs"
+  viewMode: "ops", // "ops" | "vehs"
+  fallbackNotice: ""
 };
 
 // UIレンダリング（レスポンシブ車両グリッド）
@@ -452,6 +478,9 @@ function renderDailyOperation() {
   }
 
   let html = "";
+  if (state.fallbackNotice) {
+    html += `<p class="empty-message" style="padding: 10px 14px; margin-bottom: 16px;">${state.fallbackNotice}</p>`;
+  }
 
   if (state.viewMode === "ops") {
     // 1. 運用行路別ビュー（本線稼働＋基地・検査）
@@ -577,7 +606,10 @@ function renderDailyOperation() {
 }
 
 // 月データのロードと更新
-async function loadDate(year, month, day) {
+async function loadDate(year, month, day, options = {}) {
+  const { allowFallback = false } = options;
+  state.fallbackNotice = "";
+
   if (!state.parser || state.parser.year !== year || state.parser.month !== month) {
     try {
       const monthData = await fetchMonthData(year, month);
@@ -585,19 +617,50 @@ async function loadDate(year, month, day) {
       state.currentYear = monthData.year;
       state.currentMonth = monthData.month;
     } catch (err) {
-      console.error("[Load Date Error]", err);
+      if (allowFallback) {
+        const candidates = [];
+        let prevY = year;
+        let prevM = month - 1;
+        if (prevM < 1) { prevM = 12; prevY--; }
+        candidates.push([prevY, prevM]);
+        if (!(prevY === 2026 && prevM === 11)) candidates.push([2026, 11]);
+        candidates.push([2026, 10]);
+
+        for (const [cy, cm] of candidates) {
+          try {
+            const fbData = await fetchMonthData(cy, cm);
+            const latestDay = findLatestRecordedDay(fbData);
+            state.parser = new DailyOperationParser(fbData);
+            state.currentYear = fbData.year;
+            state.currentMonth = fbData.month;
+            state.currentDay = latestDay;
+            state.fallbackNotice = `${year}年${month}月の運用データは未収録のため、収録済みの最新データ（${cy}年${cm}月${latestDay}日）を表示しています。`;
+            renderDailyOperation();
+            return;
+          } catch (_) {
+            // 次の候補へ
+          }
+        }
+      }
+
+      // 手動選択時や全候補取得不可時は state 日付を同期して無彩色案内を表示
+      const daysInTarget = new Date(year, month, 0).getDate();
+      state.parser = null;
+      state.currentYear = year;
+      state.currentMonth = month;
+      state.currentDay = Math.min(Math.max(1, day), daysInTarget);
+
       const container = document.getElementById("daily-op-content");
       if (container) {
-        let msg = `${year}年${month}月の運用データを読み込めませんでした。`;
-        if (getSpreadsheetId()) {
-          msg += `<br><span style="display:inline-block; margin-top:6px; font-size:0.875rem; color:var(--ink-muted);">Googleスプレッドシートの「共有」設定で「リンクを知っている全員が閲覧可能」になっているかご確認ください。</span>`;
-        }
-        container.innerHTML = `<div class="empty-message" style="color: #dc2626; line-height: 1.6;">${msg}</div>`;
+        container.innerHTML = `<div class="empty-message" style="line-height: 1.6;">${year}年${month}月の運用データはまだ収録されていません。前日・翌日ボタンまたは日付選択から収録済みの日付をご覧ください。</div>`;
       }
-      // 入力欄は選択した日付を表示したままにする
+      const notesContainer = document.getElementById("daily-op-notes");
+      if (notesContainer) {
+        notesContainer.style.display = "none";
+      }
       const dateInput = document.getElementById("op-date-input");
       if (dateInput) {
-        dateInput.value = `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+        dateInput.value = `${year}-${String(month).padStart(2, "0")}-${String(state.currentDay).padStart(2, "0")}`;
       }
       return;
     }
@@ -610,7 +673,7 @@ async function loadDate(year, month, day) {
 // 初期化
 async function initDailyOperation() {
   try {
-    // 初期日付は現在日付（例: 2026年11月5日）
+    // 初期日付は現在日付（未収録なら収録済み直近月の最新記録日へ自動フォールバック）
     const now = new Date();
     const y = now.getFullYear();
     const m = now.getMonth() + 1;
@@ -621,7 +684,7 @@ async function initDailyOperation() {
       dateInput.value = `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
     }
 
-    await loadDate(y, m, d);
+    await loadDate(y, m, d, { allowFallback: true });
 
     // イベントリスナーの登録
     const prevBtn = document.getElementById("op-prev-btn");
@@ -634,7 +697,11 @@ async function initDailyOperation() {
       prevBtn.onclick = () => {
         if (state.currentDay > 1) {
           state.currentDay--;
-          renderDailyOperation();
+          if (state.parser) {
+            renderDailyOperation();
+          } else {
+            loadDate(state.currentYear, state.currentMonth, state.currentDay);
+          }
         } else {
           // 前月末日へ
           let prevY = state.currentYear;
@@ -648,9 +715,16 @@ async function initDailyOperation() {
 
     if (nextBtn) {
       nextBtn.onclick = () => {
-        if (state.parser && state.currentDay < state.parser.monthData.daysInMonth) {
+        const daysInCur = state.parser
+          ? (state.parser.monthData.daysInMonth || new Date(state.currentYear, state.currentMonth, 0).getDate())
+          : new Date(state.currentYear, state.currentMonth, 0).getDate();
+        if (state.currentDay < daysInCur) {
           state.currentDay++;
-          renderDailyOperation();
+          if (state.parser) {
+            renderDailyOperation();
+          } else {
+            loadDate(state.currentYear, state.currentMonth, state.currentDay);
+          }
         } else {
           // 翌月1日へ
           let nextY = state.currentYear;
@@ -664,7 +738,7 @@ async function initDailyOperation() {
     if (todayBtn) {
       todayBtn.onclick = () => {
         const todayNow = new Date();
-        loadDate(todayNow.getFullYear(), todayNow.getMonth() + 1, todayNow.getDate());
+        loadDate(todayNow.getFullYear(), todayNow.getMonth() + 1, todayNow.getDate(), { allowFallback: true });
       };
     }
 
@@ -733,26 +807,11 @@ function renderReportsMatrix(data) {
   const years = Object.keys(byYear).sort((a, b) => Number(b) - Number(a));
   if (years.length === 0) return;
 
-  // Desktop <table>
+  // Desktop <table>（年・月が各セルに明記されているため最上段 thead は出力しない）
   const desktopWrap = document.createElement("div");
   desktopWrap.className = "report-matrix-desktop table-scroll";
   const table = document.createElement("table");
   table.className = "report-matrix-table";
-
-  const thead = document.createElement("thead");
-  const headRow = document.createElement("tr");
-  const yearTh = document.createElement("th");
-  yearTh.scope = "col";
-  yearTh.textContent = "年";
-  headRow.appendChild(yearTh);
-  for (let m = 1; m <= 12; m++) {
-    const th = document.createElement("th");
-    th.scope = "col";
-    th.textContent = `${m}月`;
-    headRow.appendChild(th);
-  }
-  thead.appendChild(headRow);
-  table.appendChild(thead);
 
   const tbody = document.createElement("tbody");
   years.forEach((year) => {
@@ -780,7 +839,7 @@ function renderReportsMatrix(data) {
         const span = document.createElement("span");
         span.className = "report-month-empty";
         span.setAttribute("aria-label", `${year}年${m}月 未発行`);
-        span.textContent = "—";
+        span.textContent = `${m}月`;
         td.appendChild(span);
       }
       tr.appendChild(td);
@@ -820,7 +879,7 @@ function renderReportsMatrix(data) {
         const span = document.createElement("span");
         span.className = "report-month-empty";
         span.setAttribute("aria-label", `${year}年${m}月 未発行`);
-        span.textContent = "—";
+        span.textContent = `${m}月`;
         grid.appendChild(span);
       }
     }
@@ -835,7 +894,7 @@ function renderReportsMatrix(data) {
   if (updatedNote && data.updatedAt) {
     const datePart = String(data.updatedAt).slice(0, 10);
     if (/^\d{4}-\d{2}-\d{2}$/.test(datePart)) {
-      updatedNote.textContent = `最終反映日：${datePart}（全 ${data.reports.length} ヶ月分）`;
+      updatedNote.innerHTML = `最終反映日：<span style="white-space:nowrap">${datePart}</span>（<span style="white-space:nowrap">全 ${data.reports.length} ヶ月分</span>）`;
     }
   }
 }

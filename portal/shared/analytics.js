@@ -53,10 +53,46 @@
     }
   }
 
+  function getDeviceClass() {
+    return window.innerWidth < 768 ? 'mobile' : 'desktop';
+  }
+
+  function getInAppBrowser() {
+    const ua = navigator.userAgent || '';
+    if (/Twitter/i.test(ua)) return 'x_webview';
+    if (/Line\/|Instagram|FBAN|FBAV|MicroMessenger|\bwv\)/i.test(ua)) return 'other_inapp';
+    return 'browser';
+  }
+
+  const LAST_SHOWCASE_KEY = 'exdia_last_showcase_tab';
+
+  function getLastShowcaseTab() {
+    try {
+      return (window.sessionStorage && window.sessionStorage.getItem(LAST_SHOWCASE_KEY)) || 'none';
+    } catch (_) {
+      return 'none';
+    }
+  }
+
   function trackEvent(eventName, params) {
-    const payload = Object.assign({}, params || {}, {
-      transport_type: 'beacon'
-    });
+    const cleanParams = Object.assign({}, params || {});
+    delete cleanParams.source;
+    delete cleanParams.medium;
+    if (Object.prototype.hasOwnProperty.call(cleanParams, 'campaign')) {
+      if (!cleanParams.active_campaign) cleanParams.active_campaign = cleanParams.campaign;
+      delete cleanParams.campaign;
+    }
+    const payload = Object.assign(
+      {
+        device_class: getDeviceClass(),
+        in_app_browser: getInAppBrowser(),
+        last_showcase_tab: getLastShowcaseTab()
+      },
+      cleanParams,
+      {
+        transport_type: 'beacon'
+      }
+    );
     if (window['ga-disable-' + GA_MEASUREMENT_ID] === true || window.__exdiaGaDryRun) {
       return;
     }
@@ -98,8 +134,8 @@
         link_url: el.href || ''
       };
       if (campaign) {
-        webParams.campaign = campaign;
-        ctaParams.campaign = campaign;
+        webParams.active_campaign = campaign;
+        ctaParams.active_campaign = campaign;
       }
       trackEvent('exdia_web_click', webParams);
       trackEvent('exdia_cta_click', ctaParams);
@@ -130,11 +166,87 @@
         link_url: el.href || BOOTH_URL
       };
       if (campaign) {
-        boothParams.campaign = campaign;
-        ctaParams.campaign = campaign;
+        boothParams.active_campaign = campaign;
+        ctaParams.active_campaign = campaign;
       }
       trackEvent('exdia_booth_click', boothParams);
       trackEvent('exdia_cta_click', ctaParams);
+    });
+  });
+
+  // モバイル URL コピー / 共有引き継ぎ（S3）
+  function copyTextFallback(text) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  document.querySelectorAll('[data-mobile-copy-url]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const url = window.location.href;
+      const bar = btn.closest('.mobile-purchase-bar');
+      const feedback = bar ? bar.querySelector('.mobile-copy-feedback') : null;
+      const origText = btn.textContent;
+      const showCopied = () => {
+        if (feedback) {
+          feedback.textContent = 'コピーしました';
+          window.setTimeout(() => {
+            if (feedback.textContent === 'コピーしました') feedback.textContent = '';
+          }, 2000);
+        } else {
+          btn.textContent = 'コピーしました';
+          window.setTimeout(() => {
+            btn.textContent = origText;
+          }, 2000);
+        }
+      };
+      const payload = {
+        handoff_method: 'copy_url',
+        placement: btn.getAttribute('data-ga-placement') || 'mobile_purchase_bar',
+        page_path: window.location.pathname
+      };
+      const campaign = getActiveCampaign();
+      if (campaign) payload.active_campaign = campaign;
+      trackEvent('exdia_mobile_handoff', payload);
+
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(url).then(showCopied).catch(() => {
+          copyTextFallback(url);
+          showCopied();
+        });
+      } else {
+        copyTextFallback(url);
+        showCopied();
+      }
+    });
+  });
+
+  document.querySelectorAll('[data-mobile-share-url]').forEach((btn) => {
+    if (typeof navigator.share !== 'function') {
+      btn.hidden = true;
+      return;
+    }
+    btn.addEventListener('click', () => {
+      const payload = {
+        handoff_method: 'web_share',
+        placement: btn.getAttribute('data-ga-placement') || 'mobile_purchase_bar',
+        page_path: window.location.pathname
+      };
+      const campaign = getActiveCampaign();
+      if (campaign) payload.active_campaign = campaign;
+      trackEvent('exdia_mobile_handoff', payload);
+      navigator.share({ title: document.title, url: window.location.href }).catch(() => {});
     });
   });
 

@@ -154,7 +154,7 @@
       .replace(/第[123]弾/g, '');
   }
 
-  const TOKEN_KEEP_RE = /([ァ-ヶー]{2,}(?:・[ァ-ヶー]{2,})*・?|・[ァ-ヶー]{2,}|[A-Za-z0-9][A-Za-z0-9._/\-]*[A-Za-z0-9])/g;
+  const TOKEN_KEEP_RE = /([+＋]?[¥￥][0-9,]+〜?|\.[A-Za-z][A-Za-z0-9.-]*|[ァ-ヶー]{2,}(?:・[ァ-ヶー]{2,})*・?|・[ァ-ヶー]{2,}|[A-Za-z0-9][A-Za-z0-9._/\-]*[A-Za-z0-9])/g;
 
   function splitKataToken(tok) {
     if (tok.length <= 16) return [tok];
@@ -470,6 +470,17 @@
         }
       });
       if (focusTab) nextTab.focus();
+      try {
+        if (window.sessionStorage && targetId) {
+          window.sessionStorage.setItem('exdia_last_showcase_tab', targetId);
+        }
+      } catch (_) {}
+      if (typeof window.sekitanTrackEvent === 'function' && targetId) {
+        window.sekitanTrackEvent('exdia_viewer_tab', {
+          showcase_tab: targetId,
+          page_path: window.location.pathname
+        });
+      }
       if (typeof window.sekitanSyncVideos === 'function') {
         window.sekitanSyncVideos();
       }

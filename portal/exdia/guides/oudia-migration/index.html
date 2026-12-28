@@ -149,17 +149,8 @@
       }
     }
   </script>
-<link rel="stylesheet" href="/shared/tokens.css?v=20261228n">
-<link rel="stylesheet" href="/shared/base.css?v=20261228n">
-<style>
-    .guide-sec { padding-block: 32px; border-top: 1px solid var(--border-subtle); }
-    .guide-sec:first-child { border-top: 0; padding-top: 0; }
-    .guide-sec > * + * { margin-top: 16px; }
-    .guide-sec h2 { font-size: var(--text-h2); }
-    .guide-sec h3 { font-size: var(--text-h3); margin-top: 24px; }
-    .guide-sec p, .guide-sec li { max-width: var(--prose-max); }
-    .guide-sec figure { margin: 24px 0 0; max-width: 820px; }
-  </style>
+<link rel="stylesheet" href="/shared/tokens.css?v=20261228r">
+<link rel="stylesheet" href="/shared/base.css?v=20261228r">
 </head>
 <body class="theme-exdia">
 <a class="skip-link" href="#main-content">本文へスキップ</a>
@@ -470,6 +461,18 @@
                 はい、Desktop v27.1.2 / Web v1.4.2 より正式対応しています。<code>Eki.OuterTerminal.</code> マスタや <code>JikokuhyouOuterDisplayKudari/Nobori</code>、<code>DiagramDisplayOuterTerminal</code>、列車の <code>Operation=4/...</code> 作業を双方向で読み書きでき、ダイヤグラムの延長破線表示にも対応しています。</p></div></details><details class="faq-item"><summary class="faq-summary"><span>OuDia の「時刻移動（変更した駅以降の時刻をまとめてずらす）」機能はありますか？</span></summary><div class="faq-answer"><p>
                 はい、Desktop v27.2.1 / Web v1.5.1 より時刻表ツールバーに <code>以降も連動</code> トグルを搭載しました（初期状態で ON）。そのまま時刻を編集すると下流の駅時刻も同じ差分だけ自動シフトします。特定駅の 1 セルだけ単独で変更したいときはトグルを OFF に切り替えてください（OFF 時でもセル編集中に <code>Ctrl+Enter</code>［Mac は <code>Cmd+Enter</code>］で 1 回だけ連動確定でき、<code>Ctrl+Z</code> 1 回で元に戻せます）。</p></div></details><details class="faq-item"><summary class="faq-summary"><span>時刻なし停車（ポツ）や他線区経由（||）を含む .oud / .oud2 データも読み込めますか？</span></summary><div class="faq-answer"><p>
                 はい。<code>EkiJikoku</code> 内の時刻なし停車（<code>1</code> や <code>1$番線</code> 形式のポツ停車）、通過（<code>2</code> / <code>2;時刻</code>）、経由なし（空欄）、および他線区経由（<code>||</code>、内部コード <code>3</code>）のすべてに対応して読み込み・書き出しを行います。駅時刻形式（<code>Ekijikokukeisiki</code>）全7種類と <code>$番線</code> 指定も自動で再現されます。</p></div></details></div></section>
+<aside aria-label="スマートフォンからの購入・保存案内" class="mobile-purchase-bar">
+<p class="mobile-purchase-title">スマートフォンのままBOOTHで購入・<span class="u-keep">「スキ！」</span>保存できます</p>
+<p class="mobile-purchase-desc">購入済みのファイルは、あとでWindows PCからBOOTHライブラリを開いていつでもダウンロードできます（無料Web版の編集操作はPCブラウザ推奨）。</p>
+<div class="mobile-purchase-actions">
+<a class="btn btn--primary btn--sm" data-booth-url="ultra" data-ga-placement="guide_oudia-migration_mobile_bar" href="https://sekitan66325.booth.pm/items/9206447" rel="noopener noreferrer" target="_blank">BOOTHで見る / スキ！で保存 ↗</a>
+<div class="mobile-purchase-subactions">
+<button class="btn btn--secondary btn--sm" data-ga-placement="guide_oudia-migration_mobile_copy" data-mobile-copy-url="" type="button">PC用にURLをコピー</button>
+<button class="btn btn--secondary btn--sm" data-ga-placement="guide_oudia-migration_mobile_share" data-mobile-share-url="" type="button">自分に送る / 共有</button>
+</div>
+<span aria-live="polite" class="mobile-copy-feedback"></span>
+</div>
+</aside>
 <div class="docs-cta-strip">
 <div class="btn-group">
 <a class="btn btn--primary btn--sm" data-ga-placement="guide_oudia-migration_bottom" href="https://exdia.sekitan.net/?from=guide_oudia-migration_bottom" rel="noopener noreferrer" target="_blank">無料Web版を開く</a>
@@ -515,7 +518,7 @@
 </div>
 </div>
 </footer>
-<script defer="" src="/shared/nav.js?v=20261228n"></script>
-<script defer="" src="/shared/analytics.js?v=20261228n"></script>
+<script defer="" src="/shared/nav.js?v=20261228r"></script>
+<script defer="" src="/shared/analytics.js?v=20261228r"></script>
 </body>
 </html>

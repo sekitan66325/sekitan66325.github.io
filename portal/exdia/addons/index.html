@@ -175,8 +175,8 @@
       }
     }
   </script>
-<link rel="stylesheet" href="/shared/tokens.css?v=20261228n">
-<link rel="stylesheet" href="/shared/base.css?v=20261228n">
+<link rel="stylesheet" href="/shared/tokens.css?v=20261228r">
+<link rel="stylesheet" href="/shared/base.css?v=20261228r">
 </head>
 <body class="theme-exdia">
 <a class="skip-link" href="#main-content">本文へスキップ</a>
@@ -193,7 +193,8 @@
 <a class="header-nav-link" href="/exdia/news/">ニュース</a>
 </nav>
 <div class="header-actions">
-<a class="btn btn--sm btn--primary" data-ga-placement="addons_header" href="https://exdia.sekitan.net/?from=addons_header" rel="noopener noreferrer" target="_blank">無料Web版を開く</a>
+<a class="btn btn--sm btn--secondary" data-ga-placement="addons_header_web" href="https://exdia.sekitan.net/?from=addons_header_web" rel="noopener noreferrer" target="_blank">無料Web版</a>
+<a class="btn btn--sm btn--primary" data-booth-url="ultra" data-ga-placement="addons_header_booth" href="https://sekitan66325.booth.pm/items/9206447" rel="noopener noreferrer" target="_blank">BOOTHで見る</a>
 </div>
 <div class="header-mobile-controls">
 <button aria-controls="mobile-drawer" aria-expanded="false" aria-label="メニューを開く" class="menu-toggle-btn" data-drawer-open="mobile-drawer" type="button">
@@ -247,7 +248,39 @@
 <h1>公式拡張アドオン一覧</h1>
 <p class="section-lead">
           ExDia Windows デスクトップ版に必要な専門機能だけを追加できる、買い切り型の拡張アドオンです。現在販売中の 5 製品はすべて認証通信不要のオフライン動作に対応します。単体では動作しないため、対応エディションの本体が必要です。</p>
-<div class="addon-catalog" style="margin-top: 48px;">
+<aside aria-label="スマートフォンからの購入・保存案内" class="mobile-purchase-bar">
+<p class="mobile-purchase-title">スマートフォンのままBOOTHで購入・<span class="u-keep">「スキ！」</span>保存できます</p>
+<p class="mobile-purchase-desc">購入済みのファイルは、あとでWindows PCからBOOTHライブラリを開いていつでもダウンロードできます（無料Web版の編集操作はPCブラウザ推奨）。</p>
+<div class="mobile-purchase-actions">
+<a class="btn btn--primary btn--sm" data-booth-url="ultra" data-ga-placement="addons_mobile_bar" href="https://sekitan66325.booth.pm/items/9206447" rel="noopener noreferrer" target="_blank">BOOTHで見る / スキ！で保存 ↗</a>
+<div class="mobile-purchase-subactions">
+<button class="btn btn--secondary btn--sm" data-ga-placement="addons_mobile_copy" data-mobile-copy-url="" type="button">PC用にURLをコピー</button>
+<button class="btn btn--secondary btn--sm" data-ga-placement="addons_mobile_share" data-mobile-share-url="" type="button">自分に送る / 共有</button>
+</div>
+<span aria-live="polite" class="mobile-copy-feedback"></span>
+</div>
+</aside>
+<aside aria-label="本体とあわせて初めて導入される方へ" class="addon-pair-guide">
+<p class="addon-pair-guide-title">本体とあわせて初めて導入される方へ</p>
+<div class="addon-pair-grid">
+<div class="addon-pair-box">
+<h3>すでに Pro / Ultra をお持ちの方</h3>
+<p>ご希望の拡張アドオン単体のみをご購入いただけます。<code>.exdlc</code> ファイルをアプリへドラッグ＆ドロップするだけで有効化されます。</p>
+<div class="addon-pair-actions">
+<a class="btn btn--secondary btn--sm" href="#addon-catalog">拡張アドオン 5製品を選ぶ ↓</a>
+</div>
+</div>
+<div class="addon-pair-box">
+<h3>はじめて導入される方（本体＋アドオン同時購入）</h3>
+<p>Step 1 で <strong>ExDia 本体（Ultra ¥9,980 または Pro ¥5,980）</strong>、Step 2 でご希望のアドオンをBOOTHカートへ追加すると一括決済いただけます（横長行路表・多複線パックは Ultra 専用）。</p>
+<div class="addon-pair-actions">
+<a class="btn btn--primary btn--sm" data-booth-url="ultra" data-ga-placement="addons_pair_ultra" href="https://sekitan66325.booth.pm/items/9206447" rel="noopener noreferrer" target="_blank">Ultra本体（¥9,980）を見る ↗</a>
+<a class="btn btn--secondary btn--sm" href="/exdia/pricing/">価格・比較を見る</a>
+</div>
+</div>
+</div>
+</aside>
+<div class="addon-catalog" id="addon-catalog" style="margin-top: 36px;">
 <!-- 1. Box Duty Sheet -->
 <article class="addon-panel" id="pack-box-duty-sheet">
 <div class="addon-panel-media">
@@ -461,7 +494,7 @@
 </section>
 <!-- FAQ (Tinted Band #F3F6F7) -->
 <section aria-labelledby="addon-faq-heading" class="page-section page-section--tinted" id="addon-faq">
-<div class="container prose">
+<div class="container">
 <h2 id="addon-faq-heading">拡張アドオンに関するよくある質問</h2>
 <div class="surface-panel" style="margin-top: 24px; padding-block: 8px;">
 <div class="faq-list" style="border-top: 0;">
@@ -529,7 +562,7 @@
 </div>
 </div>
 </footer>
-<script defer="" src="/shared/nav.js?v=20261228n"></script>
-<script defer="" src="/shared/analytics.js?v=20261228n"></script>
+<script defer="" src="/shared/nav.js?v=20261228r"></script>
+<script defer="" src="/shared/analytics.js?v=20261228r"></script>
 </body>
 </html>

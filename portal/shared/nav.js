@@ -201,16 +201,33 @@
       '箱ダイヤ'
     ];
     const ESC_TERMS = SPECIAL_TERMS.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
-    const TOKEN_RE = new RegExp('((?:' + ESC_TERMS + ')・?|[ァ-ヶー]{2,}(?:・[ァ-ヶー]{2,})*・?|・[ァ-ヶー]{2,}|[A-Za-z0-9][A-Za-z0-9._/\\-]*[A-Za-z0-9])', 'g');
+    const TOKEN_RE = new RegExp('((?:' + ESC_TERMS + ')・?|[+＋]?[¥￥][0-9,]+〜?|\\.[A-Za-z][A-Za-z0-9.-]*|[ァ-ヶー]{2,}(?:・[ァ-ヶー]{2,})*・?|・[ァ-ヶー]{2,}|[A-Za-z0-9][A-Za-z0-9._/\\-]*[A-Za-z0-9])', 'g');
     const WIDOW_TAGS = new Set(['H1', 'H2', 'H3', 'P', 'LI', 'DD']);
     const SKIP_TAGS = new Set(['SCRIPT', 'STYLE', 'PRE', 'KBD', 'SAMP', 'SVG', 'TEXTAREA', 'OPTION', 'NOSCRIPT', 'BR', 'IMG', 'VIDEO', 'INPUT', 'BUTTON']);
+
+    const SKIP_CLASSES = [
+      'sr-only',
+      'docs-heading-anchor',
+      'u-keep',
+      'u-phrase',
+      'update-item-text',
+      'update-summary',
+      'update-title',
+      'cmp-head-brand',
+      'site-footer',
+      'site-header',
+      'breadcrumb',
+      'btn',
+      'report-month-link',
+      'moka-pdf-bar'
+    ];
 
     function isSkipped(node) {
       let cur = node.nodeType === Node.TEXT_NODE ? node.parentElement : node;
       while (cur && cur !== document.body) {
         if (SKIP_TAGS.has(cur.tagName)) return true;
         if (cur.tagName === 'CODE' && cur.classList && cur.classList.contains('u-keep')) return true;
-        if (cur.classList && (cur.classList.contains('sr-only') || cur.classList.contains('docs-heading-anchor') || cur.classList.contains('u-keep') || cur.classList.contains('u-phrase') || cur.classList.contains('update-item-text') || cur.classList.contains('update-summary') || cur.classList.contains('update-title') || cur.classList.contains('cmp-head-brand'))) {
+        if (cur.classList && SKIP_CLASSES.some((cls) => cur.classList.contains(cls))) {
           return true;
         }
         cur = cur.parentElement;
@@ -292,7 +309,7 @@
 
     function protectTailWidow(el, depth) {
       if ((depth || 0) > 3) return;
-      if (el.closest('svg, .sr-only, .docs-heading-anchor, .update-title, .update-summary, .update-items, .breadcrumb, .cmp-head-brand, .edition-brand')) return;
+      if (el.closest('svg, .sr-only, .docs-heading-anchor, .update-title, .update-summary, .update-items, .breadcrumb, .cmp-head-brand, .edition-brand, .site-footer, .site-header, .btn, .report-month-link, .moka-pdf-bar')) return;
       const total = visibleLen(el);
       if (total < 10) return;
 
@@ -338,10 +355,13 @@
             }
             while (cut > 0 && (
               (/[A-Za-z0-9]/.test(rstripped[cut - 1]) && /[A-Za-z0-9]/.test(rstripped[cut])) ||
-              (/[ァ-ヶー]/.test(rstripped[cut - 1]) && /[ァ-ヶー]/.test(rstripped[cut]))
+              (/[ァ-ヶー]/.test(rstripped[cut - 1]) && /[ァ-ヶー]/.test(rstripped[cut])) ||
+              (/[\u4E00-\u9FFF]/.test(rstripped[cut - 1]) && /[\u4E00-\u9FFF\u3040-\u309F]/.test(rstripped[cut])) ||
+              (/[\u3040-\u309F]/.test(rstripped[cut - 1]) && /[\u3040-\u309F]/.test(rstripped[cut]) && rstripped.slice(Math.max(0, cut - 3), cut + 3).includes('問い合わせ'))
             )) {
               cut -= 1;
             }
+            if (cut <= 0 || rstripped.slice(cut).length > 16) break;
             const head = rstripped.slice(0, cut);
             const tail = rstripped.slice(cut);
             if (!tail) break;
@@ -439,6 +459,81 @@
     });
   }
 
+  // FAQ アコーディオン（Web Animations API・開閉とも 190ms cubic-bezier(0.22, 1, 0.36, 1)）
+  function initFaqAccordions() {
+    const prefersReduced =
+      window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const easing = 'cubic-bezier(0.22, 1, 0.36, 1)';
+    const duration = 190;
+
+    document.querySelectorAll('details.faq-item').forEach((details) => {
+      if (details.dataset.faqBound === '1') return;
+      const summary = details.querySelector('.faq-summary');
+      const body = details.querySelector('.faq-answer');
+      if (!summary || !body) return;
+      details.dataset.faqBound = '1';
+
+      if (prefersReduced || typeof details.animate !== 'function') return;
+
+      let anim = null;
+      let isClosing = false;
+      let isExpanding = false;
+
+      summary.addEventListener('click', (e) => {
+        e.preventDefault();
+        details.style.overflow = 'hidden';
+
+        if (isClosing || !details.open) {
+          isExpanding = true;
+          isClosing = false;
+          details.classList.remove('is-closing');
+          const startHeight = `${details.offsetHeight}px`;
+          details.open = true;
+          window.requestAnimationFrame(() => {
+            const endHeight = `${summary.offsetHeight + body.offsetHeight}px`;
+            if (anim) anim.cancel();
+            anim = details.animate(
+              { height: [startHeight, endHeight] },
+              { duration, easing }
+            );
+            anim.onfinish = () => {
+              details.style.height = '';
+              details.style.overflow = '';
+              anim = null;
+              isExpanding = false;
+            };
+            anim.oncancel = () => {
+              isExpanding = false;
+            };
+          });
+        } else if (isExpanding || details.open) {
+          isClosing = true;
+          isExpanding = false;
+          details.classList.add('is-closing');
+          const startHeight = `${details.offsetHeight}px`;
+          const endHeight = `${summary.offsetHeight}px`;
+          if (anim) anim.cancel();
+          anim = details.animate(
+            { height: [startHeight, endHeight] },
+            { duration, easing }
+          );
+          anim.onfinish = () => {
+            details.open = false;
+            details.classList.remove('is-closing');
+            details.style.height = '';
+            details.style.overflow = '';
+            anim = null;
+            isClosing = false;
+          };
+          anim.oncancel = () => {
+            isClosing = false;
+          };
+        }
+      });
+    });
+  }
+
   initSmartVideos();
   initJapaneseTypography();
+  initFaqAccordions();
 })();

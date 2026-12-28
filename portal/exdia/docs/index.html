@@ -91,8 +91,8 @@
       }
     }
   </script>
-<link rel="stylesheet" href="/shared/tokens.css?v=20261228n">
-<link rel="stylesheet" href="/shared/base.css?v=20261228n">
+<link rel="stylesheet" href="/shared/tokens.css?v=20261228r">
+<link rel="stylesheet" href="/shared/base.css?v=20261228r">
 </head>
 <body class="theme-exdia">
 <a class="skip-link" href="#main-content">本文へスキップ</a>
@@ -156,11 +156,17 @@
 </nav>
 <section class="page-section--compact">
 <h1>公式操作マニュアル</h1>
-<div style="margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px;">
+<div class="docs-search-bar">
 <label class="sr-only" for="docs-search-input">目次をキーワードで絞り込む</label>
-<input class="search-input" id="docs-search-input" placeholder="キーワードで目次を絞り込む（例：箱ダイヤ、OuDia、配線）" type="search"/>
-<button class="btn btn--secondary btn--sm" hidden="" id="docs-search-clear" type="button">クリア</button>
-<span class="tabular" id="docs-search-count" style="font-size: var(--text-sm); color: var(--ink-muted);">全 12 ページ</span>
+<div class="docs-search-field">
+<svg aria-hidden="true" class="docs-search-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="11" cy="11" r="7"></circle>
+<line x1="20" x2="16.2" y1="20" y2="16.2"></line>
+</svg>
+<input class="docs-search-input" id="docs-search-input" placeholder="キーワードで目次を絞り込む（例：箱ダイヤ、OuDia、配線）" type="search"/>
+<button aria-label="検索キーワードをクリア" class="docs-search-clear" hidden="" id="docs-search-clear" type="button">クリア</button>
+</div>
+<span class="docs-search-count tabular" id="docs-search-count">全 12 ページ</span>
 </div>
 <p hidden="" id="docs-search-empty" style="margin-top: 32px; color: var(--ink-muted);">一致する項目が見つかりませんでした。別のキーワードをお試しください。</p>
 <section data-docs-group="" id="cat-basics" style="margin-top: 40px;">
@@ -285,23 +291,49 @@
 </li>
 </ul>
 </section>
-<div class="docs-utility-row">
-<svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" width="18">
+<section aria-labelledby="docs-ai-heading" class="docs-ai-card">
+<div class="docs-ai-head">
+<div class="docs-ai-icon">
+<svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" width="20">
 <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
 <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
 </svg>
-<span>仕様を AI に質問（NotebookLM）：
-    <a href="https://notebook.google.com/notebook/3890a9de-d981-4eac-9604-ad3bdea0c52d" rel="noopener noreferrer" target="_blank">Web ↗</a> ／
-    <a href="https://notebook.google.com/notebook/50d172c7-eda3-49ea-93e5-ca23d5622a8d" rel="noopener noreferrer" target="_blank">Plus ↗</a> ／
-    <a href="https://notebook.google.com/notebook/5d17e789-22ef-4ecc-9308-ff533639d2d3" rel="noopener noreferrer" target="_blank">Pro ↗</a> ／
-    <a href="https://notebook.google.com/notebook/af0a236b-f452-4b83-8c05-4cdf5c3d44f2" rel="noopener noreferrer" target="_blank">Ultra ↗</a>
-</span>
 </div>
-<p style="margin-top: 16px; font-size: var(--text-sm); color: var(--ink-muted);">
-<a data-ga-placement="docs_index" href="https://exdia.sekitan.net/?from=docs_index" rel="noopener noreferrer" target="_blank">無料Web版を開く ↗</a> ／
-  <a data-booth-url="default" data-ga-placement="docs_index" href="https://sekitan66325.booth.pm/items/9206447" rel="noopener noreferrer" target="_blank">Windows版（BOOTH） ↗</a> ／
-  <a href="/exdia/guides/">実践ガイド一覧 →</a>
-</p>
+<div>
+<h2 class="docs-ai-title" id="docs-ai-heading">仕様を AI に質問（NotebookLM）</h2>
+<p class="docs-ai-desc">各エディションの公式ドキュメントを収録した NotebookLM に、操作手順や仕様をそのまま質問できます。</p>
+</div>
+</div>
+<div aria-label="エディション別 NotebookLM" class="docs-ai-pills">
+<a class="docs-ai-pill" href="https://notebook.google.com/notebook/3890a9de-d981-4eac-9604-ad3bdea0c52d" rel="noopener noreferrer" target="_blank">Web ↗</a>
+<a class="docs-ai-pill" href="https://notebook.google.com/notebook/50d172c7-eda3-49ea-93e5-ca23d5622a8d" rel="noopener noreferrer" target="_blank">Plus ↗</a>
+<a class="docs-ai-pill" href="https://notebook.google.com/notebook/5d17e789-22ef-4ecc-9308-ff533639d2d3" rel="noopener noreferrer" target="_blank">Pro ↗</a>
+<a class="docs-ai-pill" href="https://notebook.google.com/notebook/af0a236b-f452-4b83-8c05-4cdf5c3d44f2" rel="noopener noreferrer" target="_blank">Ultra ↗</a>
+</div>
+</section>
+<div class="docs-cta-grid">
+<a class="docs-cta-card docs-cta-card--primary" data-ga-placement="docs_index" href="https://exdia.sekitan.net/?from=docs_index" rel="noopener noreferrer" target="_blank">
+<span class="docs-cta-card-body">
+<span class="docs-cta-card-title">無料Web版を開く</span>
+<span class="docs-cta-card-desc">登録不要・ブラウザですぐ試す</span>
+</span>
+<span aria-hidden="true" class="docs-cta-card-arrow">↗</span>
+</a>
+<a class="docs-cta-card" data-booth-url="default" data-ga-placement="docs_index" href="https://sekitan66325.booth.pm/items/9206447" rel="noopener noreferrer" target="_blank">
+<span class="docs-cta-card-body">
+<span class="docs-cta-card-title">Windows版（BOOTH）</span>
+<span class="docs-cta-card-desc">Plus / Pro / Ultra 買い切り配布</span>
+</span>
+<span aria-hidden="true" class="docs-cta-card-arrow">↗</span>
+</a>
+<a class="docs-cta-card" href="/exdia/guides/">
+<span class="docs-cta-card-body">
+<span class="docs-cta-card-title">実践ガイド一覧</span>
+<span class="docs-cta-card-desc">目的別ワークフローを図解で学ぶ</span>
+</span>
+<span aria-hidden="true" class="docs-cta-card-arrow">→</span>
+</a>
+</div>
 </section>
 </div>
 </main>
@@ -340,8 +372,8 @@
 </div>
 </div>
 </footer>
-<script defer="" src="/shared/nav.js?v=20261228n"></script>
-<script defer="" src="/shared/analytics.js?v=20261228n"></script>
-<script defer="" src="/exdia/docs.js?v=20261228n"></script>
+<script defer="" src="/shared/nav.js?v=20261228r"></script>
+<script defer="" src="/shared/analytics.js?v=20261228r"></script>
+<script defer="" src="/exdia/docs.js?v=20261228r"></script>
 </body>
 </html>
