@@ -1,28 +1,25 @@
 <!DOCTYPE html>
+
 <html lang="ja">
-
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>複数路線直通・路線外発着・入出区表の仕様｜ExDia公式マニュアル</title>
-  <meta name="description" content="単一路線の路線外駅マスタと複数路線ワークブック直通リンクの違い、上り→下りの異方向直通・相手列車自動生成、路線外車庫・入出区表出力と夜間滞泊バランスチェックを解説します。">
-  <meta name="keywords" content="複数路線直通, 路線外発着, 路線外車庫, 入出区表, スイッチバック直通, ExDia">
-  <link rel="canonical" href="https://sekitan.net/exdia/docs/through-outer-depot/">
-
-  <meta property="og:title" content="複数路線直通・路線外発着・入出区表の仕様｜ExDia公式マニュアル">
-  <meta property="og:description" content="単一路線の路線外駅マスタと複数路線ワークブック直通リンクの違い、上り→下りの異方向直通・相手列車自動生成、路線外車庫・入出区表出力と夜間滞泊バランスチェックを解説します。">
-  <meta property="og:type" content="article">
-  <meta property="og:url" content="https://sekitan.net/exdia/docs/through-outer-depot/">
-  <meta property="og:image" content="https://sekitan.net/exdia/assets/screenshots/diagram-preview.png">
-  <meta property="og:site_name" content="sekitan.net">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:site" content="@sekitan66325">
-  <meta name="theme-color" content="#ffffff">
-
-  <link rel="icon" href="/exdia/assets/brand/icon-web.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/exdia/assets/brand/apple-touch-icon.png">
-
-  <script type="application/ld+json">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>複数路線直通・路線外発着・入出区表の仕様｜ExDia公式マニュアル</title>
+<meta name="description" content="単一路線の路線外駅マスタと複数路線ワークブック直通リンクの違い、上り→下りの異方向直通・相手列車自動生成、路線外車庫・入出区表出力と夜間滞泊バランスチェックを解説します。">
+<meta content="複数路線直通, 路線外発着, 路線外車庫, 入出区表, スイッチバック直通, ExDia" name="keywords"/>
+<link rel="canonical" href="https://sekitan.net/exdia/docs/through-outer-depot/">
+<meta property="og:title" content="複数路線直通・路線外発着・入出区表の仕様｜ExDia公式マニュアル">
+<meta property="og:description" content="単一路線の路線外駅マスタと複数路線ワークブック直通リンクの違い、上り→下りの異方向直通・相手列車自動生成、路線外車庫・入出区表出力と夜間滞泊バランスチェックを解説します。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://sekitan.net/exdia/docs/through-outer-depot/">
+<meta property="og:image" content="https://sekitan.net/exdia/assets/screenshots/diagram-preview.png">
+<meta property="og:site_name" content="sekitan.net">
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="@sekitan66325" name="twitter:site"/>
+<meta content="#ffffff" name="theme-color"/>
+<link href="/exdia/assets/brand/icon-web.svg" rel="icon" type="image/svg+xml"/>
+<link href="/exdia/assets/brand/apple-touch-icon.png" rel="apple-touch-icon"/>
+<script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
@@ -54,8 +51,7 @@
   ]
 }
   </script>
-
-  <script type="application/ld+json">
+<script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
@@ -76,13 +72,11 @@
   "mainEntityOfPage": "https://sekitan.net/exdia/docs/through-outer-depot/"
 }
   </script>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
-
-  <!-- Google tag (gtag.js) -->
-  <script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;display=swap">
+<!-- Google tag (gtag.js) -->
+<script>
     (function () {
       var gaId = 'G-0GM4B0FTW9';
       var isProd = location.hostname === 'sekitan.net';
@@ -99,8 +93,8 @@
       }
     })();
   </script>
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0GM4B0FTW9"></script>
-  <script>
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-0GM4B0FTW9"></script>
+<script>
     window.dataLayer = window.dataLayer || [];
     function gtag() { dataLayer.push(arguments); }
     if (!window.__exdiaGaDryRun) {
@@ -112,222 +106,204 @@
       }
     }
   </script>
-
-  <link rel="stylesheet" href="/shared/tokens.css?v=20261228e">
-  <link rel="stylesheet" href="/shared/base.css?v=20261228e">
+<link rel="stylesheet" href="/shared/tokens.css?v=20261228n">
+<link rel="stylesheet" href="/shared/base.css?v=20261228n">
 </head>
-
 <body class="theme-exdia">
-  <a href="#main-content" class="skip-link">本文へスキップ</a>
-
-  <header class="site-header">
-    <div class="container site-header-inner">
-      <a href="/exdia/" class="brand-link">
-        <img src="/exdia/assets/brand/logo-web.svg" alt="ExDia" class="brand-logo-img" width="86" height="26">
-      </a>
-
-      <nav class="header-nav" aria-label="ExDia ナビゲーション">
-        <a href="/exdia/" class="header-nav-link">製品概要</a>
-        <a href="/exdia/pricing/" class="header-nav-link">価格・比較</a>
-        <a href="/exdia/addons/" class="header-nav-link">拡張アドオン</a>
-        <a href="/exdia/docs/" class="header-nav-link is-active" aria-current="page">マニュアル</a>
-        <a href="/exdia/news/" class="header-nav-link">ニュース</a>
-      </nav>
-
-      <div class="header-actions">
-        <a href="https://exdia.sekitan.net/?from=docs_header" class="btn btn--sm btn--primary" data-ga-placement="docs_header" target="_blank" rel="noopener noreferrer">無料Web版を開く</a>
-      </div>
-
-      <div class="header-mobile-controls">
-        <button type="button" class="menu-toggle-btn" data-drawer-open="mobile-drawer" aria-controls="mobile-drawer" aria-expanded="false" aria-label="メニューを開く">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-            <line x1="4" y1="7" x2="20" y2="7"></line>
-            <line x1="4" y1="12" x2="20" y2="12"></line>
-            <line x1="4" y1="17" x2="20" y2="17"></line>
-          </svg>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <dialog class="mobile-drawer" id="mobile-drawer" aria-label="ExDia メニュー">
-    <div class="drawer-header">
-      <span class="drawer-title">ExDia</span>
-      <button type="button" class="drawer-close-btn" data-drawer-close="mobile-drawer" aria-label="メニューを閉じる">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-          <line x1="6" y1="6" x2="18" y2="18"></line>
-          <line x1="18" y1="6" x2="6" y2="18"></line>
-        </svg>
-      </button>
-    </div>
-    <div class="drawer-body">
-      <nav class="drawer-nav" aria-label="モバイルナビゲーション">
-        <a href="/exdia/">製品概要</a>
-        <a href="/exdia/pricing/">価格・比較</a>
-        <a href="/exdia/addons/">拡張アドオン</a>
-        <a href="/exdia/docs/" aria-current="page">マニュアル</a>
-        <a href="/exdia/guides/">活用ガイド</a>
-        <a href="/exdia/updates/">更新履歴</a>
-        <a href="/exdia/news/">ニュース</a>
-      </nav>
-      <div class="drawer-cta">
-        <a href="https://exdia.sekitan.net/?from=docs_drawer" class="btn btn--primary" data-ga-placement="docs_drawer" target="_blank" rel="noopener noreferrer">無料Web版を開く</a>
-      </div>
-    </div>
-  </dialog>
-
-  <main id="main-content">
-
-      <div class="container">
-        <nav class="breadcrumb" aria-label="パンくずリスト">
-          <ol class="breadcrumb-list">
-            <li><a href="/">sekitan.net</a><span aria-hidden="true">/</span></li><li><a href="/exdia/">ExDia</a><span aria-hidden="true">/</span></li><li><a href="/exdia/docs/">公式マニュアル</a><span aria-hidden="true">/</span></li><li><span class="breadcrumb-current">他路線直通・路線外発着・入出区表</span></li>
-          </ol>
-        </nav>
-
-        <div class="docs-layout">
-          <aside class="docs-sidebar" aria-label="マニュアル目次">
-            <p class="docs-sidebar-heading">基本操作</p>
-            <ul class="docs-nav-list">
-              <li><a href="../" class="docs-nav-link">目次トップ</a></li>
-<li><a href="../getting-started/" class="docs-nav-link">基本構成・導入・路線設定</a></li>
-<li><a href="../diagram-timetable/" class="docs-nav-link">ダイヤグラム・時刻表編集</a></li>
-<li><a href="../operations-box/" class="docs-nav-link">車両運用・箱ダイヤ・番線在線</a></li>
-<li><a href="../yard-tid-runcurve/" class="docs-nav-link">構内配線・TID・物理運転曲線</a></li>
-<li><a href="../staff-export/" class="docs-nav-link">駅時刻表・乗務スタフ・印刷出力</a></li>
-<li><a href="../workbook-files/" class="docs-nav-link">複数路線ワークブック・ファイル入出力・FAQ</a></li>
-            </ul>
-            <p class="docs-sidebar-heading">トピック解説</p>
-            <ul class="docs-nav-list">
-              <li><a href="../csv-oudia/" class="docs-nav-link">CSV/TSV入出力・OuDia読込</a></li>
-<li><a href="../track-canvas-tid/" class="docs-nav-link">手書き配線キャンバス・TID</a></li>
-<li><a href="../through-outer-depot/" class="docs-nav-link is-current">他路線直通・路線外発着・入出区表</a></li>
-<li><a href="../tracks-conflicts-direct-edit/" class="docs-nav-link">複々線・三複線・番線変更・競合</a></li>
-<li><a href="../speed-input-box-multiwindow/" class="docs-nav-link">時短入力・箱ダイヤ並替・別窓</a></li>
-<li><a href="../editions-addons-faq/" class="docs-nav-link">機能対応表・アドオン・逆引きFAQ</a></li>
-            </ul>
-            <p class="docs-sidebar-heading">このページの内容</p><ul class="docs-toc-list"><li><a href="#outer-vs-workbook" class="docs-toc-link">1. 「単一路線の路線外マスタ」と「複数路線ワークブック直通リンク」の違い</a></li>
-<li><a href="#outer-terminal" class="docs-toc-link">2. 単一路線での「路線外発着駅」と直結編集</a></li>
-<li><a href="#outer-terminal-setup" class="docs-toc-link docs-toc-link--h3">路線外駅マスタの登録と設定手順</a></li>
-<li><a href="#cross-route-link" class="docs-toc-link">3. 複数路線ワークブックでの「直通運転リンク」</a></li>
-<li><a href="#cross-route-step1" class="docs-toc-link docs-toc-link--h3">ステップ 1：ワークブックに 2 路線目を追加</a></li>
-<li><a href="#cross-route-step2" class="docs-toc-link docs-toc-link--h3">ステップ 2：直通設定・相手列車生成モーダルを開く</a></li>
-<li><a href="#cross-route-step3" class="docs-toc-link docs-toc-link--h3">ステップ 3：方向が異なる直通（例：上り → 下り）と相手列車の自動生成</a></li>
-<li><a href="#outer-depot-inout" class="docs-toc-link">4. 路線外車庫の登録と「入出区表」・車両バランス検証</a></li>
-<li><a href="#outer-depot-setup" class="docs-toc-link docs-toc-link--h3">路線外車庫の設定</a></li>
-<li><a href="#inout-schedule" class="docs-toc-link docs-toc-link--h3">「入出区表（出区・入区一覧）」の出力と活用</a></li>
-<li><a href="#depot-balance" class="docs-toc-link docs-toc-link--h3">拠点別「翌朝出区 ⇄ 夜間滞泊」車両バランスチェック</a></li></ul>
-          </aside>
-
-          <div>
-            <button type="button" class="btn btn--secondary btn--sm docs-mobile-toc-trigger" data-drawer-open="docs-toc-drawer" aria-controls="docs-toc-drawer" aria-expanded="false">目次を開く</button>
-
-            <article class="docs-article">
-              <header style="padding-bottom: 24px; border-bottom: 1px solid var(--border-subtle); margin-bottom: 24px;">
-                <h1>複数路線直通・路線外発着・路線外車庫・入出区表ガイド</h1>
-                <p style="margin-top: 12px;">「単一路線の路線外マスタ」と「複数路線ワークブックの直通リンク」の違い・選び方から、上り→下り等の異方向直通と相手列車自動生成、路線外車庫と入出区表出力・翌朝出区⇄夜間滞泊バランスの見方まで解説します。</p>
-                <p style="margin-top: 12px; font-size: var(--text-sm); color: var(--ink-muted); font-variant-numeric: tabular-nums;">Desktop v27.9.3 / Web v1.9.11 ／ 更新 2026-12-27</p>
-              </header>
-              <h2 id="outer-vs-workbook">1. 「単一路線の路線外マスタ」と「複数路線ワークブック直通リンク」の違い <a class="docs-heading-anchor" href="#outer-vs-workbook" aria-label="この見出しへのリンク">#</a></h2>
+<a class="skip-link" href="#main-content">本文へスキップ</a>
+<header class="site-header">
+<div class="container site-header-inner">
+<a class="brand-link" href="/exdia/">
+<img alt="ExDia" class="brand-logo-img" height="26" src="/exdia/assets/brand/logo-web.svg" width="86"/>
+</a>
+<nav aria-label="ExDia ナビゲーション" class="header-nav">
+<a class="header-nav-link" href="/exdia/">製品概要</a>
+<a class="header-nav-link" href="/exdia/pricing/">価格・比較</a>
+<a class="header-nav-link" href="/exdia/addons/">拡張アドオン</a>
+<a aria-current="page" class="header-nav-link is-active" href="/exdia/docs/">マニュアル</a>
+<a class="header-nav-link" href="/exdia/news/">ニュース</a>
+</nav>
+<div class="header-actions">
+<a class="btn btn--sm btn--primary" data-ga-placement="docs_header" href="https://exdia.sekitan.net/?from=docs_header" rel="noopener noreferrer" target="_blank">無料Web版を開く</a>
+</div>
+<div class="header-mobile-controls">
+<button aria-controls="mobile-drawer" aria-expanded="false" aria-label="メニューを開く" class="menu-toggle-btn" data-drawer-open="mobile-drawer" type="button">
+<svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24" width="22">
+<line x1="4" x2="20" y1="7" y2="7"></line>
+<line x1="4" x2="20" y1="12" y2="12"></line>
+<line x1="4" x2="20" y1="17" y2="17"></line>
+</svg>
+</button>
+</div>
+</div>
+</header>
+<dialog aria-label="ExDia メニュー" class="mobile-drawer" id="mobile-drawer">
+<div class="drawer-header">
+<span class="drawer-title">ExDia</span>
+<button aria-label="メニューを閉じる" class="drawer-close-btn" data-drawer-close="mobile-drawer" type="button">
+<svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24" width="20">
+<line x1="6" x2="18" y1="6" y2="18"></line>
+<line x1="18" x2="6" y1="6" y2="18"></line>
+</svg>
+</button>
+</div>
+<div class="drawer-body">
+<nav aria-label="モバイルナビゲーション" class="drawer-nav">
+<a href="/exdia/">製品概要</a>
+<a href="/exdia/pricing/">価格・比較</a>
+<a href="/exdia/addons/">拡張アドオン</a>
+<a aria-current="page" href="/exdia/docs/">マニュアル</a>
+<a href="/exdia/guides/">活用ガイド</a>
+<a href="/exdia/updates/">更新履歴</a>
+<a href="/exdia/news/">ニュース</a>
+</nav>
+<div class="drawer-cta">
+<a class="btn btn--primary" data-ga-placement="docs_drawer" href="https://exdia.sekitan.net/?from=docs_drawer" rel="noopener noreferrer" target="_blank">無料Web版を開く</a>
+</div>
+</div>
+</dialog>
+<main id="main-content">
+<div class="container">
+<nav aria-label="パンくずリスト" class="breadcrumb">
+<ol class="breadcrumb-list">
+<li><a href="/">sekitan.net</a><span aria-hidden="true">/</span></li><li><a href="/exdia/">ExDia</a><span aria-hidden="true">/</span></li><li><a href="/exdia/docs/">公式マニュアル</a><span aria-hidden="true">/</span></li><li><span class="breadcrumb-current">他路線直通・路線外発着・入出区表</span></li>
+</ol>
+</nav>
+<div class="docs-layout">
+<aside aria-label="マニュアル目次" class="docs-sidebar">
+<p class="docs-sidebar-heading">基本操作</p>
+<ul class="docs-nav-list">
+<li><a class="docs-nav-link" href="../">目次トップ</a></li>
+<li><a class="docs-nav-link" href="../getting-started/">基本構成・導入・路線設定</a></li>
+<li><a class="docs-nav-link" href="../diagram-timetable/">ダイヤグラム・時刻表編集</a></li>
+<li><a class="docs-nav-link" href="../operations-box/">車両運用・箱ダイヤ・番線在線</a></li>
+<li><a class="docs-nav-link" href="../yard-tid-runcurve/">構内配線・TID・物理運転曲線</a></li>
+<li><a class="docs-nav-link" href="../staff-export/">駅時刻表・乗務スタフ・印刷出力</a></li>
+<li><a class="docs-nav-link" href="../workbook-files/">複数路線ワークブック・ファイル入出力・FAQ</a></li>
+</ul>
+<p class="docs-sidebar-heading">トピック解説</p>
+<ul class="docs-nav-list">
+<li><a class="docs-nav-link" href="../csv-oudia/">CSV/TSV入出力・OuDia読込</a></li>
+<li><a class="docs-nav-link" href="../track-canvas-tid/">手書き配線キャンバス・TID</a></li>
+<li><a class="docs-nav-link is-current" href="../through-outer-depot/">他路線直通・路線外発着・入出区表</a></li>
+<li><a class="docs-nav-link" href="../tracks-conflicts-direct-edit/">複々線・三複線・番線変更・競合</a></li>
+<li><a class="docs-nav-link" href="../speed-input-box-multiwindow/">時短入力・箱ダイヤ並替・別窓</a></li>
+<li><a class="docs-nav-link" href="../editions-addons-faq/">機能対応表・アドオン・逆引きFAQ</a></li>
+</ul>
+<p class="docs-sidebar-heading">このページの内容</p><ul class="docs-toc-list"><li><a class="docs-toc-link" href="#outer-vs-workbook">1. 「単一路線の路線外マスタ」と「複数路線ワークブック直通リンク」の違い</a></li>
+<li><a class="docs-toc-link" href="#outer-terminal">2. 単一路線での「路線外発着駅」と直結編集</a></li>
+<li><a class="docs-toc-link docs-toc-link--h3" href="#outer-terminal-setup">路線外駅マスタの登録と設定手順</a></li>
+<li><a class="docs-toc-link" href="#cross-route-link">3. 複数路線ワークブックでの「直通運転リンク」</a></li>
+<li><a class="docs-toc-link docs-toc-link--h3" href="#cross-route-step1">ステップ 1：ワークブックに 2 路線目を追加</a></li>
+<li><a class="docs-toc-link docs-toc-link--h3" href="#cross-route-step2">ステップ 2：直通設定・相手列車生成モーダルを開く</a></li>
+<li><a class="docs-toc-link docs-toc-link--h3" href="#cross-route-step3">ステップ 3：方向が異なる直通（例：上り → 下り）と相手列車の自動生成</a></li>
+<li><a class="docs-toc-link" href="#outer-depot-inout">4. 路線外車庫の登録と「入出区表」・車両バランス検証</a></li>
+<li><a class="docs-toc-link docs-toc-link--h3" href="#outer-depot-setup">路線外車庫の設定</a></li>
+<li><a class="docs-toc-link docs-toc-link--h3" href="#inout-schedule">「入出区表（出区・入区一覧）」の出力と活用</a></li>
+<li><a class="docs-toc-link docs-toc-link--h3" href="#depot-balance">拠点別「翌朝出区 ⇄ 夜間滞泊」車両バランスチェック</a></li></ul>
+</aside>
+<div>
+<button aria-controls="docs-toc-drawer" aria-expanded="false" class="btn btn--secondary btn--sm docs-mobile-toc-trigger" data-drawer-open="docs-toc-drawer" type="button">目次を開く</button>
+<article class="docs-article">
+<header style="padding-bottom: 24px; border-bottom: 1px solid var(--border-subtle); margin-bottom: 24px;">
+<h1>複数路線直通・路線外発着・路線外車庫・入出区表ガイド</h1>
+<p style="margin-top: 12px;">「単一路線の路線外マスタ」と「複数路線ワークブックの直通リンク」の違い・選び方から、上り→下り等の異方向直通と相手列車自動生成、路線外車庫と入出区表出力・翌朝出区⇄夜間滞泊バランスの見方まで解説します。</p>
+<p style="margin-top: 12px; font-size: var(--text-sm); color: var(--ink-muted); font-variant-numeric: tabular-nums;">Desktop v27.9.3 / Web v1.9.11 ／ 更新 2026-12-27</p>
+</header>
+<h2 id="outer-vs-workbook">1. 「単一路線の路線外マスタ」と「複数路線ワークブック直通リンク」の違い <a class="docs-heading-anchor" aria-label="この見出しへのリンク" href="#outer-vs-workbook">#</a></h2>
 <p>他線へ直通する列車を表現する方法は 2 通りあります。目的に合わせて使い分けてください（無料 Web 版を含む全エディション対応）。</p>
 <div class="docs-table-wrap"><table class="docs-table"><thead><tr><th scope="col">比較項目</th><th scope="col">単一路線の「路線外発着駅マスタ」</th><th scope="col">複数路線ワークブックの「直通リンク」</th></tr></thead><tbody><tr><td><strong>向いているケース</strong></td><td>乗り入れ先の時刻表まで作る必要はなく、「〇〇行き」「〇〇始発」の表記や延長破線を出したいとき</td><td>本線と支線・相互直通先の <strong>両方のダイヤを 1 ファイルで作り込みたい</strong> とき</td></tr><tr><td><strong>ファイル構成</strong></td><td>1 路線のみ（<code>.exdia</code> / <code>.oud2</code> 互換性が高い）</td><td>1 ファイル内に 2 路線以上のタブ（Schema v3 ワークブック形式で自動保存）</td></tr><tr><td><strong>編集の連動</strong></td><td>1 本の列車の始発・終着属性として外駅名と発着時刻を設定</td><td>路線 A の列車と路線 B の列車を接続リンクし、相手列車の自動生成や相互ジャンプが可能</td></tr><tr><td><strong>異方向直通（上り→下り）</strong></td><td>—</td><td>対応（スイッチバック・デルタ直通等もそのままリンク可）</td></tr><tr><td><strong>入出区表との連携</strong></td><td>路線外車庫の紐付けに対応</td><td>直通継走として入出区表・運用表に自動連動</td></tr></tbody></table></div>
-<hr>
-<h2 id="outer-terminal">2. 単一路線での「路線外発着駅」と直結編集 <a class="docs-heading-anchor" href="#outer-terminal" aria-label="この見出しへのリンク">#</a></h2>
-<h3 id="outer-terminal-setup">路線外駅マスタの登録と設定手順 <a class="docs-heading-anchor" href="#outer-terminal-setup" aria-label="この見出しへのリンク">#</a></h3>
+<hr/>
+<h2 id="outer-terminal">2. 単一路線での「路線外発着駅」と直結編集<a class="docs-heading-anchor" aria-label="この見出しへのリンク" href="#outer-terminal">#</a></h2>
+<h3 id="outer-terminal-setup">路線外駅マスタの登録と設定手順<a class="docs-heading-anchor" aria-label="この見出しへのリンク" href="#outer-terminal-setup">#</a></h3>
 <ol><li><strong><code>路線設定 → 駅・番線</code></strong> を開き、直通境界となる駅を選択します。</li><li>ページ内の <strong>「路線外発着駅（直通先・他線駅マスタ）」</strong> から、相手先の駅名・時刻表略称・ダイヤ略称を追加します（<code>.oud</code> / <code>.oud2</code> の <code>OuterTerminal.</code> と双方向互換）。</li><li><strong>時刻表ヘッダ「始発・行先」からの直結編集</strong>：時刻表画面上部ヘッダの「始発」「行先」セルをクリック（または <code>Enter</code>）すると、その場でポップオーバーが開き、登録済みの路線外駅（または自由入力＋<code>+駅登録</code>）と発着時刻を設定・更新・解除できます（右インスペクタの「駅作業」からも編集可能）。</li><li><strong>ダイヤグラム延長破線</strong>：<code>路線設定</code> タブの「路線外発着駅の表示設定」を ON にすると、ダイヤグラム上に他線への直通延長破線と略称ラベルが描画されます。</li></ol>
-<hr>
-<h2 id="cross-route-link">3. 複数路線ワークブックでの「直通運転リンク」 <a class="docs-heading-anchor" href="#cross-route-link" aria-label="この見出しへのリンク">#</a></h2>
+<hr/>
+<h2 id="cross-route-link">3. 複数路線ワークブックでの「直通運転リンク」 <a class="docs-heading-anchor" aria-label="この見出しへのリンク" href="#cross-route-link">#</a></h2>
 <p>1 つのプロジェクトファイルに複数路線を入れて直通させる手順です。</p>
-<h3 id="cross-route-step1">ステップ 1：ワークブックに 2 路線目を追加 <a class="docs-heading-anchor" href="#cross-route-step1" aria-label="この見出しへのリンク">#</a></h3>
+<h3 id="cross-route-step1">ステップ 1：ワークブックに 2 路線目を追加<a class="docs-heading-anchor" aria-label="この見出しへのリンク" href="#cross-route-step1">#</a></h3>
 <ul><li>ヘッダー左の <strong><code>＋ 路線 ▾</code></strong> から <strong><code>新規路線を追加</code></strong> または <strong><code>別ファイルを路線タブとして追加...</code></strong>（<code>.exdia</code> / <code>.oud2</code> 等を別タブとして合流）を実行します。2 路線以上になるとヘッダー下に路線タブバーが表示されます。</li></ul>
-<h3 id="cross-route-step2">ステップ 2：直通設定・相手列車生成モーダルを開く <a class="docs-heading-anchor" href="#cross-route-step2" aria-label="この見出しへのリンク">#</a></h3>
+<h3 id="cross-route-step2">ステップ 2：直通設定・相手列車生成モーダルを開く <a class="docs-heading-anchor" aria-label="この見出しへのリンク" href="#cross-route-step2">#</a></h3>
 <ul><li><code>時刻表</code> の右インスペクタ、または <code>ダイヤグラム</code> の列車右クリック・路線タブバーメニューから <strong>「複数路線 直通運転・境界リンク管理」</strong> を開きます。</li><li>接続の向き（<strong><code>当列車 → 相手路線へ直通（行先・次列車）</code></strong> または <strong><code>相手路線 → 当列車へ進入（始発・前列車）</code></strong>）を選びます。</li></ul>
-<h3 id="cross-route-step3">ステップ 3：方向が異なる直通（例：<code>上り → 下り</code>）と相手列車の自動生成 <a class="docs-heading-anchor" href="#cross-route-step3" aria-label="この見出しへのリンク">#</a></h3>
+<h3 id="cross-route-step3">ステップ 3：方向が異なる直通（例：<code>上り → 下り</code>）と相手列車の自動生成<a class="docs-heading-anchor" aria-label="この見出しへのリンク" href="#cross-route-step3">#</a></h3>
 <ul><li>接続先路線と境界駅を選択すると、時刻の近い相手列車候補が自動で並びます。<strong>同じ方向（<code>下り → 下り</code>）だけでなく、<code>上り → 下り</code> などの逆方向直通（スイッチバック／進行方向反転）もそのまま候補表示・リンク可能</strong>です。</li><li>相手路線にまだ列車がない場合は、同モーダル下部の <strong>「3. 接続先路線に直通列車を新規作成してリンク」</strong> から種別・発時刻・列車番号を指定して <strong><code>直通列車を新規作成してリンク</code></strong> を押すだけで、境界駅から先の相手側スジを自動生成できます。</li><li>途中駅で結合する場合は <strong>「境界駅より先の不要区間を自動整理（始発化／終着化）する」</strong> をチェックしておくと綺麗に整います。</li><li>リンク設定後は、時刻表やダイヤグラムからワンクリックで相手路線の該当列車へジャンプできます。</li></ul>
-<hr>
-<h2 id="outer-depot-inout">4. 路線外車庫の登録と「入出区表」・車両バランス検証 <a class="docs-heading-anchor" href="#outer-depot-inout" aria-label="この見出しへのリンク">#</a></h2>
-<h3 id="outer-depot-setup">路線外車庫の設定 <a class="docs-heading-anchor" href="#outer-depot-setup" aria-label="この見出しへのリンク">#</a></h3>
+<hr/>
+<h2 id="outer-depot-inout">4. 路線外車庫の登録と「入出区表」・車両バランス検証 <a class="docs-heading-anchor" aria-label="この見出しへのリンク" href="#outer-depot-inout">#</a></h2>
+<h3 id="outer-depot-setup">路線外車庫の設定 <a class="docs-heading-anchor" aria-label="この見出しへのリンク" href="#outer-depot-setup">#</a></h3>
 <ul><li>他社線や路線外の車庫から出区して直通してくる運用／路線外へ入区する運用では、時刻表インスペクタ等の路線外始発・終着作業に <strong>「路線外車庫」</strong> 名を紐付けできます。</li></ul>
-<h3 id="inout-schedule">「入出区表（出区・入区一覧）」の出力と活用 <a class="docs-heading-anchor" href="#inout-schedule" aria-label="この見出しへのリンク">#</a></h3>
+<h3 id="inout-schedule">「入出区表（出区・入区一覧）」の出力と活用<a class="docs-heading-anchor" aria-label="この見出しへのリンク" href="#inout-schedule">#</a></h3>
 <ul><li><strong><code>運用表</code> ツールバーの <code>入出区表</code></strong> ボタンを押すと、全ダイヤ・全路線の出区・入区・他路線直通継走を一覧化した <strong>「入出区表」</strong> モーダルが開きます。</li><li><strong>フィルタ・並び順</strong>：<code>運用番号順（出区・入区ペア）</code> / 時刻順の切り替え、<code>拠点フィルタ</code>、<code>区分フィルタ（出区＋入区 / 出区のみ / 入区のみ）</code> で絞り込みできます。</li><li><strong>出力形式</strong>：<strong><code>CSV 出力</code></strong> / <strong><code>TSV コピー</code></strong> / <strong><code>印刷 / PDF出力</code></strong>（A4 縦横切替可）に対応。<strong>Pro / Ultra 版</strong> では日別の割当編成名・両数が併記され、フッタークレジット設定も反映されます。</li></ul>
-<h3 id="depot-balance">拠点別「翌朝出区 ⇄ 夜間滞泊」車両バランスチェック <a class="docs-heading-anchor" href="#depot-balance" aria-label="この見出しへのリンク">#</a></h3>
+<h3 id="depot-balance">拠点別「翌朝出区 ⇄ 夜間滞泊」車両バランスチェック <a class="docs-heading-anchor" aria-label="この見出しへのリンク" href="#depot-balance">#</a></h3>
 <ul><li><code>運用一覧表</code> および <code>番線在線表</code> の上部に、路線内基地・路線外車庫ごとの出区本数・入区本数・収容数上限の比較バーが表示されます。</li><li>特定の拠点で「翌朝の出区数に対して夜間の入区（滞泊）が足りない／多すぎる」場合や収容上限を超えている場合は警告が表示されるため、車両繰りの破綻をダイヤ作成中にすぐ発見できます。</li></ul>
-              <nav class="docs-pager" aria-label="前後のトピック"><a href="../track-canvas-tid/" class="docs-pager-link"><span class="docs-pager-dir">← 前のトピック</span><span class="docs-pager-title">T2. 構内配線・手書き配線キャンバス ＆ 運行シミュ（TID）完全ガイド</span></a><a href="../tracks-conflicts-direct-edit/" class="docs-pager-link docs-pager-link--next"><span class="docs-pager-dir">次のトピックへ →</span><span class="docs-pager-title">T4. 複々線・三複線・番線競合 ＆ ダイレクト番線変更ガイド</span></a></nav>
-              <div class="docs-cta-strip">
-                <p style="font-size: var(--text-sm); color: var(--ink-secondary); margin-bottom: 12px;">
-                  操作でお困りの場合は <a href="https://discord.gg/2CuBw4AswU" target="_blank" rel="noopener noreferrer">ExDia 公式 Discord</a> または <a href="/contact/">お問い合わせ窓口</a> からご連絡ください。
-                </p>
-                <div class="btn-group">
-                  <a href="https://exdia.sekitan.net/?from=docs_article_bottom" class="btn btn--primary btn--sm" data-ga-placement="docs_article_bottom" target="_blank" rel="noopener noreferrer">無料Web版を開く</a>
-                  <a href="https://sekitan66325.booth.pm/items/9206447" class="btn btn--secondary btn--sm" data-booth-url="default" data-ga-placement="docs_article_bottom" target="_blank" rel="noopener noreferrer">Windows版（BOOTH）を見る</a>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
-      </div>
-
-      <dialog class="mobile-drawer" id="docs-toc-drawer" aria-label="マニュアル目次">
-        <div class="drawer-header">
-          <span class="drawer-title">マニュアル目次</span>
-          <button type="button" class="drawer-close-btn" data-drawer-close="docs-toc-drawer" aria-label="目次を閉じる">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-              <line x1="6" y1="6" x2="18" y2="18"></line>
-              <line x1="18" y1="6" x2="6" y2="18"></line>
-            </svg>
-          </button>
-        </div>
-        <div class="drawer-body">
-          <p class="drawer-group-label" style="margin-top: 0;">基本操作</p>
-          <ul class="docs-nav-list">
-            <li><a href="../" class="docs-nav-link">目次トップ</a></li>
-<li><a href="../getting-started/" class="docs-nav-link">基本構成・導入・路線設定</a></li>
-<li><a href="../diagram-timetable/" class="docs-nav-link">ダイヤグラム・時刻表編集</a></li>
-<li><a href="../operations-box/" class="docs-nav-link">車両運用・箱ダイヤ・番線在線</a></li>
-<li><a href="../yard-tid-runcurve/" class="docs-nav-link">構内配線・TID・物理運転曲線</a></li>
-<li><a href="../staff-export/" class="docs-nav-link">駅時刻表・乗務スタフ・印刷出力</a></li>
-<li><a href="../workbook-files/" class="docs-nav-link">複数路線ワークブック・ファイル入出力・FAQ</a></li>
-          </ul>
-          <p class="drawer-group-label">トピック解説</p>
-          <ul class="docs-nav-list">
-            <li><a href="../csv-oudia/" class="docs-nav-link">CSV/TSV入出力・OuDia読込</a></li>
-<li><a href="../track-canvas-tid/" class="docs-nav-link">手書き配線キャンバス・TID</a></li>
-<li><a href="../through-outer-depot/" class="docs-nav-link is-current">他路線直通・路線外発着・入出区表</a></li>
-<li><a href="../tracks-conflicts-direct-edit/" class="docs-nav-link">複々線・三複線・番線変更・競合</a></li>
-<li><a href="../speed-input-box-multiwindow/" class="docs-nav-link">時短入力・箱ダイヤ並替・別窓</a></li>
-<li><a href="../editions-addons-faq/" class="docs-nav-link">機能対応表・アドオン・逆引きFAQ</a></li>
-          </ul>
-          <p class="docs-sidebar-heading">このページの内容</p><ul class="docs-toc-list"><li><a href="#outer-vs-workbook" class="docs-toc-link">1. 「単一路線の路線外マスタ」と「複数路線ワークブック直通リンク」の違い</a></li>
-<li><a href="#outer-terminal" class="docs-toc-link">2. 単一路線での「路線外発着駅」と直結編集</a></li>
-<li><a href="#outer-terminal-setup" class="docs-toc-link docs-toc-link--h3">路線外駅マスタの登録と設定手順</a></li>
-<li><a href="#cross-route-link" class="docs-toc-link">3. 複数路線ワークブックでの「直通運転リンク」</a></li>
-<li><a href="#cross-route-step1" class="docs-toc-link docs-toc-link--h3">ステップ 1：ワークブックに 2 路線目を追加</a></li>
-<li><a href="#cross-route-step2" class="docs-toc-link docs-toc-link--h3">ステップ 2：直通設定・相手列車生成モーダルを開く</a></li>
-<li><a href="#cross-route-step3" class="docs-toc-link docs-toc-link--h3">ステップ 3：方向が異なる直通（例：上り → 下り）と相手列車の自動生成</a></li>
-<li><a href="#outer-depot-inout" class="docs-toc-link">4. 路線外車庫の登録と「入出区表」・車両バランス検証</a></li>
-<li><a href="#outer-depot-setup" class="docs-toc-link docs-toc-link--h3">路線外車庫の設定</a></li>
-<li><a href="#inout-schedule" class="docs-toc-link docs-toc-link--h3">「入出区表（出区・入区一覧）」の出力と活用</a></li>
-<li><a href="#depot-balance" class="docs-toc-link docs-toc-link--h3">拠点別「翌朝出区 ⇄ 夜間滞泊」車両バランスチェック</a></li></ul>
-        </div>
-      </dialog>
-  </main>
-
-
-  <footer class="site-footer site-footer--minimal">
-    <div class="container footer-minimal-inner">
-      <ul class="footer-minimal-links">
-        <li><a href="/exdia/docs/">目次へ</a></li>
-        <li><a href="/exdia/">ExDia</a></li>
-        <li><a href="/terms/">利用規約</a></li>
-        <li><a href="/contact/">お問い合わせ</a></li>
-      </ul>
-      <span>© 2026 せきたん</span>
-    </div>
-  </footer>
-
-  <script src="/shared/nav.js?v=20261228e" defer></script>
-  <script src="/shared/analytics.js?v=20261228e" defer></script>
-  <script src="/exdia/docs.js?v=20261228e" defer></script>
+<nav aria-label="前後のトピック" class="docs-pager"><a class="docs-pager-link" href="../track-canvas-tid/"><span class="docs-pager-dir">← 前のトピック</span><span class="docs-pager-title">T2. 構内配線・手書き配線キャンバス ＆ 運行シミュ（TID）完全ガイド</span></a><a class="docs-pager-link docs-pager-link--next" href="../tracks-conflicts-direct-edit/"><span class="docs-pager-dir">次のトピックへ →</span><span class="docs-pager-title">T4. 複々線・三複線・番線競合 ＆ ダイレクト番線変更ガイド</span></a></nav>
+<div class="docs-cta-strip">
+<p style="font-size: var(--text-sm); color: var(--ink-secondary); margin-bottom: 12px;">
+                  操作でお困りの場合は <a href="https://discord.gg/2CuBw4AswU" rel="noopener noreferrer" target="_blank">ExDia 公式 Discord</a> または <a href="/contact/">お問い合わせ窓口</a> からご連絡ください。</p>
+<div class="btn-group">
+<a class="btn btn--primary btn--sm" data-ga-placement="docs_article_bottom" href="https://exdia.sekitan.net/?from=docs_article_bottom" rel="noopener noreferrer" target="_blank">無料Web版を開く</a>
+<a class="btn btn--secondary btn--sm" data-booth-url="default" data-ga-placement="docs_article_bottom" href="https://sekitan66325.booth.pm/items/9206447" rel="noopener noreferrer" target="_blank">Windows版（BOOTH）を見る</a>
+</div>
+</div>
+</article>
+</div>
+</div>
+</div>
+<dialog aria-label="マニュアル目次" class="mobile-drawer" id="docs-toc-drawer">
+<div class="drawer-header">
+<span class="drawer-title">マニュアル目次</span>
+<button aria-label="目次を閉じる" class="drawer-close-btn" data-drawer-close="docs-toc-drawer" type="button">
+<svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24" width="20">
+<line x1="6" x2="18" y1="6" y2="18"></line>
+<line x1="18" x2="6" y1="6" y2="18"></line>
+</svg>
+</button>
+</div>
+<div class="drawer-body">
+<p class="drawer-group-label" style="margin-top: 0;">基本操作</p>
+<ul class="docs-nav-list">
+<li><a class="docs-nav-link" href="../">目次トップ</a></li>
+<li><a class="docs-nav-link" href="../getting-started/">基本構成・導入・路線設定</a></li>
+<li><a class="docs-nav-link" href="../diagram-timetable/">ダイヤグラム・時刻表編集</a></li>
+<li><a class="docs-nav-link" href="../operations-box/">車両運用・箱ダイヤ・番線在線</a></li>
+<li><a class="docs-nav-link" href="../yard-tid-runcurve/">構内配線・TID・物理運転曲線</a></li>
+<li><a class="docs-nav-link" href="../staff-export/">駅時刻表・乗務スタフ・印刷出力</a></li>
+<li><a class="docs-nav-link" href="../workbook-files/">複数路線ワークブック・ファイル入出力・FAQ</a></li>
+</ul>
+<p class="drawer-group-label">トピック解説</p>
+<ul class="docs-nav-list">
+<li><a class="docs-nav-link" href="../csv-oudia/">CSV/TSV入出力・OuDia読込</a></li>
+<li><a class="docs-nav-link" href="../track-canvas-tid/">手書き配線キャンバス・TID</a></li>
+<li><a class="docs-nav-link is-current" href="../through-outer-depot/">他路線直通・路線外発着・入出区表</a></li>
+<li><a class="docs-nav-link" href="../tracks-conflicts-direct-edit/">複々線・三複線・番線変更・競合</a></li>
+<li><a class="docs-nav-link" href="../speed-input-box-multiwindow/">時短入力・箱ダイヤ並替・別窓</a></li>
+<li><a class="docs-nav-link" href="../editions-addons-faq/">機能対応表・アドオン・逆引きFAQ</a></li>
+</ul>
+<p class="docs-sidebar-heading">このページの内容</p><ul class="docs-toc-list"><li><a class="docs-toc-link" href="#outer-vs-workbook">1. 「単一路線の路線外マスタ」と「複数路線ワークブック直通リンク」の違い</a></li>
+<li><a class="docs-toc-link" href="#outer-terminal">2. 単一路線での「路線外発着駅」と直結編集</a></li>
+<li><a class="docs-toc-link docs-toc-link--h3" href="#outer-terminal-setup">路線外駅マスタの登録と設定手順</a></li>
+<li><a class="docs-toc-link" href="#cross-route-link">3. 複数路線ワークブックでの「直通運転リンク」</a></li>
+<li><a class="docs-toc-link docs-toc-link--h3" href="#cross-route-step1">ステップ 1：ワークブックに 2 路線目を追加</a></li>
+<li><a class="docs-toc-link docs-toc-link--h3" href="#cross-route-step2">ステップ 2：直通設定・相手列車生成モーダルを開く</a></li>
+<li><a class="docs-toc-link docs-toc-link--h3" href="#cross-route-step3">ステップ 3：方向が異なる直通（例：上り → 下り）と相手列車の自動生成</a></li>
+<li><a class="docs-toc-link" href="#outer-depot-inout">4. 路線外車庫の登録と「入出区表」・車両バランス検証</a></li>
+<li><a class="docs-toc-link docs-toc-link--h3" href="#outer-depot-setup">路線外車庫の設定</a></li>
+<li><a class="docs-toc-link docs-toc-link--h3" href="#inout-schedule">「入出区表（出区・入区一覧）」の出力と活用</a></li>
+<li><a class="docs-toc-link docs-toc-link--h3" href="#depot-balance">拠点別「翌朝出区 ⇄ 夜間滞泊」車両バランスチェック</a></li></ul>
+</div>
+</dialog>
+</main>
+<footer class="site-footer site-footer--minimal">
+<div class="container footer-minimal-inner">
+<ul class="footer-minimal-links">
+<li><a href="/exdia/docs/">目次へ</a></li>
+<li><a href="/exdia/">ExDia</a></li>
+<li><a href="/terms/">利用規約</a></li>
+<li><a href="/contact/">お問い合わせ</a></li>
+</ul>
+<span>© 2026 せきたん</span>
+</div>
+</footer>
+<script defer="" src="/shared/nav.js?v=20261228n"></script>
+<script defer="" src="/shared/analytics.js?v=20261228n"></script>
+<script defer="" src="/exdia/docs.js?v=20261228n"></script>
 </body>
-
 </html>

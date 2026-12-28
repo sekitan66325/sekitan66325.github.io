@@ -1,24 +1,22 @@
 <!DOCTYPE html>
+
 <html lang="ja">
-
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>車両運用資料・月別報告書 | 真岡鐵道 情報ポータル</title>
-  <meta name="description" content="真岡鐵道（真岡線）の車両運用充当状況、定期行路表 PDF、年別・月別の運用報告書アーカイブを閲覧できます。">
-  <link rel="canonical" href="https://sekitan.net/moka-railway/database/unyou/">
-
-  <meta property="og:title" content="車両運用資料・月別報告書 | 真岡鐵道 情報ポータル">
-  <meta property="og:description" content="モオカ14形・SLもおか・DE10 の定期行路表と月別運用報告書アーカイブ。">
-  <meta property="og:type" content="article">
-  <meta property="og:url" content="https://sekitan.net/moka-railway/database/unyou/">
-  <meta property="og:image" content="https://sekitan.net/moka-railway/assets/moka14.png">
-  <meta property="og:site_name" content="sekitan.net">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:site" content="@sekitan66325">
-  <meta name="theme-color" content="#ffffff">
-
-  <script type="application/ld+json">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>車両運用資料・月別報告書 | 真岡鐵道 情報ポータル</title>
+<meta content="真岡鐵道（真岡線）の車両運用充当状況、定期行路表 PDF、年別・月別の運用報告書アーカイブを閲覧できます。" name="description"/>
+<link href="https://sekitan.net/moka-railway/database/unyou/" rel="canonical"/>
+<meta content="車両運用資料・月別報告書 | 真岡鐵道 情報ポータル" property="og:title"/>
+<meta content="モオカ14形・SLもおか・DE10 の定期行路表と月別運用報告書アーカイブ。" property="og:description"/>
+<meta content="article" property="og:type"/>
+<meta content="https://sekitan.net/moka-railway/database/unyou/" property="og:url"/>
+<meta content="https://sekitan.net/moka-railway/assets/moka14.png" property="og:image"/>
+<meta content="sekitan.net" property="og:site_name"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="@sekitan66325" name="twitter:site"/>
+<meta content="#ffffff" name="theme-color"/>
+<script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -29,285 +27,258 @@
     ]
   }
   </script>
-
-  <link rel="icon" href="/moka-railway/assets/favicon.png" type="image/png">
-  <link rel="apple-touch-icon" href="/moka-railway/assets/apple-touch-icon.png">
-  <link rel="manifest" href="/moka-railway/manifest.json">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="/shared/tokens.css?v=20261228e">
-  <link rel="stylesheet" href="/shared/base.css?v=20261228e">
-  <link rel="stylesheet" href="/moka-railway/assets/css/moka.css?v=20261228e">
-  <link rel="stylesheet" href="/moka-railway/admin/datepicker.css?v=20261228e">
-  <script defer src="../../admin/datepicker.js?v=20261101d"></script>
+<link href="/moka-railway/assets/favicon.png" rel="icon" type="image/png"/>
+<link href="/moka-railway/assets/apple-touch-icon.png" rel="apple-touch-icon"/>
+<link href="/moka-railway/manifest.json" rel="manifest"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="/shared/tokens.css?v=20261228e" rel="stylesheet"/>
+<link href="/shared/base.css?v=20261228e" rel="stylesheet"/>
+<link href="/moka-railway/assets/css/moka.css?v=20261228e" rel="stylesheet"/>
+<link href="/moka-railway/admin/datepicker.css?v=20261228e" rel="stylesheet"/>
+<script defer="" src="../../admin/datepicker.js?v=20261101d"></script>
 </head>
-
 <body>
-  <a href="#main-content" class="skip-link">本文へスキップ</a>
-
-  <header class="site-header">
-    <div class="container site-header-inner">
-      <a href="/moka-railway/" class="brand-link">真岡鐵道 情報ポータル</a>
-
-      <nav class="header-nav" aria-label="真岡鐵道ナビゲーション">
-        <a href="/moka-railway/" class="header-nav-link">トップ</a>
-        <a href="/moka-railway/train-state/" class="header-nav-link">列車走行位置</a>
-        <a href="/moka-railway/operation-board/" class="header-nav-link">目撃掲示板</a>
-        <a href="/moka-railway/database/unyou/" class="header-nav-link is-active" aria-current="page">車両運用資料</a>
-        <a href="/" class="header-nav-link">sekitan.net</a>
-      </nav>
-
-      <div class="header-mobile-controls">
-        <button type="button" class="menu-toggle-btn" data-drawer-open="mobile-drawer" aria-controls="mobile-drawer" aria-expanded="false" aria-label="メニューを開く">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-            <line x1="4" y1="7" x2="20" y2="7"></line>
-            <line x1="4" y1="12" x2="20" y2="12"></line>
-            <line x1="4" y1="17" x2="20" y2="17"></line>
-          </svg>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <dialog class="mobile-drawer" id="mobile-drawer" aria-label="真岡鐵道メニュー">
-    <div class="drawer-header">
-      <span class="drawer-title">真岡鐵道 情報ポータル</span>
-      <button type="button" class="drawer-close-btn" data-drawer-close="mobile-drawer" aria-label="メニューを閉じる">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-          <line x1="6" y1="6" x2="18" y2="18"></line>
-          <line x1="18" y1="6" x2="6" y2="18"></line>
-        </svg>
-      </button>
-    </div>
-    <div class="drawer-body">
-      <nav class="drawer-nav" aria-label="モバイルナビゲーション">
-        <a href="/moka-railway/">トップ</a>
-        <a href="/moka-railway/train-state/">列車走行位置・時刻表</a>
-        <a href="/moka-railway/operation-board/">目撃情報掲示板</a>
-        <a href="/moka-railway/database/unyou/" aria-current="page">車両運用資料・月別報告書</a>
-        <a href="/">sekitan.net トップ</a>
-      </nav>
-    </div>
-  </dialog>
-
-  <main id="main-content">
-    <div class="container">
-      <nav class="breadcrumb" aria-label="パンくずリスト">
-        <ol class="breadcrumb-list">
-          <li><a href="/">sekitan.net</a><span aria-hidden="true">/</span></li>
-          <li><a href="/moka-railway/">真岡鐵道 情報ポータル</a><span aria-hidden="true">/</span></li>
-          <li><span class="breadcrumb-current">車両運用資料</span></li>
-        </ol>
-      </nav>
-    </div>
-
-    <!-- Header & Monthly Reports Matrix (White Surface) -->
-    <section class="page-section" style="padding-block: 16px 36px;" id="monthly-reports" aria-labelledby="reports-heading">
-      <div class="container">
-        <h1>車両運用資料・月別報告書</h1>
-        <p class="section-lead" style="margin-top: 8px; max-width: 780px;">
-          本資料は有志の目撃情報および独自調査を基に作成した非公式データです。真岡鐵道株式会社様への問い合わせはお控えください。
-        </p>
-
-        <div class="surface-panel surface-panel--compact report-matrix-panel" style="margin-top: 24px;">
-          <div class="section-header" style="margin-bottom: 20px;">
-            <div>
-              <h2 id="reports-heading">月別 運用報告書アーカイブ（PDF）</h2>
-              <p class="section-lead">当月分の報告書は毎日未明に前日までの記録を反映して自動更新されます。</p>
-            </div>
-          </div>
-
-          <div id="reports-matrix-container">
-            <!-- 静的フォールバック（JS 有効時は最新データから自動再描画） -->
-            <div class="report-matrix-desktop table-scroll">
-              <table class="report-matrix-table">
-                <thead>
-                  <tr>
-                    <th scope="col">年</th>
-                    <th scope="col">1月</th><th scope="col">2月</th><th scope="col">3月</th><th scope="col">4月</th>
-                    <th scope="col">5月</th><th scope="col">6月</th><th scope="col">7月</th><th scope="col">8月</th>
-                    <th scope="col">9月</th><th scope="col">10月</th><th scope="col">11月</th><th scope="col">12月</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <th scope="row">2026年</th>
-                    <td><a class="report-month-link" href="202601.pdf" target="_blank" rel="noopener" aria-label="2026年1月 車両運用報告書（PDF、18 KB）">1月</a></td>
-                    <td><a class="report-month-link" href="202602.pdf" target="_blank" rel="noopener" aria-label="2026年2月 車両運用報告書（PDF、21 KB）">2月</a></td>
-                    <td><a class="report-month-link" href="202603.pdf" target="_blank" rel="noopener" aria-label="2026年3月 車両運用報告書（PDF、31 KB）">3月</a></td>
-                    <td><a class="report-month-link" href="202604.pdf" target="_blank" rel="noopener" aria-label="2026年4月 車両運用報告書（PDF、20 KB）">4月</a></td>
-                    <td><a class="report-month-link" href="202605.pdf" target="_blank" rel="noopener" aria-label="2026年5月 車両運用報告書（PDF、20 KB）">5月</a></td>
-                    <td><a class="report-month-link" href="202606.pdf" target="_blank" rel="noopener" aria-label="2026年6月 車両運用報告書（PDF、40 KB）">6月</a></td>
-                    <td><a class="report-month-link" href="202607.pdf" target="_blank" rel="noopener" aria-label="2026年7月 車両運用報告書（PDF、23 KB）">7月</a></td>
-                    <td><a class="report-month-link" href="202608.pdf" target="_blank" rel="noopener" aria-label="2026年8月 車両運用報告書（PDF、47 KB）">8月</a></td>
-                    <td><a class="report-month-link" href="202609.pdf" target="_blank" rel="noopener" aria-label="2026年9月 車両運用報告書（PDF、61 KB）">9月</a></td>
-                    <td><a class="report-month-link" href="202610.pdf" target="_blank" rel="noopener" aria-label="2026年10月 車両運用報告書（PDF、56 KB）">10月</a></td>
-                    <td><a class="report-month-link" href="202611.pdf" target="_blank" rel="noopener" aria-label="2026年11月 車両運用報告書（PDF、44 KB）">11月</a></td>
-                    <td><span class="report-month-empty" aria-label="2026年12月 未発行">—</span></td>
-                  </tr>
-                  <tr>
-                    <th scope="row">2025年</th>
-                    <td><span class="report-month-empty" aria-label="2025年1月 未発行">—</span></td>
-                    <td><span class="report-month-empty" aria-label="2025年2月 未発行">—</span></td>
-                    <td><span class="report-month-empty" aria-label="2025年3月 未発行">—</span></td>
-                    <td><span class="report-month-empty" aria-label="2025年4月 未発行">—</span></td>
-                    <td><span class="report-month-empty" aria-label="2025年5月 未発行">—</span></td>
-                    <td><span class="report-month-empty" aria-label="2025年6月 未発行">—</span></td>
-                    <td><span class="report-month-empty" aria-label="2025年7月 未発行">—</span></td>
-                    <td><span class="report-month-empty" aria-label="2025年8月 未発行">—</span></td>
-                    <td><span class="report-month-empty" aria-label="2025年9月 未発行">—</span></td>
-                    <td><span class="report-month-empty" aria-label="2025年10月 未発行">—</span></td>
-                    <td><span class="report-month-empty" aria-label="2025年11月 未発行">—</span></td>
-                    <td><a class="report-month-link" href="202512.pdf" target="_blank" rel="noopener" aria-label="2025年12月 車両運用報告書（PDF、18 KB）">12月</a></td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <div class="report-matrix-mobile"></div>
-          </div>
-          <p id="reports-updated-note" style="margin-top: 12px; font-size: var(--text-sm); color: var(--ink-muted); font-variant-numeric: tabular-nums;"></p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Regular Diagram PDFs (Tinted Band #F3F6F7, Compact Slim Bars) -->
-    <section class="page-section page-section--tinted" style="padding-block: 28px;" id="regular-diagrams" aria-labelledby="regular-heading">
-      <div class="container">
-        <div class="section-header" style="margin-bottom: 14px;">
-          <div>
-            <h2 id="regular-heading" style="font-size: var(--text-h3);">現行ダイヤ運用表（2023年3月18日改正）</h2>
-          </div>
-        </div>
-
-        <div class="moka-pdf-strip">
-          <a href="202303/moka14.pdf" class="moka-pdf-bar" target="_blank" rel="noopener">
-            <span class="moka-pdf-bar-left">
-              <span class="moka-pdf-icons">
-                <img src="../../assets/moka14.png" alt="モオカ14形 前期形" class="train-icon" width="28" height="34">
-                <img src="../../assets/moka14b.png" alt="モオカ14形 後期形" class="train-icon" width="28" height="34">
-              </span>
-              <span class="moka-pdf-bar-title">モオカ14形 運用表</span>
-            </span>
-            <span class="moka-pdf-bar-cta">PDF ↗</span>
-          </a>
-
-          <a href="202303/sl-pc.pdf" class="moka-pdf-bar" target="_blank" rel="noopener">
-            <span class="moka-pdf-bar-left">
-              <span class="moka-pdf-icons">
-                <img src="../../assets/c12mk.png" alt="C12 66 蒸気機関車" class="train-icon" width="28" height="34">
-                <img src="../../assets/moka50.png" alt="50系客車" class="train-icon" width="28" height="34">
-              </span>
-              <span class="moka-pdf-bar-title">C12・50系客車 運用表</span>
-            </span>
-            <span class="moka-pdf-bar-cta">PDF ↗</span>
-          </a>
-
-          <a href="202303/dl.pdf" class="moka-pdf-bar" target="_blank" rel="noopener">
-            <span class="moka-pdf-bar-left">
-              <span class="moka-pdf-icons">
-                <img src="../../assets/de10j1.png" alt="DE10 1535 ディーゼル機関車" class="train-icon" width="28" height="34">
-              </span>
-              <span class="moka-pdf-bar-title">DE10 1535 運用表</span>
-            </span>
-            <span class="moka-pdf-bar-cta">PDF ↗</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Daily Operation Status Grid (White Surface) -->
-    <section class="page-section" id="daily-operation-section" aria-labelledby="daily-op-heading">
-      <div class="container">
-        <div class="operation-section-header">
-          <h2 id="daily-op-heading">車両運用充当・現況ステータス</h2>
-          <p class="section-lead">指定日における各運用行路への充当車両および車庫・検査状況の一覧です。</p>
-        </div>
-
-        <div class="daily-op-toolbar">
-          <div class="op-date-controls">
-            <button type="button" class="btn-secondary op-nav-btn" id="op-prev-btn">前日</button>
-            <label class="date-control date-picker-control op-date-picker-control">
-              <input type="text" id="op-date-input" data-is-datepicker="true" value="" placeholder="YYYY-MM-DD" aria-label="表示する日付">
-            </label>
-            <button type="button" class="btn-secondary op-nav-btn" id="op-next-btn">翌日</button>
-            <button type="button" class="btn-secondary op-today-btn" id="op-today-btn">最新</button>
-          </div>
-
-          <div class="seg-group op-view-switcher" role="tablist">
-            <button type="button" class="seg-btn active" id="btn-view-ops" data-view="ops">運用行路別</button>
-            <button type="button" class="seg-btn" id="btn-view-vehs" data-view="vehs">車両ステータス別</button>
-          </div>
-        </div>
-
-        <div id="daily-op-content" class="daily-op-container">
-          <div class="empty-message">運用データを読み込んでいます...</div>
-        </div>
-
-        <div id="daily-op-notes" class="daily-op-notes" style="display: none;"></div>
-      </div>
-    </section>
-
-    <!-- Notice (Tinted Band #F3F6F7) -->
-    <section class="page-section page-section--tinted page-section--compact">
-      <div class="container">
-        <div class="moka-notice">
-          <strong>運用情報の収集と御礼</strong>
-          <p>目撃情報掲示板や SNS 上の投稿等を参考に運用調査へ反映しております。日頃より情報を提供いただいている皆様に厚く御礼申し上げます。</p>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <p class="footer-col-title">真岡鐵道アーカイブ</p>
-          <ul class="footer-link-list">
-            <li><a href="/moka-railway/">情報ポータル</a></li>
-            <li><a href="/moka-railway/train-state/">列車走行位置・時刻表</a></li>
-            <li><a href="/moka-railway/operation-board/">目撃情報掲示板</a></li>
-            <li><a href="/moka-railway/database/unyou/">車両運用資料</a></li>
-          </ul>
-        </div>
-        <div>
-          <p class="footer-col-title">関連ツール</p>
-          <ul class="footer-link-list">
-            <li><a href="/">sekitan.net トップ</a></li>
-            <li><a href="/exdia/">ExDia 製品概要</a></li>
-            <li><a href="https://boxdia.sekitan.net/" target="_blank" rel="noopener noreferrer">BoxDia</a></li>
-          </ul>
-        </div>
-        <div>
-          <p class="footer-col-title">規約・窓口</p>
-          <ul class="footer-link-list">
-            <li><a href="/terms/">利用規約・免責事項</a></li>
-            <li><a href="/contact/">お問い合わせ</a></li>
-            <li><a href="https://x.com/sekitan66325" target="_blank" rel="noopener noreferrer">X（@sekitan66325）</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <p>© 2026 せきたん / 真岡鐵道 非公式情報ポータル</p>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0GM4B0FTW9"></script>
-  <script>
+<a class="skip-link" href="#main-content">本文へスキップ</a>
+<header class="site-header">
+<div class="container site-header-inner">
+<a class="brand-link" href="/moka-railway/">真岡鐵道 情報ポータル</a>
+<nav aria-label="真岡鐵道ナビゲーション" class="header-nav">
+<a class="header-nav-link" href="/moka-railway/">トップ</a>
+<a class="header-nav-link" href="/moka-railway/train-state/">列車走行位置</a>
+<a class="header-nav-link" href="/moka-railway/operation-board/">目撃掲示板</a>
+<a aria-current="page" class="header-nav-link is-active" href="/moka-railway/database/unyou/">車両運用資料</a>
+<a class="header-nav-link" href="/">sekitan.net</a>
+</nav>
+<div class="header-mobile-controls">
+<button aria-controls="mobile-drawer" aria-expanded="false" aria-label="メニューを開く" class="menu-toggle-btn" data-drawer-open="mobile-drawer" type="button">
+<svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24" width="22">
+<line x1="4" x2="20" y1="7" y2="7"></line>
+<line x1="4" x2="20" y1="12" y2="12"></line>
+<line x1="4" x2="20" y1="17" y2="17"></line>
+</svg>
+</button>
+</div>
+</div>
+</header>
+<dialog aria-label="真岡鐵道メニュー" class="mobile-drawer" id="mobile-drawer">
+<div class="drawer-header">
+<span class="drawer-title">真岡鐵道 情報ポータル</span>
+<button aria-label="メニューを閉じる" class="drawer-close-btn" data-drawer-close="mobile-drawer" type="button">
+<svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24" width="20">
+<line x1="6" x2="18" y1="6" y2="18"></line>
+<line x1="18" x2="6" y1="6" y2="18"></line>
+</svg>
+</button>
+</div>
+<div class="drawer-body">
+<nav aria-label="モバイルナビゲーション" class="drawer-nav">
+<a href="/moka-railway/">トップ</a>
+<a href="/moka-railway/train-state/">列車走行位置・時刻表</a>
+<a href="/moka-railway/operation-board/">目撃情報掲示板</a>
+<a aria-current="page" href="/moka-railway/database/unyou/">車両運用資料・月別報告書</a>
+<a href="/">sekitan.net トップ</a>
+</nav>
+</div>
+</dialog>
+<main id="main-content">
+<div class="container">
+<nav aria-label="パンくずリスト" class="breadcrumb">
+<ol class="breadcrumb-list">
+<li><a href="/">sekitan.net</a><span aria-hidden="true">/</span></li>
+<li><a href="/moka-railway/">真岡鐵道 情報ポータル</a><span aria-hidden="true">/</span></li>
+<li><span class="breadcrumb-current">車両運用資料</span></li>
+</ol>
+</nav>
+</div>
+<!-- Header & Monthly Reports Matrix (White Surface) -->
+<section aria-labelledby="reports-heading" class="page-section" id="monthly-reports" style="padding-block: 16px 36px;">
+<div class="container">
+<h1>車両運用資料・月別報告書</h1>
+<p class="section-lead" style="margin-top: 8px; max-width: 780px;">
+          本資料は有志の目撃情報および独自調査を基に作成した非公式データです。真岡鐵道株式会社様への問い合わせはお控えください。</p>
+<div class="surface-panel surface-panel--compact report-matrix-panel" style="margin-top: 24px;">
+<div class="section-header" style="margin-bottom: 20px;">
+<div>
+<h2 id="reports-heading">月別 運用報告書アーカイブ（PDF）</h2>
+<p class="section-lead">当月分の報告書は毎日未明に前日までの記録を反映して自動更新されます。</p>
+</div>
+</div>
+<div id="reports-matrix-container">
+<!-- 静的フォールバック（JS 有効時は最新データから自動再描画） -->
+<div class="report-matrix-desktop table-scroll">
+<table class="report-matrix-table">
+<thead>
+<tr>
+<th scope="col">年</th>
+<th scope="col">1月</th><th scope="col">2月</th><th scope="col">3月</th><th scope="col">4月</th>
+<th scope="col">5月</th><th scope="col">6月</th><th scope="col">7月</th><th scope="col">8月</th>
+<th scope="col">9月</th><th scope="col">10月</th><th scope="col">11月</th><th scope="col">12月</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">2026年</th>
+<td><a aria-label="2026年1月 車両運用報告書（PDF、18 KB）" class="report-month-link" href="202601.pdf" rel="noopener" target="_blank">1月</a></td>
+<td><a aria-label="2026年2月 車両運用報告書（PDF、21 KB）" class="report-month-link" href="202602.pdf" rel="noopener" target="_blank">2月</a></td>
+<td><a aria-label="2026年3月 車両運用報告書（PDF、31 KB）" class="report-month-link" href="202603.pdf" rel="noopener" target="_blank">3月</a></td>
+<td><a aria-label="2026年4月 車両運用報告書（PDF、20 KB）" class="report-month-link" href="202604.pdf" rel="noopener" target="_blank">4月</a></td>
+<td><a aria-label="2026年5月 車両運用報告書（PDF、20 KB）" class="report-month-link" href="202605.pdf" rel="noopener" target="_blank">5月</a></td>
+<td><a aria-label="2026年6月 車両運用報告書（PDF、40 KB）" class="report-month-link" href="202606.pdf" rel="noopener" target="_blank">6月</a></td>
+<td><a aria-label="2026年7月 車両運用報告書（PDF、23 KB）" class="report-month-link" href="202607.pdf" rel="noopener" target="_blank">7月</a></td>
+<td><a aria-label="2026年8月 車両運用報告書（PDF、47 KB）" class="report-month-link" href="202608.pdf" rel="noopener" target="_blank">8月</a></td>
+<td><a aria-label="2026年9月 車両運用報告書（PDF、61 KB）" class="report-month-link" href="202609.pdf" rel="noopener" target="_blank">9月</a></td>
+<td><a aria-label="2026年10月 車両運用報告書（PDF、56 KB）" class="report-month-link" href="202610.pdf" rel="noopener" target="_blank">10月</a></td>
+<td><a aria-label="2026年11月 車両運用報告書（PDF、44 KB）" class="report-month-link" href="202611.pdf" rel="noopener" target="_blank">11月</a></td>
+<td><span aria-label="2026年12月 未発行" class="report-month-empty">—</span></td>
+</tr>
+<tr>
+<th scope="row">2025年</th>
+<td><span aria-label="2025年1月 未発行" class="report-month-empty">—</span></td>
+<td><span aria-label="2025年2月 未発行" class="report-month-empty">—</span></td>
+<td><span aria-label="2025年3月 未発行" class="report-month-empty">—</span></td>
+<td><span aria-label="2025年4月 未発行" class="report-month-empty">—</span></td>
+<td><span aria-label="2025年5月 未発行" class="report-month-empty">—</span></td>
+<td><span aria-label="2025年6月 未発行" class="report-month-empty">—</span></td>
+<td><span aria-label="2025年7月 未発行" class="report-month-empty">—</span></td>
+<td><span aria-label="2025年8月 未発行" class="report-month-empty">—</span></td>
+<td><span aria-label="2025年9月 未発行" class="report-month-empty">—</span></td>
+<td><span aria-label="2025年10月 未発行" class="report-month-empty">—</span></td>
+<td><span aria-label="2025年11月 未発行" class="report-month-empty">—</span></td>
+<td><a aria-label="2025年12月 車両運用報告書（PDF、18 KB）" class="report-month-link" href="202512.pdf" rel="noopener" target="_blank">12月</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="report-matrix-mobile"></div>
+</div>
+<p id="reports-updated-note" style="margin-top: 12px; font-size: var(--text-sm); color: var(--ink-muted); font-variant-numeric: tabular-nums;"></p>
+</div>
+</div>
+</section>
+<!-- Regular Diagram PDFs (Tinted Band #F3F6F7, Compact Slim Bars) -->
+<section aria-labelledby="regular-heading" class="page-section page-section--tinted" id="regular-diagrams" style="padding-block: 28px;">
+<div class="container">
+<div class="section-header" style="margin-bottom: 14px;">
+<div>
+<h2 id="regular-heading" style="font-size: var(--text-h3);">現行ダイヤ運用表（2023年3月18日改正）</h2>
+</div>
+</div>
+<div class="moka-pdf-strip">
+<a class="moka-pdf-bar" href="202303/moka14.pdf" rel="noopener" target="_blank">
+<span class="moka-pdf-bar-left">
+<span class="moka-pdf-icons">
+<img alt="モオカ14形 前期形" class="train-icon" height="34" src="../../assets/moka14.png" width="28"/>
+<img alt="モオカ14形 後期形" class="train-icon" height="34" src="../../assets/moka14b.png" width="28"/>
+</span>
+<span class="moka-pdf-bar-title">モオカ14形 運用表</span>
+</span>
+<span class="moka-pdf-bar-cta">PDF ↗</span>
+</a>
+<a class="moka-pdf-bar" href="202303/sl-pc.pdf" rel="noopener" target="_blank">
+<span class="moka-pdf-bar-left">
+<span class="moka-pdf-icons">
+<img alt="C12 66 蒸気機関車" class="train-icon" height="34" src="../../assets/c12mk.png" width="28"/>
+<img alt="50系客車" class="train-icon" height="34" src="../../assets/moka50.png" width="28"/>
+</span>
+<span class="moka-pdf-bar-title">C12・50系客車 運用表</span>
+</span>
+<span class="moka-pdf-bar-cta">PDF ↗</span>
+</a>
+<a class="moka-pdf-bar" href="202303/dl.pdf" rel="noopener" target="_blank">
+<span class="moka-pdf-bar-left">
+<span class="moka-pdf-icons">
+<img alt="DE10 1535 ディーゼル機関車" class="train-icon" height="34" src="../../assets/de10j1.png" width="28"/>
+</span>
+<span class="moka-pdf-bar-title">DE10 1535 運用表</span>
+</span>
+<span class="moka-pdf-bar-cta">PDF ↗</span>
+</a>
+</div>
+</div>
+</section>
+<!-- Daily Operation Status Grid (White Surface) -->
+<section aria-labelledby="daily-op-heading" class="page-section" id="daily-operation-section">
+<div class="container">
+<div class="operation-section-header">
+<h2 id="daily-op-heading">車両運用充当・現況ステータス</h2>
+<p class="section-lead">指定日における各運用行路への充当車両および車庫・検査状況の一覧です。</p>
+</div>
+<div class="daily-op-toolbar">
+<div class="op-date-controls">
+<button class="btn-secondary op-nav-btn" id="op-prev-btn" type="button">前日</button>
+<label class="date-control date-picker-control op-date-picker-control">
+<input aria-label="表示する日付" data-is-datepicker="true" id="op-date-input" placeholder="YYYY-MM-DD" type="text" value=""/>
+</label>
+<button class="btn-secondary op-nav-btn" id="op-next-btn" type="button">翌日</button>
+<button class="btn-secondary op-today-btn" id="op-today-btn" type="button">最新</button>
+</div>
+<div class="seg-group op-view-switcher" role="tablist">
+<button class="seg-btn active" data-view="ops" id="btn-view-ops" type="button">運用行路別</button>
+<button class="seg-btn" data-view="vehs" id="btn-view-vehs" type="button">車両ステータス別</button>
+</div>
+</div>
+<div class="daily-op-container" id="daily-op-content">
+<div class="empty-message">運用データを読み込んでいます...</div>
+</div>
+<div class="daily-op-notes" id="daily-op-notes" style="display: none;"></div>
+</div>
+</section>
+<!-- Notice (Tinted Band #F3F6F7) -->
+<section class="page-section page-section--tinted page-section--compact">
+<div class="container">
+<div class="moka-notice">
+<strong>運用情報の収集と御礼</strong>
+<p>目撃情報掲示板や SNS 上の投稿等を参考に運用調査へ反映しております。日頃より情報を提供いただいている皆様に厚く御礼申し上げます。</p>
+</div>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="container">
+<div class="footer-grid">
+<div>
+<p class="footer-col-title">真岡鐵道アーカイブ</p>
+<ul class="footer-link-list">
+<li><a href="/moka-railway/">情報ポータル</a></li>
+<li><a href="/moka-railway/train-state/">列車走行位置・時刻表</a></li>
+<li><a href="/moka-railway/operation-board/">目撃情報掲示板</a></li>
+<li><a href="/moka-railway/database/unyou/">車両運用資料</a></li>
+</ul>
+</div>
+<div>
+<p class="footer-col-title">関連ツール</p>
+<ul class="footer-link-list">
+<li><a href="/">sekitan.net トップ</a></li>
+<li><a href="/exdia/">ExDia 製品概要</a></li>
+<li><a href="https://boxdia.sekitan.net/" rel="noopener noreferrer" target="_blank">BoxDia</a></li>
+</ul>
+</div>
+<div>
+<p class="footer-col-title">規約・窓口</p>
+<ul class="footer-link-list">
+<li><a href="/terms/">利用規約・免責事項</a></li>
+<li><a href="/contact/">お問い合わせ</a></li>
+<li><a href="https://x.com/sekitan66325" rel="noopener noreferrer" target="_blank">X（@sekitan66325）</a></li>
+</ul>
+</div>
+</div>
+<div class="footer-bottom">
+<p>© 2026 せきたん / 真岡鐵道 非公式情報ポータル</p>
+</div>
+</div>
+</footer>
+<!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-0GM4B0FTW9"></script>
+<script>
     window.dataLayer = window.dataLayer || [];
     function gtag() { dataLayer.push(arguments); }
     gtag('js', new Date());
     gtag('config', 'G-0GM4B0FTW9');
   </script>
-
-  <script src="/shared/nav.js?v=20261228e" defer></script>
-  <script src="../../config.js?v=20261105"></script>
-  <script src="script.js?v=20261228e"></script>
+<script defer="" src="/shared/nav.js?v=20261228e"></script>
+<script src="../../config.js?v=20261105"></script>
+<script src="script.js?v=20261228e"></script>
 </body>
-
 </html>

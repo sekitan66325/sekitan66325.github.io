@@ -124,19 +124,30 @@ def build_version_bar_inner(latest: dict) -> str:
 
 def build_latest_update_fallback(latest: dict) -> str:
     entry_id = html.escape(latest.get("id", "latest-update"))
-    title = html.escape(latest.get("title", ""))
+    desktop_v = html.escape(latest.get("desktopVersion", ""))
+    web_v = html.escape(latest.get("webVersion", ""))
     date_str = html.escape(latest.get("date", ""))
     dt_attr = html.escape(latest.get("datetimeAttr", latest.get("date", "")))
     lead_html = format_inline_code(latest.get("lead", ""))
+    ver_lines = []
+    if desktop_v:
+        ver_lines.append(f'<span class="update-version-line">Desktop {desktop_v}</span>')
+    if web_v:
+        ver_lines.append(f'<span class="update-version-line">Web {web_v}</span>')
+    title_inner = "".join(ver_lines) if ver_lines else html.escape(latest.get("title", ""))
     return (
         f'          <article class="update-entry" id="{entry_id}">\n'
-        '            <div class="update-meta">\n'
-        f'              <time datetime="{dt_attr}">{date_str}</time>\n'
-        '              <span style="font-weight: 700; color: var(--ink-primary);">最新</span>\n'
-        "            </div>\n"
-        f'            <h3 class="update-title">{title}</h3>\n'
-        f'            <p class="update-lead">{lead_html}</p>\n'
-        "          </article>"
+        '            <div class="update-aside">\n'
+        '              <div class="update-meta">\n'
+        f'                <time datetime="{dt_attr}">{date_str}</time>\n'
+        '                <span class="update-latest-badge">最新</span>\n'
+        '              </div>\n'
+        f'              <h3 class="update-title">{title_inner}</h3>\n'
+        '            </div>\n'
+        '            <div class="update-body">\n'
+        f'              <p class="update-summary">{lead_html}</p>\n'
+        '            </div>\n'
+        '          </article>'
     )
 
 
