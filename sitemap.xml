@@ -3,7 +3,7 @@
   <!-- ポータルTOP・規約・お問い合わせ -->
   <url>
     <loc>https://sekitan.net/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -23,7 +23,7 @@
   <!-- ExDia 製品公式サイト -->
   <url>
     <loc>https://sekitan.net/exdia/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -41,7 +41,7 @@
   </url>
   <url>
     <loc>https://sekitan.net/exdia/updates/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
