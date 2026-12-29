@@ -1,40 +1,40 @@
 {
   "format": "exdia-desktop-update-manifest-v1",
-  "generatedAt": "2026-12-27T11:55:22.093Z",
+  "generatedAt": "2026-12-29T07:57:15.205Z",
   "boothUrl": "https://sekitan66325.booth.pm/items/9206447",
   "editions": {
     "plus": {
-      "version": "27.9.3",
+      "version": "27.10.0",
       "shellVersion": 1,
       "minShellVersion": 1,
-      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Plus-v27.9.3.expatch",
-      "patchSizeBytes": 4290509,
-      "patchSha256": "61d458f5f1eabab9f4468662b9456e996a7f8d90761c66fa32e15a48806547d8",
+      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Plus-v27.10.0.expatch",
+      "patchSizeBytes": 4545457,
+      "patchSha256": "245685943c115eb862198da8ead246f5e4b3735831f1e36daa063524e4cd8254",
       "boothUrl": "https://sekitan66325.booth.pm/items/9206447",
-      "releaseNotes": "TID運行シミュレーターの線路別複々線（quad_route）対応、.oud2増解結出力のOuDiaSecond V2標準準拠化と.oud書き出し導線追加、2回目以降ファイル読込・運転曲線・箱ダイヤ増解結の安定性向上、旧本体インストーラでのアドオン導入エラー案内改善",
-      "publishedAt": "2026-12-27T11:55:22.093Z"
+      "releaseNotes": "箱ダイヤ画面の3レイアウト切替（標準・下表・左表）と4タブインスペクタ刷新、運用抽出フィルタ・営業キロ比例駅配置・駅名ヘッダ直接ドラッグ調整・保存ビューの追加、列車選択解除およびPNG/SVG/印刷出力時の選択強調線混入不具合の修正",
+      "publishedAt": "2026-12-29T07:57:15.205Z"
     },
     "pro": {
-      "version": "27.9.3",
+      "version": "27.10.0",
       "shellVersion": 1,
       "minShellVersion": 1,
-      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Pro-v27.9.3.expatch",
-      "patchSizeBytes": 4285474,
-      "patchSha256": "93116f1491de271041a14210eba4d4b1bc740d46d62f2321a5c108c5b6ef0ab3",
+      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Pro-v27.10.0.expatch",
+      "patchSizeBytes": 4544585,
+      "patchSha256": "cea6788e0f9d265f048eddf5bbf0885888e1b899414a0390a6fab67dd057feab",
       "boothUrl": "https://sekitan66325.booth.pm/items/9206447",
-      "releaseNotes": "TID運行シミュレーターの線路別複々線（quad_route）対応、.oud2増解結出力のOuDiaSecond V2標準準拠化と.oud書き出し導線追加、2回目以降ファイル読込・運転曲線・箱ダイヤ増解結の安定性向上、旧本体インストーラでのアドオン導入エラー案内改善",
-      "publishedAt": "2026-12-27T11:55:22.093Z"
+      "releaseNotes": "箱ダイヤ画面の3レイアウト切替（標準・下表・左表）と4タブインスペクタ刷新、運用抽出フィルタ・営業キロ比例駅配置・駅名ヘッダ直接ドラッグ調整・保存ビューの追加、列車選択解除およびPNG/SVG/印刷出力時の選択強調線混入不具合の修正",
+      "publishedAt": "2026-12-29T07:57:15.205Z"
     },
     "ultra": {
-      "version": "27.9.3",
+      "version": "27.10.0",
       "shellVersion": 1,
       "minShellVersion": 1,
-      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Ultra-v27.9.3.expatch",
-      "patchSizeBytes": 4286843,
-      "patchSha256": "906909a12200e26e64cfc88c35b261d2d83bdaae14b39235d26933041ca1469f",
+      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Ultra-v27.10.0.expatch",
+      "patchSizeBytes": 4549293,
+      "patchSha256": "b896c1b364df0f9770414be0951f3be81131cb5f4f6faece160174c512624e8f",
       "boothUrl": "https://sekitan66325.booth.pm/items/9206447",
-      "releaseNotes": "TID運行シミュレーターの線路別複々線（quad_route）対応、.oud2増解結出力のOuDiaSecond V2標準準拠化と.oud書き出し導線追加、2回目以降ファイル読込・運転曲線・箱ダイヤ増解結の安定性向上、旧本体インストーラでのアドオン導入エラー案内改善",
-      "publishedAt": "2026-12-27T11:55:22.093Z"
+      "releaseNotes": "箱ダイヤ画面の3レイアウト切替（標準・下表・左表）と4タブインスペクタ刷新、運用抽出フィルタ・営業キロ比例駅配置・駅名ヘッダ直接ドラッグ調整・保存ビューの追加、列車選択解除およびPNG/SVG/印刷出力時の選択強調線混入不具合の修正",
+      "publishedAt": "2026-12-29T07:57:15.205Z"
     }
   }
 }
