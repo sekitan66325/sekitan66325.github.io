@@ -1047,6 +1047,12 @@ html.is-x-webview .drawer-header {
   border-top: 1px solid var(--border-strong);
 }
 
+.compare-table tr.compare-group-row .compare-group-label {
+  display: inline-block;
+  position: sticky;
+  left: var(--space-4);
+}
+
 .compare-table .cell-note {
   display: block;
   font-size: var(--text-sm);
@@ -1071,7 +1077,18 @@ html.is-x-webview .drawer-header {
     background-color: var(--bg-surface-1);
   }
   .compare-table tr.compare-group-row th:first-child {
+    position: static;
+    left: auto;
+    z-index: auto;
+    width: auto;
+    min-width: 0;
+    max-width: none;
+    border-right: none;
     background-color: var(--bg-surface-2);
+  }
+  .compare-table tr.compare-group-row .compare-group-label {
+    left: 10px;
+    max-width: calc(100vw - 40px);
   }
 }
 
@@ -2794,11 +2811,14 @@ body.theme-exdia .faq-item[open]:not(.is-closing) .faq-summary::after {
   .compare-table--enhanced col.cmp-col-ed {
     width: 118px !important;
   }
-  .compare-table--enhanced th:first-child,
+  .compare-table--enhanced tr:not(.compare-group-row) th:first-child,
   .compare-table--enhanced td:first-child {
     width: 164px;
     min-width: 164px;
     max-width: 164px;
+    padding-inline: 10px;
+  }
+  .compare-table--enhanced tr.compare-group-row th:first-child {
     padding-inline: 10px;
   }
   .compare-table--enhanced td:first-child .u-keep {
