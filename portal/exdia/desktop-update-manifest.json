@@ -1,40 +1,40 @@
 {
   "format": "exdia-desktop-update-manifest-v1",
-  "generatedAt": "2026-12-30T01:05:02.948Z",
+  "generatedAt": "2026-12-30T10:20:25.381Z",
   "boothUrl": "https://sekitan66325.booth.pm/items/9206447",
   "editions": {
     "plus": {
-      "version": "27.10.1",
+      "version": "27.10.2",
       "shellVersion": 1,
       "minShellVersion": 1,
-      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Plus-v27.10.1.expatch",
-      "patchSizeBytes": 4579457,
-      "patchSha256": "fb6fb15a95fda27bb47bfd6e60fbe3eb0ec2f8d87ad2e239100d50a8b4300d62",
+      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Plus-v27.10.2.expatch",
+      "patchSizeBytes": 4756753,
+      "patchSha256": "d90b2f88bc525724b59f3c423bedfabfc160c31682b9d4af6173e74131504240",
       "boothUrl": "https://sekitan66325.booth.pm/items/9206447",
-      "releaseNotes": "分岐基幹駅の番線・構内配線自動継承と同期、TIDにおける支線発・分岐駅終着列車の番線解決修正、時刻表の列車番号直接入力やIns追加/Del削除を含む全画面キーボード操作強化",
-      "publishedAt": "2026-12-30T01:05:02.948Z"
+      "releaseNotes": "分岐基幹駅の電留線出区・入区における番線解決とTID表示不具合の修正、および番線在線表・競合検出・ダイヤ図下部・運用ソルバ・駅作業エディタの分岐駅入出区整合改善",
+      "publishedAt": "2026-12-30T10:20:25.381Z"
     },
     "pro": {
-      "version": "27.10.1",
+      "version": "27.10.2",
       "shellVersion": 1,
       "minShellVersion": 1,
-      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Pro-v27.10.1.expatch",
-      "patchSizeBytes": 4575010,
-      "patchSha256": "eb8d1b3dca6715b5fcfd3f420acf569bdf6aa884bad97901413ff546a29f2d45",
+      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Pro-v27.10.2.expatch",
+      "patchSizeBytes": 4753849,
+      "patchSha256": "a5a9b2687e17fa0cd136f007883617c03e9d2c7e50a8f1625f7f3edb90c957ef",
       "boothUrl": "https://sekitan66325.booth.pm/items/9206447",
-      "releaseNotes": "分岐基幹駅の番線・構内配線自動継承と同期、TIDにおける支線発・分岐駅終着列車の番線解決修正、時刻表の列車番号直接入力やIns追加/Del削除を含む全画面キーボード操作強化",
-      "publishedAt": "2026-12-30T01:05:02.948Z"
+      "releaseNotes": "分岐基幹駅の電留線出区・入区における番線解決とTID表示不具合の修正、および番線在線表・競合検出・ダイヤ図下部・運用ソルバ・駅作業エディタの分岐駅入出区整合改善",
+      "publishedAt": "2026-12-30T10:20:25.381Z"
     },
     "ultra": {
-      "version": "27.10.1",
+      "version": "27.10.2",
       "shellVersion": 1,
       "minShellVersion": 1,
-      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Ultra-v27.10.1.expatch",
-      "patchSizeBytes": 4575536,
-      "patchSha256": "14dd04c9642ae20611f17d320c92451d6e5f16a39f5febfbbbb14cd8978441ac",
+      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Ultra-v27.10.2.expatch",
+      "patchSizeBytes": 4754842,
+      "patchSha256": "df5243983955d081d357c89f39a9ac7d196d70d3551b35fa2777b41de96d9d75",
       "boothUrl": "https://sekitan66325.booth.pm/items/9206447",
-      "releaseNotes": "分岐基幹駅の番線・構内配線自動継承と同期、TIDにおける支線発・分岐駅終着列車の番線解決修正、時刻表の列車番号直接入力やIns追加/Del削除を含む全画面キーボード操作強化",
-      "publishedAt": "2026-12-30T01:05:02.948Z"
+      "releaseNotes": "分岐基幹駅の電留線出区・入区における番線解決とTID表示不具合の修正、および番線在線表・競合検出・ダイヤ図下部・運用ソルバ・駅作業エディタの分岐駅入出区整合改善",
+      "publishedAt": "2026-12-30T10:20:25.381Z"
     }
   }
 }
