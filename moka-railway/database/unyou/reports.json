@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T20:40:28+09:00",
+  "updatedAt": "2026-12-30T20:40:35+09:00",
   "reports": [
     {
       "yearMonth": "202701",
@@ -119,6 +119,13 @@
       "filename": "202403.pdf",
       "updatedAt": "2026-12-30T20:40:28+09:00",
       "sizeBytes": 32857
+    },
+    {
+      "yearMonth": "202402",
+      "label": "2024年2月 車両運用報告書",
+      "filename": "202402.pdf",
+      "updatedAt": "2026-12-30T20:40:35+09:00",
+      "sizeBytes": 32883
     },
     {
       "yearMonth": "202401",
