@@ -1,0 +1,1062 @@
+@charset "UTF-8";
+
+/* ============================================================================
+ * ExDia 公式拡張パック「駅掲出統合ボード＆停車駅案内図パック」
+ * Web 操作ガイド ＆ A4 完全版 PDF 説明書 共通スタイル (manual.css)
+ *
+ * - /shared/tokens.css と /shared/base.css をそのまま継承
+ * - 4辺罫線と上辺アクセント帯で統一（ピル過多・グラデーション不使用）
+ * ========================================================================== */
+
+/* --- 共通部品（Web / 印刷共用） --- */
+
+.print-cover {
+  display: none;
+}
+
+.manual-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 12px;
+}
+
+.manual-meta-note {
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
+.manual-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.manual-toc-box {
+  margin-top: 28px;
+  padding: 18px 20px;
+  background-color: var(--bg-surface-1);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-panel);
+}
+
+.manual-toc-title {
+  font-size: var(--text-base);
+  font-weight: 700;
+  color: var(--ink-primary);
+  margin: 0 0 10px;
+}
+
+.manual-toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 20px;
+}
+
+@media (max-width: 680px) {
+  .manual-toc-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.manual-toc-list a {
+  font-size: var(--text-sm);
+  text-decoration: none;
+  color: var(--link-default);
+}
+
+.manual-toc-list a:hover {
+  text-decoration: underline;
+}
+
+.manual-chapter {
+  padding-block: 36px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.manual-chapter:first-of-type {
+  border-top: 0;
+  padding-top: 20px;
+}
+
+.manual-chapter-head {
+  padding-top: 10px;
+  border-top: 3px solid var(--accent-exdia);
+  margin-bottom: 18px;
+}
+
+.manual-chapter-kicker {
+  display: block;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--accent-exdia);
+  margin-bottom: 4px;
+}
+
+.manual-chapter h2 {
+  font-size: var(--text-h2);
+  color: var(--ink-primary);
+  line-height: 1.3;
+}
+
+.manual-chapter h3 {
+  font-size: var(--text-h3);
+  color: var(--ink-primary);
+  margin-top: 24px;
+  margin-bottom: 10px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.manual-chapter h4 {
+  font-size: var(--text-base);
+  font-weight: 700;
+  color: var(--ink-primary);
+  margin-top: 16px;
+  margin-bottom: 6px;
+}
+
+.manual-chapter p {
+  margin-top: 8px;
+  color: var(--ink-secondary);
+  max-width: none;
+}
+
+.manual-chapter ul,
+.manual-chapter ol {
+  margin-top: 8px;
+  display: grid;
+  gap: 5px;
+}
+
+.manual-chapter li {
+  color: var(--ink-secondary);
+  line-height: 1.65;
+}
+
+/* 強調コールアウト（border-left 不使用・4辺罫線＋上辺色） */
+.callout-card {
+  margin-top: 16px;
+  padding: 14px 16px;
+  background-color: var(--accent-exdia-tint-subtle);
+  border: 1px solid var(--border-strong);
+  border-top: 3px solid var(--accent-exdia);
+  border-radius: var(--radius-md);
+}
+
+.callout-card--neutral {
+  background-color: var(--bg-surface-1);
+  border-top-color: var(--ink-secondary);
+}
+
+.callout-card--plus {
+  background-color: #fdf7f8;
+  border-color: #e4c6ce;
+  border-top-color: var(--edition-plus-ink);
+}
+
+.callout-card--pro {
+  background-color: #f5f7fc;
+  border-color: #c9d5ee;
+  border-top-color: var(--edition-pro-ink);
+}
+
+.callout-card-title {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--ink-primary);
+  margin: 0 0 6px;
+}
+
+.callout-card p {
+  font-size: var(--text-sm);
+  margin-top: 4px;
+  line-height: 1.6;
+}
+
+/* 2カラム概要・ステップカード */
+.card-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.card-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+
+@media (max-width: 720px) {
+  .card-grid-2,
+  .card-grid-3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.info-card,
+.tab-summary-card,
+.recipe-card {
+  background-color: var(--bg-base);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+}
+
+.info-card {
+  background-color: var(--bg-surface-1);
+}
+
+.step-badge {
+  display: inline-block;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--accent-exdia-ink);
+  background-color: var(--accent-exdia);
+  border-radius: var(--radius-sm);
+  padding: 1px 8px;
+  margin-bottom: 6px;
+}
+
+.recipe-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+
+@media (max-width: 768px) {
+  .recipe-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.recipe-card {
+  border-top: 3px solid var(--accent-exdia);
+}
+
+.recipe-card-num {
+  display: inline-block;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--accent-exdia);
+  margin-bottom: 2px;
+}
+
+.recipe-card h3 {
+  font-size: var(--text-base);
+  margin: 0 0 8px;
+  padding: 0;
+  border: 0;
+}
+
+.recipe-card ol {
+  margin-top: 6px;
+  padding-left: 1.3em;
+  gap: 4px;
+}
+
+.recipe-card li,
+.recipe-card p {
+  font-size: var(--text-sm);
+  line-height: 1.55;
+}
+
+/* タブ見出し帯 */
+.tab-summary-card {
+  margin-top: 18px;
+  background-color: var(--bg-surface-1);
+  border-color: var(--border-strong);
+  border-top: 3px solid var(--edition-pro-ink);
+}
+
+.tab-summary-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 12px;
+  margin-bottom: 6px;
+}
+
+.tab-pill {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: var(--radius-sm);
+  background-color: var(--edition-pro-ink);
+  color: #ffffff;
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.tab-pill--teal {
+  background-color: var(--accent-exdia);
+}
+
+.tab-summary-title {
+  font-size: var(--text-h3);
+  font-weight: 700;
+  color: var(--ink-primary);
+  margin: 0;
+}
+
+/* 表スタイル */
+.manual-table-wrap {
+  margin-top: 12px;
+  overflow-x: auto;
+}
+
+.manual-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+  line-height: 1.55;
+  background-color: var(--bg-base);
+}
+
+.manual-table th,
+.manual-table td {
+  border: 1px solid var(--border-subtle);
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.manual-table thead th {
+  background-color: var(--bg-surface-2);
+  color: var(--ink-primary);
+  font-weight: 700;
+}
+
+.manual-table tbody th {
+  background-color: var(--bg-surface-1);
+  color: var(--ink-primary);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.manual-table .col-center {
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* UI ラベル強調 */
+.ui-label {
+  display: inline-block;
+  padding: 0 5px;
+  margin-inline: 1px;
+  font-size: 0.92em;
+  font-weight: 700;
+  color: var(--ink-primary);
+  background-color: var(--bg-surface-2);
+  border: 1px solid var(--border-strong);
+  border-radius: 3px;
+  line-height: 1.4;
+}
+
+/* 図版フレーム */
+.manual-figure {
+  margin: 16px 0 0;
+  background-color: var(--bg-base);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 10px;
+}
+
+.manual-figure-img-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--bg-surface-1);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  padding: 4px;
+}
+
+.manual-figure-img-wrap--white {
+  background-color: #ffffff;
+}
+
+.manual-figure img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.manual-figure figcaption {
+  margin-top: 8px;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+.fig-num {
+  font-weight: 700;
+  color: var(--accent-exdia);
+  margin-right: 6px;
+}
+
+.figure-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+  align-items: stretch;
+}
+
+.figure-pair .manual-figure {
+  margin-top: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.figure-pair .manual-figure-img-wrap {
+  flex: 1 1 auto;
+}
+
+@media (max-width: 720px) {
+  .figure-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.figure-split-wide {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+  margin-top: 12px;
+}
+
+@media (max-width: 780px) {
+  .figure-split-wide {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.figure-split-wide .manual-figure {
+  margin-top: 0;
+}
+
+.edition-chip-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: var(--radius-sm);
+  border: 1px solid #cfd8e0;
+  background-color: #ffffff;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+.status-ok {
+  color: var(--accent-exdia);
+  font-weight: 700;
+}
+
+.status-fixed {
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+
+/* よくある質問 */
+.manual-faq-list {
+  margin-top: 14px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+/* 奥付 */
+.manual-colophon {
+  margin-top: 24px;
+  padding: 14px 16px;
+  border: 1px solid var(--border-subtle);
+  border-top: 2px solid var(--ink-primary);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-surface-1);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  color: var(--ink-secondary);
+}
+
+.manual-colophon-title {
+  font-weight: 700;
+  color: var(--ink-primary);
+  margin-bottom: 6px;
+}
+
+/* Web版限定のクイック余白調整 */
+.web-hero-header {
+  padding-top: 8px;
+}
+
+/* ============================================================================
+ * 印刷 / PDF モード（@media print & ?print=1 body.print-mode）
+ * ========================================================================== */
+
+@page {
+  size: A4 portrait;
+  margin: 14mm 14mm 16mm 14mm;
+}
+
+body.print-mode,
+body.print-mode html {
+  background-color: #ffffff;
+}
+
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  html,
+  body {
+    font-size: 9.2pt;
+    line-height: 1.54;
+    background-color: #ffffff !important;
+    color: var(--ink-primary);
+  }
+
+  .site-header,
+  .mobile-drawer,
+  .breadcrumb,
+  .web-only,
+  .web-hero-header,
+  .manual-toc-box,
+  .mobile-purchase-bar,
+  .docs-cta-strip,
+  .site-footer,
+  .skip-link {
+    display: none !important;
+  }
+
+  main,
+  .container {
+    max-width: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  article.manual-article {
+    padding: 0 !important;
+  }
+
+  /* 専用表紙（1ページ目） */
+  .print-cover {
+    display: flex !important;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 263mm;
+    box-sizing: border-box;
+    border: 1.5pt solid var(--border-strong);
+    border-top: 6pt solid var(--accent-exdia);
+    border-radius: 4pt;
+    padding: 10mm 11mm 9mm;
+    background-color: #ffffff;
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .print-cover-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 5mm;
+    border-bottom: 0.75pt solid var(--border-subtle);
+  }
+
+  .print-cover-brand {
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+
+  .print-cover-brand img {
+    height: 8.5mm;
+    width: auto;
+  }
+
+  .print-cover-series {
+    font-size: 8.5pt;
+    font-weight: 700;
+    color: var(--accent-exdia);
+    letter-spacing: 0.04em;
+    border: 0.75pt solid var(--accent-exdia);
+    background-color: var(--accent-exdia-tint-subtle);
+    padding: 2pt 7pt;
+    border-radius: 2pt;
+  }
+
+  .print-cover-title-block {
+    margin-top: 6mm;
+  }
+
+  .print-cover-doc-type {
+    font-size: 10pt;
+    font-weight: 700;
+    color: var(--ink-muted);
+    letter-spacing: 0.08em;
+    margin: 0 0 3mm;
+  }
+
+  .print-cover-title {
+    font-size: 22pt;
+    font-weight: 700;
+    line-height: 1.28;
+    color: var(--ink-primary);
+    letter-spacing: -0.02em;
+    margin: 0;
+  }
+
+  .print-cover-subtitle {
+    font-size: 10.2pt;
+    line-height: 1.6;
+    color: var(--ink-secondary);
+    margin: 4mm 0 0;
+  }
+
+  .print-cover-badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5pt 8pt;
+    margin-top: 4.5mm;
+  }
+
+  .print-cover-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4pt;
+    padding: 2.5pt 8pt;
+    font-size: 8.5pt;
+    font-weight: 700;
+    border: 0.75pt solid #cfd8e0;
+    background-color: #ffffff;
+    border-radius: 2pt;
+    color: var(--ink-secondary);
+  }
+
+  .print-cover-badge--ver {
+    border-color: var(--accent-exdia);
+    background-color: var(--accent-exdia-tint-subtle);
+    color: var(--accent-exdia);
+  }
+
+  .print-cover-badge--release {
+    border-color: var(--border-strong);
+    background-color: var(--bg-surface-1);
+    color: var(--ink-primary);
+  }
+
+  .print-cover-hero {
+    margin-top: 5mm;
+    padding: 3mm;
+    border: 0.75pt solid var(--border-subtle);
+    border-radius: 3pt;
+    background-color: var(--bg-surface-1);
+    text-align: center;
+  }
+
+  .print-cover-hero img {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 92mm;
+    margin-inline: auto;
+    display: block;
+    border: 0.5pt solid var(--border-subtle);
+  }
+
+  .print-cover-hero-cap {
+    margin-top: 2mm;
+    font-size: 7.8pt;
+    color: var(--ink-muted);
+  }
+
+  .print-cover-toc {
+    margin-top: 5mm;
+    padding: 4.5mm 5.5mm;
+    background-color: var(--bg-surface-1);
+    border: 0.75pt solid var(--border-subtle);
+    border-radius: 3pt;
+  }
+
+  .print-cover-toc-title {
+    font-size: 9pt;
+    font-weight: 700;
+    color: var(--ink-primary);
+    margin: 0 0 2.5mm;
+    padding-bottom: 1.5mm;
+    border-bottom: 0.5pt solid var(--border-strong);
+  }
+
+  .print-cover-toc-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.2mm 6mm;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .print-cover-toc-grid li {
+    font-size: 8.2pt;
+    line-height: 1.45;
+    color: var(--ink-secondary);
+  }
+
+  .print-cover-toc-grid strong {
+    color: var(--accent-exdia);
+    margin-right: 4pt;
+  }
+
+  .print-cover-foot {
+    margin-top: 4mm;
+    padding-top: 3mm;
+    border-top: 0.5pt solid var(--border-subtle);
+    display: flex;
+    justify-content: space-between;
+    font-size: 7.8pt;
+    color: var(--ink-muted);
+  }
+
+  /* 各章の改ページ・余白調整 */
+  .manual-chapter {
+    padding-block: 0;
+    border-top: 0;
+    break-before: page;
+    page-break-before: always;
+  }
+
+  .manual-chapter.no-break-before {
+    break-before: auto;
+    page-break-before: auto;
+    margin-top: 7mm;
+  }
+
+  .manual-chapter-head {
+    padding-top: 3mm;
+    border-top: 2.5pt solid var(--accent-exdia);
+    margin-bottom: 4mm;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .manual-chapter-kicker {
+    font-size: 8pt;
+    margin-bottom: 1pt;
+  }
+
+  .manual-chapter h2 {
+    font-size: 14.5pt;
+    line-height: 1.28;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .manual-chapter h3 {
+    font-size: 10.6pt;
+    margin-top: 4.5mm;
+    margin-bottom: 2mm;
+    padding-bottom: 1mm;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .manual-chapter h4 {
+    font-size: 9.2pt;
+    margin-top: 3mm;
+    margin-bottom: 1.5mm;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .manual-chapter p {
+    font-size: 8.8pt;
+    line-height: 1.52;
+    margin-top: 1.6mm;
+  }
+
+  .manual-chapter ul,
+  .manual-chapter ol {
+    margin-top: 1.5mm;
+    gap: 1mm;
+    padding-left: 1.35em;
+  }
+
+  .manual-chapter li {
+    font-size: 8.6pt;
+    line-height: 1.48;
+  }
+
+  .ui-label {
+    font-size: 8pt;
+    padding: 0 3.5pt;
+    border-width: 0.6pt;
+    border-radius: 2pt;
+  }
+
+  code {
+    font-size: 8pt;
+    padding: 0 3pt;
+    border-width: 0.5pt;
+  }
+
+  .callout-card,
+  .tab-summary-card,
+  .info-card,
+  .recipe-card,
+  .manual-figure,
+  .figure-pair,
+  .figure-split-wide,
+  .manual-table-wrap,
+  .manual-colophon,
+  .faq-item {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .callout-card {
+    margin-top: 3mm;
+    padding: 2.8mm 3.6mm;
+    border-width: 0.75pt;
+    border-top-width: 2pt;
+  }
+
+  .callout-card-title {
+    font-size: 8.5pt;
+    margin-bottom: 1mm;
+  }
+
+  .callout-card p {
+    font-size: 8.1pt;
+    line-height: 1.46;
+    margin-top: 1mm;
+  }
+
+  .card-grid-2,
+  .card-grid-3,
+  .recipe-grid {
+    display: grid !important;
+    gap: 2.8mm;
+    margin-top: 2.8mm;
+  }
+
+  .card-grid-2,
+  .recipe-grid,
+  .figure-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .card-grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+
+  .manual-page-break {
+    break-before: page;
+    page-break-before: always;
+    margin-top: 0 !important;
+  }
+
+  .info-card,
+  .tab-summary-card,
+  .recipe-card {
+    padding: 2.8mm 3.4mm;
+    border-width: 0.75pt;
+  }
+
+  .tab-summary-card {
+    margin-top: 4mm;
+    border-top-width: 2pt;
+  }
+
+  .tab-summary-card.page-break-before {
+    break-before: page;
+    page-break-before: always;
+    margin-top: 0;
+  }
+
+  .tab-pill {
+    font-size: 7.8pt;
+    padding: 1pt 6pt;
+  }
+
+  .tab-summary-title {
+    font-size: 10.6pt;
+  }
+
+  .step-badge {
+    font-size: 7.5pt;
+    padding: 0.5pt 5pt;
+    margin-bottom: 1.5mm;
+  }
+
+  .recipe-card-num {
+    font-size: 7.6pt;
+  }
+
+  .recipe-card h3 {
+    font-size: 9.2pt;
+    margin-bottom: 1.5mm;
+  }
+
+  .recipe-card li,
+  .recipe-card p {
+    font-size: 8.1pt;
+    line-height: 1.44;
+  }
+
+  .manual-table-wrap {
+    margin-top: 2.5mm;
+    overflow: visible;
+  }
+
+  .manual-table {
+    font-size: 7.9pt;
+    line-height: 1.4;
+  }
+
+  .manual-table th,
+  .manual-table td {
+    padding: 1.7mm 2.2mm;
+    border-width: 0.6pt;
+  }
+
+  /* 図版サイズ制御（比率保持・見切れゼロ・自然な詰め） */
+  .manual-figure {
+    margin-top: 2.8mm;
+    padding: 2mm;
+    border-width: 0.6pt;
+  }
+
+  .manual-figure-img-wrap {
+    padding: 1mm;
+    border-width: 0.5pt;
+  }
+
+  .manual-figure img {
+    max-height: 76mm;
+  }
+
+  .manual-figure.fig--hero img {
+    max-height: 88mm;
+  }
+
+  .manual-figure.fig--tall img {
+    max-height: 86mm;
+  }
+
+  .manual-figure.fig--wide img {
+    max-height: 74mm;
+  }
+
+  .manual-figure.fig--pair img {
+    max-height: 58mm;
+  }
+
+  .manual-figure.fig--pair-tall img {
+    max-height: 76mm;
+  }
+
+  .manual-figure.fig--compact img {
+    max-height: 68mm;
+  }
+
+  .manual-figure figcaption {
+    margin-top: 1.6mm;
+    font-size: 7.5pt;
+    line-height: 1.4;
+  }
+
+  .figure-pair {
+    gap: 2.8mm;
+    margin-top: 2.8mm;
+  }
+
+  .figure-split-wide {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) !important;
+    gap: 3.2mm;
+    margin-top: 2mm;
+  }
+
+  .figure-split-wide--map {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) !important;
+  }
+
+  .faq-list {
+    border-top: 0.6pt solid var(--border-subtle);
+  }
+
+  .faq-item {
+    border-bottom: 0.6pt solid var(--border-subtle);
+    padding-block: 1.5mm;
+  }
+
+  .faq-summary {
+    font-size: 8.6pt;
+    padding-block: 1mm;
+    list-style: none;
+  }
+
+  .faq-summary::after {
+    display: none !important;
+  }
+
+  .faq-answer p {
+    font-size: 8.1pt;
+    line-height: 1.46;
+    margin-top: 0.8mm;
+  }
+
+  .manual-colophon {
+    margin-top: 4mm;
+    padding: 3mm 4mm;
+    font-size: 7.6pt;
+    line-height: 1.5;
+  }
+}
+
+/* ?print=1 で開かれた時の画面プレビュー補助 */
+body.print-mode .print-cover {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1.5px solid var(--border-strong);
+  border-top: 6px solid var(--accent-exdia);
+  border-radius: var(--radius-md);
+  padding: 28px 32px;
+  margin-bottom: 32px;
+  background-color: #ffffff;
+}
+
+body.print-mode .site-header,
+body.print-mode .breadcrumb,
+body.print-mode .web-only,
+body.print-mode .web-hero-header,
+body.print-mode .manual-toc-box,
+body.print-mode .mobile-purchase-bar,
+body.print-mode .docs-cta-strip,
+body.print-mode .site-footer {
+  display: none;
+}
+
+@media screen {
+  body.print-mode main .container {
+    max-width: 820px;
+    padding-block: 24px;
+  }
+}

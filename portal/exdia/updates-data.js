@@ -19,6 +19,92 @@
 
   root.EXDIA_UPDATES = [
     {
+      id: 'addon-station-board-pack',
+      desktopVersion: 'v27.10.3',
+      webVersion: 'v1.10.3',
+      title: '公式拡張パック「駅掲出統合ボード＆停車駅案内図パック」発売',
+      date: '2027-01-01',
+      datetimeAttr: '2027-01-01',
+      lead: '公式拡張パック「駅掲出統合ボード＆停車駅案内図パック」（1,480円・Plus / Pro / Ultra 対応）を発売し、完全操作ガイド（Web / A4 PDF）を公開しました。',
+      items: [
+        {
+          badge: 'new',
+          label: '新機能',
+          text: 'ExDia 公式拡張パック「駅掲出統合ボード＆停車駅案内図パック」（1,480円・税込／BOOTH: https://sekitan66325.booth.pm/items/9581917 ）を発売しました。Windows デスクトップ版 Plus / Pro / Ultra（`v27.10.0` 以降）に対応します。'
+        },
+        {
+          badge: 'new',
+          label: '新機能',
+          text: '駅掲出統合ボード（4タブ設定・種別書式・肩マーク省略・QRコード・カスタム画像・マイプリセット）と停車駅案内図エディタ（分岐曲線・60駅クラス多段折返し・縦長正立注記）を搭載しました。'
+        },
+        {
+          badge: 'improve',
+          label: '改善',
+          text: '全機能を画面付きで解説する完全操作ガイド（Web ガイド `/exdia/guides/station-board/` および A4 PDF 説明書）を公開しました。'
+        }
+      ],
+      links: [
+        {
+          label: 'BOOTH で購入（1,480円）↗',
+          href: 'https://sekitan66325.booth.pm/items/9581917',
+          external: true
+        },
+        {
+          label: '発売のお知らせを見る →',
+          href: './news/2027-01-01-station-board-addon/',
+          external: false
+        },
+        {
+          label: '完全操作ガイドを見る →',
+          href: './guides/station-board/',
+          external: false
+        },
+        {
+          label: '公式拡張アドオン一覧を見る →',
+          href: './addons/#pack-station-board',
+          external: false
+        }
+      ]
+    },
+    {
+      id: 'v27-10-3',
+      desktopVersion: 'v27.10.3',
+      webVersion: 'v1.10.3',
+      title: 'Desktop v27.10.3 / Web v1.10.3',
+      date: '2027-01-01',
+      datetimeAttr: '2027-01-01',
+      lead: 'ダイヤ図インスペクタからの駅作業直接編集に対応し、競合検知・TID・運用・スタフ／箱ダイヤ行路表・UI/UX・駅掲出ボードパック対応品質を大規模に改善しました。',
+      items: [
+        {
+          badge: 'new',
+          label: '新機能',
+          text: 'ダイヤ図画面で列車を選択した状態で、右インスペクタの「駅作業・増解結・運用」から始発駅・終着駅および任意の途中駅の駅作業（出区・入区・入換・接続・増解結・路線外始発／終着）を直接追加・編集・削除できるようになりました。'
+        },
+        {
+          badge: 'fix',
+          label: '修正',
+          text: '番線占有・閉塞／信号競合検知・遅延波及・TID ルーティング／列車位置、および運用ソルバーの連結伝播・解結プール・日界判定・分岐子駅編集時の車庫保護・編成重複防止・折返し線日跨ぎ保持など、コアエンジンの不具合を一括修正しました。'
+        },
+        {
+          badge: 'fix',
+          label: '修正',
+          text: '運転士スタフ・出力パッチ（色指定サニタイズ、秒表示／備考／ヘッダ色反映、余白クランプ、分岐・環状線キロ程）および箱ダイヤ式行路表／簡易行路表（手書き風フォント安全フォールバック、増解結コールアウト統一、日界・改ページ・運休・キロ程、出退勤自動追従）の不具合を修正しました。'
+        },
+        {
+          badge: 'improve',
+          label: '改善',
+          text: 'モーダル／ポップオーバーの Escape 順制御、IME 変換中 Enter 誤確定防止、Undo／Redo・削除確認の統一、ライト／ダーク両テーマの視認性・ヒットエリア・スクロール復元、および駅掲出統合ボード＆停車駅案内図パックの描画品質を改善しました。'
+        }
+      ],
+      links: [
+        {
+          label: '無料Web版を開く ↗',
+          href: 'https://exdia.sekitan.net/',
+          external: true
+        }
+      ]
+    },
+    {
       id: 'v27-10-2',
       desktopVersion: 'v27.10.2',
       webVersion: 'v1.10.2',

@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>駅掲出統合ボード＆停車駅案内図パック 操作ガイド｜ExDia</title>
+<meta name="description" content="ExDia公式拡張パック「駅掲出統合ボード＆停車駅案内図パック」（Plus/Pro/Ultra対応）の完全操作ガイド。4タブの時刻表ボード設定、種別書式、肩マーク省略、QR・画像配置、長大路線対応の停車駅案内図まで図版付きで解説します。">
+<link rel="canonical" href="https://sekitan.net/exdia/guides/station-board/">
+<meta property="og:title" content="駅掲出統合ボード＆停車駅案内図パック 操作ガイド｜ExDia">
+<meta property="og:description" content="Plus・Pro・Ultra対応の公式拡張パック「駅掲出統合ボード＆停車駅案内図パック」の全機能と使いこなしレシピを画面付きで解説します。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://sekitan.net/exdia/guides/station-board/">
+<meta property="og:image" content="https://sekitan.net/exdia/assets/addons/sbp-01-board-light.webp">
+<meta property="og:site_name" content="sekitan.net">
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="@sekitan66325" name="twitter:site"/>
+<meta content="#ffffff" name="theme-color"/>
+<link href="/exdia/assets/brand/icon-web.svg" rel="icon" type="image/svg+xml"/>
+<link href="/exdia/assets/brand/apple-touch-icon.png" rel="apple-touch-icon"/>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "sekitan.net",
+      "item": "https://sekitan.net/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "ExDia",
+      "item": "https://sekitan.net/exdia/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "活用ガイド",
+      "item": "https://sekitan.net/exdia/guides/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "駅掲出統合ボード＆停車駅案内図パック 操作ガイド",
+      "item": "https://sekitan.net/exdia/guides/station-board/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "駅掲出統合ボード＆停車駅案内図パック 完全操作ガイド",
+  "description": "ExDia公式拡張パック「駅掲出統合ボード＆停車駅案内図パック」（Plus・Pro・Ultra対応）の導入手順、統合ボードの4タブ設定、停車駅案内図の3タブと直接編集、カスタマイズレシピ、FAQを網羅した公式ガイド。",
+  "image": "https://sekitan.net/exdia/assets/addons/sbp-01-board-light.webp",
+  "inLanguage": "ja",
+  "dateModified": "2026-12-31",
+  "author": {
+    "@type": "Person",
+    "name": "せきたん",
+    "url": "https://sekitan.net/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "sekitan.net"
+  },
+  "mainEntityOfPage": "https://sekitan.net/exdia/guides/station-board/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "ExDia Plus でも全機能を使えますか？Pro や Ultra との違いは何ですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい。駅掲出統合ボードと停車駅案内図のデザイン設定、種別書式、肩マーク省略、マイプリセット、QRコード、カスタム画像、単体・全駅一括書き出しはすべて Plus で利用できます。違いは「出力下部のフッタークレジットを非表示または任意文字へ変更する設定」が Pro / Ultra 専用である点のみです（Plus は標準クレジット固定）。また、編集画面のダークテーマ表示は Pro / Ultra 本体の機能です。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "無料 Web 版でもこの拡張パックを使えますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "いいえ。駅掲出統合ボード＆停車駅案内図パックは Windows デスクトップ版（Plus / Pro / Ultra の v27.10.0 以降）専用です。無料 Web 版では利用できませんが、作成した .exdia ファイルを無料 Web 版で開いた場合も基本ダイヤデータはそのまま閲覧・編集・保存でき、拡張設定も失われません。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "設定したデザインを別の路線ファイルにも使い回せますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい。右パネルの「構成・番線」タブにある「マイプリセット」で現在の書式・組版・種別スタイルを名前付き保存しておけば、別路線を開いて「適用」するだけで簡単に使い回せます。別路線では種別名や階層の近さで自動的に書式が割り当てられ、適用先の駅別略称・QRコード・カスタム画像・個別注記は上書きされません。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "60 駅以上の長大路線でも見やすく配置できますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい。停車駅案内図エディタの「外観・注記」タブで「長大横長レイアウト」を「多段Uターン折返し」に切り替えると、1段あたりの駅数を指定して複数段へ自動的に折り返せます。縦長モードでは「縦長モードで多段カラム折返し」、統合ボード下部の埋め込み案内図では「主要駅抜粋」が利用できます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "追加した画像や QR コードのファイルサイズ・形式に制限はありますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "カスタム画像は PNG / JPEG / WebP / SVG 形式、1 ファイルあたり 1MB 以下に対応しています。統合ボードと停車駅案内図の両方へ追加でき、プレビュー上でのドラッグ移動や数値での位置・サイズ調整、前後順・透明度の変更ができます。"
+      }
+    }
+  ]
+}
+</script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;display=swap">
+<!-- Google tag (gtag.js) -->
+<script>
+    (function () {
+      var gaId = 'G-0GM4B0FTW9';
+      var isProd = location.hostname === 'sekitan.net';
+      var isGaDebug = false;
+      try {
+        isGaDebug = new URLSearchParams(location.search).get('ga_debug') === '1';
+      } catch (_) {}
+      window.__exdiaGaDebug = isGaDebug;
+      window.__exdiaGaDryRun = !isProd && !isGaDebug;
+      if (window.__exdiaGaDryRun) window['ga-disable-' + gaId] = true;
+    })();
+  </script>
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-0GM4B0FTW9"></script>
+<script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    if (!window.__exdiaGaDryRun) {
+      gtag('js', new Date());
+      if (location.hostname === 'sekitan.net') {
+        gtag('config', 'G-0GM4B0FTW9', { send_page_view: true });
+      } else {
+        gtag('config', 'G-0GM4B0FTW9', { debug_mode: true });
+      }
+    }
+  </script>
+<link rel="stylesheet" href="/shared/tokens.css?v=20270101a">
+<link rel="stylesheet" href="/shared/base.css?v=20270101a">
+<link rel="stylesheet" href="./manual.css">
+</head>
+<body class="theme-exdia">
+<script>
+  (function () {
+    try {
+      if (new URLSearchParams(location.search).get('print') === '1') {
+        document.body.classList.add('print-mode');
+        document.addEventListener('DOMContentLoaded', function () {
+          var ds = document.querySelectorAll('details');
+          for (var i = 0; i < ds.length; i++) ds[i].open = true;
+        });
+      }
+    } catch (_) {}
+  })();
+</script>
+<a class="skip-link" href="#main-content">本文へスキップ</a>
+<header class="site-header">
+<div class="container site-header-inner">
+<a class="brand-link" href="/exdia/">
+<img alt="ExDia" class="brand-logo-img" height="26" src="/exdia/assets/brand/logo-web.svg" width="86"/>
+</a>
+<nav aria-label="ExDia ナビゲーション" class="header-nav">
+<a class="header-nav-link" href="/exdia/">製品概要</a>
+<a class="header-nav-link" href="/exdia/pricing/">価格・比較</a>
+<a class="header-nav-link" href="/exdia/addons/">拡張アドオン</a>
+<a class="header-nav-link" href="/exdia/docs/">マニュアル</a>
+<a class="header-nav-link" href="/exdia/news/">ニュース</a>
+</nav>
+<div class="header-actions">
+<a class="btn btn--sm btn--primary" data-ga-placement="guide_station-board_header" href="https://exdia.sekitan.net/?from=guide_station-board_header" rel="noopener noreferrer" target="_blank">無料Web版を開く</a>
+</div>
+<div class="header-mobile-controls">
+<button aria-controls="mobile-drawer" aria-expanded="false" aria-label="メニューを開く" class="menu-toggle-btn" data-drawer-open="mobile-drawer" type="button">
+<svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24" width="22">
+<line x1="4" x2="20" y1="7" y2="7"></line>
+<line x1="4" x2="20" y1="12" y2="12"></line>
+<line x1="4" x2="20" y1="17" y2="17"></line>
+</svg>
+</button>
+</div>
+</div>
+</header>
+<dialog aria-label="ExDia メニュー" class="mobile-drawer" id="mobile-drawer">
+<div class="drawer-header">
+<span class="drawer-title">ExDia</span>
+<button aria-label="メニューを閉じる" class="drawer-close-btn" data-drawer-close="mobile-drawer" type="button">
+<svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24" width="20">
+<line x1="6" x2="18" y1="6" y2="18"></line>
+<line x1="18" x2="6" y1="6" y2="18"></line>
+</svg>
+</button>
+</div>
+<div class="drawer-body">
+<nav aria-label="モバイルナビゲーション" class="drawer-nav">
+<a href="/exdia/">製品概要</a>
+<a href="/exdia/pricing/">価格・比較</a>
+<a href="/exdia/addons/">拡張アドオン</a>
+<a href="/exdia/docs/">マニュアル</a>
+<a aria-current="page" href="/exdia/guides/">活用ガイド</a>
+<a href="/exdia/updates/">更新履歴</a>
+<a href="/exdia/news/">ニュース</a>
+</nav>
+<div class="drawer-cta">
+<a class="btn btn--primary" data-ga-placement="guide_station-board_drawer" href="https://exdia.sekitan.net/?from=guide_station-board_drawer" rel="noopener noreferrer" target="_blank">無料Web版を開く</a>
+</div>
+</div>
+</dialog>
+
+<main id="main-content">
+<div class="container">
+<nav aria-label="パンくずリスト" class="breadcrumb">
+<ol class="breadcrumb-list">
+<li><a href="/">sekitan.net</a><span aria-hidden="true">/</span></li>
+<li><a href="/exdia/">ExDia</a><span aria-hidden="true">/</span></li>
+<li><a href="/exdia/guides/">活用ガイド</a><span aria-hidden="true">/</span></li>
+<li><span class="breadcrumb-current">駅掲出統合ボード＆停車駅案内図パック 操作ガイド</span></li>
+</ol>
+</nav>
+
+<article class="manual-article" style="padding-block: 12px 72px;">
+
+<!-- ======================== PDF 専用表紙（1ページ目） ======================== -->
+<section class="print-cover" aria-label="説明書表紙">
+<div>
+<div class="print-cover-top">
+<div class="print-cover-brand">
+<img alt="ExDia" src="/exdia/assets/brand/logo-web.svg" width="96" height="29"/>
+</div>
+<span class="print-cover-series">公式拡張パック</span>
+</div>
+
+<div class="print-cover-title-block">
+<p class="print-cover-doc-type">完全操作ガイド（A4 PDF 版）</p>
+<h2 class="print-cover-title">駅掲出統合ボード＆<br/>停車駅案内図パック</h2>
+<p class="print-cover-subtitle">駅掲示用の統合発車時刻表ボードと、分岐・長大路線対応の停車駅案内図を<br/>1 つのダイヤデータから自動組版・精密編集するための公式マニュアル</p>
+
+<div class="print-cover-badges">
+<span class="print-cover-badge"><span class="ed-ink--plus">Plus</span>・<span class="ed-ink--pro">Pro</span>・<span class="ed-ink--ultra">Ultra</span> 対応</span>
+<span class="print-cover-badge print-cover-badge--ver">Desktop v27.10.0 以降</span>
+<span class="print-cover-badge print-cover-badge--release">2026年12月31日発売 ／ 1,480円（税込）</span>
+</div>
+</div>
+
+<div class="print-cover-hero">
+<img alt="駅掲出統合ボード編集画面の全体プレビュー（楓ヶ丘急行線 翠丘駅）" src="/exdia/assets/addons/sbp-01-board-light.webp"/>
+<p class="print-cover-hero-cap">駅掲出統合ボード編集画面（架空路線「楓ヶ丘急行線」翠丘駅の表示例）</p>
+</div>
+</div>
+
+<div>
+<div class="print-cover-toc">
+<p class="print-cover-toc-title">収録内容</p>
+<ul class="print-cover-toc-grid">
+<li><strong>第 1 章</strong>はじめに・対応エディションと導入手順</li>
+<li><strong>第 2 章</strong>クイックスタート（3 分で最初の 1 枚を書き出す）</li>
+<li><strong>第 3 章</strong>駅掲出統合ボード — 4 タブ完全リファレンス</li>
+<li><strong>第 4 章</strong>停車駅案内図エディタ — 3 タブ＆直接編集</li>
+<li><strong>第 5 章</strong>目的別・逆引きカスタマイズレシピ 6 選</li>
+<li><strong>第 6 章</strong>便利な小技・トラブルシューティング＆FAQ</li>
+</ul>
+</div>
+
+<div class="print-cover-foot">
+<span>制作・発行：せきたん / sekitan.net</span>
+<span>対象製品：ExDia 拡張パック（station_board_pack）</span>
+</div>
+</div>
+</section>
+
+<!-- ======================== Web 版ヘッダ ======================== -->
+<header class="web-hero-header">
+<span class="addon-edition-badge">
+<span><span class="ed-ink--plus">Plus</span>・<span class="ed-ink--pro">Pro</span>・<span class="ed-ink--ultra">Ultra</span> 対応<span class="badge-note">（Desktop v27.10.0 以降）</span></span>
+</span>
+<h1 style="margin-top: 14px;">駅掲出統合ボード＆停車駅案内図パック 操作ガイド</h1>
+<p class="section-lead">ダイヤデータから駅掲示用の統合発車時刻表ボードと停車駅案内図を自動作成し、種別書式・肩マーク・QRコード・画像・分岐曲線まで細かく整えるための公式説明書です。</p>
+<p class="manual-meta-note" style="margin-top: 8px;">ExDia 公式拡張パック ／ 2026年12月31日発売 ／ 1,480円（税込・買い切り） ／ 画面・図表はすべて架空路線データです</p>
+<div class="manual-hero-actions">
+<a class="btn btn--primary btn--sm" data-booth-item-id="9581917" data-ga-placement="guide_station-board_hero_pack_booth" href="https://sekitan66325.booth.pm/items/9581917" rel="noopener noreferrer" target="_blank">BOOTHで購入（1,480円） ↗</a>
+<a class="btn btn--secondary btn--sm" data-ga-placement="guide_station-board_pdf_dl" href="/exdia/assets/docs/station-board-pack-manual.pdf" download>完全版 PDF 説明書をダウンロード</a>
+<a class="btn btn--secondary btn--sm" href="/exdia/addons/#pack-station-board">拡張パック案内を見る</a>
+<a class="btn btn--secondary btn--sm" data-booth-url="default" data-ga-placement="guide_station-board_hero_booth" href="https://sekitan66325.booth.pm/items/9206447" rel="noopener noreferrer" target="_blank">ExDia 本体（BOOTH）を見る</a>
+</div>
+</header>
+
+<nav aria-label="目次" class="manual-toc-box">
+<p class="manual-toc-title">目次</p>
+<ul class="manual-toc-list">
+<li><a href="#chapter-1">第 1 章：はじめに・対応エディションと導入手順</a></li>
+<li><a href="#chapter-2">第 2 章：クイックスタート（3 分で最初の 1 枚）</a></li>
+<li><a href="#chapter-3">第 3 章：駅掲出統合ボード — 4 タブ完全リファレンス</a></li>
+<li><a href="#chapter-4">第 4 章：停車駅案内図エディタ — 3 タブ＆直接編集</a></li>
+<li><a href="#chapter-5">第 5 章：目的別・逆引きカスタマイズレシピ 6 選</a></li>
+<li><a href="#chapter-6">第 6 章：便利な小技・トラブルシューティング＆FAQ</a></li>
+</ul>
+</nav>
+
+<!-- ======================== 第 1 章 ======================== -->
+<section class="manual-chapter" id="chapter-1">
+<div class="manual-chapter-head">
+<span class="manual-chapter-kicker">CHAPTER 01</span>
+<h2>はじめに・対応エディションと導入手順</h2>
+</div>
+
+<p><strong>駅掲出統合ボード＆停車駅案内図パック</strong>（<code>station_board_pack</code>）は、ExDia のダイヤデータから「駅掲示用の横長・統合発車時刻表ボード」と「単体・埋め込み兼用の停車駅案内図」を自動作成・編集できる買い切り型の公式拡張パックです。時刻表の編集と見た目の仕上げを同じ画面内で完結できるため、ダイヤ改正のたびに別の作図ソフトで描き直す手間をなくせます。</p>
+
+<h3>収録している 2 つの機能</h3>
+<div class="card-grid-2">
+<div class="info-card">
+<h4>駅掲出統合ボード</h4>
+<p>上下 2 方面統合・片方面大判 2 列・番線別・1 ダイヤ単票など、駅コンコースやホームで見かける発車時刻表ボードを自動組版します。種別ごとの囲み枠や袋文字、規定行先の省略と「肩マーク」、接続記号、QR コード、ロゴ画像、埋め込み停車駅案内図まで 1 枚にまとめられます。</p>
+</div>
+<div class="info-card">
+<h4>停車駅案内図エディタ</h4>
+<p>横長・縦長・ボード埋め込みの 3 レイアウトで停車駅案内図を自動生成します。分岐・合流・バイパス・多段分岐を曲線や角丸で整え、60〜100 駅クラスの長大路線は多段 U ターン折返しや自動幅拡張に対応。駅名や注記・画像を画面上で直接ドラッグして微調整できます。</p>
+</div>
+</div>
+
+<h3>対応エディション比較（Plus・Pro・Ultra 初の 3 エディション対応）</h3>
+<p>本パックは Windows デスクトップ版 <strong><span class="ed-ink--plus">Plus</span> / <span class="ed-ink--pro">Pro</span> / <span class="ed-ink--ultra">Ultra</span></strong>（<code>v27.10.0</code> 以降）に対応しています。<strong>Plus でもデザイン・レイアウト・マイプリセット・単体／全駅一括書き出しのすべての機能が利用できます。</strong></p>
+
+<div class="manual-table-wrap">
+<table class="manual-table">
+<thead>
+<tr>
+<th scope="col">機能・利用範囲</th>
+<th scope="col" class="col-center">Web（無料）</th>
+<th scope="col" class="col-center"><span class="ed-ink--plus">Plus</span></th>
+<th scope="col" class="col-center"><span class="ed-ink--pro">Pro</span></th>
+<th scope="col" class="col-center"><span class="ed-ink--ultra">Ultra</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>拡張パックの導入・基本動作（<code>v27.10.0</code> 以降）</td>
+<td class="col-center status-fixed">非対応</td>
+<td class="col-center status-ok">対応</td>
+<td class="col-center status-ok">対応</td>
+<td class="col-center status-ok">対応</td>
+</tr>
+<tr>
+<td>駅掲出統合ボードの全レイアウト・4 タブ編集・マイプリセット</td>
+<td class="col-center status-fixed">非対応</td>
+<td class="col-center status-ok">全機能対応</td>
+<td class="col-center status-ok">全機能対応</td>
+<td class="col-center status-ok">全機能対応</td>
+</tr>
+<tr>
+<td>停車駅案内図の全レイアウト（横長・縦長・埋込）・直接ドラッグ編集</td>
+<td class="col-center status-fixed">非対応</td>
+<td class="col-center status-ok">全機能対応</td>
+<td class="col-center status-ok">全機能対応</td>
+<td class="col-center status-ok">全機能対応</td>
+</tr>
+<tr>
+<td>単体・全駅一括書き出し（印刷 / PDF / SVG / PNG ZIP）</td>
+<td class="col-center status-fixed">非対応</td>
+<td class="col-center status-ok">全機能対応</td>
+<td class="col-center status-ok">全機能対応</td>
+<td class="col-center status-ok">全機能対応</td>
+</tr>
+<tr>
+<td>フッタークレジットの非表示・任意文字列印字</td>
+<td class="col-center status-fixed">—</td>
+<td class="col-center status-fixed">標準固定</td>
+<td class="col-center status-ok">設定可</td>
+<td class="col-center status-ok">設定可</td>
+</tr>
+<tr>
+<td>編集画面のダークテーマ表示（ExDia 本体の機能）</td>
+<td class="col-center status-fixed">—</td>
+<td class="col-center status-fixed">ライトのみ</td>
+<td class="col-center status-ok">対応</td>
+<td class="col-center status-ok">対応</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<div class="callout-card callout-card--neutral">
+<p class="callout-card-title">データ互換性と未導入環境での扱い</p>
+<p>本パックの調整内容は <code>.exdia</code> ファイル内に保存されます。拡張パック未導入の環境や無料 Web 版で同じファイルを開いても、基本のダイヤ・時刻表はそのまま閲覧・編集・保存でき、本パックの設定データも消えません。</p>
+</div>
+
+<h3>導入 3 ステップ</h3>
+<div class="card-grid-3">
+<div class="info-card">
+<span class="step-badge">STEP 1</span>
+<h4>拡張パックを読み込む</h4>
+<p>ExDia の上部メニューから <span class="ui-label">ファイル</span> → <span class="ui-label">アドオン（拡張機能）管理…</span> を開き、同梱の <code>.exdlc</code> ファイルを選択します（ウィンドウへ直接ドラッグ＆ドロップしても有効化できます）。</p>
+</div>
+<div class="info-card">
+<span class="step-badge">STEP 2</span>
+<h4>「駅時刻表」画面を開く</h4>
+<p>路線ファイルを開いた状態で、ExDia の画面タブから <span class="ui-label">駅時刻表</span> を選びます。時刻表の入力が終わっていなくても、途中データからそのまま確認できます。</p>
+</div>
+<div class="info-card">
+<span class="step-badge">STEP 3</span>
+<h4>モードを切り替える</h4>
+<p>画面上部のモード切替から <span class="ui-label">統合ボード</span> または <span class="ui-label">停車駅案内図</span> を選択すると、専用プレビューと右側の設定パネルが開きます。</p>
+</div>
+</div>
+</section>
+
+<!-- ======================== 第 2 章 ======================== -->
+<section class="manual-chapter" id="chapter-2">
+<div class="manual-chapter-head">
+<span class="manual-chapter-kicker">CHAPTER 02</span>
+<h2>クイックスタート（3 分で最初の 1 枚を書き出す）</h2>
+</div>
+
+<p>まずは細かな調整をせず、既定スタイルで最初の 1 枚を書き出してみましょう。ダイヤが 1 本以上登録された路線データがあれば、次の 4 手順ですぐに印刷用 PDF や SVG・PNG 画像を作成できます。</p>
+
+<ol>
+<li><strong>対象駅を選ぶ</strong>：上部ツールバー左の駅切替メニューから、出力したい駅を選びます（例：<code>2. 翠丘</code>）。中央にボード全体が自動表示されます。</li>
+<li><strong>全体の見た目を選ぶ</strong>：右パネルの <span class="ui-label">構成・番線</span> タブ内にある <span class="ui-label">全体スタイルプリセット</span> から、<code>標準シンプル</code> / <code>カラーボックス</code> / <code>アウトライン</code> / <code>セル全体ティント</code> / <code>モノクロ掲示印刷</code> のいずれかを選びます。</li>
+<li><strong>倍率を合わせる</strong>：見づらい場合はツールバーの <span class="ui-label">フィット</span> を押すと画面内に収まります。<span class="ui-label">100%</span> ボタンや <kbd>Ctrl</kbd>＋マウスホイールでも拡大縮小できます。</li>
+<li><strong>ファイルへ書き出す</strong>：ツールバー右端の <span class="ui-label">出力 ▾</span> を開き、目的に合わせて <span class="ui-label">印刷 / PDF 保存（現在の駅）</span>、<span class="ui-label">SVG 保存（現在の駅）</span>、<span class="ui-label">PNG 保存（現在の駅・2x）</span> のいずれかを実行します。全駅分をまとめて作りたい場合は <span class="ui-label">全駅一括 SVG 出力</span> や <span class="ui-label">全駅一括 PNG ZIP 出力</span> を選びます。</li>
+</ol>
+
+<figure class="manual-figure fig--hero">
+<div class="manual-figure-img-wrap">
+<img alt="駅掲出統合ボードの編集画面（ライトテーマ）。上部ツールバーにモード切替・駅選択・ズーム・出力メニュー、中央に楓ヶ丘急行線 翠丘駅の統合ボードプレビュー、右側に4タブの設定パネルが並ぶ" src="/exdia/assets/addons/sbp-01-board-light.webp"/>
+</div>
+<figcaption><span class="fig-num">図 1</span><strong>駅掲出統合ボードの編集画面（ライトテーマ）</strong>。①上部ツールバー（モード切替・駅選択・拡大率・出力 ▾）、②中央プレビュー（セルやロゴ・QR を直接操作可能）、③右側 4 タブ設定パネル（<span class="ui-label">構成・番線</span> / <span class="ui-label">種別書式</span> / <span class="ui-label">文字・外観</span> / <span class="ui-label">接続・記事</span>）。</figcaption>
+</figure>
+
+<h3>上部ツールバーの主なボタン</h3>
+<div class="manual-table-wrap">
+<table class="manual-table">
+<thead>
+<tr>
+<th scope="col">ボタン・項目名</th>
+<th scope="col">役割</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>統合ボード / 停車駅案内図</th>
+<td>2 つの機能を切り替えます。どちらの画面でも同じ対象駅・設定データを共有します。</td>
+</tr>
+<tr>
+<th>対象駅リスト</th>
+<td>表示・編集する駅を切り替えます。分岐ダミー駅には目印が付きます。</td>
+</tr>
+<tr>
+<th>− / フィット / 100% / ＋</th>
+<td>表示倍率（20%〜200%）を調整します。右隣に現在のボード画像サイズ（px）も表示されます。</td>
+</tr>
+<tr>
+<th>体裁</th>
+<td>右側の設定パネルを開閉します（キーボードの <kbd>Ctrl</kbd>+<kbd>I</kbd> でも開閉可能）。</td>
+</tr>
+<tr>
+<th>出力 ▾</th>
+<td>単体の印刷/PDF・SVG・PNG(2x)、および全駅一括の印刷/PDF・SVG・PNG ZIP を実行します。</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<!-- ======================== 第 3 章 ======================== -->
+<section class="manual-chapter" id="chapter-3">
+<div class="manual-chapter-head">
+<span class="manual-chapter-kicker">CHAPTER 03</span>
+<h2>駅掲出統合ボード — 4 タブ完全リファレンス</h2>
+</div>
+
+<p>統合ボードの右側パネルは 4 つのタブに分かれています。変更したい内容から、まずは下の早見表で開くタブを確認してください。</p>
+
+<div class="manual-table-wrap">
+<table class="manual-table">
+<thead>
+<tr>
+<th scope="col">タブ名</th>
+<th scope="col">変えたい内容・主な設定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>構成・番線</th>
+<td>上下2方面／片方面／番線別の割付、平休ダイヤの割当、番線バッジ、見出し・のりば文字の上書き、マイプリセット保存・共有、全駅一括出力</td>
+</tr>
+<tr>
+<th>種別書式</th>
+<td>特急・快速・普通などの個別デザイン（適用範囲・背景塗り・囲み枠／二重枠・角丸・文字色・袋文字・書式コピー）</td>
+</tr>
+<tr>
+<th>文字・外観</th>
+<td>全体フォント・数字専用フォント、文字倍率、セル密度、精密寸法微調整、行先「肩マーク」省略、当駅始発マーク、両数表示、配色テーマ</td>
+</tr>
+<tr>
+<th>接続・記事</th>
+<td>連絡マーク（△/□/■）の自動・個別設定、駅別行先略称、凡例区切り記号、埋め込み案内図、QR コード、カスタム画像、フッタークレジット</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<!-- タブ1 -->
+<div class="tab-summary-card">
+<div class="tab-summary-head">
+<span class="tab-pill">タブ 1</span>
+<h3 class="tab-summary-title" style="border:0;margin:0;padding:0;">構成・番線</h3>
+</div>
+<p>時刻表全体の「面割り」「どのダイヤと番線を並べるか」「保存済みマイプリセット」を管理します。</p>
+</div>
+
+<div class="figure-split-wide">
+<div>
+<h4>構成モード（4 種）</h4>
+<ul>
+<li><span class="ui-label">上下2方面統合</span>：左右に上り／下りを並べた標準形式です。<span class="ui-label">空方面パネルを自動省略（終着駅）</span> をオンにすると、片方面のみ発車がある終着駅では空きパネルが自動で隠れます。</li>
+<li><span class="ui-label">片方面（平休2列）</span>：1 つの方面を大きく取り、平日と土休日を 2 列で大きく見せます。<span class="ui-label">表示対象方向</span> で上り／下りを選びます。</li>
+<li><span class="ui-label">1方面×1ダイヤ単票</span>：平日のみ・土休日のみなど、1 つの方面と 1 つのダイヤを横長に組みます。</li>
+<li><span class="ui-label">番線別（のりば別）</span>：のりばごとに時刻表を分けます。<span class="ui-label">1枚に統合</span> か <span class="ui-label">1番線1シート</span> かを選び、<span class="ui-label">対象番線フィルタ</span> で確認できます。</li>
+</ul>
+
+<h4>列車別番線バッジとダイヤ割当</h4>
+<ul>
+<li><span class="ui-label">列車別番線バッジ</span>：<span class="ui-label">非表示</span> / <span class="ui-label">主要番線以外のみ</span> / <span class="ui-label">全列車に表示</span> から選択。形状は <span class="ui-label">丸囲み</span>・<span class="ui-label">[1]</span>・<span class="ui-label">濃色チップ</span> の 3 種です。非表示のときも <span class="ui-label">複数番線時に右肩小文字を表示</span> を利用できます。</li>
+<li><span class="ui-label">平日ダイヤ</span> / <span class="ui-label">土休日ダイヤ</span>：自動推定のほか、任意のダイヤ名や <span class="ui-label">なし（1ダイヤ共通）</span> を指定できます。</li>
+<li><span class="ui-label">左ブロック方面</span> / <span class="ui-label">右ブロック方面</span>・<span class="ui-label">改正日表記</span>・選択駅ごとの <span class="ui-label">方面見出し</span> / <span class="ui-label">英語副題</span> / <span class="ui-label">のりば表記</span> の上書きもここで行います。</li>
+</ul>
+</div>
+
+<figure class="manual-figure fig--tall">
+<div class="manual-figure-img-wrap manual-figure-img-wrap--white">
+<img alt="片方面（平休2列）構成モードで出力されたみなと森急行線 高砂駅の統合時刻表ボード。路線カラー帯ヘッダに平日と土休日が広く2列に並ぶ" src="/exdia/assets/addons/sbp-09-output-single-wide.webp"/>
+</div>
+<figcaption><span class="fig-num">図 2</span><strong>片方面（平休2列）の出力例</strong>（架空路線「みなと森急行線」高砂駅）。方面別・番線別にホームへ掲示したい場合や、本数が多い駅の見やすさを高めたい場合に適しています。</figcaption>
+</figure>
+</div>
+
+<h4>マイプリセット管理（別路線への使い回し・JSON 共有）</h4>
+<p>こだわって作り込んだ書式・組版・フォント・種別スタイルを名前付きで ExDia 本体に保存できます。<span class="ui-label">新規保存</span> / <span class="ui-label">適用</span> / <span class="ui-label">上書き</span> / <span class="ui-label">改名</span> / <span class="ui-label">削除</span> に加え、<span class="ui-label">JSON書出</span> / <span class="ui-label">JSON読込</span> でファイルとしてバックアップ・共有できます。</p>
+<div class="callout-card">
+<p class="callout-card-title">別路線へ適用するときの自動マッチング</p>
+<p>マイプリセットを別の路線に <span class="ui-label">適用</span> すると、種別名や優等〜普通の階層をもとに自動で近い種別へ書式が割り当てられます。駅固有の略称・QRコード・カスタム画像・個別注記は保存対象に含まれず、適用先の路線データが壊れることはありません。</p>
+</div>
+
+<!-- タブ2 -->
+<div class="tab-summary-card page-break-before">
+<div class="tab-summary-head">
+<span class="tab-pill">タブ 2</span>
+<h3 class="tab-summary-title" style="border:0;margin:0;padding:0;">種別書式</h3>
+</div>
+<p>列車種別ごとに、ミニプレビューを見ながら囲み枠・背景塗り・袋文字などを細かく作り込めます。</p>
+</div>
+
+<p>まず <span class="ui-label">構成・番線</span> タブの <span class="ui-label">全体スタイルプリセット</span>（5 種：<code>標準シンプル</code> / <code>カラーボックス</code> / <code>アウトライン</code> / <code>セル全体ティント</code> / <code>モノクロ掲示印刷</code>）で大まかな方向性を決めてから、このタブで各行をクリックして個別調整するのが効率的です。</p>
+
+<figure class="manual-figure fig--hero">
+<div class="manual-figure-img-wrap">
+<img alt="種別書式タブで特急行をクリックし、詳細スタイルポップオーバーが開いた画面。適用範囲・背景塗り・枠線・二重枠・角丸・文字色・袋文字などの設定項目が見える" src="/exdia/assets/addons/sbp-03-type-popover.webp"/>
+</div>
+<figcaption><span class="fig-num">図 3</span><strong>種別書式タブと個別編集ポップオーバー</strong>。各行の左端にミニプレビュー、右端に <code>標準</code> / <code>個別</code> バッジが表示されます。</figcaption>
+</figure>
+
+<div class="manual-table-wrap">
+<table class="manual-table">
+<thead>
+<tr>
+<th scope="col">ポップオーバー項目</th>
+<th scope="col">選べる内容と効果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>適用範囲</th>
+<td><span class="ui-label">文字のみ</span> / <span class="ui-label">分数字ボックス</span> / <span class="ui-label">種別バッジのみ</span> / <span class="ui-label">発車セル全体</span> から、色や枠を掛ける範囲を選びます。</td>
+</tr>
+<tr>
+<th>背景塗り</th>
+<td><span class="ui-label">なし</span> / <span class="ui-label">種別色ベタ</span> / <span class="ui-label">種別淡色ティント</span> / <span class="ui-label">任意色</span>。淡色ティントは白地上で読みやすい薄い背景を作ります。</td>
+</tr>
+<tr>
+<th>枠線・太さ・線種</th>
+<td><span class="ui-label">なし</span> / <span class="ui-label">種別色</span> / <span class="ui-label">任意色</span>。太さは 0.5〜2.5、線種は <span class="ui-label">実線</span> / <span class="ui-label">二重枠</span> / <span class="ui-label">破線</span> を指定できます。</td>
+</tr>
+<tr>
+<th>角丸・文字色</th>
+<td>角丸は <span class="ui-label">直角</span> / <span class="ui-label">小角丸</span> / <span class="ui-label">強角丸</span> / <span class="ui-label">丸/ピル</span>。文字色は <span class="ui-label">自動コントラスト</span> / <span class="ui-label">種別色</span> / <span class="ui-label">白抜き</span> / <span class="ui-label">濃灰・黒</span> / <span class="ui-label">任意色</span>。</td>
+</tr>
+<tr>
+<th>袋文字（文字縁取り）</th>
+<td><span class="ui-label">袋文字（文字縁取り）を有効化</span> をオンにすると、太さ（0.5〜3.0）と縁取り色を指定して文字をくっきり浮き立たせます。</td>
+</tr>
+<tr>
+<th>分太字・種別省略・コピー</th>
+<td><span class="ui-label">分太字</span> や <span class="ui-label">種別省略</span> の切替、<span class="ui-label">書式コピー</span> で他種別への複製、<span class="ui-label">標準に戻す</span> で解除ができます。</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<!-- タブ3 -->
+<div class="tab-summary-card page-break-before">
+<div class="tab-summary-head">
+<span class="tab-pill">タブ 3</span>
+<h3 class="tab-summary-title" style="border:0;margin:0;padding:0;">文字・外観</h3>
+</div>
+<p>書体、数字専用フォント、文字倍率、精密寸法、規定行先の省略と「肩マーク」、配色テーマを調整します。</p>
+</div>
+
+<ul>
+<li><strong>フォント系統 ＆ 数字専用フォント</strong>：本文の <span class="ui-label">フォント系統</span>（<code>標準モダンゴシック</code> / <code>案内サイン丸ゴシック</code> / <code>高密度ゴシック</code> / <code>明朝掲示風</code> / <code>カスタム（ローカル書体）</code>）とは独立して、<span class="ui-label">数字専用フォント</span>（<code>本文フォントと同じ</code> / <code>グロテスク</code> / <code>ジオメトリック</code> / <code>産業DIN系</code> / <code>クラシックセリフ</code> / <code>カスタム（書体名指定）</code>）を選べます。</li>
+<li><strong>文字サイズ倍率・密度・折返し列数</strong>：<span class="ui-label">見出し (%)</span>・<span class="ui-label">分数字 (%)</span>・<span class="ui-label">種別・行先 (%)</span>・<span class="ui-label">記事・図 (%)</span> を 5% 刻みで調整。あわせて <span class="ui-label">セル密度</span>（<code>高密度</code> / <code>標準</code> / <code>ゆったり</code>）と <span class="ui-label">1時間最大列数</span>（<code>自動</code> / 5〜16 列）を指定できます。</li>
+<li><strong>精密寸法・列揃えの微調整（折りたたみ）</strong>：項目を開くと、<span class="ui-label">1時間最大本数へ列幅を自動圧縮</span>、<span class="ui-label">セル水平揃え</span>（<code>左揃え</code> / <code>中央</code> / <code>均等</code>）、および <span class="ui-label">セル幅 (px)</span>・<span class="ui-label">サブ行高 (px)</span>・<span class="ui-label">セル内行間</span>・<span class="ui-label">時ガター幅</span>・<span class="ui-label">パネル間隔</span>・<span class="ui-label">凡例行間</span> を 1px 単位で微調整できます。<span class="ui-label">寸法微調整をリセット</span> で初期値へ戻せます。</li>
+<li><strong>ボード配色テーマ</strong>：<span class="ui-label">ヘッダ帯テーマ</span>（<code>標準スレート</code> / <code>路線カラー連動</code> / <code>ダークブラック</code> / <code>白地＋太罫線</code> / <code>カスタム色</code>）と、<span class="ui-label">偶数時ストライプ濃淡</span>（<code>なし</code> / <code>薄</code> / <code>標準</code>）を切り替えられます。</li>
+</ul>
+
+<div class="figure-pair">
+<figure class="manual-figure fig--pair-tall">
+<div class="manual-figure-img-wrap">
+<img alt="文字・外観タブで精密寸法・列揃えの微調整パネルを開いた画面" src="/exdia/assets/addons/sbp-04-typography.webp"/>
+</div>
+<figcaption><span class="fig-num">図 4</span><strong>文字・外観タブ（精密寸法パネル展開時）</strong>。数字専用フォントやセル幅・行間などを細かく調整できます。</figcaption>
+</figure>
+
+<figure class="manual-figure fig--pair-tall">
+<div class="manual-figure-img-wrap manual-figure-img-wrap--white">
+<img alt="肩マーク省略を適用した楓ヶ丘急行線 翠丘駅の出力ボード。規定行先は無印にし、途中駅止まりだけ左肩の略称囲みバッジで表示されている" src="/exdia/assets/addons/sbp-08-output-shoulder.webp"/>
+</div>
+<figcaption><span class="fig-num">図 5</span><strong>肩マーク省略の出力例</strong>（楓ヶ丘急行線 翠丘駅）。全線通し（白鷺ターミナル行）を無印にし、途中駅止まりだけ左肩バッジで際立たせています。</figcaption>
+</figure>
+</div>
+
+<h3>行先・始発・両数ルール（肩マーク省略の仕組み）</h3>
+<div class="manual-table-wrap">
+<table class="manual-table">
+<thead>
+<tr>
+<th scope="col">設定項目</th>
+<th scope="col">内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>行先配置様式</th>
+<td><span class="ui-label">下段表示</span>（全列車の下段に行先を表示）または <span class="ui-label">肩マーク省略</span>（規定行先を無印にし、途中駅止まりや分岐行先だけ肩マークで表示）。</td>
+</tr>
+<tr>
+<th>規定行先の判定</th>
+<td>肩マーク省略時に使用。<span class="ui-label">最多本数の駅を自動判定</span> または <span class="ui-label">指定駅を規定行先にする</span>（複数駅をチップで追加可能）。</td>
+</tr>
+<tr>
+<th>肩マーク様式（4 種）</th>
+<td><span class="ui-label">略称囲みバッジ [楓]</span> / <span class="ui-label">枠なし略称</span> / <span class="ui-label">縮小駅名チップ</span> / <span class="ui-label">記号割当 (▲◆★)</span>。記事欄の凡例にも自動で反映されます。</td>
+</tr>
+<tr>
+<th>肩配置位置（3 種）</th>
+<td><span class="ui-label">左肩</span> / <span class="ui-label">右肩</span> / <span class="ui-label">分の上肩</span> から選択できます。</td>
+</tr>
+<tr>
+<th>その他の表記ルール</th>
+<td><span class="ui-label">行先文字数</span>（自動重複回避／1〜3文字／フル駅名）、<span class="ui-label">最下位種別（普通）の略称を省略</span>、<span class="ui-label">最多終着駅の行先表記を省略＋注記</span>、<span class="ui-label">記事欄に行先略称凡例を自動出力</span>、<span class="ui-label">当駅始発マークを表示＋記事注記</span>（<code>●</code> / <code>始</code>）、<span class="ui-label">編成両数表示</span>（<code>非表示</code> / <code>セル内ミニ表記</code> / <code>最多両数以外のみ記号</code>）。</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<!-- タブ4 -->
+<div class="tab-summary-card page-break-before">
+<div class="tab-summary-head">
+<span class="tab-pill">タブ 4</span>
+<h3 class="tab-summary-title" style="border:0;margin:0;padding:0;">接続・記事</h3>
+</div>
+<p>連絡マーク、駅別行先略称、記事欄の凡例・埋め込み案内図、QR コード、カスタム画像、フッタークレジットを扱います。</p>
+</div>
+
+<div class="manual-table-wrap">
+<table class="manual-table">
+<thead>
+<tr>
+<th scope="col">セクション</th>
+<th scope="col">主な操作と設定内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>接続記号（自動＋個別）</th>
+<td>プレビュー上の発車セルをクリックすると、その列車だけ <span class="ui-label">自動</span> / <span class="ui-label">△</span> / <span class="ui-label">□</span> / <span class="ui-label">■</span> / <span class="ui-label">除外</span> を切り替えられます。<span class="ui-label">緩急・他路線接続の自動付与を有効化</span> で検出候補からルールを採用できます。</td>
+</tr>
+<tr>
+<th>駅別行先略称</th>
+<td>対象駅を選んで任意の略称（最大 8 文字）を登録すると、自動略称より優先して表示されます。</td>
+</tr>
+<tr>
+<th>記事欄・凡例・休祝日注記</th>
+<td><span class="ui-label">凡例区切り記号</span>（<code> = </code> / <code>：</code> / <code> ― </code> / <code> … </code> / <code> → </code> / 空白 / カスタム文字列）、<span class="ui-label">自由追記注記（改行区切り）</span>、<span class="ui-label">休祝日バッジ文字</span>、<span class="ui-label">休祝日注記本文</span> を編集できます。</td>
+</tr>
+<tr>
+<th>埋め込み停車駅案内図</th>
+<td><span class="ui-label">埋め込み停車駅案内図を表示</span> のオン／オフと、水平配置（<span class="ui-label">左</span> / <span class="ui-label">中央</span> / <span class="ui-label">右</span>）を指定できます。</td>
+</tr>
+<tr>
+<th>QR コード</th>
+<td><span class="ui-label">QR コードを表示</span> をオンにして <span class="ui-label">QR URL</span> と <span class="ui-label">キャプション（最大2行）</span> を入力します。配置は <span class="ui-label">記事欄 右下（既定）</span> / <span class="ui-label">記事欄 左下</span> / <span class="ui-label">ヘッダ右上</span> / <span class="ui-label">自由座標（ドラッグ可）</span>、サイズは 48〜220px です。</td>
+</tr>
+<tr>
+<th>カスタム画像</th>
+<td>PNG / JPEG / WebP / SVG（1MB 以下）を <span class="ui-label">画像を追加（ドラッグ移動可）</span> で配置します。プレビュー上で直接ドラッグできるほか、X/Y・幅・高さ・透明度・前後順（<span class="ui-label">背面</span> / <span class="ui-label">前面</span>）も調整できます。</td>
+</tr>
+<tr>
+<th>フッタークレジット</th>
+<td><span class="ed-ink--pro">Pro</span>・<span class="ed-ink--ultra">Ultra</span> では標準表記・任意文字列・非表示を切り替えられます。<span class="ed-ink--plus">Plus</span> では標準クレジット固定となります。</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<figure class="manual-figure fig--hero" style="margin-top: 4mm;">
+<div class="manual-figure-img-wrap">
+<img alt="接続・記事タブの下部を表示した画面。QRコード・カスタム画像レイヤー・フッタークレジット設定が並んでいる" src="/exdia/assets/addons/sbp-05-footer-images.webp"/>
+</div>
+<figcaption><span class="fig-num">図 6</span><strong>接続・記事タブ（QR・カスタム画像・フッタークレジット設定）</strong>。ロゴ画像や QR コードをボード上に自由配置し、出力下部のクレジットも一括管理できます。</figcaption>
+</figure>
+
+<div class="callout-card callout-card--plus">
+<p class="callout-card-title">QR コードと画像が重なったときの調整方法</p>
+<p>カスタム画像や自由配置の QR コードは、プレビュー上でマウスドラッグしてそのまま動かせます。ロゴを罫線や文字の後ろに置きたい場合は、画像カード内の <span class="ui-label">前後順</span> を <span class="ui-label">背面</span> にして <span class="ui-label">透明度</span> を 0.2〜0.4 程度に下げると透かし風にも仕上げられます。</p>
+</div>
+</section>
+
+<!-- ======================== 第 4 章 ======================== -->
+<section class="manual-chapter" id="chapter-4">
+<div class="manual-chapter-head">
+<span class="manual-chapter-kicker">CHAPTER 04</span>
+<h2>停車駅案内図エディタ — 3 タブ＆直接編集完全リファレンス</h2>
+</div>
+
+<p>モード切替から <span class="ui-label">停車駅案内図</span> を開くと、駅掲示や車内掲出、冊子掲載に使える路線図エディタが表示されます。上部ツールバーでは、レイアウト 3 種（<span class="ui-label">横長</span> / <span class="ui-label">縦長</span> / <span class="ui-label">ボード埋め込み</span>）と、表示モード 2 種（<span class="ui-label">種別一覧</span> / <span class="ui-label">ダイヤ比較</span>）、当駅（現在地）の強調駅を切り替えられます。</p>
+
+<div class="figure-pair">
+<figure class="manual-figure fig--pair">
+<div class="manual-figure-img-wrap">
+<img alt="停車駅案内図エディタの横長モード編集画面。曲線分岐や括弧注記、外観・注記タブが見える" src="/exdia/assets/addons/sbp-06-routemap-horizontal.webp"/>
+</div>
+<figcaption><span class="fig-num">図 7</span><strong>横長モード編集画面</strong>。駅名・括弧注記・フリー注記・画像を画面上で直接ドラッグできます。</figcaption>
+</figure>
+
+<figure class="manual-figure fig--pair">
+<div class="manual-figure-img-wrap">
+<img alt="停車駅案内図エディタの縦長モード編集画面。縦書きの括弧注記と分岐路線が表示されている" src="/exdia/assets/addons/sbp-07-routemap-vertical.webp"/>
+</div>
+<figcaption><span class="fig-num">図 8</span><strong>縦長モード編集画面</strong>。ホーム柱や縦長誌面向けに、括弧注記を正立縦書きで組版します。</figcaption>
+</figure>
+</div>
+
+<h3>右パネル 3 タブの構成</h3>
+<div class="card-grid-3">
+<div class="info-card">
+<span class="tab-pill tab-pill--teal">タブ 1</span>
+<h4 style="margin-top:6px;">種別・表示</h4>
+<p><span class="ui-label">親種別で集約する</span>、<span class="ui-label">回送・試運転を自動除外</span>、各行の表示 ON/OFF・色・ラベル変更・<span class="ui-label">運行区間トリミング</span>・↑↓並べ替え、<span class="ui-label">自動生成の行構成に戻す</span> が行えます。</p>
+</div>
+<div class="info-card">
+<span class="tab-pill tab-pill--teal">タブ 2</span>
+<h4 style="margin-top:6px;">選択要素</h4>
+<p>図上の駅・分岐・括弧注記・フリー注記・画像をクリックすると自動で切り替わり、表示名上書き・<span class="ui-label">次駅ピッチ倍率</span>・乗換バッジ・停車マーク上書き・分岐角や T 字直交を調整できます。</p>
+</div>
+<div class="info-card">
+<span class="tab-pill tab-pill--teal">タブ 3</span>
+<h4 style="margin-top:6px;">外観・注記</h4>
+<p>マーカー形状、路線太さ倍率、種別タグ様式、フォント連動、分岐曲線、長大路線レイアウト、所要時間目安、直通先表示、括弧注記・フリー注記・画像追加をまとめて管理します。</p>
+</div>
+</div>
+
+<h3>主な設定項目の詳細</h3>
+<div class="manual-table-wrap">
+<table class="manual-table">
+<thead>
+<tr>
+<th scope="col">機能・対象</th>
+<th scope="col">設定できる項目</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>駅（クリック選択）</th>
+<td>路線図への表示 ON/OFF、表示名上書き、<span class="ui-label">次駅ピッチ倍率 (0.4〜3.0)</span>、位置リセット、乗換路線バッジ（自動検出の ON/OFF＋手動追加）、行別の停車マーク上書き（<span class="ui-label">自動</span> / <span class="ui-label">全停車</span> / <span class="ui-label">一部停車</span> / <span class="ui-label">通過</span> / <span class="ui-label">非運転</span>）。</td>
+</tr>
+<tr>
+<th>分岐（クリック選択）</th>
+<td>展開方向（<span class="ui-label">上</span> / <span class="ui-label">下</span> / <span class="ui-label">直線</span>）、分岐角（<code>0°</code> / <code>30°</code> / <code>45°</code> / <code>90°</code>）、レーンオフセット（-8〜8）、分岐の向き（<span class="ui-label">自動</span> / <span class="ui-label">右分岐</span> / <span class="ui-label">左上流合流</span> / <span class="ui-label">T字 90°直交</span>）、支線名上書き。</td>
+</tr>
+<tr>
+<th>分岐曲線・支線カラー</th>
+<td><span class="ui-label">分岐様式</span>（<span class="ui-label">曲線ベジェ</span> / <span class="ui-label">角丸R</span>［半径 4〜40px］/ <span class="ui-label">直線折れ</span>）と、<span class="ui-label">支線カラー</span>（<span class="ui-label">統一幹色</span> / <span class="ui-label">種別カラー</span>）。</td>
+</tr>
+<tr>
+<th>長大路線レイアウト</th>
+<td>横長は <span class="ui-label">横幅自動伸長</span> / <span class="ui-label">多段Uターン折返し</span>（<span class="ui-label">1段の駅数</span> 10〜40）。縦長は <span class="ui-label">縦長モードで多段カラム折返し</span>（<span class="ui-label">1列の駅数</span> 10〜50）。ボード埋込時は <span class="ui-label">主要駅抜粋</span> / <span class="ui-label">全駅縮小</span>（抜粋閾値 10〜40）。</td>
+</tr>
+<tr>
+<th>所要時間・直通先・注記</th>
+<td><span class="ui-label">所要時間目安を表示</span>（基準駅・<span class="ui-label">中央値</span> / <span class="ui-label">最短</span>・対象種別）、<span class="ui-label">直通先表示</span>（路線外発着駅の延伸矢印）、<span class="ui-label">括弧注記を追加</span>（開始駅〜終了駅・文字）、<span class="ui-label">フリー注記を追加</span>（アンカー駅・文字）、カスタム画像、フッタークレジット。</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h3 class="manual-page-break">出力サンプル（曲線分岐・60 駅折返し・縦長正立注記）</h3>
+<div class="figure-pair">
+<figure class="manual-figure fig--pair">
+<div class="manual-figure-img-wrap manual-figure-img-wrap--white">
+<img alt="曲線ベジェ分岐・バイパス・多段分岐を備えたみなと森環北線の横長停車駅案内図出力サンプル" src="/exdia/assets/addons/sbp-10-output-curve-branch.webp"/>
+</div>
+<figcaption><span class="fig-num">図 9</span><strong>曲線分岐・バイパス・多段分岐</strong>（みなと森環北線）。支線が重ならないよう自動でレーンが整理されます。</figcaption>
+</figure>
+
+<figure class="manual-figure fig--pair">
+<div class="manual-figure-img-wrap manual-figure-img-wrap--white">
+<img alt="60駅の蒼森縦貫急行線を1段20駅ずつ3段に多段Uターン折返しした停車駅案内図出力サンプル" src="/exdia/assets/addons/sbp-11-output-serpentine-60st.webp"/>
+</div>
+<figcaption><span class="fig-num">図 10</span><strong>60 駅・多段 U ターン折返し</strong>（蒼森縦貫急行線）。1 段 20 駅指定で横長紙面にすっきり収めています。</figcaption>
+</figure>
+</div>
+
+<div class="figure-split-wide figure-split-wide--map" style="margin-top: 3mm; align-items: center;">
+<figure class="manual-figure fig--compact">
+<div class="manual-figure-img-wrap manual-figure-img-wrap--white">
+<img alt="縦長モードで正立縦書きの括弧注記と分岐路線、所要時間目安を出力したみなと森環北線の停車駅案内図" src="/exdia/assets/addons/sbp-12-output-vertical-upright.webp"/>
+</div>
+<figcaption><span class="fig-num">図 11</span><strong>縦長モード・正立縦書き括弧注記</strong>（みなと森環北線）。所要時間目安・フリー注記・ロゴも同時出力できます。</figcaption>
+</figure>
+
+<div>
+<h4>単体・2 面一括書き出し</h4>
+<p>停車駅案内図エディタ右上の <span class="ui-label">出力 ▾</span> から、次の 4 形式で書き出せます。</p>
+<ul>
+<li><span class="ui-label">印刷 / PDF 保存</span>：表示中のモードをそのまま原寸比率で印刷・PDF 保存します。</li>
+<li><span class="ui-label">SVG 保存</span>：拡大してもにじまないベクター形式で保存します。</li>
+<li><span class="ui-label">PNG 保存（2x）</span>：Web や資料に貼りやすい高精細画像で保存します。</li>
+<li><span class="ui-label">横長＋縦長 2面 SVG ZIP 出力</span>：横長と縦長の 2 種類を 1 回の操作でまとめて ZIP 保存します。</li>
+</ul>
+<div class="callout-card callout-card--neutral">
+<p class="callout-card-title">ドラッグできる要素の違い</p>
+<p>カスタム画像は<strong>全モード</strong>でドラッグ移動できます。駅名・括弧注記・フリー注記のドラッグ移動は<strong>横長モード</strong>で行えます（縦長モードの数値リセットや文字編集は右パネルの <span class="ui-label">選択要素</span> タブから行えます）。</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ======================== 第 5 章 ======================== -->
+<section class="manual-chapter" id="chapter-5">
+<div class="manual-chapter-head">
+<span class="manual-chapter-kicker">CHAPTER 05</span>
+<h2>目的別・逆引きカスタマイズレシピ 6 選</h2>
+</div>
+
+<p>よく使う調整パターンを手順ごとにまとめました。上から順にたどるだけで、目的に合わせた仕上がりを短時間で作れます。</p>
+
+<div class="recipe-grid">
+<article class="recipe-card">
+<span class="recipe-card-num">RECIPE 01</span>
+<h3>途中駅止まりだけ「肩マーク」で目立たせる</h3>
+<p>全線通しの列車を無印にして時刻欄をすっきり見せたいときの定番設定です。</p>
+<ol>
+<li><span class="ui-label">文字・外観</span> タブを開き、<span class="ui-label">行先配置様式</span> を <span class="ui-label">肩マーク省略</span> に切り替えます。</li>
+<li><span class="ui-label">規定行先の判定</span> は <span class="ui-label">最多本数の駅を自動判定</span>、または終着駅を手動で選ぶ場合は <span class="ui-label">指定駅を規定行先にする</span> を選びます。</li>
+<li><span class="ui-label">肩マーク様式</span>（例：<code>略称囲みバッジ [楓]</code>）と <span class="ui-label">肩配置位置</span>（例：<code>左肩</code>）を指定します。凡例は記事欄へ自動追加されます。</li>
+</ol>
+</article>
+
+<article class="recipe-card">
+<span class="recipe-card-num">RECIPE 02</span>
+<h3>特急・快速を囲み枠や袋文字で作り込む</h3>
+<p>白地でも優等列車がひと目で分かるように強調するときの手順です。</p>
+<ol>
+<li><span class="ui-label">種別書式</span> タブで、強調したい種別（例：特急）の行をクリックします。</li>
+<li><span class="ui-label">適用範囲</span> を <span class="ui-label">分数字ボックス</span>、<span class="ui-label">背景塗り</span> を <span class="ui-label">種別色ベタ</span>、<span class="ui-label">文字色</span> を <span class="ui-label">白抜き</span> にします。</li>
+<li>さらに <span class="ui-label">線種</span> を <span class="ui-label">二重枠</span>、または <span class="ui-label">袋文字（文字縁取り）を有効化</span> にすると視認性が高まります。似た種別へは <span class="ui-label">書式コピー</span> が便利です。</li>
+</ol>
+</article>
+
+<article class="recipe-card">
+<span class="recipe-card-num">RECIPE 03</span>
+<h3>路線ロゴとスマホ用 QR コードを自由配置する</h3>
+<p>掲示板らしくオリジナルロゴや案内ページへの QR を添える手順です。</p>
+<ol>
+<li><span class="ui-label">接続・記事</span> タブで <span class="ui-label">QR コードを表示</span> をオンにし、URL とキャプション（最大 2 行）を入力します。</li>
+<li><span class="ui-label">QR配置位置</span> を <span class="ui-label">自由座標（ドラッグ可）</span> にすると、プレビュー上で好きな位置へ動かせます。</li>
+<li>下の <span class="ui-label">画像を追加（ドラッグ移動可）</span> からロゴ画像（1MB 以下）を読み込み、ドラッグと数値でサイズ・前後順・透明度を整えます。</li>
+</ol>
+</article>
+
+<article class="recipe-card">
+<span class="recipe-card-num">RECIPE 04</span>
+<h3>60 駅クラスの長大路線や曲線分岐を整える</h3>
+<p>駅数が多い路線や支線が複雑な路線を 1 枚にきれいに収める手順です。</p>
+<ol>
+<li><span class="ui-label">停車駅案内図</span> → <span class="ui-label">外観・注記</span> タブで <span class="ui-label">分岐様式</span> を <span class="ui-label">曲線ベジェ</span> または <span class="ui-label">角丸R</span> に設定します。</li>
+<li><span class="ui-label">長大横長レイアウト</span> を <span class="ui-label">多段Uターン折返し</span> にし、<span class="ui-label">1段の駅数</span>（例：20 駅）を調整します。</li>
+<li>縦長版は <span class="ui-label">縦長モードで多段カラム折返し</span>、ボード下部の埋め込み案内図は <span class="ui-label">主要駅抜粋</span> を選ぶと詰まらず収まります。</li>
+</ol>
+</article>
+
+<article class="recipe-card">
+<span class="recipe-card-num">RECIPE 05</span>
+<h3>マイプリセット保存＆JSON 共有で使い回す</h3>
+<p>別路線ファイルや別メンバーに同じデザインを適用する手順です。</p>
+<ol>
+<li>仕上がった路線で <span class="ui-label">構成・番線</span> タブを開き、名前を入力して <span class="ui-label">新規保存</span> を押します。</li>
+<li><span class="ui-label">JSON書出</span> で設定ファイル（<code>exdia-station-board-presets.json</code>）を保存し、別の環境やバックアップ先へ渡します。</li>
+<li>別路線を開いたら <span class="ui-label">JSON読込</span>（または一覧から選択）→ <span class="ui-label">適用</span> を押すだけで、種別名や階層の近さに応じて自動適用されます。</li>
+</ol>
+</article>
+
+<article class="recipe-card">
+<span class="recipe-card-num">RECIPE 06</span>
+<h3>全駅分を一括で PDF / SVG / PNG 書き出しする</h3>
+<p>ダイヤ改正のあと、全駅の統合ボードをまとめて更新する手順です。</p>
+<ol>
+<li><span class="ui-label">構成・番線</span> タブの <span class="ui-label">改正日表記</span> を新しい日付に更新します。</li>
+<li>上部ツールバーの <span class="ui-label">出力 ▾</span>（またはタブ最下部の <span class="ui-label">全駅一括出力</span>）から形式を選びます。</li>
+<li>デスクトップ版の <span class="ui-label">全駅一括 SVG 出力</span> では保存先フォルダを指定して全駅分を直接保存できます。<span class="ui-label">全駅一括 PNG ZIP 出力</span> や <span class="ui-label">全駅まとめて印刷 / PDF</span> も利用できます。</li>
+</ol>
+</article>
+</div>
+
+<div class="callout-card callout-card--pro" style="margin-top: 5mm;">
+<p class="callout-card-title">仕上げのチェックリスト</p>
+<p>一括出力の前に、①対象駅を切り替えて途中駅・終着駅の空きパネル省略が期待どおりか、②肩マーク・接続マークの凡例と注記が記事欄からはみ出していないか、③QR コードの周囲に余白があり読み取れるかを確認しておくと印刷後の手戻りを防げます。</p>
+</div>
+</section>
+
+<!-- ======================== 第 6 章 ======================== -->
+<section class="manual-chapter" id="chapter-6">
+<div class="manual-chapter-head">
+<span class="manual-chapter-kicker">CHAPTER 06</span>
+<h2>便利な小技・トラブルシューティング＆FAQ</h2>
+</div>
+
+<h3>作業が快適になる小技</h3>
+<div class="card-grid-2">
+<div class="info-card">
+<h4>表示状態の自動記憶とショートカット</h4>
+<p>拡大倍率・スクロール位置・最後に開いていた設定タブは、別画面へ移動してから戻っても自動で復元されます。<kbd>Ctrl</kbd>+<kbd>I</kbd> で右パネルを瞬時に開閉でき、<kbd>Ctrl</kbd>＋マウスホイールで滑らかに拡大・縮小できます。</p>
+</div>
+<div class="info-card">
+<h4>ダークテーマでの編集と白地出力</h4>
+<p><span class="ed-ink--pro">Pro</span>・<span class="ed-ink--ultra">Ultra</span> 本体のダークテーマ中でも、周囲の UI は目に優しい暗色に切り替わりつつ、統合ボードと出力 PDF / SVG / PNG は掲示印刷に適した白地でクリーンに作成されます。</p>
+</div>
+</div>
+
+<figure class="manual-figure fig--hero">
+<div class="manual-figure-img-wrap">
+<img alt="ダークテーマ表示時の駅掲出統合ボード編集画面（Pro / Ultra 本体機能）。周囲のツールバーと右パネルが暗色になり、ボード紙面は白地のまま確認できる" src="/exdia/assets/addons/sbp-02-board-dark.webp"/>
+</div>
+<figcaption><span class="fig-num">図 12</span><strong>ダークテーマ表示時の編集画面</strong>（Pro / Ultra 本体機能）。暗室や長時間の作業でも、印刷時の見え方を損なわず確認できます。</figcaption>
+</figure>
+
+<h3>困ったときのチェックポイント</h3>
+<div class="manual-table-wrap">
+<table class="manual-table">
+<thead>
+<tr>
+<th scope="col">症状</th>
+<th scope="col">確認すること・対処</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>駅が詰まる・はみ出す</th>
+<td>統合ボードは <span class="ui-label">セル密度</span> を <code>高密度</code> にするか、<span class="ui-label">1時間最大列数</span> と <span class="ui-label">精密寸法・列揃えの微調整</span> を調整します。案内図は <span class="ui-label">多段Uターン折返し</span>（横長）や <span class="ui-label">主要駅抜粋</span>（埋込）を使います。</td>
+</tr>
+<tr>
+<th>フッタークレジット設定が出ない</th>
+<td><span class="ed-ink--plus">Plus</span> では標準クレジット固定のため、非表示・任意文字列の切替は表示されません。<span class="ed-ink--pro">Pro</span> / <span class="ed-ink--ultra">Ultra</span> にアップグレードすると設定できます。</td>
+</tr>
+<tr>
+<th>「ダイヤ比較」が全日だけになる</th>
+<td>ダイヤが 1 つしかない路線では「ダイヤ比較」でも全日表示となります。種別ごとの停車駅を見せたい場合は上部ツールバーで <span class="ui-label">種別一覧</span> へ切り替えてください。</td>
+</tr>
+<tr>
+<th>画像が追加できない</th>
+<td>PNG / JPEG / WebP / SVG 形式かつ <strong>1MB 以下</strong> のファイルか確認してください。大きすぎる画像はあらかじめ縮小してから追加します。</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h3 class="manual-page-break">よくある質問（FAQ）</h3>
+<div class="faq-list manual-faq-list">
+<details class="faq-item">
+<summary class="faq-summary"><span>ExDia Plus でも全機能を使えますか？Pro や Ultra との違いは何ですか？</span></summary>
+<div class="faq-answer">
+<p>はい。駅掲出統合ボードと停車駅案内図のデザイン設定、種別書式、肩マーク省略、マイプリセット、QRコード、カスタム画像、単体・全駅一括書き出しはすべて Plus で利用できます。違いは「出力下部のフッタークレジットを非表示または任意文字へ変更する設定」が Pro / Ultra 専用である点のみです（Plus は標準クレジット固定）。また、編集画面のダークテーマ表示は Pro / Ultra 本体の機能です。</p>
+</div>
+</details>
+<details class="faq-item">
+<summary class="faq-summary"><span>無料 Web 版でもこの拡張パックを使えますか？</span></summary>
+<div class="faq-answer">
+<p>いいえ。駅掲出統合ボード＆停車駅案内図パックは Windows デスクトップ版（Plus / Pro / Ultra の v27.10.0 以降）専用です。無料 Web 版では利用できませんが、作成した .exdia ファイルを無料 Web 版で開いた場合も基本ダイヤデータはそのまま閲覧・編集・保存でき、拡張設定も失われません。</p>
+</div>
+</details>
+<details class="faq-item">
+<summary class="faq-summary"><span>設定したデザインを別の路線ファイルにも使い回せますか？</span></summary>
+<div class="faq-answer">
+<p>はい。右パネルの「構成・番線」タブにある「マイプリセット」で現在の書式・組版・種別スタイルを名前付き保存しておけば、別路線を開いて「適用」するだけで簡単に使い回せます。別路線では種別名や階層の近さで自動的に書式が割り当てられ、適用先の駅別略称・QRコード・カスタム画像・個別注記は上書きされません。</p>
+</div>
+</details>
+<details class="faq-item">
+<summary class="faq-summary"><span>60 駅以上の長大路線でも見やすく配置できますか？</span></summary>
+<div class="faq-answer">
+<p>はい。停車駅案内図エディタの「外観・注記」タブで「長大横長レイアウト」を「多段Uターン折返し」に切り替えると、1段あたりの駅数を指定して複数段へ自動的に折り返せます。縦長モードでは「縦長モードで多段カラム折返し」、統合ボード下部の埋め込み案内図では「主要駅抜粋」が利用できます。</p>
+</div>
+</details>
+<details class="faq-item" style="border-bottom: 0;">
+<summary class="faq-summary"><span>追加した画像や QR コードのファイルサイズ・形式に制限はありますか？</span></summary>
+<div class="faq-answer">
+<p>カスタム画像は PNG / JPEG / WebP / SVG 形式、1 ファイルあたり 1MB 以下に対応しています。統合ボードと停車駅案内図の両方へ追加でき、プレビュー上でのドラッグ移動や数値での位置・サイズ調整、前後順・透明度の変更ができます。</p>
+</div>
+</details>
+</div>
+
+<!-- 協力者クレジット追記欄 -->
+<footer class="manual-colophon">
+<p class="manual-colophon-title">資料情報</p>
+<p><strong>製品名</strong>：ExDia 公式拡張パック「駅掲出統合ボード＆停車駅案内図パック」（<code>station_board_pack</code>）<br/>
+<strong>対応環境</strong>：ExDia Windows デスクトップ版 Plus / Pro / Ultra（<code>v27.10.0</code> 以降）<br/>
+<strong>発売情報</strong>：2026年12月31日発売 ／ 1,480円（税込・買い切り） ／ <strong>制作・発行</strong>：せきたん（sekitan.net）<br/>
+<strong>BOOTH 販売ページ</strong>：<a data-booth-item-id="9581917" data-ga-placement="guide_station-board_colophon_booth" href="https://sekitan66325.booth.pm/items/9581917" rel="noopener noreferrer" target="_blank">https://sekitan66325.booth.pm/items/9581917</a><br/>
+<strong>ご注意</strong>：本書に掲載した路線名・駅名・時刻表はすべて架空のサンプルデータです。実在の鉄道設備・運行業務への使用を保証するものではありません。</p>
+</footer>
+</section>
+
+<aside aria-label="スマートフォンからの購入・保存案内" class="mobile-purchase-bar">
+<p class="mobile-purchase-title">スマートフォンのままBOOTHで購入・<span class="u-keep">「スキ！」</span>保存できます</p>
+<p class="mobile-purchase-desc">購入済みのファイルは、あとでWindows PCからBOOTHライブラリを開いていつでもダウンロードできます（無料Web版の編集操作はPCブラウザ推奨）。</p>
+<div class="mobile-purchase-actions">
+<a class="btn btn--primary btn--sm" data-booth-url="default" data-ga-placement="guide_station-board_mobile_bar" href="https://sekitan66325.booth.pm/items/9206447" rel="noopener noreferrer" target="_blank">ExDia 本体（BOOTH）を見る ↗</a>
+<div class="mobile-purchase-subactions">
+<button class="btn btn--secondary btn--sm" data-ga-placement="guide_station-board_mobile_copy" data-mobile-copy-url="" type="button">PC用にURLをコピー</button>
+<button class="btn btn--secondary btn--sm" data-ga-placement="guide_station-board_mobile_share" data-mobile-share-url="" type="button">自分に送る / 共有</button>
+</div>
+<span aria-live="polite" class="mobile-copy-feedback"></span>
+</div>
+</aside>
+
+<div class="docs-cta-strip">
+<div class="btn-group">
+<a class="btn btn--primary btn--sm" data-booth-item-id="9581917" data-ga-placement="guide_station-board_bottom_pack_booth" href="https://sekitan66325.booth.pm/items/9581917" rel="noopener noreferrer" target="_blank">BOOTHで購入（1,480円） ↗</a>
+<a class="btn btn--secondary btn--sm" data-ga-placement="guide_station-board_bottom_pdf" href="/exdia/assets/docs/station-board-pack-manual.pdf" download>完全版 PDF 説明書をダウンロード</a>
+<a class="btn btn--secondary btn--sm" href="/exdia/addons/#pack-station-board">拡張パック一覧へ</a>
+<a class="btn btn--secondary btn--sm" data-ga-placement="guide_station-board_bottom_web" href="https://exdia.sekitan.net/?from=guide_station-board_bottom" rel="noopener noreferrer" target="_blank">無料Web版を開く</a>
+<a class="btn btn--secondary btn--sm" data-booth-url="default" data-ga-placement="guide_station-board_bottom_booth" href="https://sekitan66325.booth.pm/items/9206447" rel="noopener noreferrer" target="_blank">Windows版（BOOTH）を見る</a>
+</div>
+</div>
+
+</article>
+</div>
+</main>
+
+<footer class="site-footer">
+<div class="container">
+<div class="footer-grid">
+<div>
+<p class="footer-col-title">製品</p>
+<ul class="footer-link-list">
+<li><a href="/exdia/">製品概要</a></li>
+<li><a href="/exdia/pricing/">価格・比較</a></li>
+<li><a href="/exdia/addons/">拡張アドオン</a></li>
+<li><a href="/exdia/updates/">更新履歴</a></li>
+</ul>
+</div>
+<div>
+<p class="footer-col-title">サポート・資料</p>
+<ul class="footer-link-list">
+<li><a href="/exdia/docs/">公式マニュアル</a></li>
+<li><a href="/exdia/guides/">活用ガイド</a></li>
+<li><a href="/exdia/news/">ニュース</a></li>
+<li><a href="https://discord.gg/2CuBw4AswU" rel="noopener noreferrer" target="_blank">ExDia 公式 Discord</a></li>
+</ul>
+</div>
+<div>
+<p class="footer-col-title">規約・開発元</p>
+<ul class="footer-link-list">
+<li><a href="/terms/">利用規約・免責事項</a></li>
+<li><a href="/contact/">お問い合わせ</a></li>
+<li><a href="/">sekitan.net トップ</a></li>
+</ul>
+</div>
+</div>
+<div class="footer-bottom">
+<p>© 2026 せきたん / sekitan.net</p>
+</div>
+</div>
+</footer>
+<script defer="" src="/shared/nav.js?v=20270101a"></script>
+<script defer="" src="/shared/analytics.js?v=20270101a"></script>
+</body>
+</html>

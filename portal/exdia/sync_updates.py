@@ -45,6 +45,7 @@ GUIDE_SLUGS = (
     "station-timetable",
     "run-curve",
     "a-train-diagram",
+    "station-board",
 )
 DOC_SLUGS = (
     "getting-started",
@@ -327,6 +328,7 @@ def sync_staging_files() -> list[Path]:
         Path("exdia") / "releases" / "index.html",
         Path("exdia") / "guides" / "index.html",
         *(Path("exdia") / "guides" / slug / "index.html" for slug in GUIDE_SLUGS),
+        Path("exdia") / "guides" / "station-board" / "manual.css",
         Path("exdia") / "docs" / "index.html",
         *(Path("exdia") / "docs" / slug / "index.html" for slug in DOC_SLUGS),
         *(Path("exdia") / slug / "index.html" for slug in LEGACY_REDIRECT_SLUGS),
@@ -349,7 +351,7 @@ def sync_staging_files() -> list[Path]:
                 rel_targets.append(Path("exdia") / "releases" / release_file.name)
     assets_dir = PORTAL_DIR / "exdia" / "assets"
     if assets_dir.is_dir():
-        allowed_asset_exts = {".webp", ".png", ".svg", ".jpg", ".jpeg", ".ico", ".mp4"}
+        allowed_asset_exts = {".webp", ".png", ".svg", ".jpg", ".jpeg", ".ico", ".mp4", ".pdf"}
         for asset_file in sorted(assets_dir.rglob("*")):
             if asset_file.is_file() and asset_file.suffix.lower() in allowed_asset_exts:
                 rel_targets.append(asset_file.relative_to(PORTAL_DIR))
