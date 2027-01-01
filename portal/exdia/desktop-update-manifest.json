@@ -1,40 +1,40 @@
 {
   "format": "exdia-desktop-update-manifest-v1",
-  "generatedAt": "2026-12-30T10:20:25.381Z",
+  "generatedAt": "2027-01-01T08:18:51.620Z",
   "boothUrl": "https://sekitan66325.booth.pm/items/9206447",
   "editions": {
     "plus": {
-      "version": "27.10.2",
+      "version": "27.10.3",
       "shellVersion": 1,
       "minShellVersion": 1,
-      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Plus-v27.10.2.expatch",
-      "patchSizeBytes": 4756753,
-      "patchSha256": "d90b2f88bc525724b59f3c423bedfabfc160c31682b9d4af6173e74131504240",
+      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Plus-v27.10.3.expatch",
+      "patchSizeBytes": 4865984,
+      "patchSha256": "992d657dfea1302fdd6463ec68e5d8213ab547e4e035c260e4d6364bf786719e",
       "boothUrl": "https://sekitan66325.booth.pm/items/9206447",
-      "releaseNotes": "分岐基幹駅の電留線出区・入区における番線解決とTID表示不具合の修正、および番線在線表・競合検出・ダイヤ図下部・運用ソルバ・駅作業エディタの分岐駅入出区整合改善",
-      "publishedAt": "2026-12-30T10:20:25.381Z"
+      "releaseNotes": "ダイヤ図インスペクタからの駅作業直接編集を追加し、競合検知・TID・運用・スタフ／箱ダイヤ行路表・出力パッチの不具合修正、UI/UX改善、および駅掲出統合ボード＆停車駅案内図パック対応品質を強化",
+      "publishedAt": "2027-01-01T08:18:51.620Z"
     },
     "pro": {
-      "version": "27.10.2",
+      "version": "27.10.3",
       "shellVersion": 1,
       "minShellVersion": 1,
-      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Pro-v27.10.2.expatch",
-      "patchSizeBytes": 4753849,
-      "patchSha256": "a5a9b2687e17fa0cd136f007883617c03e9d2c7e50a8f1625f7f3edb90c957ef",
+      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Pro-v27.10.3.expatch",
+      "patchSizeBytes": 4864428,
+      "patchSha256": "033f2a3f314ed30118e704a71d29ea51609ab7ca81d11a44a6d4a553587d5bc1",
       "boothUrl": "https://sekitan66325.booth.pm/items/9206447",
-      "releaseNotes": "分岐基幹駅の電留線出区・入区における番線解決とTID表示不具合の修正、および番線在線表・競合検出・ダイヤ図下部・運用ソルバ・駅作業エディタの分岐駅入出区整合改善",
-      "publishedAt": "2026-12-30T10:20:25.381Z"
+      "releaseNotes": "ダイヤ図インスペクタからの駅作業直接編集を追加し、競合検知・TID・運用・スタフ／箱ダイヤ行路表・出力パッチの不具合修正、UI/UX改善、および駅掲出統合ボード＆停車駅案内図パック対応品質を強化",
+      "publishedAt": "2027-01-01T08:18:51.620Z"
     },
     "ultra": {
-      "version": "27.10.2",
+      "version": "27.10.3",
       "shellVersion": 1,
       "minShellVersion": 1,
-      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Ultra-v27.10.2.expatch",
-      "patchSizeBytes": 4754842,
-      "patchSha256": "df5243983955d081d357c89f39a9ac7d196d70d3551b35fa2777b41de96d9d75",
+      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Ultra-v27.10.3.expatch",
+      "patchSizeBytes": 4869898,
+      "patchSha256": "48348d7ac0de3c469b4b0ee42e7b7b6b85c85edd6b05d9edeeb64db8040e86c0",
       "boothUrl": "https://sekitan66325.booth.pm/items/9206447",
-      "releaseNotes": "分岐基幹駅の電留線出区・入区における番線解決とTID表示不具合の修正、および番線在線表・競合検出・ダイヤ図下部・運用ソルバ・駅作業エディタの分岐駅入出区整合改善",
-      "publishedAt": "2026-12-30T10:20:25.381Z"
+      "releaseNotes": "ダイヤ図インスペクタからの駅作業直接編集を追加し、競合検知・TID・運用・スタフ／箱ダイヤ行路表・出力パッチの不具合修正、UI/UX改善、および駅掲出統合ボード＆停車駅案内図パック対応品質を強化",
+      "publishedAt": "2027-01-01T08:18:51.620Z"
     }
   }
 }
