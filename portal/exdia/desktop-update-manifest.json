@@ -1,40 +1,40 @@
 {
   "format": "exdia-desktop-update-manifest-v1",
-  "generatedAt": "2027-01-01T23:29:48.825Z",
+  "generatedAt": "2027-01-02T05:10:13.436Z",
   "boothUrl": "https://sekitan66325.booth.pm/items/9206447",
   "editions": {
     "plus": {
-      "version": "27.10.4",
+      "version": "27.10.5",
       "shellVersion": 1,
       "minShellVersion": 1,
-      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Plus-v27.10.4.expatch",
-      "patchSizeBytes": 4876472,
-      "patchSha256": "9827b7947a5ca3dc301f8b2fb00fb24003a368d99d845e4fa78bfe8c8a7a8314",
+      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Plus-v27.10.5.expatch",
+      "patchSizeBytes": 4878326,
+      "patchSha256": "0d0109552ed9ef39df3cd2ae58a35c0db5aead5dbcc9c202649472ea6e7967cc",
       "boothUrl": "https://sekitan66325.booth.pm/items/9206447",
-      "releaseNotes": "ダイヤ図印刷プレビュー起動時クラッシュとメニュー折り返し重なりを修正し、環状線起点駅の同一駅判定・番線共有を横断統一。時刻表の列車移動ショートカット整理と全画面UIレイアウトを改善",
-      "publishedAt": "2027-01-01T23:29:48.825Z"
+      "releaseNotes": "基準運転時分からの時刻反映・列車生成時に通過駅の採時／非採時を選択可能に対応（駅別の採時・非採時設定および反映時の設定通り・採時・非採時切替を追加）",
+      "publishedAt": "2027-01-02T05:10:13.436Z"
     },
     "pro": {
-      "version": "27.10.4",
+      "version": "27.10.5",
       "shellVersion": 1,
       "minShellVersion": 1,
-      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Pro-v27.10.4.expatch",
-      "patchSizeBytes": 4873051,
-      "patchSha256": "6443d718a76e330032bce48466e92c2e30a7932d6c73c495fb7573a63d42b683",
+      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Pro-v27.10.5.expatch",
+      "patchSizeBytes": 4875860,
+      "patchSha256": "223cd81c8293d1fd03312600797d01dfcd92de6857290808996b3308a0694db7",
       "boothUrl": "https://sekitan66325.booth.pm/items/9206447",
-      "releaseNotes": "ダイヤ図印刷プレビュー起動時クラッシュとメニュー折り返し重なりを修正し、環状線起点駅の同一駅判定・番線共有を横断統一。時刻表の列車移動ショートカット整理と全画面UIレイアウトを改善",
-      "publishedAt": "2027-01-01T23:29:48.825Z"
+      "releaseNotes": "基準運転時分からの時刻反映・列車生成時に通過駅の採時／非採時を選択可能に対応（駅別の採時・非採時設定および反映時の設定通り・採時・非採時切替を追加）",
+      "publishedAt": "2027-01-02T05:10:13.436Z"
     },
     "ultra": {
-      "version": "27.10.4",
+      "version": "27.10.5",
       "shellVersion": 1,
       "minShellVersion": 1,
-      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Ultra-v27.10.4.expatch",
-      "patchSizeBytes": 4874039,
-      "patchSha256": "37c7e2b87c6fbc989647bf629c3a45b551eb36b72b5d767c7a0a6d325fd0aa07",
+      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Ultra-v27.10.5.expatch",
+      "patchSizeBytes": 4880281,
+      "patchSha256": "ba0144199aed489eb6b5da73ca30504890eb10569dc961f3ffd19193d6bc24aa",
       "boothUrl": "https://sekitan66325.booth.pm/items/9206447",
-      "releaseNotes": "ダイヤ図印刷プレビュー起動時クラッシュとメニュー折り返し重なりを修正し、環状線起点駅の同一駅判定・番線共有を横断統一。時刻表の列車移動ショートカット整理と全画面UIレイアウトを改善",
-      "publishedAt": "2027-01-01T23:29:48.825Z"
+      "releaseNotes": "基準運転時分からの時刻反映・列車生成時に通過駅の採時／非採時を選択可能に対応（駅別の採時・非採時設定および反映時の設定通り・採時・非採時切替を追加）",
+      "publishedAt": "2027-01-02T05:10:13.436Z"
     }
   }
 }
