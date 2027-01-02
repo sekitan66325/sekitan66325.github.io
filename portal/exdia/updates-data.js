@@ -19,6 +19,22 @@
 
   root.EXDIA_UPDATES = [
     {
+      id: 'v27-10-6-timetable-context-menu-clamp',
+      desktopVersion: 'v27.10.6',
+      webVersion: 'v1.10.7',
+      title: '時刻表右クリックメニューのサブメニュー展開時「分断」選択不能不具合を修正',
+      date: '2027-01-02',
+      datetimeAttr: '2027-01-02',
+      lead: '時刻表画面の下部セルで右クリックメニューの「始発化・終着化・直通/分断」を開いた際に、末尾の「分断」コマンド等が画面外へはみ出して選択できなくなる不具合を修正しました。',
+      items: [
+        {
+          badge: 'fix',
+          label: '修正',
+          text: '時刻表右クリックメニューでサブメニューを展開した際、メニュー位置と最大高さを即時再計算して画面内へ収めるよう修正しました（極小ウィンドウでもスクロールして「分断」等を選択可能）。'
+        }
+      ]
+    },
+    {
       id: 'v27-10-5-standard-runtime-pass-timing',
       desktopVersion: 'v27.10.5',
       webVersion: 'v1.10.6',
