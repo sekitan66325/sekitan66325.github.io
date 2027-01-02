@@ -1,40 +1,40 @@
 {
   "format": "exdia-desktop-update-manifest-v1",
-  "generatedAt": "2027-01-02T05:10:13.436Z",
+  "generatedAt": "2027-01-02T06:20:14.004Z",
   "boothUrl": "https://sekitan66325.booth.pm/items/9206447",
   "editions": {
     "plus": {
-      "version": "27.10.5",
+      "version": "27.10.6",
       "shellVersion": 1,
       "minShellVersion": 1,
-      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Plus-v27.10.5.expatch",
-      "patchSizeBytes": 4878326,
-      "patchSha256": "0d0109552ed9ef39df3cd2ae58a35c0db5aead5dbcc9c202649472ea6e7967cc",
+      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Plus-v27.10.6.expatch",
+      "patchSizeBytes": 4880215,
+      "patchSha256": "9af7922699f2c1fb00ba7c24cdcb4687f2108033bcda57a867b5acef0a4a03b5",
       "boothUrl": "https://sekitan66325.booth.pm/items/9206447",
-      "releaseNotes": "基準運転時分からの時刻反映・列車生成時に通過駅の採時／非採時を選択可能に対応（駅別の採時・非採時設定および反映時の設定通り・採時・非採時切替を追加）",
-      "publishedAt": "2027-01-02T05:10:13.436Z"
+      "releaseNotes": "時刻表画面の下部セルで右クリックメニューを開き「始発化・終着化・直通/分断」サブメニューを展開した際、末尾の「分断」等が画面外へ押し出されて選択できなくなる不具合を修正",
+      "publishedAt": "2027-01-02T06:20:14.004Z"
     },
     "pro": {
-      "version": "27.10.5",
+      "version": "27.10.6",
       "shellVersion": 1,
       "minShellVersion": 1,
-      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Pro-v27.10.5.expatch",
-      "patchSizeBytes": 4875860,
-      "patchSha256": "223cd81c8293d1fd03312600797d01dfcd92de6857290808996b3308a0694db7",
+      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Pro-v27.10.6.expatch",
+      "patchSizeBytes": 4878115,
+      "patchSha256": "1df0e7ce4d2f9501895c9cbb1633418265e7da25d75bb3c9d7799ad3fcded3b6",
       "boothUrl": "https://sekitan66325.booth.pm/items/9206447",
-      "releaseNotes": "基準運転時分からの時刻反映・列車生成時に通過駅の採時／非採時を選択可能に対応（駅別の採時・非採時設定および反映時の設定通り・採時・非採時切替を追加）",
-      "publishedAt": "2027-01-02T05:10:13.436Z"
+      "releaseNotes": "時刻表画面の下部セルで右クリックメニューを開き「始発化・終着化・直通/分断」サブメニューを展開した際、末尾の「分断」等が画面外へ押し出されて選択できなくなる不具合を修正",
+      "publishedAt": "2027-01-02T06:20:14.004Z"
     },
     "ultra": {
-      "version": "27.10.5",
+      "version": "27.10.6",
       "shellVersion": 1,
       "minShellVersion": 1,
-      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Ultra-v27.10.5.expatch",
-      "patchSizeBytes": 4880281,
-      "patchSha256": "ba0144199aed489eb6b5da73ca30504890eb10569dc961f3ffd19193d6bc24aa",
+      "patchUrl": "https://sekitan.net/exdia/patches/ExDia-Ultra-v27.10.6.expatch",
+      "patchSizeBytes": 4877466,
+      "patchSha256": "5ab00e4a30c12bb3a5bed7c92b74f8152be45400b5c5c0e096e889345b2c6152",
       "boothUrl": "https://sekitan66325.booth.pm/items/9206447",
-      "releaseNotes": "基準運転時分からの時刻反映・列車生成時に通過駅の採時／非採時を選択可能に対応（駅別の採時・非採時設定および反映時の設定通り・採時・非採時切替を追加）",
-      "publishedAt": "2027-01-02T05:10:13.436Z"
+      "releaseNotes": "時刻表画面の下部セルで右クリックメニューを開き「始発化・終着化・直通/分断」サブメニューを展開した際、末尾の「分断」等が画面外へ押し出されて選択できなくなる不具合を修正",
+      "publishedAt": "2027-01-02T06:20:14.004Z"
     }
   }
 }
