@@ -4,12 +4,12 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>【無料Web版あり】ExDiaの始め方｜OuDia(.oud/.oud2)読込・鉄道ダイヤ作成入門</title>
-<meta name="description" content="登録不要・無料Webブラウザですぐ使えるExDiaの始め方とWindows版の導入手順を解説。収録サンプル路線の開き方から駅・番線・種別・カレンダー設定、.oud/.oud2読込まで初回操作を網羅しています。">
+<title>ExDiaの始め方｜インストール不要・無料で使える鉄道ダイヤ＆駅時刻表作成（OuDia・CSV対応）</title>
+<meta name="description" content="インストール不要・ブラウザで今すぐ無料で使える鉄道ダイヤ・箱ダイヤ・駅時刻表作成ソフト ExDia の始め方を解説。OuDia（.oud/.oud2）やCSV読込、収録サンプル路線の開き方、駅・番線・種別設定、Windows版の導入手順まで網羅。">
 <meta content="ExDia マニュアル, ExDia 使い方, 路線設定, 路線外発着駅, SmartScreen, 鉄道ダイヤ作成" name="keywords"/>
 <link rel="canonical" href="https://sekitan.net/exdia/docs/getting-started/">
-<meta property="og:title" content="【無料Web版あり】ExDiaの始め方｜OuDia(.oud/.oud2)読込・鉄道ダイヤ作成入門">
-<meta property="og:description" content="登録不要・無料Webブラウザですぐ使えるExDiaの始め方とWindows版の導入手順を解説。収録サンプル路線の開き方から駅・番線・種別・カレンダー設定、.oud/.oud2読込まで初回操作を網羅しています。">
+<meta property="og:title" content="ExDiaの始め方｜インストール不要・無料で使える鉄道ダイヤ＆駅時刻表作成（OuDia・CSV対応）">
+<meta property="og:description" content="インストール不要・ブラウザで今すぐ無料で使える鉄道ダイヤ・箱ダイヤ・駅時刻表作成ソフト ExDia の始め方を解説。OuDia（.oud/.oud2）やCSV読込、収録サンプル路線の開き方、駅・番線・種別設定、Windows版の導入手順まで網羅。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://sekitan.net/exdia/docs/getting-started/">
 <meta property="og:image" content="https://sekitan.net/exdia/assets/screenshots/diagram-preview.png">
@@ -56,10 +56,10 @@
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "導入・基本画面構成・駅と路線設定 | ExDia 公式マニュアル",
-  "description": "登録不要・無料Webブラウザですぐ使えるExDiaの始め方とWindows版の導入手順を解説。収録サンプル路線の開き方から駅・番線・種別・カレンダー設定、.oud/.oud2読込まで初回操作を網羅しています。",
+  "description": "インストール不要・ブラウザで今すぐ無料で使える鉄道ダイヤ・箱ダイヤ・駅時刻表作成ソフト ExDia の始め方を解説。OuDia（.oud/.oud2）やCSV読込、収録サンプル路線の開き方、駅・番線・種別設定、Windows版の導入手順まで網羅。",
   "image": "https://sekitan.net/exdia/assets/screenshots/diagram-preview.png",
   "inLanguage": "ja",
-  "dateModified": "2026-12-27",
+  "dateModified": "2027-01-02",
   "author": {
     "@type": "Person",
     "name": "せきたん",
@@ -208,7 +208,7 @@
 <p style="margin-top: 12px;">無料 Web 版および Windows デスクトップ版（Plus / Pro / Ultra）の導入手順、初回サンプル、画面構成、路線設定（5 タブ）と 2 階層カレンダー、OuDia 互換の路線外発着駅マスタ登録までを体系的に説明します。</p>
 <p style="margin-top: 12px; font-size: var(--text-sm); color: var(--ink-muted); font-variant-numeric: tabular-nums;">Desktop v27.9.3 / Web v1.9.11 ／ 更新 2026-12-27</p>
 </header>
-<aside class="docs-callout docs-callout--tip"><span class="docs-callout-label">エディション別の画面構成と導入の違い</span><p><strong>無料 Web 版</strong>はブラウザ（PWA 対応）で起動し、「ダイヤグラム / 時刻表 / 運用表 / 箱ダイヤ / 番線在線表 / 路線設定」に加えて <code>駅時刻表</code> タブの先頭 2 駅サンプルプレビューや別窓展開を利用できます。<strong>Plus（¥1,280）</strong>では駅掲示時刻表（縦型ポスター）の全駅出力・三複線（6線区間）・印刷縦分割拡張・拡張アドオン（<code>.exdlc</code>）ローダー搭載（現行の拡張アドオンは Pro / Ultra 専用）・完全オフライン安全保存が加わり、<strong>Pro（¥5,980）</strong>では業務用駅運転時刻表・ダークモード・20 世代自動バックアップ・編成両数管理（入出区表への割当編成併記）が、<strong>Ultra（¥9,980）</strong>ではさらに <code>乗務・スタフ</code> / <code>運行シミュ</code>（盤面手書き配線エディタ含む） / <code>運転曲線</code> を含む全 10 タブが有効になります。</p></aside><h2 id="1-1-exdia-ultra-の概要と-windows-デスクトップ導入手順">1.1 ExDia Ultra の概要と Windows デスクトップ導入手順 <a class="docs-heading-anchor" aria-label="この見出しへのリンク" href="#1-1-exdia-ultra-の概要と-windows-デスクトップ導入手順">#</a></h2>
+<aside class="docs-callout docs-callout--tip"><span class="docs-callout-label">エディション別の画面構成と導入の違い</span><p><strong>無料 Web 版</strong>はブラウザ（PWA 対応）で起動し、「ダイヤグラム / 時刻表 / 運用表 / 箱ダイヤ / 番線在線表 / 路線設定」に加えて <code>駅時刻表</code> タブの先頭 2 駅サンプルプレビューや別窓展開を利用できます。<strong>Plus（¥1,280）</strong>では駅掲示時刻表（縦型ポスター）の全駅出力・三複線（6線区間）・印刷縦分割拡張・拡張アドオン（<code>.exdlc</code>）ローダー搭載（「駅掲出統合ボード＆停車駅案内図パック」は Plus から対応）・完全オフライン安全保存が加わり、<strong>Pro（¥5,980）</strong>では業務用駅運転時刻表・ダークモード・20 世代自動バックアップ・編成両数管理（入出区表への割当編成併記）が、<strong>Ultra（¥9,980）</strong>ではさらに <code>乗務・スタフ</code> / <code>運行シミュ</code>（盤面手書き配線エディタ含む） / <code>運転曲線</code> を含む全 10 タブが有効になります。</p></aside><h2 id="1-1-exdia-ultra-の概要と-windows-デスクトップ導入手順">1.1 ExDia Ultra の概要と Windows デスクトップ導入手順 <a class="docs-heading-anchor" aria-label="この見出しへのリンク" href="#1-1-exdia-ultra-の概要と-windows-デスクトップ導入手順">#</a></h2>
 <p><strong>ExDia Ultra（エクスダイヤ ウルトラ）</strong> は、鉄道の運行図表（ダイヤグラム）・時刻表・車両運用表（箱ダイヤ）・番線在線表・車両編成＆両数収支管理・駅掲示時刻表（縦型ポスター）に加え、乗務員仕業＆運転士スタフ、遅延波及運行シミュレーション＆TID 運行表示盤、物理運転曲線（ランカーブ）までを 1 つの環境で統合運用できる Windows 用ダイヤ作成ソフトウェアです。</p>
 <p>作成したプロジェクトファイル（<code>.exdia</code> / <code>.exdia.json</code>）は、他の ExDia エディションとも完全互換でデータを損なわず開くことができます。</p>
 <h3 id="インストール・初回起動・アップデート手順">インストール・初回起動・アップデート手順 <a class="docs-heading-anchor" aria-label="この見出しへのリンク" href="#インストール・初回起動・アップデート手順">#</a></h3>
@@ -241,6 +241,20 @@
 <h3 id="列車単位の運転日・臨時・区間運休ルール-第-2-階層カレンダー">列車単位の運転日・臨時・区間運休ルール（第 2 階層カレンダー） <a class="docs-heading-anchor" aria-label="この見出しへのリンク" href="#列車単位の運転日・臨時・区間運休ルール-第-2-階層カレンダー">#</a></h3>
 <p>時刻表の右インスペクタから列車ごとに <code>定期</code> / <code>臨時</code> / <code>曜日・祝日指定</code>、除外日、指定日、および特定日の <strong>区間運休</strong> を設定できます（カレンダーから <strong>複数の特定日をまとめて選択</strong> でき、時刻表で複数列車を選択した状態から <strong>運行日ルールを一括適用</strong> することも可能です。優先順位：手動運休 → 除外日 → 区間運休 → 追加運転日 → 期間判定 → モード判定）。</p>
 <nav aria-label="前後の章" class="docs-pager"><a class="docs-pager-link" href="../"><span class="docs-pager-dir">← 目次へ戻る</span><span class="docs-pager-title">公式マニュアル総合目次</span></a><a class="docs-pager-link docs-pager-link--next" href="../diagram-timetable/"><span class="docs-pager-dir">次の章へ →</span><span class="docs-pager-title">02. スジ引き・時刻表入力・ショートカット一覧</span></a></nav>
+<aside aria-label="関連する公式拡張アドオン" class="addon-callout-panel">
+<div class="addon-callout-thumb" style="background-color: #ffffff;">
+<img alt="駅掲出統合ボード＆停車駅案内図パックの編集画面" height="1200" loading="lazy" src="/exdia/assets/addons/sbp-01-board-light.webp" style="object-fit: contain;" width="1920"/>
+</div>
+<div class="addon-callout-body">
+<p class="addon-callout-label">関連拡張アドオン（Plus <span class="tabular">1,280円</span> から対応・税込 <span class="tabular">¥1,480</span>・買い切り）</p>
+<h3 class="addon-callout-title"><span class="u-phrase">駅掲出統合ボード＆停車駅案内図パック</span></h3>
+<p class="addon-callout-desc">作成した路線・ダイヤデータから、駅掲示用の横長統合発車時刻表ボードと停車駅案内図を自動組版・直接編集できます。Windows版 <span class="u-keep">Plus（<span class="tabular">1,280円</span>）</span> から全機能を利用できます。</p>
+<div class="addon-callout-actions">
+<a class="btn btn--primary btn--sm" href="/exdia/addons/?from=docs_bottom_cta#pack-station-board">アドオン詳細を見る</a>
+<a class="btn btn--secondary btn--sm" href="/exdia/addons/?from=docs_bottom_cta">拡張アドオン一覧を見る</a>
+</div>
+</div>
+</aside>
 <div class="docs-cta-strip">
 <p style="font-size: var(--text-sm); color: var(--ink-secondary); margin-bottom: 12px;">
                   操作でお困りの場合は <a href="https://discord.gg/2CuBw4AswU" rel="noopener noreferrer" target="_blank">ExDia 公式 Discord</a> または <a href="/contact/">お問い合わせ窓口</a> からご連絡ください。</p>

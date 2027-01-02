@@ -4,12 +4,12 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>【無料Web版あり】箱ダイヤ・車両運用表・番線在線表の作成と競合チェック｜ExDia</title>
-<meta name="description" content="時刻表からの自動運用接続、発着番線自動揃え、箱ダイヤ（駅軸/時刻軸）操作仕様、番線在線表、車両編成マスタ＆基地両数収支（Pro〜）、ダイヤ競合チェック8種をリファレンス形式で解説。">
+<title>箱ダイヤ・車両運用表・番線在線表の作り方｜インストール不要・無料の鉄道ダイヤ作成 ExDia</title>
+<meta name="description" content="インストール不要・ブラウザで今すぐ無料で使える鉄道ダイヤ作成ソフト ExDia（OuDia・CSV読込対応）の箱ダイヤ・車両運用表・番線在線表マニュアル。自動運用接続、発着番線自動揃え、基地両数収支、競合チェック8種の操作仕様を解説。">
 <meta content="ExDia 箱ダイヤ, 車両運用表, 発着番線自動揃え, 番線在線表, 基地両数収支, ダイヤ競合チェック" name="keywords"/>
 <link rel="canonical" href="https://sekitan.net/exdia/docs/operations-box/">
-<meta property="og:title" content="【無料Web版あり】箱ダイヤ・車両運用表・番線在線表の作成と競合チェック｜ExDia">
-<meta property="og:description" content="時刻表からの自動運用接続、発着番線自動揃え、箱ダイヤ（駅軸/時刻軸）操作仕様、番線在線表、車両編成マスタ＆基地両数収支（Pro〜）、ダイヤ競合チェック8種をリファレンス形式で解説。">
+<meta property="og:title" content="箱ダイヤ・車両運用表・番線在線表の作り方｜インストール不要・無料の鉄道ダイヤ作成 ExDia">
+<meta property="og:description" content="インストール不要・ブラウザで今すぐ無料で使える鉄道ダイヤ作成ソフト ExDia（OuDia・CSV読込対応）の箱ダイヤ・車両運用表・番線在線表マニュアル。自動運用接続、発着番線自動揃え、基地両数収支、競合チェック8種の操作仕様を解説。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://sekitan.net/exdia/docs/operations-box/">
 <meta property="og:image" content="https://sekitan.net/exdia/assets/screenshots/diagram-preview.png">
@@ -56,10 +56,10 @@
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "車両運用・箱ダイヤ・番線在線・競合チェック | ExDia 公式マニュアル",
-  "description": "時刻表からの自動運用接続、発着番線自動揃え、箱ダイヤ（駅軸/時刻軸）操作仕様、番線在線表、車両編成マスタ＆基地両数収支（Pro〜）、ダイヤ競合チェック8種をリファレンス形式で解説。",
+  "description": "インストール不要・ブラウザで今すぐ無料で使える鉄道ダイヤ作成ソフト ExDia（OuDia・CSV読込対応）の箱ダイヤ・車両運用表・番線在線表マニュアル。自動運用接続、発着番線自動揃え、基地両数収支、競合チェック8種の操作仕様を解説。",
   "image": "https://sekitan.net/exdia/assets/screenshots/box-diagram-preview.png",
   "inLanguage": "ja",
-  "dateModified": "2026-12-27",
+  "dateModified": "2027-01-02",
   "author": {
     "@type": "Person",
     "name": "せきたん",
@@ -240,14 +240,15 @@
 <nav aria-label="前後の章" class="docs-pager"><a class="docs-pager-link" href="../diagram-timetable/"><span class="docs-pager-dir">← 前の章</span><span class="docs-pager-title">02. スジ引き・時刻表入力・ショートカット一覧</span></a><a class="docs-pager-link docs-pager-link--next" href="../yard-tid-runcurve/"><span class="docs-pager-dir">次の章へ →</span><span class="docs-pager-title">04. 構内配線・TID運行表示・物理運転曲線（ランカーブ）</span></a></nav>
 <aside aria-label="関連する公式拡張アドオン" class="addon-callout-panel">
 <div class="addon-callout-thumb">
-<img alt="箱ダイヤ式・横長行路表パックの実機画面" height="1800" src="/exdia/assets/screenshots/box-duty-sheet-ultra.webp" width="2880"/>
+<img alt="箱ダイヤ式・横長行路表パックの実機画面" height="1800" loading="lazy" src="/exdia/assets/screenshots/box-duty-sheet-ultra.webp" width="2880"/>
 </div>
 <div class="addon-callout-body">
-<p class="addon-callout-label">関連拡張アドオン（Ultra専用・税込 ¥3,480・買い切り）</p>
-<h3 class="addon-callout-title">箱ダイヤ式・横長行路表パック</h3>
+<p class="addon-callout-label">関連拡張アドオン（Ultra専用・税込 <span class="tabular">¥3,480</span>・買い切り）</p>
+<h3 class="addon-callout-title"><span class="u-phrase">箱ダイヤ式・横長行路表パック</span></h3>
 <p class="addon-callout-desc">乗務員仕業データから、B5横・A4横の詳細版「箱ダイヤ行路表」と勤怠サマリー付き「簡易行路表」を自動組版・直接編集・一括出力できます。</p>
 <div class="addon-callout-actions">
-<a class="btn btn--secondary btn--sm" href="/exdia/addons/#pack-box-duty-sheet">アドオン詳細を見る</a>
+<a class="btn btn--secondary btn--sm" href="/exdia/addons/?from=docs_bottom_cta#pack-box-duty-sheet">アドオン詳細を見る</a>
+<a class="btn btn--secondary btn--sm" href="/exdia/addons/?from=docs_bottom_cta">拡張アドオン一覧を見る</a>
 <a class="btn btn--primary btn--sm" data-booth-item-id="9520529" data-ga-placement="docs_ops_addon_bds" href="https://sekitan66325.booth.pm/items/9520529" rel="noopener noreferrer" target="_blank">BOOTHで見る ↗</a>
 </div>
 </div>

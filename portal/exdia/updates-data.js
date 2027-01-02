@@ -19,6 +19,27 @@
 
   root.EXDIA_UPDATES = [
     {
+      id: 'v1-10-5-web-topbar-station-board',
+      desktopVersion: 'v27.10.4',
+      webVersion: 'v1.10.5',
+      title: '無料Web版の上部案内バーを新拡張アドオン案内へ更新',
+      date: '2027-01-02',
+      datetimeAttr: '2027-01-02',
+      lead: '無料Web版（v1.10.5）の上部案内バーを新作公式拡張「駅掲出統合ボード＆停車駅案内図パック」の案内に更新し、ポータル内部リンクの計測パラメータを整理しました（Desktop版は v27.10.4 のまま変更ありません）。',
+      items: [
+        {
+          badge: 'improve',
+          label: '改善',
+          text: '無料Web版の上部案内バーを「Plus（1,280円）から使える新拡張『駅掲出統合ボード＆停車駅案内図パック』を公開しました」へ更新し、公式拡張アドオン一覧ページへ直接遷移できるようにしました。'
+        },
+        {
+          badge: 'improve',
+          label: '改善',
+          text: 'Web版からポータルへの内部遷移パラメータを整理し、計測の正確性を改善しました。'
+        }
+      ]
+    },
+    {
       id: 'v27-10-4-ui-and-loop-origin-fix',
       desktopVersion: 'v27.10.4',
       webVersion: 'v1.10.4',
